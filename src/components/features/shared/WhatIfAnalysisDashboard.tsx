@@ -26,10 +26,26 @@ export interface WhatIfAnalysisData {
     result_source: "calculated" | "cache";
     calculation_ms: number | null;
   }>;
+  comparison?: WhatIfComparison | null;
+}
+
+interface WindowSummary {
+  submissions: number;
+  unique_scenarios: number;
+  total_picks: number;
+  average_picks: number;
+  conferences: number;
+}
+
+interface WhatIfComparison {
+  last_hour: WindowSummary;
+  last_24h: WindowSummary;
+  per_hour_24h: number;
+  conferences: Array<{ conference: string; last_hour: number; last_24h: number }>;
 }
 
 const PERIODS = [
-  ["7", "7 days"], ["30", "30 days"], ["90", "90 days"],
+  ["hour", "Past hour"], ["24h", "Past 24 hours"], ["7", "7 days"], ["30", "30 days"], ["90", "90 days"],
   ["365", "1 year"], ["all", "All time"],
 ] as const;
 const number = new Intl.NumberFormat("en-US");
@@ -62,6 +78,45 @@ function Card({ label, value, detail }: { label: string; value: string; detail: 
     <p className="mt-2 text-3xl font-bold tracking-tight text-slate-800 dark:text-slate-100">{value}</p>
     <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{detail}</p>
   </div>;
+}
+
+function pace(hour: number, perHour: number) {
+  if (!perHour) return hour ? "Activity with none earlier today" : "No activity in either window";
+  const ratio = hour / perHour;
+  return `${ratio.toFixed(1)}× the 24-hour hourly average`;
+}
+
+function HourVsDay({ comparison }: { comparison: WhatIfComparison }) {
+  const { last_hour: hour, last_24h: day } = comparison;
+  const rows: Array<[string, number, number, string]> = [
+    ["Submissions", hour.submissions, day.submissions, number.format(comparison.per_hour_24h)],
+    ["Unique scenarios", hour.unique_scenarios, day.unique_scenarios, number.format(Math.round(day.unique_scenarios / 24 * 10) / 10)],
+    ["Total picks", hour.total_picks, day.total_picks, number.format(Math.round(day.total_picks / 24 * 10) / 10)],
+    ["Picks per submission", hour.average_picks, day.average_picks, "—"],
+    ["Conferences", hour.conferences, day.conferences, "—"],
+  ];
+  const maxConf = Math.max(0, ...comparison.conferences.map((row) => row.last_24h));
+  return <section className={panel}>
+    <div className="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 className="text-xl font-bold text-slate-700 dark:text-slate-200">Last hour vs last 24 hours</h2>
+      <p className="text-sm font-medium text-slate-500 dark:text-slate-400">{pace(hour.submissions, comparison.per_hour_24h)}</p>
+    </div>
+    <div className="mt-4 grid gap-6 xl:grid-cols-2">
+      <table className="w-full text-left text-sm">
+        <thead className="text-xs uppercase text-slate-500"><tr><th className="py-2 pr-3">Metric</th><th className="py-2 pr-3 text-right">Last hour</th><th className="py-2 pr-3 text-right">Last 24 hours</th><th className="py-2 text-right">24h per hour</th></tr></thead>
+        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+          {rows.map(([label, h, d, avg]) => <tr key={label}><td className="py-2 pr-3 font-medium">{label}</td><td className="py-2 pr-3 text-right font-semibold">{number.format(h)}</td><td className="py-2 pr-3 text-right">{number.format(d)}</td><td className="py-2 text-right text-slate-500">{avg}</td></tr>)}
+        </tbody>
+      </table>
+      <div>
+        <div className="mb-2 grid grid-cols-[minmax(6rem,10rem)_1fr_4rem_4rem] gap-3 text-xs uppercase text-slate-500"><span>Conference</span><span /><span className="text-right">1 hr</span><span className="text-right">24 hr</span></div>
+        <div className="max-h-64 space-y-3 overflow-y-auto pr-2">
+          {comparison.conferences.map((row) => <div key={row.conference} className="grid grid-cols-[minmax(6rem,10rem)_1fr_4rem_4rem] items-center gap-3 text-sm"><span className="truncate font-medium">{row.conference}</span><Bar value={row.last_24h} max={maxConf} /><span className="text-right font-semibold">{row.last_hour}</span><span className="text-right text-slate-500">{row.last_24h}</span></div>)}
+          {!comparison.conferences.length && <p className="text-sm text-slate-500">No submissions in the last 24 hours.</p>}
+        </div>
+      </div>
+    </div>
+  </section>;
 }
 
 const panel = "rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900";
@@ -110,6 +165,8 @@ export default function WhatIfAnalysisDashboard({
           <Card label="Conferences" value={number.format(data.summary.conferences)} detail="Conferences analyzed" />
           <Card label="Latest activity" value={localDateTime(data.summary.latest_submission)} detail="Central Time" />
         </div>
+
+        {data.comparison && <HourVsDay comparison={data.comparison} />}
 
         <div className="grid gap-6 xl:grid-cols-2">
           <section className={panel}><h2 className="text-xl font-bold text-slate-700 dark:text-slate-200">Submissions by day</h2><div className="mt-5 max-h-80 space-y-3 overflow-y-auto pr-2">
