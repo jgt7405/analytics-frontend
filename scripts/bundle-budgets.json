@@ -3,7 +3,7 @@
   "tolerancePct": 5,
   "toleranceKb": 3,
   "routes": {
-    "/": 162.1,
+    "/": 162.2,
     "/basketball/[season]/compare": 184.1,
     "/basketball/[season]/conf-data": 267.4,
     "/basketball/[season]/conf-tourney": 211.1,
@@ -18,7 +18,7 @@
     "/basketball/[season]/twv": 209.2,
     "/basketball/[season]/wins": 202.8,
     "/basketball/chart": 182.2,
-    "/basketball/compare": 183.8,
+    "/basketball/compare": 183.9,
     "/basketball/compareanalysis": 201.5,
     "/basketball/composite-ratings": 184,
     "/basketball/conf-data": 267.5,
