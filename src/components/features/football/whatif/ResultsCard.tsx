@@ -70,6 +70,8 @@ export default function ResultsCard({
 }: ResultsCardProps) {
   if (WHATIF_FORMAT === "conference-title-games") {
     const allConferences = selectedConference === ALL_CONFERENCES;
+    // Teams seeded only under the picks would be blank rows in the current table.
+    const currentSeedRows = seedRows.filter((r) => r.seeds_current.some((p) => p > 0));
     const section = (title: string, body: ReactNode, right?: ReactNode) => (
       <div className="mt-6 first:mt-0">
         <div className="flex items-center justify-between mb-4 gap-3">
@@ -114,6 +116,16 @@ export default function ResultsCard({
               "What If Results - CFP Seeding",
               <div data-component="whatif-seeding-chart">
                 <SeedingTable rows={seedRows} hasCalculated={hasWhatIf} isScreenshotMode={isScreenshotMode} />
+              </div>,
+            )}
+
+          {/* After a calculation, the seeding as it stands now, for
+              comparison with the what-if table above. */}
+          {hasWhatIf && currentSeedRows.length > 0 &&
+            section(
+              "Current CFP Seeding",
+              <div data-component="whatif-seeding-current-chart">
+                <SeedingTable rows={currentSeedRows} hasCalculated={false} isScreenshotMode={isScreenshotMode} />
               </div>,
             )}
 

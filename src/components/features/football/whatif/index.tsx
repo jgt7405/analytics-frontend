@@ -534,6 +534,15 @@ export default function FootballWhatIfContent({
                   },
                 ]
               : []),
+            ...(hasWhatIf && seedTableRows.length > 0 && WHATIF_FORMAT === "conference-title-games"
+              ? [
+                  {
+                    id: "whatif-seeding-current-chart",
+                    label: "Current CFP Seeding Chart",
+                    selector: "[data-component='whatif-seeding-current-chart']",
+                  },
+                ]
+              : []),
             ...(currentCFPTableData.length > 0
               ? [
                   {
