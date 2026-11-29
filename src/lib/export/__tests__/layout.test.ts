@@ -111,7 +111,8 @@ describe("screenshot layout helpers", () => {
     expect(clone.dataset.screenshotCapture).toBe("true");
     expect(clonedViewport.style.getPropertyValue("overflow-x")).toBe("visible");
     expect(clonedViewport.style.width).toBe("1100px");
-    expect(clonedViewport.style.height).toBe("760px");
+    expect(clonedViewport.style.height).toBe("auto");
+    expect(clonedViewport.style.minHeight).toBe("760px");
     expect(clonedSticky.style.position).toBe("static");
     expect(clonedLabel.style.display).toBe("block");
     expect(clonedLabel.style.visibility).toBe("visible");

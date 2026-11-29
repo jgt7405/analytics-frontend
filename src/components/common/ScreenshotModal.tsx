@@ -302,13 +302,17 @@ export default function ScreenshotModal({
       // Clone as laid out on a desktop, so the image is the same from a
       // phone (lib/export/desktop-layout).
       const { withDesktopLayout } = await import("@/lib/export/desktop-layout");
+      // Looked up again after the switch: team pages render a separate
+      // desktop tree, so the phone's elements are gone by then.
       const processed = await withDesktopLayout(
-        targetElements as HTMLElement[],
         () =>
+          selectors.map(
+            (sel, i) =>
+              (document.querySelector(sel) ?? targetElements[i]) as HTMLElement,
+          ),
+        (elements) =>
           Promise.all(
-            targetElements.map((el) =>
-              buildProcessedClone(el as Element, fitContent),
-            ),
+            elements.map((el) => buildProcessedClone(el, fitContent)),
           ),
       );
 
@@ -394,8 +398,6 @@ export default function ScreenshotModal({
         allowTaint: false,
         width: captureSize.width,
         height: captureSize.height,
-        windowWidth: captureSize.width,
-        windowHeight: captureSize.height,
         scrollX: 0,
         scrollY: 0,
       });

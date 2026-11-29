@@ -107,9 +107,13 @@ export async function downloadTableImage({
 
   // Measure and clone the section as laid out on a desktop, so the image is
   // the same from a phone (lib/export/desktop-layout).
+  // Looked up again after the switch, in case the page renders a separate
+  // desktop tree and the phone's element is gone (lib/export/desktop-layout).
   const measured = await withDesktopLayout(
-    [targetElement as HTMLElement],
-    () => {
+    () => [
+      (document.querySelector(contentSelector) ?? targetElement) as HTMLElement,
+    ],
+    ([targetElement]) => {
       // Check chart type and calculate width
       const isLineChart = targetElement.querySelector("canvas") !== null;
       const table = targetElement.querySelector("table");
@@ -144,6 +148,17 @@ export async function downloadTableImage({
 
         actualWidth = Math.max(tableWidth, MIN_EXPORT_CONTENT_WIDTH) + 40;
         logger.debug(`📊 TABLE SCREENSHOT: actualWidth set to ${actualWidth}`);
+      } else if (
+        targetElement.querySelector('[data-screenshot-fit-content="true"]')
+      ) {
+        // Fixed-width plots inside a page-wide card (conf-data box-whiskers
+        // and swim lanes, seed ceiling/floor, standings progression,
+        // multi-bid conferences). Measuring the
+        // card left blank space to the right of the plot, and the per-logo
+        // fallback below made a ~7,500px image from ~150 team logos.
+        actualWidth =
+          Math.max(fitContentRight(targetElement), MIN_EXPORT_CONTENT_WIDTH) +
+          40;
       } else if (contentSelector.includes("standings-progression")) {
         // For standings progression table (flex-based layout)
         // Measure the flex container width after removing constraints
@@ -171,16 +186,6 @@ export async function downloadTableImage({
         logger.debug(
           `📊 STANDINGS PROGRESSION SCREENSHOT: actualWidth set to ${actualWidth}`,
         );
-      } else if (
-        targetElement.querySelector('[data-screenshot-fit-content="true"]')
-      ) {
-        // Fixed-width plots inside a page-wide card (conf-data box-whiskers
-        // and swim lanes: one column per conference shown). Measuring the
-        // card left blank space to the right of the plot, and the per-logo
-        // fallback below made a ~7,500px image from ~150 team logos.
-        actualWidth =
-          Math.max(fitContentRight(targetElement), MIN_EXPORT_CONTENT_WIDTH) +
-          40;
       } else if (isSeedWinsComponent) {
         // For seed-wins component, use a narrower width to fit content better
         actualWidth = 700;
@@ -496,9 +501,7 @@ export async function downloadTableImage({
     header.style.width = `${renderedContentWidth}px`;
     clone.style.setProperty("width", `${renderedContentWidth}px`, "important");
   }
-  logger.debug("ÃƒÂ¢Ã‚ÂÃ‚Â³ Taking screenshot of component as displayed...");
   await new Promise((resolve) => setTimeout(resolve, 500));
-  logger.debug("ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ Screenshot captured");
 
   const captureSize = getFullScreenshotDimensions(wrapper);
   // Render at the display's own pixel density (min 2x), but keep the
@@ -519,12 +522,9 @@ export async function downloadTableImage({
     allowTaint: true,
     logging: false,
     width: captureSize.width,
-    // No `height`: html2canvas then measures the wrapper in its own frame,
-    // which is laid out at `windowWidth`. Measured here on a phone,
-    // viewport-relative sizes (clamp(..., 2.2vw, ...) headings) come out
-    // shorter than they render there, and the bottom got cut off.
-    windowWidth: captureSize.width,
-    windowHeight: captureSize.height,
+    // No `height`: html2canvas then measures the wrapper in its own frame
+    // (sized to this window by ensureHtml2Canvas), so vw-based headings
+    // come out as tall as they render there and the bottom isn't cut off.
     scrollX: 0,
     scrollY: 0,
   });

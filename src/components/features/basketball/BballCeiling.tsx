@@ -503,6 +503,8 @@ export default function BballCeiling({
   return (
     <div
       data-component-type="bball-ceiling"
+      // Image exports end at this fit-content card, not the page-wide section.
+      data-screenshot-fit-content="true"
       className={styles.card}
       style={{
         display: "flex",

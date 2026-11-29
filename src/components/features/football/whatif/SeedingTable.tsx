@@ -128,7 +128,7 @@ export default function SeedingTable({
               <td className={cn(!isScreenshotMode && styles.stickyBodyCell, "py-0.5 px-2")}>
                 <div className="flex items-center gap-1.5">
                   <TeamLogo logoUrl={row.logo_url} teamName={row.team_name} size={16} />
-                  <span className="whitespace-nowrap hidden sm:inline">{row.team_name}</span>
+                  <span className="whitespace-nowrap hidden sm:inline" data-screenshot-label="true">{row.team_name}</span>
                 </div>
               </td>
               <td style={{ ...CELL_STYLE, minWidth: "3.4rem" }}>

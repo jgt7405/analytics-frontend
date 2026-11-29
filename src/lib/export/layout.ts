@@ -33,6 +33,8 @@ export function getFullContentWidth(element: Element): number {
   );
 }
 
+const TABLE_PARTS = new Set(["TABLE", "THEAD", "TBODY", "TFOOT", "TR", "TH", "TD"]);
+
 /** Expand responsive scroll regions and neutralize sticky cells on an export clone. */
 export function expandExportClone(
   source: HTMLElement,
@@ -75,9 +77,16 @@ export function expandExportClone(
     ) {
       clonedElement.style.setProperty("overflow-y", "visible", "important");
       clonedElement.style.setProperty("max-height", "none", "important");
-      if (clipsVertically) {
+      // Grow to the content rather than pin it to the height measured on the
+      // page: the clone is laid out at another width, where wrapped headers
+      // can be taller (a phone's schedule-summary table ran out of its card
+      // and under the explainer). The measured height stays as a floor for
+      // boxes whose content is positioned out of flow. Table parts take no
+      // height at all; on a row it acts as a minimum already.
+      if (clipsVertically && !TABLE_PARTS.has(sourceElement.tagName)) {
+        clonedElement.style.setProperty("height", "auto", "important");
         clonedElement.style.setProperty(
-          "height",
+          "min-height",
           `${fullHeight}px`,
           "important",
         );

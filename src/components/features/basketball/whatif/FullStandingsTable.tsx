@@ -169,7 +169,7 @@ export function FullStandingsTable({
                           alt={team.team_name}
                           size={16}
                         />
-                        <span className="whitespace-nowrap hidden sm:inline">
+                        <span className="whitespace-nowrap hidden sm:inline" data-screenshot-label="true">
                           {team.team_name}
                         </span>
                       </div>

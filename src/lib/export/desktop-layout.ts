@@ -23,6 +23,29 @@ async function settle(): Promise<void> {
   await nextFrame();
 }
 
+/**
+ * Wait (bounded) until every canvas in `elements` has a laid-out size. A
+ * chart that remounts for the desktop layout (team-page history charts)
+ * gets a fresh canvas that Chart.js sizes a few frames later; copied before
+ * then it was 0x0 and the phone export showed only the end-of-line labels.
+ */
+async function waitForSizedCanvases(
+  elements: HTMLElement[],
+  timeoutMs = 2000,
+): Promise<void> {
+  const deadline = performance.now() + timeoutMs;
+  const unsized = () =>
+    elements
+      .flatMap((el) => Array.from(el.querySelectorAll("canvas")))
+      .some((canvas) => {
+        const rect = canvas.getBoundingClientRect();
+        return rect.width === 0 || rect.height === 0 || !getChartForCanvas(canvas);
+      });
+  while (unsized() && performance.now() < deadline) {
+    await nextFrame();
+  }
+}
+
 /** Jump every Chart.js chart in `elements` to its final frame. */
 function finishChartAnimations(elements: HTMLElement[]): void {
   elements
@@ -37,27 +60,37 @@ function finishChartAnimations(elements: HTMLElement[]): void {
 }
 
 /**
- * Run `capture` (which clones/measures `elements`) with those elements laid
+ * Run `capture` (which clones/measures the elements) with those elements laid
  * out as on a desktop. On a desktop-width screen it just runs `capture`.
  * A cover hides the brief re-layout on the phone.
+ *
+ * Pass `targets` as a function when the page may render a different tree for
+ * desktop (team pages do): it is called again after the switch, and
+ * `capture` gets the elements now on the page. Holding on to the phone
+ * layout's elements, an export cloned detached nodes whose charts were 0x0.
  */
 export async function withDesktopLayout<T>(
-  elements: HTMLElement[],
-  capture: () => T | Promise<T>,
+  targets: HTMLElement[] | (() => HTMLElement[]),
+  capture: (elements: HTMLElement[]) => T | Promise<T>,
 ): Promise<T> {
+  const resolve = typeof targets === "function" ? targets : () => targets;
   if (
     typeof window === "undefined" ||
     window.innerWidth >= DESKTOP_MIN_VIEWPORT
   ) {
-    return capture();
+    return capture(resolve());
   }
 
   const { scrollX, scrollY } = window;
-  const saved = elements.map((el) => ({
-    el,
-    width: el.style.width,
-    maxWidth: el.style.maxWidth,
-  }));
+  const saved = new Map<HTMLElement, { width: string; maxWidth: string }>();
+  const widen = (elements: HTMLElement[]) =>
+    elements.forEach((el) => {
+      if (!saved.has(el)) {
+        saved.set(el, { width: el.style.width, maxWidth: el.style.maxWidth });
+      }
+      el.style.width = `${Math.max(DESKTOP_EXPORT_WIDTH, el.getBoundingClientRect().width)}px`;
+      el.style.maxWidth = "none";
+    });
 
   const cover = document.createElement("div");
   cover.setAttribute("aria-hidden", "true");
@@ -77,20 +110,26 @@ export async function withDesktopLayout<T>(
 
   try {
     setDesktopLayoutForced(true);
-    elements.forEach((el) => {
-      el.style.width = `${Math.max(DESKTOP_EXPORT_WIDTH, el.getBoundingClientRect().width)}px`;
-      el.style.maxWidth = "none";
-    });
+    let elements = resolve();
+    widen(elements);
     await settle();
+    // React may have swapped the elements out for the desktop tree.
+    const current = resolve();
+    if (current.some((el, i) => el !== elements[i])) {
+      elements = current;
+      widen(elements);
+      await settle();
+    }
+    await waitForSizedCanvases(elements);
     finishChartAnimations(elements);
     await settle();
     // The re-render the resize set off (end-of-line logo positions, new
     // options) can start another animation; draw the final frame again,
     // synchronously, right before cloning.
     finishChartAnimations(elements);
-    return await capture();
+    return await capture(elements);
   } finally {
-    saved.forEach(({ el, width, maxWidth }) => {
+    saved.forEach(({ width, maxWidth }, el) => {
       el.style.width = width;
       el.style.maxWidth = maxWidth;
     });

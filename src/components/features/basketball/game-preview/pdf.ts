@@ -17,15 +17,8 @@ export async function generatePDF(
   gameName: string,
 ) {
   if (!pdfContainerRef.current) return;
-  if (typeof window !== "undefined" && !window.html2canvas) {
-    await new Promise<void>((resolve, reject) => {
-      const s = document.createElement("script");
-      s.src = "https://html2canvas.hertzen.com/dist/html2canvas.min.js";
-      s.onload = () => resolve();
-      s.onerror = () => reject(new Error("Failed"));
-      document.body.appendChild(s);
-    });
-  }
+  const { ensureHtml2Canvas } = await import("@/lib/export/capture");
+  await ensureHtml2Canvas();
   const html2canvas = window.html2canvas;
   if (!html2canvas) return;
   if (!(window as unknown as Record<string, unknown>).jspdf) {
@@ -218,7 +211,6 @@ export async function generatePDF(
       allowTaint: false,
       logging: false,
       backgroundColor: "#ffffff",
-      windowWidth: renderWidth,
       width: renderWidth,
       imageTimeout: 5000,
     });

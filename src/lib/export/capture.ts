@@ -2,7 +2,7 @@ import {
   expandExportClone,
   getFullScreenshotDimensions,
 } from "@/lib/export/layout";
-import { setInlinedSrc } from "@/lib/export/inline";
+import { setInlinedSrc, withLoadedImages } from "@/lib/export/inline";
 import { saveCanvasImage } from "@/lib/export/save";
 import { logger } from "@/lib/logger";
 
@@ -62,17 +62,44 @@ export async function toDataUri(url: string): Promise<string> {
   });
 }
 
+let loading: Promise<void> | null = null;
+
+/**
+ * Load html2canvas once and install it as window.html2canvas, wrapped so
+ * every capture waits for (or sets aside) the page's unloaded images first:
+ * see withLoadedImages, without which Safari exports could hang forever.
+ */
 export async function ensureHtml2Canvas(): Promise<void> {
-  if (typeof window.html2canvas === "function") return;
-  await new Promise<void>((resolve, reject) => {
+  loading ??= new Promise<void>((resolve, reject) => {
     const script = document.createElement("script");
     script.src = "https://html2canvas.hertzen.com/dist/html2canvas.min.js";
     script.onload = () => resolve();
     script.onerror = () => reject(new Error("Failed to load html2canvas"));
     document.body.appendChild(script);
+  }).then(() => {
+    const raw = window.html2canvas;
+    if (typeof raw !== "function") {
+      throw new Error("Failed to load html2canvas");
+    }
+    // The frame html2canvas re-lays the page out in always gets this
+    // window's size, so its media queries and vw units match the layout
+    // every export clone was measured in. Callers used to size it to the
+    // image; from a phone that crossed Tailwind's sm/md breakpoints, cells
+    // grew, and wide tables lost their last columns.
+    window.html2canvas = (element, options) =>
+      withLoadedImages(() =>
+        raw(element, {
+          ...options,
+          windowWidth: window.innerWidth,
+          windowHeight: window.innerHeight,
+        }),
+      );
   });
-  if (typeof window.html2canvas !== "function") {
-    throw new Error("Failed to load html2canvas");
+  try {
+    await loading;
+  } catch (error) {
+    loading = null; // let the next click try again
+    throw error;
   }
 }
 
@@ -244,8 +271,6 @@ export async function captureAndSaveElement({
       // doesn't depend on foreignObjectRendering.
       width: totalWidth,
       height: captureSize.height,
-      windowWidth: totalWidth,
-      windowHeight: captureSize.height,
       scrollX: 0,
       scrollY: 0,
     });

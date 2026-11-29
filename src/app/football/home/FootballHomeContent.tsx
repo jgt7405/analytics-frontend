@@ -315,6 +315,9 @@ export default function FootballHomeContent({ initialData }: { initialData?: Pla
                       contentSelector=".cfp-bracket-table"
                       explainerSelector=".cfp-bracket-explainer"
                       pageName="cfp-bracket"
+                      pageTitle={
+                        mode === "current" ? "CFP — Current Snapshot" : "CFP Projections"
+                      }
                     />
                   </div>
                 </div>
@@ -352,6 +355,7 @@ export default function FootballHomeContent({ initialData }: { initialData?: Pla
                       contentSelector=".conf-multi-bid-table"
                       explainerSelector=".conf-multi-bid-explainer"
                       pageName="conference-multi-bid"
+                      pageTitle="Projected Bids by Conference"
                     />
                   </div>
                 </div>

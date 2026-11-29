@@ -406,8 +406,11 @@ function MultiBidLeagues({
           })}
         </div>
 
-        {/* Group separator */}
+        {/* Group separator. data-screenshot-fit-content: as wide as the
+            grid, so image exports end at the last conference column (with no
+            table to measure, the export guessed ~50px per logo: 7,400px). */}
         <div
+          data-screenshot-fit-content="true"
           className={styles.groupSeparator}
           style={{ height: "3px", width: `${gridWidth}px` }}
         />

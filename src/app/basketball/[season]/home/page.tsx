@@ -120,6 +120,7 @@ export default function ArchiveBasketballHome() {
                       contentSelector=".ncaa-bracket-table"
                       explainerSelector=".ncaa-bracket-explainer"
                       pageName="ncaa-tournament"
+                      pageTitle="NCAA Tournament Projections"
                     />
                   </div>
                 </div>
@@ -162,6 +163,7 @@ export default function ArchiveBasketballHome() {
                       contentSelector=".multibid-leagues-table"
                       explainerSelector=".multibid-leagues-explainer"
                       pageName="multi-bid-conferences"
+                      pageTitle="Potential Multi-Bid Conferences"
                     />
                   </div>
                 </div>

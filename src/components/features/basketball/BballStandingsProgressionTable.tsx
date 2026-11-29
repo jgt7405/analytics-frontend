@@ -234,7 +234,9 @@ export default function BballStandingsProgressionTable({
         aria-label="Projected conference standings progression. Scroll horizontally to see every date."
         tabIndex={0}
       >
-        <div className={styles.grid}>
+        {/* data-screenshot-fit-content: image exports end at the last date
+            column instead of spanning the page-wide card. */}
+        <div className={styles.grid} data-screenshot-fit-content="true">
           {/* Left axis (position numbers) */}
           <div className={styles.axisColumn} style={{ width: axisLabelWidth }}>
             <div className={styles.axisHeaderSpacer} />

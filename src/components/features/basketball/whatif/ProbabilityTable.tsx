@@ -196,7 +196,7 @@ export function ProbabilityTable({
                         size={18}
                       />
                     </div>
-                    <span className="text-sm hidden sm:inline">
+                    <span className="text-sm hidden sm:inline" data-screenshot-label="true">
                       {team.team_name}
                     </span>
                   </div>

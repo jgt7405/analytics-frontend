@@ -394,8 +394,6 @@ export default function BasketballCompareContent() {
         fontTimeout: 3000,
         width: captureSize.width,
         height: captureSize.height,
-        windowWidth: captureSize.width,
-        windowHeight: captureSize.height,
         scrollX: 0,
         scrollY: 0,
       });
