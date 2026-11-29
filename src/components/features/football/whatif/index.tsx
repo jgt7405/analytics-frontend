@@ -19,18 +19,23 @@ import {
 import { cn } from "@/lib/utils";
 import { conferenceLabel } from "@/lib/display-names";
 import { whatIfConference } from "@/lib/whatif-conferences";
-import { AllTeamCFPEntry, WhatIfGame, WhatIfTeamResult } from "@/types/football";
+import { AllTeamCFPEntry, TitleSeedRow, WhatIfGame, WhatIfTeamResult } from "@/types/football";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  ALL_CONFERENCES,
   CARD_CLASS,
+  DEFAULT_CONFERENCE,
   TEAL_COLOR,
+  WHATIF_FORMAT,
   confChampRows,
   currentCFPRows,
   filterGames,
   groupByDate,
   pickedOutcomes,
+  seedingRows,
   teamNames,
+  titleWinRows,
   whatIfCFPRows,
 } from "./data";
 import GameTile from "./GameTile";
@@ -53,7 +58,7 @@ export default function FootballWhatIfContent({
 } = {}) {
   const searchParams = useSearchParams();
   const [selectedConference, setSelectedConference] = useState<string>(
-    initialConference ?? "Big 12",
+    initialConference ?? DEFAULT_CONFERENCE,
   );
   // Whether the URL names a conference: the heading then names it too, as the
   // page title does (page.tsx generateMetadata).
@@ -74,6 +79,12 @@ export default function FootballWhatIfContent({
   >([]);
   const [whatIfResults, setWhatIfResults] = useState<WhatIfTeamResult[]>([]);
   const [allTeamsWhatIfCFP, setAllTeamsWhatIfCFP] = useState<AllTeamCFPEntry[]>([]);
+  // Title-win and CFP-seed odds (title-game format): current values from the
+  // page load, current + what-if after a calculation.
+  const [titleSeeds, setTitleSeeds] = useState<TitleSeedRow[]>([]);
+  const isAllConferences = selectedConference === ALL_CONFERENCES;
+  // All Conferences has no conference to narrow the CFP table to.
+  const showAllCFP = showAllCFPTeams || isAllConferences;
   // Lazy-load these heavy queries: only fetch when their feature is actually used.
   // "All Teams" CFP is only needed when the "show all teams" toggle is on; the full
   // FBS future-games list is only needed for the "all games" filter or team search.
@@ -81,7 +92,7 @@ export default function FootballWhatIfContent({
     "All Teams",
     undefined,
     undefined,
-    showAllCFPTeams
+    showAllCFP
   );
   const { data: allFutureGamesData, isLoading: isLoadingAllGames } =
     useFootballFutureGames(gameFilter === "all" || teamSearchActivated);
@@ -103,11 +114,15 @@ export default function FootballWhatIfContent({
   const whatIfMutation = useFootballWhatIf();
 
   // Extract conferences from API response
-  const conferences =
+  const conferenceNames =
     conferenceData?.data
       ?.map((conf) => conf.conference_name)
       .filter((name) => name !== "All_Teams" && name !== "FCS")
       .sort() || [];
+  const conferences =
+    WHATIF_FORMAT === "conference-title-games" && conferenceNames.length
+      ? [ALL_CONFERENCES, ...conferenceNames]
+      : conferenceNames;
 
   useEffect(() => {
     const confParam = searchParams.get("conf");
@@ -130,6 +145,7 @@ export default function FootballWhatIfContent({
           onSuccess: (response: WhatIfResponse) => {
             setCurrentProjections(response.current_projections || []);
             setGames(response.games || []);
+            setTitleSeeds(response.title_and_seeds || []);
             setIsLoadingData(false);
           },
           onError: () => {
@@ -152,9 +168,14 @@ export default function FootballWhatIfContent({
     // bookmarked; each FBS conference has its own indexable view at it.
     // history.replaceState updates useSearchParams without a server round trip.
     const params = new URLSearchParams(window.location.search);
-    params.set("conf", conference);
-    window.history.replaceState(null, "", `${window.location.pathname}?${params.toString()}`);
-    setConferenceInUrl(true);
+    if (conference === ALL_CONFERENCES) {
+      params.delete("conf");
+    } else {
+      params.set("conf", conference);
+    }
+    const query = params.toString();
+    window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}`);
+    setConferenceInUrl(conference !== ALL_CONFERENCES);
     // Pending game selections are intentionally kept across conference
     // switches - the user can clear them via "Clear Selections" (handleReset)
     // once they get to the new conference. Only the calculated results are
@@ -164,6 +185,7 @@ export default function FootballWhatIfContent({
     setAllTeamsWhatIfCFP([]);
     setGames([]);
     setCurrentProjections([]);
+    setTitleSeeds([]);
   };
 
   const handleGameSelection = (gameId: number, winnerId: string) => {
@@ -193,6 +215,7 @@ export default function FootballWhatIfContent({
         onSuccess: (response: WhatIfResponse) => {
           setWhatIfResults(response.data);
           setAllTeamsWhatIfCFP(response.all_teams_whatif_cfp || []);
+          if (response.title_and_seeds?.length) setTitleSeeds(response.title_and_seeds);
           setCalculatedSelections(selectionSnapshot);
         },
       }
@@ -227,14 +250,38 @@ export default function FootballWhatIfContent({
     [whatIfResults],
   );
 
-  const currentCFPTableData = useMemo(
-    () => currentCFPRows(currentProjections, allCFPResponse?.data, showAllCFPTeams),
-    [currentProjections, allCFPResponse, showAllCFPTeams],
+  const whatIfCFPTableData = useMemo(
+    () => whatIfCFPRows(whatIfResults, allTeamsWhatIfCFP, showAllCFP),
+    [whatIfResults, allTeamsWhatIfCFP, showAllCFP],
   );
 
-  const whatIfCFPTableData = useMemo(
-    () => whatIfCFPRows(whatIfResults, allTeamsWhatIfCFP, showAllCFPTeams),
-    [whatIfResults, allTeamsWhatIfCFP, showAllCFPTeams],
+  const currentCFPTableData = useMemo(() => {
+    const rows = currentCFPRows(currentProjections, allCFPResponse?.data, showAllCFP);
+    if (!isAllConferences) return rows;
+    // All Conferences: only teams with a chance now or after the picks, not
+    // every FBS team at 0%.
+    const whatIfChance = new Set(
+      (whatIfCFPTableData ?? []).filter((r) => r.whatIfProb > 0).map((r) => r.team_name),
+    );
+    return (rows as { team_name: string; currentProb: number }[]).filter(
+      (r) => r.currentProb > 0 || whatIfChance.has(r.team_name),
+    ) as typeof rows;
+  }, [currentProjections, allCFPResponse, showAllCFP, isAllConferences, whatIfCFPTableData]);
+
+  // All Conferences returns no conference rows, only the all-teams lists.
+  const hasWhatIf = whatIfResults.length > 0 || (isAllConferences && allTeamsWhatIfCFP.length > 0);
+
+  const titleCurrentData = useMemo(
+    () => titleWinRows(titleSeeds, selectedConference, "current"),
+    [titleSeeds, selectedConference],
+  );
+  const titleWhatIfData = useMemo(
+    () => (hasWhatIf ? titleWinRows(titleSeeds, selectedConference, "whatif") : undefined),
+    [titleSeeds, selectedConference, hasWhatIf],
+  );
+  const seedTableRows = useMemo(
+    () => seedingRows(titleSeeds, selectedConference, showAllCFP),
+    [titleSeeds, selectedConference, showAllCFP],
   );
 
   // Determine the game pool based on filter + team search
@@ -310,7 +357,7 @@ export default function FootballWhatIfContent({
 
             {/* Games filter toggle + team search */}
             <div className="mb-3 flex flex-col gap-2">
-              <div className="flex items-center gap-2">
+              <div className={cn("flex items-center gap-2", isAllConferences && "hidden")}>
                 <button
                   onClick={() => setGameFilter(gameFilter === "all" ? "conference" : "all")}
                   className="px-3 py-2 border rounded transition-colors text-sm bg-gray-50 border-gray-300 text-gray-700 hover:bg-gray-100"
@@ -422,17 +469,20 @@ export default function FootballWhatIfContent({
             isLoadingData={isLoadingData}
             currentTableData={currentTableData}
             whatIfTableData={whatIfTableData}
-            hasWhatIf={whatIfResults.length > 0}
+            hasWhatIf={hasWhatIf}
             currentCFPTableData={currentCFPTableData}
             whatIfCFPTableData={whatIfCFPTableData}
             showAllCFPTeams={showAllCFPTeams}
             onToggleAllCFPTeams={() => setShowAllCFPTeams(!showAllCFPTeams)}
             selectedGamesWithDetails={selectedGamesWithDetails}
             onOpenScreenshotModal={handleOpenScreenshotModal}
+            titleCurrentData={titleCurrentData}
+            titleWhatIfData={titleWhatIfData}
+            seedRows={seedTableRows}
           />
 
           {/* Single-team focus: which upcoming games matter most */}
-          {selectedConference && currentProjections.length > 0 && (
+          {selectedConference && !isAllConferences && currentProjections.length > 0 && (
             <FootballGameImpactBoard
               conference={selectedConference}
               teams={currentProjections}
@@ -454,7 +504,7 @@ export default function FootballWhatIfContent({
               selector: "[data-component='whatif-results']",
             },
             ...(selectedConference !== "Independent" &&
-            currentTableData.length > 0
+            (WHATIF_FORMAT === "conference-title-games" ? titleCurrentData : currentTableData).length > 0
               ? [
                   {
                     id: "whatif-conf-champ-chart",
@@ -466,6 +516,21 @@ export default function FootballWhatIfContent({
                             "[data-component='whatif-selected-games']",
                           ]
                         : "[data-component='whatif-conf-champ-chart']",
+                  },
+                ]
+              : []),
+            ...(seedTableRows.length > 0 && WHATIF_FORMAT === "conference-title-games"
+              ? [
+                  {
+                    id: "whatif-seeding-chart",
+                    label: "CFP Seeding Chart",
+                    selector:
+                      selectedGamesWithDetails.length > 0
+                        ? [
+                            "[data-component='whatif-seeding-chart']",
+                            "[data-component='whatif-selected-games']",
+                          ]
+                        : "[data-component='whatif-seeding-chart']",
                   },
                 ]
               : []),

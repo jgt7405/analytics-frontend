@@ -528,6 +528,23 @@ export interface AllTeamCFPEntry {
   conf_champ_no_bid_pct?: number;
 }
 
+/** One team's conference-title and CFP-seed odds on the what-if page
+ *  (backend title_and_seeds). What-if fields are null before a calculation. */
+export interface TitleSeedRow {
+  team_id: number;
+  team_name: string;
+  conference: string;
+  logo_url: string;
+  in_title_game: boolean;
+  title_current: number;
+  title_whatif: number | null;
+  /** % of simulated seasons at CFP seeds 1-12 (index 0 = seed 1). */
+  seeds_current: number[];
+  seeds_whatif: number[] | null;
+  avg_seed_current: number | null;
+  avg_seed_whatif: number | null;
+}
+
 export interface WhatIfResponse {
   success: boolean;
   data: WhatIfTeamResult[];

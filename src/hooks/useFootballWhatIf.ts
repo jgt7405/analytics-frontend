@@ -1,6 +1,6 @@
 // frontend/src/hooks/useFootballWhatIf.ts
 
-import { AllTeamCFPEntry, WhatIfGame, WhatIfTeamResult } from "@/types/football";
+import { AllTeamCFPEntry, TitleSeedRow, WhatIfGame, WhatIfTeamResult } from "@/types/football";
 import { useMutation } from "@tanstack/react-query";
 import { apiUrl } from "@/api/urls";
 import { logger } from "@/lib/logger";
@@ -23,6 +23,7 @@ export interface WhatIfResponse {
   games: WhatIfGame[];
   all_teams_cfp?: AllTeamCFPEntry[];
   all_teams_whatif_cfp?: AllTeamCFPEntry[];
+  title_and_seeds?: TitleSeedRow[];
   metadata: {
     conference: string;
     num_scenarios: number;
@@ -62,6 +63,7 @@ interface BackendWhatIfResponse {
   games: WhatIfGame[];
   all_teams_cfp?: AllTeamCFPEntry[];
   all_teams_whatif_cfp?: AllTeamCFPEntry[];
+  title_and_seeds?: TitleSeedRow[];
   metadata: {
     conference: string;
     num_scenarios: number;
@@ -135,6 +137,7 @@ const calculateWhatIf = async (
     games: data.games || [],
     all_teams_cfp: data.all_teams_cfp || [],
     all_teams_whatif_cfp: data.all_teams_whatif_cfp || [],
+    title_and_seeds: data.title_and_seeds || [],
     metadata: data.metadata || {
       conference: request.conference,
       num_scenarios: 1000,
