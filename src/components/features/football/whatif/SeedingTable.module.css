@@ -1,0 +1,76 @@
+/* CFP seeding table: the basketball what-if's projected seeding table look
+   (BasketballWhatIfScenarios.module.css .table/.heatTileStack/.sticky*),
+   copied because football code can't import basketball styles. */
+
+.table {
+  border-collapse: separate;
+  border-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tile {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(255 255 255 / 0.68);
+  border-radius: 3px;
+  font-weight: 650;
+  line-height: 1.25;
+  padding: 0.15rem 0;
+  color: #1e293b;
+  background-color: #e2e8f0;
+}
+
+.tileUp {
+  background-color: rgba(40, 167, 69, 0.08);
+}
+
+.tileDown {
+  background-color: rgba(220, 53, 69, 0.06);
+}
+
+.scrollViewport {
+  padding: 0 0 0.5rem 0;
+}
+
+.stickyCell {
+  position: sticky;
+  left: 0;
+  z-index: 40;
+  background: #f8fafc;
+}
+
+.stickyBodyCell {
+  position: sticky;
+  left: 0;
+  z-index: 15;
+  background: #ffffff;
+}
+
+/* Dark mode is prefers-color-scheme only (Tailwind darkMode: "media"). */
+@media (prefers-color-scheme: dark) {
+  .tile {
+    color: #e2e8f0;
+    background-color: #1e293b;
+    border-color: rgb(15 23 42 / 0.8);
+  }
+
+  .tileUp {
+    background-color: rgba(40, 167, 69, 0.22);
+  }
+
+  .tileDown {
+    background-color: rgba(220, 53, 69, 0.2);
+  }
+
+  .stickyCell {
+    background: #1e293b;
+  }
+
+  .stickyBodyCell {
+    background: #111827;
+  }
+}

@@ -1,22 +1,21 @@
 "use client";
 
 // CFP seeding, current vs what-if: one row per team, one column per seed
-// (1-12) plus average seed. Modeled on the basketball what-if's projected
-// seeding table (FullStandingsTable): each cell shows the what-if % once a
-// calculation has run (else current), with the change underneath. Cells use
-// the heat tiles of the neighbouring CFP table (WhatIfProbTable.module.css).
+// (1-12) plus CFP % and average seed. Same look as the basketball what-if's
+// "Projected Seeding (Tiebreakers Applied)" table (FullStandingsTable): gray
+// tiles with dark numbers, faint green/red on cells a pick changed, the
+// change in small type underneath, sortable headers.
 
 import TeamLogo from "@/components/ui/TeamLogo";
-import { useResponsive } from "@/hooks/useResponsive";
-import { getCellColor } from "@/lib/color-utils";
 import { cn } from "@/lib/utils";
 import type { TitleSeedRow } from "@/types/football";
 import { useMemo, useState } from "react";
-import styles from "../WhatIfProbTable.module.css";
+import styles from "./SeedingTable.module.css";
 
 const SEEDS = Array.from({ length: 12 }, (_, i) => i + 1);
 // Changes smaller than this (percentage points / seeds) aren't marked.
 const MIN_CHANGE = 0.05;
+const CELL_STYLE = { height: "2.35rem", padding: 0 } as const;
 
 type SortKey = "avg" | "cfp" | `s_${number}`;
 
@@ -31,17 +30,23 @@ function cfpPct(seeds: number[] | null): number {
   return seeds ? seeds.reduce((sum, p) => sum + p, 0) : 0;
 }
 
-function ChangeLine({ delta, digits, lowerIsBetter = false }: {
-  delta: number;
-  digits: number;
+/** Tile: the value with its change underneath; tinted when it changed. */
+function Tile({ value, delta, digits = 1, suffix = "", lowerIsBetter = false }: {
+  value: string;
+  delta: number | null;
+  digits?: number;
+  suffix?: string;
   lowerIsBetter?: boolean;
 }) {
-  const shown = Math.abs(delta) >= MIN_CHANGE;
-  const good = lowerIsBetter ? delta < 0 : delta > 0;
+  const changed = delta !== null && Math.abs(delta) >= MIN_CHANGE;
+  const good = changed && (lowerIsBetter ? delta < 0 : delta > 0);
   return (
-    <span className={cn("text-[9px] leading-none", shown ? (good ? "text-green-700" : "text-red-600") : "invisible")}>
-      {shown ? `${delta > 0 ? "+" : ""}${delta.toFixed(digits)}` : " "}
-    </span>
+    <div className={cn(styles.tile, changed && (good ? styles.tileUp : styles.tileDown))}>
+      <span>{value}</span>
+      <span className={cn("text-[8px]", changed ? (good ? "text-green-600" : "text-red-500") : "invisible")}>
+        {changed ? `${delta > 0 ? "+" : ""}${delta.toFixed(digits)}${suffix}` : " "}
+      </span>
+    </div>
   );
 }
 
@@ -54,7 +59,6 @@ export default function SeedingTable({
   hasCalculated: boolean;
   isScreenshotMode?: boolean;
 }) {
-  const { isMobile } = useResponsive();
   const [sortKey, setSortKey] = useState<SortKey>("avg");
   const [sortAsc, setSortAsc] = useState(true);
 
@@ -88,80 +92,74 @@ export default function SeedingTable({
 
   if (!rows.length) return null;
 
-  const cellHeight = "2.35rem";
-  const tile = cn(styles.heatTile, "flex flex-col items-center justify-center gap-0.5 tabular-nums", isMobile ? "text-[11px]" : "text-xs");
-  const header = (key: SortKey, label: string) => (
-    <th
-      className={cn(styles.headerCell, sortKey === key && styles.headerCellActive, "px-1 text-center")}
-      onClick={() => handleSort(key)}
-    >
-      {label}
-    </th>
-  );
+  const sortArrow = (key: SortKey) =>
+    sortKey === key ? (
+      <svg className="ml-0.5 inline-block" width="7" height="7" viewBox="0 0 8 8" fill="currentColor">
+        {sortAsc ? <polygon points="0,6 8,6 4,1" /> : <polygon points="0,2 8,2 4,7" />}
+      </svg>
+    ) : null;
+
+  const thSort =
+    "text-center py-2 px-1.5 font-normal cursor-pointer hover:text-gray-800 dark:hover:text-gray-100 select-none whitespace-nowrap";
 
   return (
-    <div className={styles.card}>
-      <div className={styles.scrollViewport}>
-        <table className={styles.table} style={{ width: "auto" }}>
-          <thead>
-            <tr>
-              <th
-                className={cn(styles.headerCell, !isScreenshotMode && styles.stickyCell, "text-left px-2")}
-                style={isScreenshotMode ? undefined : { left: 0 }}
-              >
-                Team
+    <div className={cn(styles.scrollViewport, "overflow-x-auto border border-gray-200 dark:border-gray-600 rounded-lg")}>
+      <table className={cn(styles.table, "text-xs")} style={{ width: "auto" }}>
+        <thead>
+          <tr className="bg-gray-50 dark:bg-slate-800 border-b border-gray-200 dark:border-gray-600 text-gray-500 dark:text-gray-300">
+            <th className={cn(!isScreenshotMode && styles.stickyCell, "text-left py-2 px-2 font-normal")}>Team</th>
+            <th className={thSort} onClick={() => handleSort("cfp")}>
+              CFP %{sortArrow("cfp")}
+            </th>
+            <th className={thSort} onClick={() => handleSort("avg")}>
+              Avg{sortArrow("avg")}
+            </th>
+            {SEEDS.map((seed) => (
+              <th key={seed} className={thSort} onClick={() => handleSort(`s_${seed}`)}>
+                {ordinal(seed)}
+                {sortArrow(`s_${seed}`)}
               </th>
-              {header("cfp", "CFP %")}
-              {header("avg", "Avg Seed")}
-              {SEEDS.map((seed) => header(`s_${seed}`, ordinal(seed)))}
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.map(({ row, seeds, avg, cfp }) => (
+            <tr key={row.team_id}>
+              <td className={cn(!isScreenshotMode && styles.stickyBodyCell, "py-0.5 px-2")}>
+                <div className="flex items-center gap-1.5">
+                  <TeamLogo logoUrl={row.logo_url} teamName={row.team_name} size={16} />
+                  <span className="whitespace-nowrap hidden sm:inline">{row.team_name}</span>
+                </div>
+              </td>
+              <td style={{ ...CELL_STYLE, minWidth: "3.4rem" }}>
+                <Tile
+                  value={cfp > 0 ? `${cfp.toFixed(1)}%` : " "}
+                  delta={hasCalculated ? cfp - cfpPct(row.seeds_current) : null}
+                  suffix="%"
+                />
+              </td>
+              <td style={{ ...CELL_STYLE, minWidth: "2.8rem" }}>
+                <Tile
+                  value={avg != null ? avg.toFixed(1) : "–"}
+                  delta={hasCalculated && avg != null && row.avg_seed_current != null ? avg - row.avg_seed_current : null}
+                  lowerIsBetter
+                />
+              </td>
+              {SEEDS.map((seed) => {
+                const value = seeds[seed - 1] ?? 0;
+                return (
+                  <td key={seed} style={{ ...CELL_STYLE, minWidth: "2.8rem" }}>
+                    <Tile
+                      value={value > 0 ? value.toFixed(1) : " "}
+                      delta={hasCalculated ? value - (row.seeds_current[seed - 1] ?? 0) : null}
+                    />
+                  </td>
+                );
+              })}
             </tr>
-          </thead>
-          <tbody>
-            {sorted.map(({ row, seeds, avg, cfp }) => {
-              const baseCfp = cfpPct(row.seeds_current);
-              return (
-                <tr key={row.team_id}>
-                  <td
-                    className={cn(styles.teamCell, !isScreenshotMode && styles.stickyBodyCell, "px-2")}
-                    style={{ height: cellHeight, ...(isScreenshotMode ? {} : { left: 0 }) }}
-                  >
-                    <div className="flex items-center gap-1.5">
-                      <TeamLogo logoUrl={row.logo_url} teamName={row.team_name} size={isMobile ? 18 : 20} />
-                      {!isMobile && <span className="whitespace-nowrap text-xs">{row.team_name}</span>}
-                    </div>
-                  </td>
-                  <td style={{ height: cellHeight, padding: 0, minWidth: "3.6rem" }}>
-                    <div className={tile} style={getCellColor(cfp)}>
-                      <span>{cfp > 0 ? `${cfp.toFixed(1)}%` : " "}</span>
-                      {hasCalculated && <ChangeLine delta={cfp - baseCfp} digits={1} />}
-                    </div>
-                  </td>
-                  <td style={{ height: cellHeight, padding: 0, minWidth: "3.6rem" }}>
-                    <div className={tile} style={{ backgroundColor: "var(--bg-secondary, #e2e8f0)" }}>
-                      <span>{avg != null ? avg.toFixed(1) : "–"}</span>
-                      {hasCalculated && avg != null && row.avg_seed_current != null && (
-                        <ChangeLine delta={avg - row.avg_seed_current} digits={1} lowerIsBetter />
-                      )}
-                    </div>
-                  </td>
-                  {SEEDS.map((seed) => {
-                    const value = seeds[seed - 1] ?? 0;
-                    const delta = value - (row.seeds_current[seed - 1] ?? 0);
-                    return (
-                      <td key={seed} style={{ height: cellHeight, padding: 0, minWidth: "3.2rem" }}>
-                        <div className={tile} style={getCellColor(value)}>
-                          <span>{value > 0 ? value.toFixed(1) : " "}</span>
-                          {hasCalculated && <ChangeLine delta={delta} digits={1} />}
-                        </div>
-                      </td>
-                    );
-                  })}
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
