@@ -3,6 +3,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { apiUrl } from "@/api/urls";
 import { logger } from "@/lib/logger";
+import { retryWhatIf, whatIfError, whatIfRetryDelay } from "@/lib/whatif-request";
 
 export interface GameSelection {
   game_id: number;
@@ -258,6 +259,7 @@ const calculateBasketballWhatIf = async (
   // Remove season from the request body sent to the API
   const { season, ...requestBody } = request;
 
+  const startedAt = Date.now();
   const response = await fetch(apiUrl("basketball.whatIf", {}, { season }), {
     method: "POST",
     headers: {
@@ -272,14 +274,9 @@ const calculateBasketballWhatIf = async (
   });
 
   if (!response.ok) {
-    interface ErrorResponse {
-      error: string;
-    }
-    const errorData = (await response.json()) as ErrorResponse;
-    logger.error("Basketball what-if API error:", errorData);
-    throw new Error(
-      errorData.error || "Failed to calculate basketball what-if scenarios",
-    );
+    const error = await whatIfError(response, startedAt, "Failed to calculate basketball what-if scenarios");
+    logger.error("Basketball what-if API error:", { status: error.status });
+    throw error;
   }
 
   const data = (await response.json()) as BackendWhatIfResponse;
@@ -314,6 +311,8 @@ export const useBasketballWhatIf = () => {
     // Names the action in failed-request statistics (QueryProvider).
     mutationKey: ["basketball", "whatif"],
     mutationFn: calculateBasketballWhatIf,
+    retry: retryWhatIf,
+    retryDelay: whatIfRetryDelay,
   });
 };
 // Lightweight baseline for a conference: pre-computed projections and the
