@@ -159,6 +159,8 @@ const calculateWhatIf = async (
 
 export const useFootballWhatIf = () => {
   return useMutation<WhatIfResponse, Error, WhatIfRequest>({
+    // Names the action in failed-request statistics (QueryProvider).
+    mutationKey: ["football", "whatif"],
     mutationFn: calculateWhatIf,
   });
 };

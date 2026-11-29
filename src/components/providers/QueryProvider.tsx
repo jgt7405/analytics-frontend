@@ -1,7 +1,7 @@
 // src/components/providers/QueryProvider.tsx
 "use client";
 
-import { QueryCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { MutationCache, QueryCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { useState } from "react";
 import { queryCachePolicy } from "@/lib/cache-policy";
@@ -22,6 +22,12 @@ export function QueryProvider({ children }: { children: React.ReactNode }) {
       new QueryClient({
         queryCache: new QueryCache({
           onError: (error, query) => reportQueryError(error, query.queryKey),
+        }),
+        // Actions too (the what-if Calculate button): on 2026-11-28 every
+        // Calculate failed for 2 h and none of it was counted.
+        mutationCache: new MutationCache({
+          onError: (error, _variables, _context, mutation) =>
+            reportQueryError(error, mutation.options.mutationKey ?? ["action"]),
         }),
         defaultOptions: {
           queries: {

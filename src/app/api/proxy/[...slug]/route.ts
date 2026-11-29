@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import { BACKEND_API_URL, proxySharedSecret } from "@/config/env";
 import {
   buildBackendPath,
@@ -15,6 +15,7 @@ import {
 } from "@/lib/display-names";
 import { lastGood, rememberLastGood } from "@/lib/last-good-cache";
 import { logger } from "@/lib/logger";
+import { recordFailure } from "@/lib/site-alarm";
 import { MAX_UPLOAD_BYTES, requestSchemaFor, responseSchemaFor } from "@/api/schemas";
 
 // Node.js runtime. The route reads the request, so it always runs per
@@ -42,6 +43,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
   const response = await handle("GET", request, context);
   if (!response.ok) response.headers.set("Cache-Control", "no-store");
   logRequest(request, response, started);
+  watchForFailure(request, response, started);
   return response;
 }
 
@@ -53,7 +55,52 @@ export async function POST(request: NextRequest, context: RouteContext) {
     response.ok ? CACHE_POLICIES.scenario.cacheControl : "no-store",
   );
   logRequest(request, response, started);
+  watchForFailure(request, response, started);
   return response;
+}
+
+// A what-if or other calculation slower than this counts toward the "slow" alarm.
+const SLOW_POST_MS = 25_000;
+
+const ALARM_LABELS: Record<string, string> = {
+  "football.whatIf": "Football what-if (Calculate)",
+  "football.gameImpacts": "Football what-if game impact board",
+  "basketball.whatIf": "Basketball what-if (Calculate)",
+  "basketball.nextGameImpact": "Basketball what-if next-game impact",
+};
+
+/** Report a failure the visitor saw to the site alarm (src/lib/site-alarm.ts),
+ *  after the response is sent. 4xx answers are about the request, not an
+ *  outage; a "last good copy" served because the backend failed counts. */
+function watchForFailure(request: NextRequest, response: Response, started: number) {
+  const durationMs = Date.now() - started;
+  const endpoint = response.headers.get("x-endpoint");
+  const cause = response.headers.get("x-proxy-error");
+  response.headers.delete("x-proxy-error");
+  if (!endpoint) return;
+  const fallback = response.headers.get("x-proxy-fallback") !== null;
+  const slow = request.method === "POST" && response.ok && durationMs > SLOW_POST_MS;
+  if (response.status < 500 && !fallback && !slow) return;
+
+  const seconds = `${(durationMs / 1000).toFixed(1)} s`;
+  const name = ALARM_LABELS[endpoint] ?? `${endpoint.replace(".", " ")} data`;
+  const failure = {
+    group: slow ? `slow:${endpoint}` : endpoint,
+    label: slow ? `${name} is slow (over ${SLOW_POST_MS / 1000} s)` : name,
+    visitor: request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? null,
+    detail: slow
+      ? `answered in ${seconds}`
+      : fallback
+        ? `backend failed after ${seconds}; visitor shown the last saved copy (${request.nextUrl.pathname})`
+        : `${response.status} after ${seconds}${cause ? `, ${cause}` : ""} (${request.nextUrl.pathname})`,
+  };
+  const record = () => recordFailure(failure);
+  try {
+    after(record);
+  } catch {
+    // Outside a request scope (tests): record without waiting.
+    void record();
+  }
 }
 
 // One line per proxied request (a CDN hit never reaches this function, so
@@ -120,13 +167,21 @@ async function handle(
     return response;
   } catch (error) {
     logger.error(`Proxy ${method} failed`, { endpoint: endpoint.key, error });
-    return NextResponse.json(
+    const failed = NextResponse.json(
       {
         error: "Internal proxy error",
         details: error instanceof Error ? error.message : String(error),
       },
       { status: 500 },
     );
+    failed.headers.set("x-endpoint", endpoint.key);
+    // Why, for the site alarm's email (removed before the response goes out).
+    const timedOut = error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError");
+    failed.headers.set(
+      "x-proxy-error",
+      timedOut ? `no answer within ${endpoint.timeoutMs / 1000} s` : "backend unreachable",
+    );
+    return failed;
   }
 }
 

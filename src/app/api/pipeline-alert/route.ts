@@ -1,44 +1,57 @@
 // src/app/api/pipeline-alert/route.ts
-// Emails the site owner a data-pipeline notice (the pipeline repo's alerts.py):
-// a run finished or failed, a data source failed to load, or a source's data
-// has not changed in too long. It reuses the contact form's SMTP settings on
-// Vercel, so the pipeline needs no mail credentials of its own.
+// Emails the site owner a notice from the data pipeline (its alerts.py) or
+// the backend (app/alerts.py): a run finished or failed, a data source failed
+// to load, a source's data has not changed in too long, or the backend is in
+// trouble. It reuses the contact form's SMTP settings on Vercel
+// (src/lib/alert-mail.ts), so neither needs mail credentials of its own.
 //
 // POST /api/pipeline-alert/ with JSON:
 //   {"sport": "football" | "basketball" | "site",
 //    "kind": "run_completed" | "run_failed" | "source_failed" | "source_stale"
-//            | "site_errors",
-// ("site" / "site_errors" is the daily report of errors visitors hit on the
-// website, from the pipeline repo's site_error_report.py.)
+//            | "site_errors" | "site_down" | "site_recovered",
 //    "subject": "...", "text": "..."}
+// ("site" / "site_errors" is the daily report of errors visitors hit on the
+// website, from the pipeline repo's site_error_report.py. "site_down" is
+// urgent: the backend's worker was killed, it is crash-looping, it is
+// returning errors, or memory is running out. Its subject starts
+// "[JThom ALERT]", which the owner's phone mail rule matches;
+// "site_recovered" starts "[JThom OK]".)
 //
 // No secret, like /api/revalidate: the recipient is fixed, the mail is plain
 // text, and a shared limit caps how many go out per hour, so the worst a
 // stranger can do is send the owner a few odd emails.
 import { NextRequest, NextResponse } from "next/server";
-import nodemailer from "nodemailer";
 import { logger } from "@/lib/logger";
+import { sendAlertMail } from "@/lib/alert-mail";
 import { sharedRateLimit } from "@/lib/shared-ratelimit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
 
-const ALERT_RECIPIENT = "jacob@jthomanalytics.com";
 // A bad night can fail several sources in both sports; well above that.
 const ALERTS_PER_HOUR = 40;
 
 const SPORTS = ["football", "basketball", "site"] as const;
-const KINDS = ["run_completed", "run_failed", "source_failed", "source_stale", "site_errors"] as const;
+const KINDS = [
+  "run_completed",
+  "run_failed",
+  "source_failed",
+  "source_stale",
+  "site_errors",
+  "site_down",
+  "site_recovered",
+] as const;
 const NO_STORE = { "Cache-Control": "no-store" };
 
 function reply(body: Record<string, unknown>, status = 200) {
   return NextResponse.json(body, { status, headers: NO_STORE });
 }
 
-/** One line, no control characters, so it can't inject mail headers. */
-function cleanSubject(value: string) {
-  return value.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, 150);
+function subjectPrefix(sport: string, kind: string) {
+  if (kind === "site_down") return "JThom ALERT";
+  if (kind === "site_recovered") return "JThom OK";
+  return `JThom ${sport}`;
 }
 
 export async function POST(request: NextRequest) {
@@ -62,30 +75,12 @@ export async function POST(request: NextRequest) {
   if (!(await sharedRateLimit("pipeline-alert", "all", ALERTS_PER_HOUR, 3600))) {
     return reply({ error: "Too many alerts this hour" }, 429);
   }
-  if (!process.env.EMAIL_HOST || !process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
-    return reply({ error: "Email service not configured" }, 500);
-  }
 
-  try {
-    const transporter = nodemailer.createTransport({
-      host: process.env.EMAIL_HOST,
-      port: parseInt(process.env.EMAIL_PORT || "587"),
-      secure: process.env.EMAIL_SECURE === "true",
-      auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS },
-    });
-    await transporter.sendMail({
-      from: process.env.EMAIL_FROM || process.env.EMAIL_USER,
-      to: ALERT_RECIPIENT,
-      subject: `[JThom ${sport}] ${cleanSubject(subject)}`,
-      text: text.slice(0, 20000),
-    });
-  } catch (error) {
-    logger.error("pipeline alert email failed", {
-      sport,
-      kind,
-      reason: error instanceof Error ? error.message : String(error),
-    });
-    return reply({ error: "Failed to send" }, 502);
+  const result = await sendAlertMail(subjectPrefix(sport as string, kind as string), subject, text);
+  if (!result.sent) {
+    return result.reason === "not_configured"
+      ? reply({ error: "Email service not configured" }, 500)
+      : reply({ error: "Failed to send" }, 502);
   }
   logger.info("pipeline alert sent", { sport, kind });
   return reply({ sent: true });

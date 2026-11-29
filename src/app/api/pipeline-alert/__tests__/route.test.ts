@@ -56,6 +56,15 @@ describe("pipeline-alert route", () => {
     expect(sendMail.mock.calls[0][0].subject).toBe("[JThom site] 3 website errors (Nov 26)");
   });
 
+  it("tags urgent backend alerts and recoveries for the phone mail rule", async () => {
+    await POST(post({ sport: "site", kind: "site_down", subject: "Backend crash loop", text: "Restarting" }));
+    await POST(post({ sport: "site", kind: "site_recovered", subject: "Backend back", text: "ok" }));
+    expect(sendMail.mock.calls.map((c) => c[0].subject)).toEqual([
+      "[JThom ALERT] Backend crash loop",
+      "[JThom OK] Backend back",
+    ]);
+  });
+
   it("strips line breaks from the subject so it can't add mail headers", async () => {
     await POST(post({ ...GOOD, subject: "Hi\r\nBcc: someone@example.com" }));
     expect(sendMail.mock.calls[0][0].subject).toBe("[JThom football] Hi Bcc: someone@example.com");

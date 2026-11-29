@@ -311,6 +311,8 @@ const calculateBasketballWhatIf = async (
 
 export const useBasketballWhatIf = () => {
   return useMutation<WhatIfResponse, Error, WhatIfRequest>({
+    // Names the action in failed-request statistics (QueryProvider).
+    mutationKey: ["basketball", "whatif"],
     mutationFn: calculateBasketballWhatIf,
   });
 };
