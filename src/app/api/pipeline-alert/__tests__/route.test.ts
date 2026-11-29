@@ -65,6 +65,15 @@ describe("pipeline-alert route", () => {
     ]);
   });
 
+  it("tags a missed nightly update as urgent and the Monday check-in as weekly", async () => {
+    await POST(post({ sport: "football", kind: "run_missing", subject: "Football data didn't update last night", text: "x" }));
+    await POST(post({ sport: "site", kind: "weekly_check", subject: "Weekly check-in", text: "x" }));
+    expect(sendMail.mock.calls.map((c) => c[0].subject)).toEqual([
+      "[JThom ALERT] Football data didn't update last night",
+      "[JThom weekly] Weekly check-in",
+    ]);
+  });
+
   it("strips line breaks from the subject so it can't add mail headers", async () => {
     await POST(post({ ...GOOD, subject: "Hi\r\nBcc: someone@example.com" }));
     expect(sendMail.mock.calls[0][0].subject).toBe("[JThom football] Hi Bcc: someone@example.com");

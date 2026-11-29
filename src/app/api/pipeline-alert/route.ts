@@ -8,14 +8,18 @@
 // POST /api/pipeline-alert/ with JSON:
 //   {"sport": "football" | "basketball" | "site",
 //    "kind": "run_completed" | "run_failed" | "source_failed" | "source_stale"
-//            | "site_errors" | "site_down" | "site_recovered",
+//            | "site_errors" | "site_down" | "site_recovered" | "run_missing"
+//            | "weekly_check",
 //    "subject": "...", "text": "..."}
 // ("site" / "site_errors" is the daily report of errors visitors hit on the
 // website, from the pipeline repo's site_error_report.py. "site_down" is
 // urgent: the backend's worker was killed, it is crash-looping, it is
 // returning errors, or memory is running out. Its subject starts
 // "[JThom ALERT]", which the owner's phone mail rule matches;
-// "site_recovered" starts "[JThom OK]".)
+// "site_recovered" starts "[JThom OK]". The backend's app/jobs/site_checks.py
+// sends "run_missing" (a sport's nightly data update never completed;
+// "[JThom ALERT]") and "weekly_check" (the Monday check-in that shows
+// alerts still arrive; "[JThom weekly]").)
 //
 // No secret, like /api/revalidate: the recipient is fixed, the mail is plain
 // text, and a shared limit caps how many go out per hour, so the worst a
@@ -41,6 +45,8 @@ const KINDS = [
   "site_errors",
   "site_down",
   "site_recovered",
+  "run_missing",
+  "weekly_check",
 ] as const;
 const NO_STORE = { "Cache-Control": "no-store" };
 
@@ -49,7 +55,8 @@ function reply(body: Record<string, unknown>, status = 200) {
 }
 
 function subjectPrefix(sport: string, kind: string) {
-  if (kind === "site_down") return "JThom ALERT";
+  if (kind === "site_down" || kind === "run_missing") return "JThom ALERT";
+  if (kind === "weekly_check") return "JThom weekly";
   if (kind === "site_recovered") return "JThom OK";
   return `JThom ${sport}`;
 }
