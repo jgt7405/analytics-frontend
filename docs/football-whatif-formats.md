@@ -2,7 +2,7 @@
 
 The football What-If page (`/football/whatif/`, code in
 `src/components/features/football/whatif/`) has two layouts, chosen by
-`WHATIF_FORMAT` in `whatif/data.ts`.
+`FOOTBALL_WHATIF_FORMAT` in `src/config/football-whatif.ts`.
 
 ## `regular-season` (saved format)
 
@@ -24,7 +24,8 @@ git tag `football-whatif-regular-season-format` (frontend commit `3447056`).
 Used once every remaining game is a conference title game: standings are
 final, so "play in the title game" is 100% or 0% for every team.
 
-- Conference picker defaults to **All Conferences** (every FBS game listed;
+- Conference picker defaults to **All Conferences**, and the nav's What If
+  link carries no `?conf=` so it opens there (every FBS game listed;
   any title-game pick sets that conference's champion). Choosing a
   conference narrows the tables to it, as before.
 - Results card, top to bottom:
@@ -43,6 +44,6 @@ Data: the backend's `/football/whatif` response field `title_and_seeds`
 
 ## Switching
 
-Set `WHATIF_FORMAT` in `whatif/data.ts` and deploy. Switch to
+Set `FOOTBALL_WHATIF_FORMAT` in `src/config/football-whatif.ts` and deploy. Switch to
 `regular-season` when the next season's games are loaded; switch to
 `conference-title-games` after the last regular-season week.

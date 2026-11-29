@@ -3,23 +3,13 @@
 // outcomes) and its two shared style constants. No React; index.tsx
 // memoizes them.
 
+import { FOOTBALL_WHATIF_FORMAT } from "@/config/football-whatif";
 import type { AllTeamCFPEntry, TitleSeedRow, WhatIfGame, WhatIfTeamResult } from "@/types/football";
 
 export const TEAL_COLOR = "rgb(0, 151, 178)";
 
-/**
- * Which layout the page uses (docs/football-whatif-formats.md).
- * - "regular-season": conference picker defaults to Big 12; the results card
- *   shows the chance to PLAY IN the conference title game, then the CFP.
- *   This was the only format until 2026-11-29 (git tag
- *   football-whatif-regular-season-format).
- * - "conference-title-games": once every remaining game is a title game.
- *   Defaults to All Conferences; the card shows the CFP, then CFP seeding,
- *   then the chance to WIN the conference title.
- * Switch back to "regular-season" when the next season starts.
- */
-export const WHATIF_FORMAT: "regular-season" | "conference-title-games" =
-  "conference-title-games";
+/** Which layout the page uses: src/config/football-whatif.ts. */
+export const WHATIF_FORMAT = FOOTBALL_WHATIF_FORMAT;
 
 /** Conference option listing every FBS game (title-game format only). The
  *  backend runs it with title-game picks from every conference. */

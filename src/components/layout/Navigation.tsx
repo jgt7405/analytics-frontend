@@ -2,6 +2,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { FOOTBALL_WHATIF_FORMAT } from "@/config/football-whatif";
 import dynamic from "next/dynamic";
 import navStyles from "@/styles/components/navigation.module.css";
 import Link from "next/link";
@@ -47,6 +48,15 @@ function NavigationContent() {
 
   const addConferenceToUrl = useCallback(
     (path: string) => {
+      // Football What-If in title-game week opens on All Conferences, which
+      // is the page with no ?conf= (src/config/football-whatif.ts).
+      if (
+        FOOTBALL_WHATIF_FORMAT === "conference-title-games" &&
+        path.replace(/\/$/, "") === "/football/whatif"
+      ) {
+        return path;
+      }
+
       // Rule 4: If on team page, use team's conference
       const teamConf = searchParams.get("teamConf");
       if (teamConf && isTeamPage) {
