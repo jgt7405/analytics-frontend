@@ -176,8 +176,11 @@ export const getBasketballUpcomingGamesServer = () =>
 // --- Football playoff rankings (season mode) ---------------------------------
 // The backend path has no conference segment; the endpoint list maps the
 // client's /All_Teams placeholder away (src/api/endpoints.ts).
-export const getFootballPlayoffRankingsServer = (season?: string) =>
-  fetchEndpoint<PlayoffRankingsResponse>("football.playoffRankings", {}, { season });
+export const getFootballPlayoffRankingsServer = (
+  season?: string,
+  mode?: "current",
+) =>
+  fetchEndpoint<PlayoffRankingsResponse>("football.playoffRankings", {}, { season, mode });
 
 // --- TWV --------------------------------------------------------------------
 export const getBasketballTWVServer = (c: string, season?: string) =>

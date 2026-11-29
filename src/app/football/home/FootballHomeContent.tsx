@@ -12,6 +12,7 @@ import {
   CFPRankingOptions,
   DEFAULT_CFP_RANKING,
   isDefaultCFPRanking,
+  DEFAULT_PLAYOFF_RANKINGS_MODE,
   PlayoffRankingsMode,
   useFootballPlayoffRankings,
 } from "@/hooks/useFootballPlayoffRankings";
@@ -48,7 +49,9 @@ export default function FootballHomeContent({ initialData }: { initialData?: Pla
   const cfpTableRef = useRef<HTMLDivElement>(null);
   const confBidsRef = useRef<HTMLDivElement>(null);
   const [showAllTeams, setShowAllTeams] = useState(false);
-  const [mode, setMode] = useState<PlayoffRankingsMode>("season");
+  const [mode, setMode] = useState<PlayoffRankingsMode>(
+    DEFAULT_PLAYOFF_RANKINGS_MODE,
+  );
   const [ranking, setRanking] = useState<CFPRankingOptions>(DEFAULT_CFP_RANKING);
   const isDefaultRanking = isDefaultCFPRanking(ranking);
   const { data, isLoading } = useFootballPlayoffRankings(
@@ -110,7 +113,7 @@ export default function FootballHomeContent({ initialData }: { initialData?: Pla
   );
 
   // Segmented control switching the CFP field between the simulated season
-  // projection (default) and a snapshot built from current TWV/rating.
+  // projection and a snapshot built from current TWV/rating (default).
   const sizeClasses = isMobile
     ? "text-xs px-1.5 py-1.5 whitespace-nowrap"
     : "text-sm px-4 py-2";

@@ -94,16 +94,21 @@ function structuredData(data?: PlayoffRankingsResponse) {
 }
 
 export default async function FootballHomePage() {
-  const initialData = await getFootballPlayoffRankingsServer();
-  const initialIsMobile = await detectMobileFromHeaders();
+  // The page opens on the current snapshot (initialData); the season
+  // projection still feeds the crawler-facing summary and structured data.
+  const [initialData, projection, initialIsMobile] = await Promise.all([
+    getFootballPlayoffRankingsServer(undefined, "current"),
+    getFootballPlayoffRankingsServer(),
+    detectMobileFromHeaders(),
+  ]);
   return (
     <ResponsiveProvider initialIsMobile={initialIsMobile}>
-      <JsonLd data={structuredData(initialData)} />
+      <JsonLd data={structuredData(projection)} />
       {/* The summary sits inside the content's boundary so it can't paint
           above the bracket and then get pushed down (layout shift). */}
       <Suspense fallback={null}>
         <FootballHomeContent initialData={initialData} />
-        {initialData && <ProjectedFieldSummary data={initialData} />}
+        {projection && <ProjectedFieldSummary data={projection} />}
       </Suspense>
     </ResponsiveProvider>
   );

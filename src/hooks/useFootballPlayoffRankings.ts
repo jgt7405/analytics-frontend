@@ -6,6 +6,9 @@ import { queryCachePolicy } from "@/lib/cache-policy";
 
 export type PlayoffRankingsMode = "season" | "current";
 
+// The home page opens on the current snapshot; the server renders that view.
+export const DEFAULT_PLAYOFF_RANKINGS_MODE: PlayoffRankingsMode = "current";
+
 // How the CFP order is built: which TWV the blend uses and its share
 // (rating gets the rest). The default is the real CFP formula; the home
 // page lets visitors try others.
@@ -27,8 +30,9 @@ export function useFootballPlayoffRankings(
   ranking: CFPRankingOptions = DEFAULT_CFP_RANKING,
 ) {
   const isDefault = isDefaultCFPRanking(ranking);
-  // The server-rendered initialData is the default season view only
-  const useInitial = mode === "season" && !season && isDefault;
+  // The server-rendered initialData is the default view only
+  const useInitial =
+    mode === DEFAULT_PLAYOFF_RANKINGS_MODE && !season && isDefault;
   return useQuery<PlayoffRankingsResponse>({
     queryKey: queryKeys.football.playoffRankings(
       season,
