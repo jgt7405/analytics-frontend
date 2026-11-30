@@ -32,8 +32,11 @@ const BASE_METADATA = sportPageMetadata("basketball", "game-preview");
 
 // A ?game= naming an indexable upcoming game (indexablePreviewGames) gets its
 // own title and a self-referencing canonical. Any other value (a game already
-// played, one against a non-D1 team, a typo) canonicalizes to the plain page,
-// which lists the upcoming games.
+// played, one against a non-D1 team, a typo) shows the plain page, which
+// lists the upcoming games, and is noindex: Google flagged played games'
+// URLs as soft 404s (a game's page turned into the generic list; Search
+// Console, 2026-11-29). When the backend can't be reached, nothing is
+// marked, so an outage can't drop real game pages from search.
 export async function generateMetadata({
   searchParams,
 }: {
@@ -41,9 +44,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const raw = (await searchParams).game;
   if (!raw) return BASE_METADATA;
-  const games = indexablePreviewGames((await getBasketballUpcomingGamesServer())?.games);
-  const game = findPreviewGame(games, raw);
-  if (!game) return BASE_METADATA;
+  const upcoming = await getBasketballUpcomingGamesServer();
+  if (!upcoming?.games) return BASE_METADATA;
+  const game = findPreviewGame(indexablePreviewGames(upcoming.games), raw);
+  if (!game) return { ...BASE_METADATA, robots: { index: false, follow: true } };
   const title = gamePreviewTitle(game);
   const description = gamePreviewDescription(game);
   const path = gamePreviewPath(game.game_id);
