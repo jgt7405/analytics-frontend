@@ -90,14 +90,22 @@ export function whatIfConferencePath(conference: string, sport: Sport = "footbal
   return `/${sport}/whatif/?conf=${encodeURIComponent(conference)}`;
 }
 
-// Basketball conferences whose selector label isn't the name people search
-// for ("MAAC tournament", not "Metro tournament").
-const BASKETBALL_SEARCH_NAMES: Record<string, string> = {
-  Metro: "MAAC",
-  American: "AAC",
+// Basketball conferences whose short selector label is ambiguous in a title
+// ("Metro Tournament"): the full current name, and the former name people
+// may still search. The MAAC became the Metro Conference on July 1, 2026; the
+// American Athletic Conference became the American Conference in July 2025
+// and retired "AAC".
+const BASKETBALL_FULL_NAMES: Record<string, { name: string; formerly: string }> = {
+  Metro: { name: "Metro Conference", formerly: "MAAC" },
+  American: { name: "American Conference", formerly: "AAC" },
 };
 
 /** The name a basketball what-if conference goes by in titles and headings. */
 export function basketballConferenceSearchName(conference: string): string {
-  return BASKETBALL_SEARCH_NAMES[conference] ?? conference;
+  return BASKETBALL_FULL_NAMES[conference]?.name ?? conference;
+}
+
+/** The conference's former name, for descriptions, or null. */
+export function basketballConferenceFormerName(conference: string): string | null {
+  return BASKETBALL_FULL_NAMES[conference]?.formerly ?? null;
 }

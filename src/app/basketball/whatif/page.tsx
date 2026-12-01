@@ -4,6 +4,7 @@ import { sportPageMetadata } from "@/app/metadata";
 import JsonLd, { ORGANIZATION, SITE_URL } from "@/components/seo/JsonLd";
 import {
   BASKETBALL_WHATIF_CONFERENCES,
+  basketballConferenceFormerName,
   basketballConferenceSearchName,
   whatIfConference,
   whatIfConferencePath,
@@ -31,7 +32,8 @@ export async function generateMetadata({
   if (!conference) return BASE_METADATA;
   const name = basketballConferenceSearchName(conference);
   const title = `${name} Tournament Seeding Scenarios & Tiebreaker Calculator`;
-  const description = `Pick winners of the remaining ${name} basketball games and see each team's projected ${name} standing, ${name} Tournament seed (ties broken by the ${name}'s tiebreakers) and NCAA tournament chances.`;
+  const formerly = basketballConferenceFormerName(conference);
+  const description = `Pick winners of the remaining ${name}${formerly ? ` (formerly ${formerly})` : ""} basketball games and see each team's projected standing, ${name} Tournament seed (ties broken by the conference's tiebreakers) and NCAA tournament chances.`;
   const path = whatIfConferencePath(conference, "basketball");
   return {
     ...BASE_METADATA,
