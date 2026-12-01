@@ -246,7 +246,7 @@ export default function TeamsContent({
     <div className={styles.card}>
       <div className={styles.cardHeader}>
         <div className={styles.titleGroup} data-screenshot-hide="true">
-          <h2 className={styles.title}>{config.title}</h2>
+          <h1 className={styles.title}>{config.title}</h1>
         </div>
         <div data-screenshot-hide="true">{conferenceSelectorNode}</div>
       </div>
@@ -261,7 +261,7 @@ export default function TeamsContent({
       <div className={styles.card}>
         <div className={styles.cardHeader}>
           <div className={styles.titleGroup} data-screenshot-hide="true">
-            <h2 className={styles.title}>{config.title}</h2>
+            <h1 className={styles.title}>{config.title}</h1>
           </div>
           <div data-screenshot-hide="true">{conferenceSelectorNode}</div>
         </div>

@@ -21,8 +21,7 @@ export default function JsonLd({ data }: { data: object | object[] }) {
   );
 }
 
-/** Home > Football > {name} breadcrumb for a football page at `path`. */
-export function footballBreadcrumb(name: string, path: string) {
+function sportBreadcrumb(sport: "Football" | "Basketball", name: string, path: string) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -31,12 +30,22 @@ export function footballBreadcrumb(name: string, path: string) {
       {
         "@type": "ListItem",
         position: 2,
-        name: "Football",
-        item: `${SITE}/football/wins/`,
+        name: sport,
+        item: `${SITE}/${sport.toLowerCase()}/wins/`,
       },
       { "@type": "ListItem", position: 3, name, item: `${SITE}${path}` },
     ],
   };
+}
+
+/** Home > Football > {name} breadcrumb for a football page at `path`. */
+export function footballBreadcrumb(name: string, path: string) {
+  return sportBreadcrumb("Football", name, path);
+}
+
+/** Home > Basketball > {name} breadcrumb for a basketball page at `path`. */
+export function basketballBreadcrumb(name: string, path: string) {
+  return sportBreadcrumb("Basketball", name, path);
 }
 
 export const ORGANIZATION = { "@type": "Organization", name: "JThom Analytics" };

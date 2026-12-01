@@ -373,9 +373,9 @@ export default function SeedContent<TTeam>({
                   seedData.length > 0 &&
                   extraSections.map((s) => (
                     <div className="mb-8 mt-12" key={s.key}>
-                      <h1 className="text-[clamp(1.25rem,2.2vw,1.75rem)] font-bold leading-[1.1] tracking-[-0.035em] text-slate-700 dark:text-slate-300 mb-4">
+                      <h2 className="text-[clamp(1.25rem,2.2vw,1.75rem)] font-bold leading-[1.1] tracking-[-0.035em] text-slate-700 dark:text-slate-300 mt-[0.67em] mb-4">
                         {s.heading}
-                      </h1>
+                      </h2>
                       <div className={s.containerClass}>
                         <Suspense
                           fallback={

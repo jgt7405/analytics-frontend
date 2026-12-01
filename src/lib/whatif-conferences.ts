@@ -89,3 +89,15 @@ export function whatIfConference(
 export function whatIfConferencePath(conference: string, sport: Sport = "football"): string {
   return `/${sport}/whatif/?conf=${encodeURIComponent(conference)}`;
 }
+
+// Basketball conferences whose selector label isn't the name people search
+// for ("MAAC tournament", not "Metro tournament").
+const BASKETBALL_SEARCH_NAMES: Record<string, string> = {
+  Metro: "MAAC",
+  American: "AAC",
+};
+
+/** The name a basketball what-if conference goes by in titles and headings. */
+export function basketballConferenceSearchName(conference: string): string {
+  return BASKETBALL_SEARCH_NAMES[conference] ?? conference;
+}

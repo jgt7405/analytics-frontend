@@ -4,6 +4,7 @@ import { sportPageMetadata } from "@/app/metadata";
 import JsonLd, { ORGANIZATION, SITE_URL } from "@/components/seo/JsonLd";
 import {
   BASKETBALL_WHATIF_CONFERENCES,
+  basketballConferenceSearchName,
   whatIfConference,
   whatIfConferencePath,
 } from "@/lib/whatif-conferences";
@@ -28,8 +29,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const conference = whatIfConference((await searchParams).conf, "basketball");
   if (!conference) return BASE_METADATA;
-  const title = `${conference} Tournament Seeding Scenarios & NCAA Odds Simulator`;
-  const description = `Pick winners of the remaining ${conference} basketball games and see how each team's projected ${conference} standing, ${conference} Tournament seed and NCAA tournament chances change.`;
+  const name = basketballConferenceSearchName(conference);
+  const title = `${name} Tournament Seeding Scenarios & Tiebreaker Calculator`;
+  const description = `Pick winners of the remaining ${name} basketball games and see each team's projected ${name} standing, ${name} Tournament seed (ties broken by the ${name}'s tiebreakers) and NCAA tournament chances.`;
   const path = whatIfConferencePath(conference, "basketball");
   return {
     ...BASE_METADATA,
@@ -101,7 +103,7 @@ function AboutSimulator() {
             NCAA tournament projections
           </Link>{" "}
           and{" "}
-          <Link href="/basketball/seed/" className="underline">
+          <Link href="/basketball/standings/" className="underline">
             conference tournament seeding
           </Link>{" "}
           pages.
@@ -113,7 +115,7 @@ function AboutSimulator() {
           {BASKETBALL_WHATIF_CONFERENCES.map((name) => (
             <li key={name}>
               <Link href={whatIfConferencePath(name, "basketball")} className="underline">
-                {name} scenarios
+                {basketballConferenceSearchName(name)} scenarios
               </Link>
             </li>
           ))}

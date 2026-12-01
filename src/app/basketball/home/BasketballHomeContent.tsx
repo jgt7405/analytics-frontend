@@ -10,7 +10,7 @@ import {
 } from "@/hooks/useNCAAProjections";
 import { useResponsive } from "@/hooks/useResponsive";
 import dynamic from "next/dynamic";
-import { useMemo, useRef, useState } from "react";
+import { type ReactNode, useMemo, useRef, useState } from "react";
 import { logger } from "@/lib/logger";
 
 const NCAABracketTable = dynamic(
@@ -31,7 +31,14 @@ const MultiBidLeagues = dynamic(
   }
 );
 
-export default function BasketballHomeContent({ initialData }: { initialData?: NCAAProjectionsResponse }) {
+export default function BasketballHomeContent({
+  initialData,
+  children,
+}: {
+  initialData?: NCAAProjectionsResponse;
+  /** Server-rendered text shown below the tables, above the footer. */
+  children?: ReactNode;
+}) {
   const { isMobile } = useResponsive();
   const ncaaTableRef = useRef<HTMLDivElement>(null);
   const multiBidRef = useRef<HTMLDivElement>(null);
@@ -105,7 +112,7 @@ export default function BasketballHomeContent({ initialData }: { initialData?: N
         title={
           isCurrent
             ? "NCAA Tournament — Current Snapshot"
-            : "Basketball Tournament Projections"
+            : "NCAA Tournament Projections & Bracketology"
         }
         isLoading={loading}
         rightElement={`Updated: ${lastUpdated}`}
@@ -262,6 +269,7 @@ export default function BasketballHomeContent({ initialData }: { initialData?: N
             </div>
           </ErrorBoundary>
         </div>
+        {children}
       </PageLayoutWrapper>
     </ErrorBoundary>
   );

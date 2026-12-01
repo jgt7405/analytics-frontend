@@ -53,9 +53,9 @@ export const SPORTS: Record<Sport, SportConfig> = {
       },
       {
         slug: "wins",
-        title: "College Basketball Win Projections",
+        title: "College Basketball Projected Wins & Win Totals by Conference",
         description:
-          "Track projected wins for NCAA Division I basketball teams with advanced analytics and probability calculations.",
+          "Projected conference and overall wins for every Division I college basketball team, with the full range of win totals from 1,000 simulated seasons. Updated daily.",
         navLabel: "Wins",
         navDescription: "Conference wins distribution",
         archive: true,
@@ -64,9 +64,9 @@ export const SPORTS: Record<Sport, SportConfig> = {
       },
       {
         slug: "standings",
-        title: "Basketball Conference Standings",
+        title: "College Basketball Conference Standings Projections",
         description:
-          "Projected NCAA Division I conference standings based on advanced analytics and simulations.",
+          "Projected final standings for every Division I basketball conference: each team's chance of finishing in every spot, ties broken by the conference's tiebreakers, from 1,000 simulated seasons.",
         navLabel: "Standings",
         navDescription: "Projected standings",
         archive: true,
@@ -86,9 +86,9 @@ export const SPORTS: Record<Sport, SportConfig> = {
       },
       {
         slug: "schedule",
-        title: "College Basketball Schedule",
+        title: "College Basketball Schedule Difficulty & Strength of Schedule",
         description:
-          "View college basketball schedule, scores, and upcoming games with advanced analytics.",
+          "How hard each college basketball team's schedule is, conference by conference, using game-by-game win probabilities from composite ratings. Updated daily.",
         navLabel: "Schedule",
         navDescription: "Team schedules and results",
         archive: true,
@@ -119,9 +119,9 @@ export const SPORTS: Record<Sport, SportConfig> = {
       },
       {
         slug: "seed",
-        title: "Basketball Tournament Seedings",
+        title: "NCAA Tournament Seed Projections: Seed Lines, Ceiling & Floor",
         description:
-          "Conference and NCAA tournament seeding projections for all Division I conferences.",
+          "Each team's chance of landing on every NCAA tournament seed line, its best- and worst-case seed, and the wins it needs for each seed, from 1,000 simulated seasons.",
         navLabel: "Seed",
         navDescription: "NCAA tournament seed projections",
         archive: true,
@@ -141,9 +141,9 @@ export const SPORTS: Record<Sport, SportConfig> = {
       },
       {
         slug: "conf-data",
-        title: "Basketball Conference Data",
+        title: "NCAA Tournament Bids by Conference: Projected Multi-Bid Leagues",
         description:
-          "Comprehensive Division I conference data including records, trends, and advanced metrics.",
+          "How many NCAA tournament bids each Division I conference is projected to get, conference strength compared, and how each league fares against non-conference opponents.",
         navLabel: "Conf Data",
         navDescription: "Conference bid projections",
         archive: true,
@@ -152,9 +152,9 @@ export const SPORTS: Record<Sport, SportConfig> = {
       },
       {
         slug: "teams",
-        title: "College Basketball Teams",
+        title: "College Basketball Teams: Every Division I Team by Conference",
         description:
-          "Browse all Division I college basketball teams with stats, records, and tournament projections.",
+          "All Division I college basketball teams by conference, each with projected wins, conference standing, NCAA tournament odds, schedule and ratings.",
         navLabel: "Teams",
         navDescription: "Teams directory",
         archive: true,
@@ -163,9 +163,9 @@ export const SPORTS: Record<Sport, SportConfig> = {
       },
       {
         slug: "compare",
-        title: "Compare College Basketball Teams",
+        title: "Compare College Basketball Teams & Schedules Side by Side",
         description:
-          "Compare Division I basketball teams with detailed analytics, strength of schedule, and projections.",
+          "Compare any Division I college basketball teams' schedules side by side: opponents, game-by-game win probabilities and schedule difficulty.",
         navLabel: "Compare",
         navDescription: "Compare teams side by side",
         archive: true,
@@ -201,7 +201,7 @@ export const SPORTS: Record<Sport, SportConfig> = {
       },
       {
         slug: "season-info",
-        title: "College Basketball Season Info",
+        title: "College Basketball Biggest Upsets, Best Wins & Worst Losses",
         description:
           "The biggest upsets, best wins, and worst losses of the college basketball season.",
         navLabel: "Season Info",

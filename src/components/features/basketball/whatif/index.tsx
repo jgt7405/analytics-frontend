@@ -17,6 +17,7 @@ import {
   useBasketballWhatIf,
 } from "@/hooks/useBasketballWhatIf";
 import { logger } from "@/lib/logger";
+import { basketballConferenceSearchName } from "@/lib/whatif-conferences";
 import { cn } from "@/lib/utils";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -159,7 +160,7 @@ export default function BasketballWhatIfScenarios({
 
   const headingConference = conferenceInUrl || conferenceParam ? selectedConference : null;
   const heading = headingConference
-    ? `${headingConference} Tournament Seeding Scenarios & NCAA Odds`
+    ? `${basketballConferenceSearchName(headingConference)} Tournament Seeding Scenarios & NCAA Odds`
     : "College Basketball What-If Simulator";
 
   // Build sorted team list from loaded data
