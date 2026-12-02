@@ -249,10 +249,10 @@ export default function FootballCfpSeedingContent() {
                 />
               </section>
               <section className="card">
-                <h2 className="mb-1 text-lg font-semibold text-slate-700 dark:text-slate-200">Seed 12: Group of 5 champion</h2>
+                <h2 className="mb-1 text-lg font-semibold text-slate-700 dark:text-slate-200">Seed 12: Group of 5</h2>
                 <p className="mb-3 text-xs text-gray-500 dark:text-gray-400">
-                  Rank the Group of 5 teams with a real shot at seed 12. The highest one that wins its
-                  title game is seed 12 (if all of them lose, the next-best Group of 5 champion is).
+                  Rank the Group of 5 teams in title games. The highest one that wins its title game is
+                  seed 12.
                 </p>
                 <BallotBoard
                   order={g5Order}
