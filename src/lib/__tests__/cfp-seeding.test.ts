@@ -1,4 +1,4 @@
-import { allowedSpots, clampSpot, entryStats, formatSeedRange, seedRanges, isValidOrder, moveEntry, type BallotRules } from "../cfp-seeding";
+import { allowedSpots, clampSpot, entryStats, fieldFor, formatSeedRange, seedRanges, teamSummary, isValidOrder, moveEntry, type BallotRules } from "../cfp-seeding";
 import type { CfpSeedingEntry, CfpSeedingGame, CfpTeamStats } from "@/hooks/useFootballCfpSeeding";
 
 const rules: BallotRules = {
@@ -157,5 +157,48 @@ describe("pair-only rules (no distance limit)", () => {
     expect(allowedSpots(rules.defaults, "uw", new Set(), rules)).toEqual([1, 2]);
     expect(isValidOrder(["gw", "iowa", "nd", "uw", "ul"], rules)).toBe(true);
     expect(isValidOrder(["uw", "gw", "nd", "ul", "iowa"], rules)).toBe(false);
+  });
+});
+
+describe("teamSummary and fieldFor", () => {
+  const e = (id: string, team_name: string, result: "W" | "L" | null): CfpSeedingEntry => ({
+    id, team_name, result, logo_url: "", win_prob: null, played: null,
+  });
+  const names = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
+  // A/B play each other; the rest aren't playing. G5: X beats Y for sure.
+  const entries = [e("aw", "A", "W"), e("bw", "B", "W"), e("al", "A", "L"), e("bl", "B", "L"),
+    ...names.slice(2).map((n) => e(n, n, null)), e("xw", "X", "W"), e("yw", "Y", "W")];
+  const byId = new Map(entries.map((x) => [x.id, x]));
+  const order = ["aw", "bw", "al", "bl", ...names.slice(2)];
+  const g5 = ["xw", "yw"];
+  const games: CfpSeedingGame[] = [
+    { team: "A", opponent: "B", team_prob: 75, conference: "", group: "main", winner: null },
+    { team: "X", opponent: "Y", team_prob: 100, conference: "", group: "g5", winner: null },
+  ];
+
+  it("gives seed odds from the title-game odds", () => {
+    const s = teamSummary("A", order, g5, byId, games, undefined, undefined);
+    expect(s.seeds[0]).toBeCloseTo(0.75);
+    expect(s.seeds[1]).toBeCloseTo(0.25);
+    expect(s.inField).toBeCloseTo(1);
+  });
+
+  it("pairs 5-12 seeds directly and bye seeds with both first-round teams", () => {
+    // Field: A or B, then the other, C..J (seeds 3-10), X (seed 11).
+    const c = teamSummary("C", order, g5, byId, games, { F: 1, X: 0 }, { home_logit: 0, slope: 1 });
+    expect(c.seeds[2]).toBeCloseTo(1);
+    // Seed 3 plays the winner of 6 (F, at home) v 11 (X).
+    const f = c.opponents.find((o) => o.team === "F")!;
+    expect(f.paired).toBeCloseTo(1);
+    expect(f.plays).toBeCloseTo(1 / (1 + Math.exp(-1)));
+    expect(c.opponents.find((o) => o.team === "X")!.plays).toBeCloseTo(1 - 1 / (1 + Math.exp(-1)));
+    // Seed 11 (X) plays seed 6 directly.
+    const x = teamSummary("X", order, g5, byId, games, undefined, undefined);
+    expect(x.seeds[10]).toBeCloseTo(1);
+    expect(x.opponents).toEqual([{ team: "F", paired: 1, plays: 1 }]);
+  });
+
+  it("builds the field from picked winners", () => {
+    expect(fieldFor(order, g5, byId, games, { A: "B", X: "X" })).toEqual(["B", "A", ...names.slice(2), "X"]);
   });
 });

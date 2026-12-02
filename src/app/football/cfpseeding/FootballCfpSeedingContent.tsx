@@ -6,6 +6,8 @@
 // src/lib/cfp-seeding.ts; backend app/api/football/cfp_seeding.py.
 
 import BallotBoard from "@/components/features/football/cfp-seeding/BallotBoard";
+import BracketPicker from "@/components/features/football/cfp-seeding/BracketPicker";
+import TeamSummary from "@/components/features/football/cfp-seeding/TeamSummary";
 import { EntryChip } from "@/components/features/football/cfp-seeding/EntryChip";
 import SeedingTable from "@/components/features/football/whatif/SeedingTable";
 import PageLayoutWrapper from "@/components/layout/PageLayoutWrapper";
@@ -164,6 +166,13 @@ export default function FootballCfpSeedingContent() {
     setOrder(null);
     setG5Order(null);
   };
+  // From the results: back to the board in the starting order, away from
+  // the submitted ballot (which stays saved until a new one is submitted).
+  const startOver = () => {
+    reset();
+    setSaved(null);
+    submit.reset();
+  };
   // Back to the ballot as it was submitted.
   const changeBallot = () => {
     if (saved) {
@@ -220,9 +229,19 @@ export default function FootballCfpSeedingContent() {
             <section className="card space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-lg font-semibold text-slate-700 dark:text-slate-200">Your CFP seed odds</h2>
-                <button type="button" onClick={changeBallot} className="rounded-md border border-gray-300 px-3 py-1 text-sm dark:border-gray-600">
-                  Change my ballot
-                </button>
+                <div className="flex gap-2">
+                  <button type="button" onClick={changeBallot} className="rounded-md border border-gray-300 px-3 py-1 text-sm dark:border-gray-600">
+                    Change my ballot
+                  </button>
+                  <button
+                    type="button"
+                    onClick={startOver}
+                    title="Back to the starting order"
+                    className="rounded-md border border-gray-300 px-3 py-1 text-sm dark:border-gray-600"
+                  >
+                    Reset
+                  </button>
+                </div>
               </div>
               <p className="text-xs text-gray-500 dark:text-gray-400">
                 % chance at each seed, from your ranking and our title-game odds.
@@ -279,6 +298,10 @@ export default function FootballCfpSeedingContent() {
               </div>
             </>
           )}
+
+          {/* Summary and bracket follow the board (or the submitted ballot). */}
+          <TeamSummary ballot={ballot} order={saved ? saved.order : order} g5Order={saved ? saved.g5Order : g5Order} byId={byId} />
+          <BracketPicker ballot={ballot} order={saved ? saved.order : order} g5Order={saved ? saved.g5Order : g5Order} byId={byId} />
 
           {showCrowd && crowd.data && (
             <section className="card space-y-3">

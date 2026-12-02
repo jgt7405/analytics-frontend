@@ -168,3 +168,139 @@ export function formatSeedRange(seeds: readonly number[]): string {
   if (seeds.length === 2) return `${seeds[0]}/${seeds[1]}`;
   return `${seeds[0]}-${seeds[seeds.length - 1]}`;
 }
+
+export interface TeamSummary {
+  /** Chance of each seed (index 0 = seed 1). */
+  seeds: number[];
+  /** Chance of making the field. */
+  inField: number;
+  /** Possible first opponents: `paired` = in the team's bracket slot (for a
+   *  1-4 seed, either team of the first-round game feeding it), `plays` =
+   *  the two actually meet in the team's next game. Biggest `plays` first. */
+  opponents: { team: string; paired: number; plays: number }[];
+}
+
+/** The CFP bracket's first games for a seed: 5-12 play 12-5 (5 v 12, 6 v 11,
+ *  7 v 10, 8 v 9, at the higher seed); 1-4 have a bye and play the winner of
+ *  8 v 9, 7 v 10, 6 v 11 or 5 v 12. */
+function firstGame(seed: number): { opponent: number } | { hi: number; lo: number } {
+  if (seed >= 5) return { opponent: 17 - seed };
+  return { hi: 9 - seed, lo: 8 + seed };
+}
+
+/** Seed odds and first-opponent odds for one team with this ballot: every
+ *  combination of title-game winners (weighted by the model's odds; played
+ *  games use their result), the G5 winner ranked highest as seed 12, and
+ *  first-round games won by the site's logistic (home = higher seed). */
+export function teamSummary(
+  team: string,
+  order: readonly string[],
+  g5Order: readonly string[],
+  byId: ReadonlyMap<string, CfpSeedingEntry>,
+  games: readonly CfpSeedingGame[],
+  ratings: Readonly<Record<string, number>> | undefined,
+  model: { home_logit: number; slope: number } | undefined,
+): TeamSummary {
+  const outcomes = (list: readonly CfpSeedingGame[]) => {
+    const out: { p: number; result: Map<string, "W" | "L"> }[] = [];
+    for (let mask = 0; mask < 1 << list.length; mask++) {
+      let p = 1;
+      const result = new Map<string, "W" | "L">();
+      list.forEach((g, i) => {
+        const teamWins = (mask & (1 << i)) === 0;
+        const pTeam = g.winner ? (g.winner === g.team ? 1 : 0) : g.team_prob / 100;
+        p *= teamWins ? pTeam : 1 - pTeam;
+        result.set(g.team, teamWins ? "W" : "L");
+        result.set(g.opponent, teamWins ? "L" : "W");
+      });
+      if (p > 0) out.push({ p, result });
+    }
+    return out;
+  };
+  const homeWin = (home: string, away: string) => {
+    const a = ratings?.[home];
+    const b = ratings?.[away];
+    if (a == null || b == null || !model) return 0.5;
+    return 1 / (1 + Math.exp(-(model.home_logit + model.slope * (a - b))));
+  };
+
+  // Seed 12: the G5 winner ranked highest.
+  const g5Champ = new Map<string, number>();
+  for (const { p, result } of outcomes(games.filter((g) => g.group === "g5"))) {
+    const champ = g5Order.map((id) => byId.get(id)?.team_name).find((t) => t && result.get(t) === "W");
+    if (champ) g5Champ.set(champ, (g5Champ.get(champ) ?? 0) + p);
+  }
+
+  const seeds = Array(12).fill(0) as number[];
+  const paired = new Map<string, number>();
+  const plays = new Map<string, number>();
+  const add = (m: Map<string, number>, k: string, v: number) => m.set(k, (m.get(k) ?? 0) + v);
+  for (const { p: pm, result } of outcomes(games.filter((g) => g.group === "main"))) {
+    const top11 = order
+      .map((id) => byId.get(id))
+      .filter((e): e is CfpSeedingEntry => !!e && (e.result === null || result.get(e.team_name) === e.result))
+      .map((e) => e.team_name);
+    for (const [champ, pg] of g5Champ) {
+      const field = [...top11, champ];
+      const s = field.indexOf(team) + 1;
+      if (s === 0) continue;
+      const p = pm * pg;
+      seeds[s - 1] += p;
+      const g = firstGame(s);
+      if ("opponent" in g) {
+        const opp = field[g.opponent - 1];
+        if (opp) {
+          add(paired, opp, p);
+          add(plays, opp, p);
+        }
+      } else {
+        const hi = field[g.hi - 1];
+        const lo = field[g.lo - 1];
+        if (hi && lo) {
+          const pHi = homeWin(hi, lo);
+          add(paired, hi, p);
+          add(paired, lo, p);
+          add(plays, hi, p * pHi);
+          add(plays, lo, p * (1 - pHi));
+        }
+      }
+    }
+  }
+  const opponents = [...paired.keys()]
+    .map((t) => ({ team: t, paired: paired.get(t) ?? 0, plays: plays.get(t) ?? 0 }))
+    .sort((a, b) => b.plays - a.plays);
+  return { seeds, inField: seeds.reduce((a, b) => a + b, 0), opponents };
+}
+
+/** The 12-team field (seed 1 first) for picked title-game winners: the
+ *  ballot's entries that happen, in order (seeds 1-11), then the G5 team
+ *  ranked highest that won (seed 12). picks: {team: winner of its game}. */
+export function fieldFor(
+  order: readonly string[],
+  g5Order: readonly string[],
+  byId: ReadonlyMap<string, CfpSeedingEntry>,
+  games: readonly CfpSeedingGame[],
+  picks: Readonly<Record<string, string>>,
+): string[] {
+  const result = new Map<string, "W" | "L">();
+  for (const g of games) {
+    const winner = g.winner ?? picks[g.team];
+    if (!winner) continue;
+    result.set(g.team, winner === g.team ? "W" : "L");
+    result.set(g.opponent, winner === g.opponent ? "W" : "L");
+  }
+  const top11 = order
+    .map((id) => byId.get(id))
+    .filter((e): e is CfpSeedingEntry => !!e && (e.result === null || result.get(e.team_name) === e.result))
+    .map((e) => e.team_name);
+  const champ = g5Order.map((id) => byId.get(id)?.team_name).find((t) => t && result.get(t) === "W");
+  return champ ? [...top11, champ] : top11;
+}
+
+/** First-round games (higher seed first) and which bye seed each winner plays. */
+export const FIRST_ROUND: readonly { hi: number; lo: number; plays: number }[] = [
+  { hi: 8, lo: 9, plays: 1 },
+  { hi: 5, lo: 12, plays: 4 },
+  { hi: 6, lo: 11, plays: 3 },
+  { hi: 7, lo: 10, plays: 2 },
+];

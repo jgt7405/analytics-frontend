@@ -77,6 +77,10 @@ export interface CfpSeedingBallot {
   games: CfpSeedingGame[];
   /** Older backend responses don't have it. */
   team_stats?: Record<string, CfpTeamStats>;
+  /** Composite rating per team (team summary's first-round win chances). */
+  ratings?: Record<string, number>;
+  /** The site's logistic: home win chance = 1 / (1 + e^-(home_logit + slope * diff)). */
+  win_model?: { home_logit: number; slope: number };
 }
 
 export interface CfpSeedRow {
