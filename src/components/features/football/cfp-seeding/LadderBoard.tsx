@@ -31,7 +31,8 @@ export default function LadderBoard({
   rules: BallotRules;
   /** Possible seeds per entry id; the place in the list when missing. */
   corners?: ReadonlyMap<string, { text: string; title: string }>;
-  onChange: (order: string[]) => void;
+  /** Leave out for a read-only ladder (nothing can be picked). */
+  onChange?: (order: string[]) => void;
 }) {
   const [selected, setSelected] = useState<string | null>(null);
   const cur = selected ? order.indexOf(selected) : -1;
@@ -46,7 +47,7 @@ export default function LadderBoard({
     if (cur < 0 || k === cur || k === cur + 1) return null;
     return k < cur ? k : k - 1;
   };
-  const move = (to: number) => onChange(moveEntry(order, cur, to));
+  const move = (to: number) => onChange?.(moveEntry(order, cur, to));
   const sorted = [...spots].sort((a, b) => a - b);
   const up = [...sorted].reverse().find((s) => s < cur);
   const down = sorted.find((s) => s > cur);
@@ -77,7 +78,7 @@ export default function LadderBoard({
   return (
     <div className="mx-auto max-w-md">
       <div className={cn(ROW, "mb-1 text-center text-[11px] font-medium text-gray-500 dark:text-gray-400")}>
-        <span title="Seeds it can get with your order">Seed</span>
+        <span title={corners ? "Seeds it can get with your order" : "Place in the ballot"}>{corners ? "Seed" : "Place"}</span>
         <span className="text-green-700 dark:text-green-400">Wins title game</span>
         <span>Idle</span>
         <span className="text-red-700 dark:text-red-400">Loses title game</span>
@@ -96,6 +97,7 @@ export default function LadderBoard({
             <button
               type="button"
               onClick={() => setSelected(isSelected ? null : id)}
+              disabled={!onChange}
               aria-pressed={isSelected}
               aria-label={`${i + 1}. ${entryLabel(entry)}${isSelected ? ", picked" : ""}`}
               title={entryLabel(entry)}
@@ -105,7 +107,7 @@ export default function LadderBoard({
                   ? "border-blue-600 bg-blue-100 ring-2 ring-blue-500 dark:bg-blue-900"
                   : isPartner
                     ? "border-amber-400 ring-2 ring-amber-300"
-                    : "border-gray-300 hover:border-blue-400 dark:border-gray-600",
+                    : "border-gray-300 enabled:hover:border-blue-400 dark:border-gray-600",
               )}
             >
               <span className="pointer-events-none">
