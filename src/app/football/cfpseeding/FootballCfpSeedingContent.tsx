@@ -76,7 +76,9 @@ const LEGEND = (
   </p>
 );
 
-export default function FootballCfpSeedingContent() {
+/** testPage: /football/cfpseedingtest, which adds the Simple (logos only)
+ *  view and opens on it; /football/cfpseeding has only the stat cards. */
+export default function FootballCfpSeedingContent({ testPage = false }: { testPage?: boolean }) {
   const searchParams = useSearchParams();
   const showCrowd = SHOW_CROWD || searchParams.get("crowd") === "1";
   const { data: ballot, isLoading, error } = useCfpSeedingBallot();
@@ -88,15 +90,17 @@ export default function FootballCfpSeedingContent() {
   const [g5State, setG5Order] = useState<string[] | null>(null);
   const [saved, setSaved] = useState<Saved | null>(null);
   // Logos only, or the stat cards; both edit the same order.
-  const [view, setViewState] = useState<View>("detailed");
+  const [viewState, setViewState] = useState<View>("simple");
+  const view: View = testPage ? viewState : "detailed";
   useEffect(() => {
+    if (!testPage) return;
     try {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- reads browser storage once
-      if (localStorage.getItem(VIEW_KEY) === "simple") setViewState("simple");
+      if (localStorage.getItem(VIEW_KEY) === "detailed") setViewState("detailed");
     } catch {
       // No storage: stay on the default view.
     }
-  }, []);
+  }, [testPage]);
   const setView = (v: View) => {
     setViewState(v);
     try {
@@ -275,7 +279,7 @@ export default function FootballCfpSeedingContent() {
                   </button>
                 </div>
               )}
-              <ViewToggle view={view} onChange={setView} />
+              {testPage && <ViewToggle view={view} onChange={setView} />}
               <section className="card">
                 <h2 className="mb-2 text-lg font-semibold text-slate-700 dark:text-slate-200">Seeds 1–11</h2>
                 {view === "simple" ? (
