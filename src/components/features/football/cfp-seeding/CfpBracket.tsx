@@ -1,9 +1,9 @@
 "use client";
 
-// The 12-team CFP bracket, left to right: every team in the first column
-// (each quarter's bye seed above the first-round game that feeds it), then
-// quarterfinals, semifinals, championship and champion as blanks to fill
-// in. (Tailwind preflight is off here: borders need border-solid.)
+// The 12-team CFP bracket, left to right: the first-round games (5-12),
+// the quarterfinals (seeds 1-4 against those winners), then semifinals,
+// championship and champion as blanks to fill in. Every box is the same
+// size. (Tailwind preflight is off here: borders need border-solid.)
 // Quarter order top to bottom: 1 (8 v 9), 4 (5 v 12) | 3 (6 v 11),
 // 2 (7 v 10); the semifinals are 1/4 and 3/2.
 
@@ -44,7 +44,7 @@ function Blank({ label }: { label: string }) {
 function Game({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative">
-      <div className="divide-y divide-solid divide-gray-200 rounded-l border border-solid border-gray-300 dark:divide-gray-700 dark:border-gray-600">
+      <div className="divide-y divide-solid divide-gray-200 rounded border border-solid border-gray-300 dark:divide-gray-700 dark:border-gray-600">
         {children}
       </div>
       <span aria-hidden className="absolute top-1/2 -right-8 w-8 border-0 border-t border-solid border-gray-400 dark:border-gray-500" />
@@ -78,20 +78,14 @@ export default function CfpBracket({
 
   return (
     <div className="overflow-x-auto pb-2">
-      <div className="flex h-[30rem] min-w-[52rem] gap-8">
+      <div className="flex h-[24rem] min-w-[52rem] gap-8">
         <Column title="First round">
           {FIRST_ROUND.map((r) => (
             <Cell key={r.plays}>
-              <div className="space-y-1">
-                <div className="flex items-center gap-1">
-                  <div className="rounded border border-solid border-gray-300 dark:border-gray-600">{slot(r.plays)}</div>
-                  <span className="text-[10px] text-gray-400">bye</span>
-                </div>
-                <Game>
-                  {slot(r.hi)}
-                  {slot(r.lo)}
-                </Game>
-              </div>
+              <Game>
+                {slot(r.hi)}
+                {slot(r.lo)}
+              </Game>
             </Cell>
           ))}
         </Column>
@@ -132,7 +126,7 @@ export default function CfpBracket({
 
         <Column title="Champion">
           <Cell>
-            <div className="rounded border-2 border-solid border-amber-400 dark:border-amber-600">
+            <div className="rounded border border-solid border-amber-400 dark:border-amber-600">
               <Blank label="Champion" />
             </div>
           </Cell>

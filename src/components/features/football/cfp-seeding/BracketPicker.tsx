@@ -73,11 +73,13 @@ export default function BracketPicker({
   const tileGroup = (label: string, group: "main" | "g5") => (
     <div>
       <div className="mb-1 px-1 text-xs font-bold text-gray-600 dark:text-gray-300">{label}</div>
-      <div className="grid grid-cols-3 gap-1 lg:grid-cols-4">
+      {/* Fixed-width tiles (the What If page's are sized by its narrow
+          picker column; a full-width grid stretched them). */}
+      <div className="flex flex-wrap gap-1.5">
         {tiles
           .filter((t) => t.g.group === group)
           .map((t) => (
-            <div key={t.game.game_id} title={`${t.g.conference}${t.g.winner ? " (final)" : ""}`}>
+            <div key={t.game.game_id} className="w-28" title={`${t.g.conference}${t.g.winner ? " (final)" : ""}`}>
               <div className="mb-0.5 text-center text-[10px] text-gray-500 dark:text-gray-400">{t.g.conference}</div>
               <GameTile game={t.game} selectedTeam={t.selected} isDark={isDark} onPick={onPick} />
             </div>
