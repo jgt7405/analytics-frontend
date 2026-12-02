@@ -63,7 +63,7 @@ function toTableRows(rows: CfpSeedRow[]): TitleSeedRow[] {
 }
 
 const LEGEND = (
-  <p className="mb-3 text-[11px] text-gray-500 dark:text-gray-400">
+  <p className="text-[11px] text-gray-500 dark:text-gray-400">
     Ranks: <span className="text-blue-600 dark:text-blue-400">#1–25</span> CFP ranking,{" "}
     <span className="text-gray-400">#26+</span> composite rating order;{" "}
     <span className="rounded bg-amber-100 px-0.5 ring-1 ring-amber-400 dark:bg-amber-900/60">ringed</span> = title
@@ -118,7 +118,7 @@ export default function FootballCfpSeedingContent() {
     [ballot],
   );
   const g5Rules: BallotRules | null = useMemo(
-    () => (ballot ? { defaults: ballot.g5_entries.map((e) => e.id), maxMove: ballot.g5_max_move ?? ballot.max_move, pairs: [] } : null),
+    () => (ballot ? { defaults: ballot.g5_entries.map((e) => e.id), maxMove: ballot.g5_max_move !== undefined ? ballot.g5_max_move : ballot.max_move, pairs: [] } : null),
     [ballot],
   );
 
@@ -201,10 +201,6 @@ export default function FootballCfpSeedingContent() {
               Rank teams the way you think they should fall depending on results of conference championship
               games.
             </p>
-            <p className="mt-1 max-w-3xl text-xs text-gray-500 dark:text-gray-400">
-              Teams in a title game have a winning (W) and a losing (L) card. Click a card to pick it, then drag
-              it: green cards are where it can go, gray is past its limit.
-            </p>
           </div>
 
 
@@ -238,8 +234,7 @@ export default function FootballCfpSeedingContent() {
           {!saved && (
             <>
               <section className="card">
-                <h2 className="mb-1 text-lg font-semibold text-slate-700 dark:text-slate-200">Seeds 1–11</h2>
-                {LEGEND}
+                <h2 className="mb-2 text-lg font-semibold text-slate-700 dark:text-slate-200">Seeds 1–11</h2>
                 <BallotBoard
                   order={order}
                   byId={byId}
@@ -249,13 +244,15 @@ export default function FootballCfpSeedingContent() {
                   corners={seedCorners}
                   onChange={setOrder}
                 />
+                {/* Explanations go under the board (user, 2026-12-02). */}
+                <p className="mt-2 mb-1 text-xs text-gray-500 dark:text-gray-400">
+                  Teams in a title game have a winning (W) and a losing (L) card. Click a card to pick it, then drag
+                  it: green cards are where it can go, gray is past its limit. Scroll sideways to see every team.
+                </p>
+                {LEGEND}
               </section>
               <section className="card">
-                <h2 className="mb-1 text-lg font-semibold text-slate-700 dark:text-slate-200">Seed 12: Group of 5</h2>
-                <p className="mb-3 text-xs text-gray-500 dark:text-gray-400">
-                  Rank the Group of 5 teams in title games. The highest one that wins its title game is
-                  seed 12.
-                </p>
+                <h2 className="mb-2 text-lg font-semibold text-slate-700 dark:text-slate-200">Seed 12: Group of 5</h2>
                 <BallotBoard
                   order={g5Order}
                   byId={byId}
@@ -264,6 +261,10 @@ export default function FootballCfpSeedingContent() {
                   games={ballot.games}
                   onChange={setG5Order}
                 />
+                <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                  Rank the Group of 5 teams in title games. The highest one that wins its title game is
+                  seed 12.
+                </p>
               </section>
               <div className="flex flex-wrap items-center gap-2">
                 <button

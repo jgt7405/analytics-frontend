@@ -68,7 +68,8 @@ export interface CfpSeedingBallot {
   max_move: number;
   /** Seeds 1-11 distance limit (null = none: `pairs` set the range). */
   main_max_move?: number | null;
-  g5_max_move?: number;
+  /** null = no limit. */
+  g5_max_move?: number | null;
   /** Seeds 1-11 (ahead, behind) rules. */
   pairs?: [string, string][];
   entries: CfpSeedingEntry[];

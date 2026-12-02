@@ -1,17 +1,17 @@
 "use client";
 
-// Under the CFP seeding ballot: pick each title game's winner and see the
-// 12-team bracket your ranking gives (src/lib/cfp-seeding.ts fieldFor).
-// Picks start on the favorite; a played game is fixed to its result.
+// Under the CFP seeding ballot: pick each title game's winner (the What If
+// page's GameTile, same look) and see the 12-team bracket your ranking gives
+// (src/lib/cfp-seeding.ts fieldFor). Picks start on the favorite; a played
+// game is fixed to its result.
 
-import TeamLogo from "@/components/ui/TeamLogo";
 import type { CfpSeedingBallot, CfpSeedingEntry, CfpSeedingGame } from "@/hooks/useFootballCfpSeeding";
 import { fieldFor } from "@/lib/cfp-seeding";
-import { cn } from "@/lib/utils";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import type { WhatIfGame } from "@/types/football";
+import GameTile from "../whatif/GameTile";
 import CfpBracket from "./CfpBracket";
 
-const DEFAULT_LOGO = "/images/team_logos/default.png";
 
 function favorite(g: CfpSeedingGame): string {
   return g.winner ?? (g.team_prob >= 50 ? g.team : g.opponent);
@@ -35,46 +35,56 @@ export default function BracketPicker({
   }, [ballot]);
   // {team listed first in the game: picked winner}
   const [picks, setPicks] = useState<Record<string, string>>({});
+  // Same dark-mode check as the What If page (its tiles take isDark).
+  const [isDark, setIsDark] = useState(false);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reads the browser's color scheme once
+    setIsDark(window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }, []);
   const pickOf = (g: CfpSeedingGame) => g.winner ?? picks[g.team] ?? favorite(g);
   const allPicks = Object.fromEntries(ballot.games.map((g) => [g.team, pickOf(g)]));
   const field = fieldFor(order, g5Order, byId, ballot.games, allPicks);
 
-  const logo = (team: string, size = 18) => (
-    <TeamLogo logoUrl={logoOf.get(team) ?? DEFAULT_LOGO} teamName={team} size={size} noLink showTooltip={false} />
-  );
-  const gameRow = (g: CfpSeedingGame) => {
-    const pick = pickOf(g);
-    const button = (team: string) => (
-      <button
-        type="button"
-        disabled={!!g.winner}
-        aria-pressed={pick === team}
-        onClick={() => setPicks((p) => ({ ...p, [g.team]: team }))}
-        className={cn(
-          "flex items-center gap-1 rounded border px-2 py-1 text-xs disabled:cursor-default",
-          pick === team
-            ? "border-blue-500 bg-blue-50 font-semibold text-blue-900 dark:bg-blue-950 dark:text-blue-100"
-            : "border-gray-200 text-gray-500 hover:border-blue-300 dark:border-gray-600",
-        )}
-      >
-        {logo(team, 16)}
-        {team}
-        {!g.winner && (
-          <span className="font-normal text-gray-500 dark:text-gray-400">
-            {Math.round(team === g.team ? g.team_prob : 100 - g.team_prob)}%
-          </span>
-        )}
-      </button>
-    );
-    return (
-      <div key={g.team} className="flex flex-wrap items-center gap-1.5">
-        <span className="w-24 text-[11px] text-gray-500 dark:text-gray-400">{g.conference}</span>
-        {button(g.team)}
-        {button(g.opponent)}
-        {g.winner && <span className="text-[11px] text-gray-500">final</span>}
-      </div>
-    );
+  // The What If page's picker tiles (GameTile): each title game as a
+  // WhatIfGame, team ids by position (2i+1 = team, 2i+2 = opponent).
+  const tiles = ballot.games.map((g, i) => {
+    const game: WhatIfGame = {
+      game_id: i + 1,
+      date: "",
+      home_team: g.team,
+      away_team: g.opponent,
+      home_team_id: 2 * i + 1,
+      away_team_id: 2 * i + 2,
+      home_team_logo: logoOf.get(g.team),
+      away_team_logo: logoOf.get(g.opponent),
+      home_probability: g.winner ? (g.winner === g.team ? 1 : 0) : g.team_prob / 100,
+      away_probability: g.winner ? (g.winner === g.opponent ? 1 : 0) : 1 - g.team_prob / 100,
+      completed: !!g.winner,
+      conf_game: true,
+      neutral_site: true,
+    };
+    return { g, game, selected: String(pickOf(g) === g.team ? 2 * i + 1 : 2 * i + 2) };
+  });
+  const onPick = (gameId: number, teamId: string) => {
+    const g = ballot.games[gameId - 1];
+    if (!g || g.winner) return; // a played game keeps its result
+    setPicks((p) => ({ ...p, [g.team]: Number(teamId) === 2 * gameId - 1 ? g.team : g.opponent }));
   };
+  const tileGroup = (label: string, group: "main" | "g5") => (
+    <div>
+      <div className="mb-1 px-1 text-xs font-bold text-gray-600 dark:text-gray-300">{label}</div>
+      <div className="grid grid-cols-3 gap-1 lg:grid-cols-4">
+        {tiles
+          .filter((t) => t.g.group === group)
+          .map((t) => (
+            <div key={t.game.game_id} title={`${t.g.conference}${t.g.winner ? " (final)" : ""}`}>
+              <div className="mb-0.5 text-center text-[10px] text-gray-500 dark:text-gray-400">{t.g.conference}</div>
+              <GameTile game={t.game} selectedTeam={t.selected} isDark={isDark} onPick={onPick} />
+            </div>
+          ))}
+      </div>
+    </div>
+  );
 
   return (
     <section className="card space-y-4">
@@ -88,9 +98,9 @@ export default function BracketPicker({
           Favorites
         </button>
       </div>
-      <div className="grid gap-x-6 gap-y-1.5 md:grid-cols-2">
-        <div className="space-y-1.5">{ballot.games.filter((g) => g.group === "main").map(gameRow)}</div>
-        <div className="space-y-1.5">{ballot.games.filter((g) => g.group === "g5").map(gameRow)}</div>
+      <div className="space-y-3">
+        {tileGroup("Power conference title games", "main")}
+        {tileGroup("Group of 5 title games", "g5")}
       </div>
 
       <div>

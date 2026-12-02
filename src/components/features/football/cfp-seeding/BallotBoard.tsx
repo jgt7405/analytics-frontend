@@ -1,7 +1,7 @@
 "use client";
 
 // One section of the CFP seeding ballot: every entry as a stat card, in
-// ballot order, wrapping onto as many lines as it needs. Clicking a
+// ballot order, in one row that scrolls sideways. Clicking a
 // card picks it: the cards it can move among turn green and the
 // rest gray. Dragging the picked card (mouse or touch) moves it; a drop in a
 // gray area lands at the furthest spot it can reach that way. Its arrows
@@ -102,7 +102,9 @@ export default function BallotBoard({
 
   return (
     <div className="relative">
-      <div ref={boardRef} className="flex flex-wrap items-stretch gap-x-1 gap-y-8">
+      {/* One row that scrolls sideways (user, 2026-12-02); pb-8 leaves room
+          for the picked card's arrows. */}
+      <div ref={boardRef} className="flex items-stretch gap-x-1 overflow-x-auto pb-8">
         {order.map((id, i) => {
           const entry = byId.get(id);
           if (!entry) return null;
@@ -150,6 +152,13 @@ export default function BallotBoard({
               }}
               onPointerMove={(e) => {
                 if (!drag) return;
+                // Near either edge while dragging, scroll the row.
+                const board = boardRef.current;
+                if (board && drag.moving) {
+                  const r = board.getBoundingClientRect();
+                  if (e.clientX < r.left + 48) board.scrollLeft -= 16;
+                  else if (e.clientX > r.right - 48) board.scrollLeft += 16;
+                }
                 const moving =
                   drag.moving || Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) > DRAG_START_PX;
                 setDrag({
