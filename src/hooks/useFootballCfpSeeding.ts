@@ -26,6 +26,25 @@ export interface CfpSeedingGame {
   winner: string | null;
 }
 
+export interface CfpOpponent {
+  team_name: string;
+  rating_rank: number | null;
+  cfp_rank: number | null;
+}
+
+export interface CfpTeamStats {
+  wins: number;
+  losses: number;
+  rating: number | null;
+  rating_rank: number | null;
+  twv: number | null;
+  cfp_twv: number | null;
+  cfp_rank: number | null;
+  /** Best three wins by opponent rating rank. */
+  top_wins: CfpOpponent[];
+  loss_list: CfpOpponent[];
+}
+
 export interface CfpSeedingBallot {
   ballot: string;
   max_move: number;
@@ -33,6 +52,8 @@ export interface CfpSeedingBallot {
   g5_entries: CfpSeedingEntry[];
   win_before_loss: [string, string][];
   games: CfpSeedingGame[];
+  /** Older backend responses don't have it. */
+  team_stats?: Record<string, CfpTeamStats>;
 }
 
 export interface CfpSeedRow {
