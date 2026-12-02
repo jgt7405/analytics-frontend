@@ -2,6 +2,7 @@ import bundleAnalyzer from "@next/bundle-analyzer";
 import type { NextConfig } from "next";
 import { CONTENT_SECURITY_POLICY, REPORTING_ENDPOINTS } from "./src/config/csp";
 import { HOME_SPORT, SEASONS, SPORT_IDS } from "./src/config/seasons";
+import { sportlessPages } from "./src/config/sportless-redirects";
 import { sportPagePath } from "./src/config/sports";
 
 const withBundleAnalyzer = bundleAnalyzer({
@@ -122,6 +123,14 @@ const nextConfig: NextConfig = {
       ...SPORT_IDS.map((sport) => ({
         source: `/${sport}`,
         destination: sportPagePath(sport, "home"),
+        permanent: false,
+      })),
+      // A page URL without the sport (/ncaa-tourney/, /wins/): that sport's
+      // page, or the home sport's when both sports have it. Temporary (307),
+      // so switching HOME_SPORT reaches returning visitors.
+      ...sportlessPages().map(({ sport, slug }) => ({
+        source: `/${slug}`,
+        destination: sportPagePath(sport, slug),
         permanent: false,
       })),
       // The current season has no season in its URLs
