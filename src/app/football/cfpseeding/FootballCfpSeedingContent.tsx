@@ -6,7 +6,7 @@
 // src/lib/cfp-seeding.ts; backend app/api/football/cfp_seeding.py.
 
 import BallotBoard from "@/components/features/football/cfp-seeding/BallotBoard";
-import LogoBoard from "@/components/features/football/cfp-seeding/LogoBoard";
+import LadderBoard from "@/components/features/football/cfp-seeding/LadderBoard";
 import BracketPicker from "@/components/features/football/cfp-seeding/BracketPicker";
 import TeamSummary from "@/components/features/football/cfp-seeding/TeamSummary";
 import { EntryChip } from "@/components/features/football/cfp-seeding/EntryChip";
@@ -283,7 +283,7 @@ export default function FootballCfpSeedingContent({ testPage = false }: { testPa
               <section className="card">
                 <h2 className="mb-2 text-lg font-semibold text-slate-700 dark:text-slate-200">Seeds 1–11</h2>
                 {view === "simple" ? (
-                  <LogoBoard order={order} byId={byId} rules={mainRules} corners={seedCorners} onChange={setOrder} />
+                  <LadderBoard order={order} byId={byId} rules={mainRules} corners={seedCorners} onChange={setOrder} />
                 ) : (
                   <BallotBoard
                     order={order}
@@ -298,9 +298,10 @@ export default function FootballCfpSeedingContent({ testPage = false }: { testPa
                 {/* Explanations go under the board (user, 2026-12-02). */}
                 {view === "simple" ? (
                   <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
-                    Tap a logo, then tap a green logo to move it to that spot. The number in each corner is the
-                    seeds it can get with your order, depending on the other title games. Hover a logo for the
-                    name; switch to Detailed for each team&apos;s stats.
+                    Teams not playing sit on the line and stay put. Winners of a title game are on the left,
+                    losers on the right. Tap a logo, then tap a green + to move it there (or use its arrows); its
+                    other card is ringed. Seed = the seeds it can get with your order, depending on the other
+                    title games. Hover a logo for the name; switch to Detailed for each team&apos;s stats.
                   </p>
                 ) : (
                   <>
@@ -314,7 +315,7 @@ export default function FootballCfpSeedingContent({ testPage = false }: { testPa
               <section className="card">
                 <h2 className="mb-2 text-lg font-semibold text-slate-700 dark:text-slate-200">Seed 12: Group of 5</h2>
                 {view === "simple" ? (
-                  <LogoBoard order={g5Order} byId={byId} rules={g5Rules} onChange={setG5Order} />
+                  <LadderBoard order={g5Order} byId={byId} rules={g5Rules} onChange={setG5Order} />
                 ) : (
                   <BallotBoard
                     order={g5Order}
