@@ -8,6 +8,8 @@
 // same team's loss entry. Entries that aren't movable (teams not playing)
 // are never rows, but placed entries can pass them.
 
+import type { CfpOpponent, CfpSeedingEntry, CfpSeedingGame, CfpTeamStats } from "@/hooks/useFootballCfpSeeding";
+
 export interface BallotRules {
   /** Entry ids in starting order. */
   defaults: readonly string[];
@@ -60,4 +62,39 @@ export function allowedSpots(
     if (to === cur || isValidOrder(moveEntry(order, cur, to), rules)) spots.push(to);
   }
   return spots;
+}
+
+const byRatingRank = (a: CfpOpponent, b: CfpOpponent) =>
+  (a.rating_rank ?? 999) - (b.rating_rank ?? 999);
+
+/** A team's stats as they'd be with this entry's title-game result: a W
+ *  entry adds the win to the record and its top wins (re-sorted, best 3),
+ *  an L entry adds the loss to the record and its losses. Unchanged for a
+ *  team not playing, and once the game is played (the backend's stats then
+ *  already count it). */
+export function entryStats(
+  entry: CfpSeedingEntry,
+  stats: Record<string, CfpTeamStats> | undefined,
+  games: readonly CfpSeedingGame[],
+): CfpTeamStats | undefined {
+  const base = stats?.[entry.team_name];
+  if (!base || !entry.result || entry.played) return base;
+  const game = games.find((g) => g.team === entry.team_name || g.opponent === entry.team_name);
+  if (!game) return base;
+  const oppName = game.team === entry.team_name ? game.opponent : game.team;
+  const oppStats = stats?.[oppName];
+  const opp: CfpOpponent = {
+    team_name: oppName,
+    rating_rank: oppStats?.rating_rank ?? null,
+    cfp_rank: oppStats?.cfp_rank ?? null,
+    title: true,
+  };
+  if (entry.result === "W") {
+    return {
+      ...base,
+      wins: base.wins + 1,
+      top_wins: [...base.top_wins, opp].sort(byRatingRank).slice(0, 3),
+    };
+  }
+  return { ...base, losses: base.losses + 1, loss_list: [...base.loss_list, opp].sort(byRatingRank) };
 }

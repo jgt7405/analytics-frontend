@@ -30,6 +30,8 @@ export interface CfpOpponent {
   team_name: string;
   rating_rank: number | null;
   cfp_rank: number | null;
+  /** The conference title game, added for a W / L entry (src/lib/cfp-seeding.ts). */
+  title?: boolean;
 }
 
 export interface CfpTeamStats {

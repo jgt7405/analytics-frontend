@@ -4,8 +4,8 @@
 // the backend stores the ballot and returns each team's seed odds. Ballot
 // rules: src/lib/cfp-seeding.ts; backend app/api/football/cfp_seeding.py.
 
-import BallotRow, { EntryChip, ResultBadge } from "@/components/features/football/cfp-seeding/BallotRow";
-import TeamStatsPanel from "@/components/features/football/cfp-seeding/TeamStatsPanel";
+import BallotCompare from "@/components/features/football/cfp-seeding/BallotCompare";
+import { EntryChip, ResultBadge } from "@/components/features/football/cfp-seeding/EntryChip";
 import SeedingTable from "@/components/features/football/whatif/SeedingTable";
 import PageLayoutWrapper from "@/components/layout/PageLayoutWrapper";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
@@ -120,10 +120,6 @@ export default function FootballCfpSeedingContent() {
     document.querySelector("[data-active-row]")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [step]);
 
-  const logos = useMemo(
-    () => new Map([...(ballot?.entries ?? []), ...(ballot?.g5_entries ?? [])].map((e) => [e.team_name, e.logo_url])),
-    [ballot],
-  );
   const byId = useMemo(
     () => new Map([...(ballot?.entries ?? []), ...(ballot?.g5_entries ?? [])].map((e) => [e.id, e])),
     [ballot],
@@ -239,13 +235,6 @@ export default function FootballCfpSeedingContent() {
     }
     const placed = placedIn(row.group);
     const spots = allowedSpots(list, entry.id, placed, rules);
-    // The teams this row can be placed among (the row's window), row team first.
-    const rest = list.filter((id) => id !== entry.id);
-    const windowTeams = rest
-      .slice(Math.max(0, Math.min(...spots) - 1), Math.max(...spots) + 1)
-      .map((id) => byId.get(id)?.team_name)
-      .filter((t): t is string => !!t);
-    const compareTeams = [...new Set([entry.team_name, ...windowTeams])];
     return (
       <li key={row.id} data-active-row className="scroll-mt-24 rounded-lg border border-blue-200 bg-blue-50/40 px-3 py-3 dark:border-blue-900 dark:bg-blue-950/30">
         <div className="mb-2 flex flex-wrap items-center gap-3 text-sm">
@@ -253,22 +242,19 @@ export default function FootballCfpSeedingContent() {
           <span className="text-xs text-gray-600 dark:text-gray-300">
             {spots.length === 1
               ? "Only one place is possible for this team."
-              : "Drag it or pick a + to move it, or keep it where it is."}
+              : "Drag the highlighted card between the others (or use its arrows), or keep it where it is."}
           </span>
         </div>
-        <BallotRow
+        <BallotCompare
           entry={entry}
           order={list}
           spots={spots}
           placed={placed}
           byId={byId}
+          stats={ballot.team_stats}
+          games={ballot.games}
           onPick={(spot) => pick(row.group, entry.id, spot)}
         />
-        {ballot.team_stats && (
-          <div className="mt-3">
-            <TeamStatsPanel teams={compareTeams} stats={ballot.team_stats} logos={logos} highlight={entry.team_name} />
-          </div>
-        )}
         <div className="mt-3 flex gap-2">
           {k > 0 && (
             <button type="button" onClick={() => goTo(k - 1)} className="rounded-md border border-gray-300 px-3 py-1 text-sm dark:border-gray-600">
@@ -419,7 +405,7 @@ function RankingList({
           return entry ? (
             <li key={id} className="flex items-center gap-0.5 text-xs text-gray-400">
               <span>{i + 1}.</span>
-              <EntryChip entry={entry} tone={entry.result === null ? "placed" : "normal"} />
+              <EntryChip entry={entry} muted={entry.result === null} />
             </li>
           ) : null;
         })}
