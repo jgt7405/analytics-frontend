@@ -4,7 +4,7 @@ import { AllTeamCFPEntry, TitleSeedRow, WhatIfGame, WhatIfTeamResult } from "@/t
 import { useMutation } from "@tanstack/react-query";
 import { apiUrl } from "@/api/urls";
 import { logger } from "@/lib/logger";
-import { retryWhatIf, whatIfError, whatIfRetryDelay } from "@/lib/whatif-request";
+import { postWhatIf, retryWhatIf, whatIfRetryDelay, type WhatIfRequestError } from "@/lib/whatif-request";
 
 export interface GameSelection {
   game_id: number;
@@ -107,22 +107,14 @@ const calculateWhatIf = async (
   // Remove season from request body, pass as query param instead
   const { season, ...requestBody } = request;
 
-  const startedAt = Date.now();
-  const response = await fetch(apiUrl("football.whatIf", {}, { season }), {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(requestBody),
-  });
-
-  if (!response.ok) {
-    const error = await whatIfError(response, startedAt, "Failed to calculate what-if scenarios");
-    logger.error("❌ What-if API error:", { status: error.status });
+  const data = await postWhatIf<BackendWhatIfResponse>(
+    apiUrl("football.whatIf", {}, { season }),
+    requestBody,
+    "Failed to calculate what-if scenarios",
+  ).catch((error: WhatIfRequestError) => {
+    logger.error("❌ What-if API error:", { status: error.status, network: error.network });
     throw error;
-  }
-
-  const data: BackendWhatIfResponse = await response.json();
+  });
   logger.debug("📥 Received what-if response:", {
     success: data.success,
     teams: data.data?.length || 0,

@@ -1,21 +1,23 @@
 // src/hooks/useLocalStorage.ts
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { logger } from "@/lib/logger";
 
 export function useLocalStorage<T>(key: string, initialValue: T) {
-  // State to store our value
-  const [storedValue, setStoredValue] = useState<T>(() => {
-    if (typeof window === "undefined") {
-      return initialValue;
-    }
+  // Starts at initialValue, as the server rendered it, and reads storage
+  // after hydration. Reading it in the first render made a returning
+  // visitor's page differ from the server's HTML (React error #418 on the
+  // basketball seed and standings pages, 2026-12-01).
+  const [storedValue, setStoredValue] = useState<T>(initialValue);
+
+  useEffect(() => {
     try {
       const item = window.localStorage.getItem(key);
-      return item ? JSON.parse(item) : initialValue;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- the one read after hydration, on purpose (above)
+      if (item) setStoredValue(JSON.parse(item) as T);
     } catch (error) {
       logger.error(`Error reading localStorage key "${key}":`, error);
-      return initialValue;
     }
-  });
+  }, [key]);
 
   // Return a wrapped version of useState's setter function that persists the new value to localStorage.
   const setValue = (value: T | ((val: T) => T)) => {

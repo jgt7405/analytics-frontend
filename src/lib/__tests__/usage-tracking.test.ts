@@ -11,7 +11,7 @@ jest.mock("@/services/statistics-api", () => ({
   sendSiteUsageEvents: (...args: unknown[]) => sendSiteUsageEvents(...args),
 }));
 
-import { controlName, deviceType, recordPageEvent, scrollPercent, trackCompare, trackError, trackFeature, trackWebVital } from "../usage-tracking";
+import { controlName, deviceType, isOwnScriptError, recordPageEvent, scrollPercent, trackCompare, trackError, trackFeature, trackWebVital } from "../usage-tracking";
 
 const view = (path: string, viewId: string): SiteUsageEvent => ({
   event_type: "page_view", path, sport: "basketball", page: "wins",
@@ -25,6 +25,19 @@ describe("deviceType", () => {
     expect(deviceType(820, true)).toBe("tablet");
     expect(deviceType(1080, false)).toBe("desktop");
     expect(deviceType(500, false)).toBe("desktop");
+  });
+});
+
+describe("isOwnScriptError", () => {
+  const origin = "https://www.jthomanalytics.com";
+  it("counts errors from the site's bundles", () => {
+    expect(isOwnScriptError(`${origin}/_next/static/chunks/4bd1.js`, undefined, origin)).toBe(true);
+    expect(isOwnScriptError("", `TypeError: x\n    at f (${origin}/_next/static/chunks/a.js:1:2)`, origin)).toBe(true);
+  });
+  it("ignores extensions, injected scripts and cross-origin 'Script error.'", () => {
+    expect(isOwnScriptError("", undefined, origin)).toBe(false);
+    expect(isOwnScriptError(`${origin}/football/home/`, undefined, origin)).toBe(false);
+    expect(isOwnScriptError("chrome-extension://abc/inpage.js", "at chrome-extension://abc/inpage.js:1:1", origin)).toBe(false);
   });
 });
 

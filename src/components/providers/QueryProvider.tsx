@@ -7,12 +7,12 @@ import { useState } from "react";
 import { queryCachePolicy } from "@/lib/cache-policy";
 
 /** Counts a failed data request in the site statistics, by what was being
- *  loaded (the query key's first parts) and the status. Loaded on first use. */
+ *  loaded (the query key's first parts); see trackFailedRequest. Loaded on
+ *  first use. */
 function reportQueryError(error: unknown, queryKey: readonly unknown[]) {
-  const status = (error as { status?: number } | null)?.status;
   const what = queryKey.slice(0, 3).filter((part) => typeof part === "string").join(" / ");
   void import("@/lib/usage-tracking")
-    .then(({ trackError }) => trackError("api_error", `${what}${status ? ` (${status})` : ""}`))
+    .then(({ trackFailedRequest }) => trackFailedRequest(what, error))
     .catch(() => undefined);
 }
 

@@ -13,6 +13,7 @@
 import { onCLS, onFCP, onINP, onLCP, onTTFB, type Metric } from "web-vitals";
 import { sendSiteUsageEvent, sendSiteUsageEvents } from "@/services/statistics-api";
 import type { SiteUsageEvent, VisitContext } from "@/types/statistics";
+import { failureLabel } from "@/lib/failed-request";
 
 type View = Pick<SiteUsageEvent, "path" | "sport" | "page" | "team" | "visitor_id" | "session_id"> & { view_id: string };
 type PageEvent = Omit<SiteUsageEvent, "path" | "sport" | "page" | "team" | "visitor_id" | "session_id" | "view_id">;
@@ -120,6 +121,26 @@ export function trackError(kind: "js_error" | "api_error" | "not_found", message
   if (kind === "not_found") sendQueue();
 }
 
+/** Whether an uncaught error came from this site's own scripts. Browser
+ *  extensions and in-app browsers inject code into the page, and their errors
+ *  arrive here too: on 2026-12-01 one visit sent seven "Script error." (a
+ *  script from another origin, details hidden) and two "window.ethereum"
+ *  errors from a crypto wallet. Neither was the site's. Our code is bundled
+ *  under /_next/, so an error counts when its file or stack points there. */
+export function isOwnScriptError(filename: string | undefined, stack: string | undefined, origin: string): boolean {
+  const ours = `${origin}/_next/`;
+  return Boolean(filename?.startsWith(ours) || stack?.includes(ours));
+}
+
+/** A failed data request (QueryProvider), counted with its status or why it
+ *  had none (failed-request.ts). Not counted when the page is hidden: the
+ *  visitor left or put the tab away mid-request and the browser dropped it,
+ *  so nobody saw a failure. */
+export function trackFailedRequest(what: string, error: unknown) {
+  if (document.visibilityState === "hidden") return;
+  trackError("api_error", `${what}${failureLabel(error)}`);
+}
+
 export function trackWebVital(name: string, value: number) {
   if (Number.isFinite(value)) enqueue({ event_type: "web_vital", detail: name, metric_value: value });
 }
@@ -183,10 +204,15 @@ function listen() {
   document.addEventListener("visibilitychange", onVisibilityChange);
   window.addEventListener("pagehide", flush);
   window.addEventListener("error", (event) => {
+    const stack = event.error instanceof Error ? event.error.stack : undefined;
+    if (!isOwnScriptError(event.filename, stack, window.location.origin)) return;
     trackError("js_error", event.message || "Script error");
   });
   window.addEventListener("unhandledrejection", (event) => {
     const reason: unknown = event.reason;
+    // A rejection carries no file, so only its stack can say it isn't ours;
+    // one without a stack (Safari's fetch errors) is still counted.
+    if (reason instanceof Error && reason.stack && !isOwnScriptError(undefined, reason.stack, window.location.origin)) return;
     trackError("js_error", reason instanceof Error ? reason.message : String(reason ?? "Unhandled rejection"));
   });
   window.addEventListener("appinstalled", () => trackFeature("App installed"));
