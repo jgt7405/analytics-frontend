@@ -2,10 +2,10 @@
 
 // One section of the CFP seeding ballot: every entry as a stat card, in
 // ballot order, wrapping onto as many lines as it needs. Clicking a
-// title-game card picks it: the cards it can move among turn green and the
+// card picks it: the cards it can move among turn green and the
 // rest gray. Dragging the picked card (mouse or touch) moves it; a drop in a
 // gray area lands at the furthest spot it can reach that way. Its arrows
-// move it one place. Teams not playing can't be picked.
+// move it one place. Every card can be picked, teams not playing too.
 
 import type { CfpSeedingEntry, CfpSeedingGame, CfpTeamStats } from "@/hooks/useFootballCfpSeeding";
 import { allowedSpots, clampSpot, entryStats, moveEntry, type BallotRules } from "@/lib/cfp-seeding";
@@ -84,7 +84,7 @@ export default function BallotBoard({
   const toneFor = (entry: CfpSeedingEntry): CardTone => {
     if (entry.id === selected) return "selected";
     if (selected) return reach.has(entry.id) ? "reach" : "out";
-    return entry.result ? "normal" : "fixed";
+    return entry.result ? "normal" : "fixed"; // "fixed" = not playing (look only)
   };
 
   // Drop marker: just ahead of rest[target] (or after the last card).
@@ -102,32 +102,31 @@ export default function BallotBoard({
         {order.map((id, i) => {
           const entry = byId.get(id);
           if (!entry) return null;
-          const movable = entry.result !== null;
           const isSelected = id === selected;
           return [
             markerBefore === id ? marker(`m-${id}`) : null,
             <div
               key={id}
               data-idx={i}
-              aria-label={`${i + 1}. ${entryLabel(entry)}${movable ? "" : ", can't be moved"}`}
-              aria-pressed={movable ? isSelected : undefined}
-              role={movable ? "button" : undefined}
-              tabIndex={movable ? 0 : undefined}
+              aria-label={`${i + 1}. ${entryLabel(entry)}`}
+              aria-pressed={isSelected}
+              role="button"
+              tabIndex={0}
               className={cn(
                 "relative [&_img]:pointer-events-none",
-                movable && "cursor-pointer select-none",
+                "cursor-pointer select-none",
                 isSelected && "cursor-grab touch-none",
                 drag?.moving && isSelected && "cursor-grabbing opacity-40",
               )}
               onDragStart={(e) => e.preventDefault()}
               onKeyDown={(e) => {
-                if (movable && (e.key === "Enter" || e.key === " ")) {
+                if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
                   setSelected(isSelected ? null : id);
                 }
               }}
               onPointerDown={(e) => {
-                if (!movable || (e.target as HTMLElement).closest("button")) return;
+                if ((e.target as HTMLElement).closest("button")) return;
                 // Touch: a first tap only picks the card, so swiping over
                 // cards still scrolls the page. Mouse / pen: press and drag.
                 if (!isSelected && e.pointerType === "touch") return;
@@ -165,7 +164,7 @@ export default function BallotBoard({
                   return;
                 }
                 // Touch tap on a card not yet picked.
-                if (movable && !(e.target as HTMLElement).closest("button")) setSelected(id);
+                if (!(e.target as HTMLElement).closest("button")) setSelected(id);
               }}
               onPointerCancel={() => setDrag(null)}
             >

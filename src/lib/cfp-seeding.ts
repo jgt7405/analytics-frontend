@@ -1,10 +1,9 @@
 // Ballot rules for /football/cfpseeding (backend: app/api/football/cfp_seeding.py).
 //
-// A ballot is one ordered list of entries. The visitor picks a movable entry
-// (a title-game result) and moves it to any spot where, afterwards, every
-// entry is still within `maxMove` spots of its starting place and every win
-// entry is ahead of the same team's loss entry. Entries that aren't movable
-// (teams not playing) are never picked, but moved entries can pass them.
+// A ballot is one ordered list of entries. The visitor picks any entry (a
+// title-game result or a team not playing) and moves it to any spot where,
+// afterwards, every entry is still within `maxMove` spots of its starting
+// place and every win entry is ahead of the same team's loss entry.
 // (allowedSpots' `placed` set, entries the move can't pass, is empty on the
 // page today.)
 
@@ -70,8 +69,9 @@ export const strongestFirst = (a: CfpOpponent, b: CfpOpponent) =>
   (a.rank ?? 10_000) - (b.rank ?? 10_000);
 
 /** A team's stats as they'd be with this entry's title-game result: a W
- *  entry adds the win to the record and its top wins (best first, top 3),
- *  an L entry adds the loss to the record and its losses (worst first). Unchanged for a
+ *  entry adds the win to the record, its TWV and its top wins (best first,
+ *  top 3), an L entry adds the loss to the record, its TWV and its losses
+ *  (worst first). twv_no_cg_loss is the TWV without the title-game loss. Unchanged for a
  *  team not playing, and once the game is played (the backend's stats then
  *  already count it). */
 export function entryStats(
@@ -79,10 +79,14 @@ export function entryStats(
   stats: Record<string, CfpTeamStats> | undefined,
   games: readonly CfpSeedingGame[],
 ): CfpTeamStats | undefined {
-  const base = stats?.[entry.team_name];
-  if (!base || !entry.result || entry.played) return base;
+  const found = stats?.[entry.team_name];
+  if (!found) return undefined;
+  const base = { ...found, twv_no_cg_loss: found.twv_no_cg_loss ?? found.twv };
+  if (!entry.result || entry.played) return base;
   const game = games.find((g) => g.team === entry.team_name || g.opponent === entry.team_name);
   if (!game) return base;
+  const add = (twv: number | null, delta: number | null | undefined) =>
+    twv == null || delta == null ? twv : Math.round((twv + delta) * 100) / 100;
   const oppName = game.team === entry.team_name ? game.opponent : game.team;
   const oppStats = stats?.[oppName];
   const opp: CfpOpponent = {
@@ -94,13 +98,21 @@ export function entryStats(
     title: true,
   };
   if (entry.result === "W") {
+    const twv = add(base.twv, base.title_twv_win);
     return {
       ...base,
+      twv,
+      twv_no_cg_loss: twv,
       wins: base.wins + 1,
       top_wins: [...base.top_wins, opp].sort(strongestFirst).slice(0, 3),
     };
   }
-  return { ...base, losses: base.losses + 1, loss_list: [...base.loss_list, opp].sort((a, b) => strongestFirst(b, a)) };
+  return {
+    ...base,
+    twv: add(base.twv, base.title_twv_loss),
+    losses: base.losses + 1,
+    loss_list: [...base.loss_list, opp].sort((a, b) => strongestFirst(b, a)),
+  };
 }
 
 /** Where a drop at `target` lands: the target itself when allowed,

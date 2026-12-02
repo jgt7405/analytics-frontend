@@ -1,7 +1,8 @@
 "use client";
 
 // A CFP seeding ballot entry as a stat card: logo with its W / L tag, record,
-// rank, rating, TWV, CFP TWV, top wins and losses (opponents as logos with
+// rank, rating rank, ESPN SOR / SOS ranks, TWV, TWV without a title-game
+// loss, top wins and losses (opponents as logos with
 // their rank; the title game ringed).
 
 import TeamLogo from "@/components/ui/TeamLogo";
@@ -65,8 +66,8 @@ function StatLine({ label, children }: { label: string; children: React.ReactNod
 }
 
 /** selected: the team being moved; reach: a card it can move among; out:
- *  past where it can go; normal: nothing selected (fixed: a team not
- *  playing, which can't be picked). */
+ *  past where it can go; normal: nothing selected (fixed: the same, for
+ *  a team not playing, drawn a little grayer). */
 export type CardTone = "selected" | "reach" | "out" | "normal" | "fixed";
 
 export default function TeamCard({
@@ -90,7 +91,7 @@ export default function TeamCard({
         tone === "reach" && "border-emerald-400 bg-emerald-50 dark:border-emerald-700 dark:bg-emerald-950/50",
         tone === "out" && "border-gray-200 bg-gray-100 opacity-40 grayscale dark:border-gray-700 dark:bg-slate-800",
         tone === "normal" && "border-gray-200 bg-white hover:border-blue-400 dark:border-gray-600 dark:bg-slate-900",
-        tone === "fixed" && "border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-slate-800",
+        tone === "fixed" && "border-gray-200 bg-gray-50 hover:border-blue-400 dark:border-gray-700 dark:bg-slate-800",
       )}
     >
       <div className="relative mb-1 flex justify-center pt-0.5">
@@ -113,9 +114,11 @@ export default function TeamCard({
         <>
           <StatLine label="Rec">{stats.wins}-{stats.losses}</StatLine>
           <StatLine label="Rank">{rankText(stats).text === "FCS" ? "–" : rankText(stats).text}</StatLine>
-          <StatLine label="Rtg">{fmt(stats.rating)}</StatLine>
+          <StatLine label="Rtg">{stats.rating_rank != null ? `#${stats.rating_rank}` : "–"}</StatLine>
+          <StatLine label="SOR">{stats.sor_rank != null ? `#${stats.sor_rank}` : "–"}</StatLine>
+          <StatLine label="SOS">{stats.sos_rank != null ? `#${stats.sos_rank}` : "–"}</StatLine>
           <StatLine label="TWV">{fmt(stats.twv)}</StatLine>
-          <StatLine label="cTWV">{fmt(stats.cfp_twv)}</StatLine>
+          <StatLine label="TWV*">{fmt(stats.twv_no_cg_loss)}</StatLine>
           <OpponentLogos label="Top wins" list={stats.top_wins} />
           <OpponentLogos label="Losses" list={stats.loss_list} />
         </>

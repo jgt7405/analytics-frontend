@@ -66,6 +66,14 @@ describe("entryStats", () => {
     expect(s.loss_list.map((o) => o.team_name)).toEqual(["D", "Texas"]);
   });
 
+  it("adds the title game to TWV; TWV* leaves out a loss", () => {
+    const withTitle = { ...stats, Georgia: team(1, { twv: 1.62, title_twv_win: 0.744, title_twv_loss: -0.256 }) };
+    const w = entryStats(entry("W"), withTitle, games)!;
+    expect([w.twv, w.twv_no_cg_loss]).toEqual([2.36, 2.36]);
+    const l = entryStats(entry("L"), withTitle, games)!;
+    expect([l.twv, l.twv_no_cg_loss]).toEqual([1.36, 1.62]);
+  });
+
   it("orders wins best first by rank (CFP 1-25, then composite order)", () => {
     const s = entryStats(entry("W"), {
       ...stats,
@@ -81,8 +89,9 @@ describe("entryStats", () => {
   });
 
   it("leaves teams not playing and played games alone", () => {
-    expect(entryStats(entry(null), stats, games)).toBe(stats.Georgia);
-    expect(entryStats(entry("W", "W"), stats, games)).toBe(stats.Georgia);
+    const unchanged = { ...stats.Georgia, twv_no_cg_loss: stats.Georgia.twv };
+    expect(entryStats(entry(null), stats, games)).toEqual(unchanged);
+    expect(entryStats(entry("W", "W"), stats, games)).toEqual(unchanged);
   });
 });
 

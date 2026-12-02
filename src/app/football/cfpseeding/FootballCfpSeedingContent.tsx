@@ -65,7 +65,8 @@ const LEGEND = (
     Ranks: <span className="text-blue-600 dark:text-blue-400">#1–25</span> CFP ranking,{" "}
     <span className="text-gray-400">#26+</span> composite rating order;{" "}
     <span className="rounded bg-amber-100 px-0.5 ring-1 ring-amber-400 dark:bg-amber-900/60">ringed</span> = title
-    game. Hover a logo for the name.
+    game. Rtg = rank in our composite rating; SOR / SOS = ESPN strength of record / schedule ranks (current);
+    TWV includes each card&apos;s title-game result, TWV* leaves out a title-game loss. Hover a logo for the name.
   </p>
 );
 
@@ -163,7 +164,7 @@ export default function FootballCfpSeedingContent() {
             <p className="mt-2 max-w-3xl text-sm text-gray-600 dark:text-gray-300">
               Rank each conference championship result the way you think the committee will: every
               team in a title game has a winning (W) and a losing (L) card, and teams not playing have
-              one card that stays in order. Click a W or L card to pick it: the cards it can move among
+              one card. Click any card to pick it: the cards it can move among
               turn green, the rest gray. Drag it into place (each card can move up to {ballot.max_move}{" "}
               places, and a win always ranks ahead of the same team&apos;s loss). The Big Ten loser is
               out. We combine your ranking with our odds for every title game to show the chance each

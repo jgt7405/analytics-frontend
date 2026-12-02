@@ -49,7 +49,15 @@ export interface CfpTeamStats {
   cfp_twv: number | null;
   cfp_rank: number | null;
   logo_url?: string;
-  /** Best three wins by opponent rating rank. */
+  /** TWV without a title-game loss (differs from twv once one is played). */
+  twv_no_cg_loss?: number | null;
+  /** TWV change if the team wins / loses its unplayed title game. */
+  title_twv_win?: number | null;
+  title_twv_loss?: number | null;
+  /** ESPN's current strength of record / schedule ranks. */
+  sor_rank?: number | null;
+  sos_rank?: number | null;
+  /** Best three wins, best first. */
   top_wins: CfpOpponent[];
   loss_list: CfpOpponent[];
 }
