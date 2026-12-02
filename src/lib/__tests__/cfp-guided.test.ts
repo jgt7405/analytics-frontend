@@ -32,7 +32,7 @@ describe("guidedState", () => {
     expect(ids(above.sets[0])).toContain("texas-l");
   });
 
-  it("asks a card about the next anchor down only while it keeps dropping", () => {
+  it("asks only about the teams inside each card's range", () => {
     const answerAll = (value: (card: string, anchor: string) => boolean) => {
       const answers: Record<string, boolean> = {};
       for (let i = 0; i < 10; i++) {
@@ -42,12 +42,15 @@ describe("guidedState", () => {
       }
       throw new Error("never finished");
     };
-    // Texas Tech W drops below Notre Dame and Tennessee: asked about BYU too.
-    const s = answerAll((card, anchor) => !(card === "texas-tech-w" && anchor !== "byu"));
-    expect(ids(s.sets[1])).toContain("texas-tech-w");
-    expect(ids(s.sets[2])).toContain("texas-tech-w");
-    // Everyone else answered "ahead": Miami W was settled at Notre Dame.
-    expect(ids(s.sets[1])).not.toContain("miami-w");
+    // Texas Tech W can drop to just above Indiana W: past Notre Dame,
+    // Tennessee and BYU, not Iowa.
+    const low = answerAll((card) => card !== "texas-tech-w");
+    expect(low.sets.map((qs) => ids(qs).includes("texas-tech-w"))).toEqual([true, true, true, false]);
+    // Above Notre Dame it is above the teams after it too: no more questions.
+    const high = answerAll(() => true);
+    expect(high.sets.slice(1).some((qs) => ids(qs).includes("texas-tech-w"))).toBe(false);
+    // Miami L can't get ahead of Texas L (8th), so never past Notre Dame.
+    expect(ids(low.sets[0])).not.toContain("miami-l");
   });
 
   it("builds a valid order from any answers and picks", () => {

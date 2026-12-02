@@ -4,16 +4,16 @@
 // Teams not playing ("anchors", e.g. Notre Dame, Tennessee, BYU, Iowa) keep
 // their starting order. Every other entry is a title-game card (W or L).
 //  1. Question sets, one per anchor, top to bottom: "who should be ranked
-//     higher: <anchor> or <card>?". A card is asked about the anchors just
-//     above and below its starting spot, and keeps being asked about the
-//     next anchor down while the answers put it lower. A question the
-//     ballot's rules or earlier answers already settle is skipped.
+//     higher: <anchor> or <card>?". A card is asked about every anchor
+//     inside its range: the spots it can reach from the starting order
+//     (the green range on the stat-card board, set by the backend's rules).
+//     A question the rules or earlier answers already settle is skipped.
 //  2. The answers put each card in a section between two anchors; the
 //     visitor then orders each section, picking only cards whose required
 //     predecessors (rules and answers) are already placed.
 // Anything never asked keeps its starting side of each anchor.
 
-import type { BallotRules } from "./cfp-seeding";
+import { allowedSpots, type BallotRules } from "./cfp-seeding";
 
 export interface GuidedQuestion {
   card: string;
@@ -79,18 +79,29 @@ export function guidedState(
   for (let k = 1; k < anchors.length; k++) addEdge(edges, anchors[k - 1], anchors[k]);
   const ahead = (a: string, b: string) => reaches(edges, a, b);
 
-  // Starting section: how many anchors are ahead of it in the starting order.
-  const startSection = new Map(cards.map((id) => [id, anchors.filter((a) => order.indexOf(a) < order.indexOf(id)).length]));
+  // Each card's range from the starting order: the furthest spots up and
+  // down it can move to. Moving a card to spot `to` puts it behind an anchor
+  // that started above it once to <= the anchor's index, and behind one that
+  // started below it once to >= that index.
+  const range = new Map(
+    cards.map((id) => {
+      const spots = allowedSpots(order, id, new Set(), rules);
+      return [id, { top: Math.min(...spots), bottom: Math.max(...spots) }];
+    }),
+  );
+  const inRange = (card: string, anchor: string) => {
+    const c = order.indexOf(card);
+    const a = order.indexOf(anchor);
+    const { top, bottom } = range.get(card)!;
+    return c < a ? bottom >= a : top <= a;
+  };
 
   const sets: GuidedQuestion[][] = anchors.map(() => []);
   let firstOpenSet = anchors.length;
   for (let k = 0; k < anchors.length && firstOpenSet === anchors.length; k++) {
     const anchor = anchors[k];
     for (const card of cards) {
-      const start = startSection.get(card)!;
-      // Next to its starting spot, or already answered below the anchor above.
-      const candidate = start === k || start === k + 1 || (start < k && k > 0 && ahead(anchors[k - 1], card));
-      if (!candidate || ahead(card, anchor) || ahead(anchor, card)) continue;
+      if (!inRange(card, anchor) || ahead(card, anchor) || ahead(anchor, card)) continue;
       sets[k].push({ card, anchor, set: k });
       const answer = answers[questionKey(card, anchor)];
       if (answer === undefined) firstOpenSet = Math.min(firstOpenSet, k);
