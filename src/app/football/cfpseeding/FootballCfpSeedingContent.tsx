@@ -7,6 +7,7 @@
 
 import BallotBoard from "@/components/features/football/cfp-seeding/BallotBoard";
 import GuidedBallot from "@/components/features/football/cfp-seeding/GuidedBallot";
+import LadderRow from "@/components/features/football/cfp-seeding/LadderRow";
 import LadderBoard from "@/components/features/football/cfp-seeding/LadderBoard";
 import BracketPicker from "@/components/features/football/cfp-seeding/BracketPicker";
 import TeamSummary from "@/components/features/football/cfp-seeding/TeamSummary";
@@ -332,15 +333,29 @@ export default function FootballCfpSeedingContent({ testPage = false }: { testPa
                     {view === "simple" ? (
                       <LadderBoard order={order} byId={byId} rules={mainRules} corners={seedCorners} onChange={setOrder} />
                     ) : (
-                      <BallotBoard
-                        order={order}
-                        byId={byId}
-                        rules={mainRules}
-                        stats={ballot.team_stats}
-                        games={ballot.games}
-                        corners={seedCorners}
-                        onChange={setOrder}
-                      />
+                      <>
+                        {/* The main page shows the sideways ladder above the
+                            stat cards; both edit the same order (user, 2026-12-02). */}
+                        {!testPage && (
+                          <div className="mb-4">
+                            <LadderRow order={order} byId={byId} rules={mainRules} corners={seedCorners} onChange={setOrder} />
+                            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                              Teams not playing sit on the line and stay put; title-game winners are above it, losers
+                              below. Tap a logo, then a green + to move it there. The stat cards below follow the same
+                              order.
+                            </p>
+                          </div>
+                        )}
+                        <BallotBoard
+                          order={order}
+                          byId={byId}
+                          rules={mainRules}
+                          stats={ballot.team_stats}
+                          games={ballot.games}
+                          corners={seedCorners}
+                          onChange={setOrder}
+                        />
+                      </>
                     )}
                     {/* Explanations go under the board (user, 2026-12-02). */}
                     {view === "simple" ? (
