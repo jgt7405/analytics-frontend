@@ -239,9 +239,14 @@ export const ENDPOINTS = [
   get("compareAnalysis", "football", ["football/compare/analysis"], "/football/compare/analysis", "live", { query: ["days"] }),
   get("bowlPicks", "football", ["football/bowl-picks"], "/football/bowl-picks", "live"),
   get("bowlScoreboard", "football", ["football/bowl-scoreboard"], "/football/bowl-scoreboard", "live"),
+  // /football/cfpseeding ballot: the entries and title-game odds, and every
+  // visitor's latest ballot combined.
+  get("cfpSeeding", "football", ["football/cfp_seeding"], "/football/cfp_seeding", "live"),
+  get("cfpSeedingCrowd", "football", ["football/cfp_seeding/crowd"], "/football/cfp_seeding/crowd", "live"),
 
   post("whatIf", "football", "football/whatif", 120 * S),
   post("gameImpacts", "football", "football/whatif/game-impacts", 240 * S),
+  post("cfpSeedingSubmit", "football", "football/cfp_seeding/submit", 30 * S),
 ] as const satisfies readonly Endpoint[];
 
 /** Every endpoint key, e.g. "football.standings". */

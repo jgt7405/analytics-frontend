@@ -70,6 +70,8 @@ export const queryKeys = {
     all: ["football"] as const,
     allFutureGames: () => ["football", "all-future-games"] as const,
     bowlPicks: () => ["football", "bowl-picks"] as const,
+    cfpSeeding: () => ["football", "cfp-seeding"] as const,
+    cfpSeedingCrowd: () => ["football", "cfp-seeding-crowd"] as const,
     cfp: (conference: string, season: Season) =>
       ["football", "cfp", conference, season] as const,
     compositeRatingDates: () => ["football", "composite-rating-dates"] as const,

@@ -1,0 +1,101 @@
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { apiUrl } from "@/api/urls";
+import { queryCachePolicy } from "@/lib/cache-policy";
+import { queryKeys } from "@/lib/query-keys";
+
+// /football/cfpseeding (backend app/api/football/cfp_seeding.py).
+
+export interface CfpSeedingEntry {
+  id: string;
+  team_name: string;
+  /** "W" / "L" for a title-game result, null for a team not playing. */
+  result: "W" | "L" | null;
+  logo_url: string;
+  /** % chance the team wins its title game (null for a team not playing). */
+  win_prob: number | null;
+  /** The game's result once played. */
+  played: "W" | "L" | null;
+}
+
+export interface CfpSeedingGame {
+  team: string;
+  opponent: string;
+  team_prob: number;
+  conference: string;
+  group: "main" | "g5";
+  winner: string | null;
+}
+
+export interface CfpSeedingBallot {
+  ballot: string;
+  max_move: number;
+  entries: CfpSeedingEntry[];
+  g5_entries: CfpSeedingEntry[];
+  win_before_loss: [string, string][];
+  games: CfpSeedingGame[];
+}
+
+export interface CfpSeedRow {
+  team_name: string;
+  logo_url: string | null;
+  conference: string | null;
+  /** % at seeds 1-12 (index 0 = seed 1). */
+  seeds: number[];
+  in_field: number;
+  avg_seed: number | null;
+}
+
+export interface CfpSeedingResult {
+  saved: boolean;
+  seed_rows: CfpSeedRow[];
+}
+
+export interface CfpSeedingPlacement {
+  id: string;
+  avg_spot: number;
+  spots: Record<string, number>;
+}
+
+export interface CfpSeedingCrowd {
+  ballots: number;
+  seed_rows: CfpSeedRow[];
+  entries: CfpSeedingPlacement[];
+  g5_entries: CfpSeedingPlacement[];
+}
+
+async function getJson<T>(url: string): Promise<T> {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+  return res.json();
+}
+
+export const useCfpSeedingBallot = () =>
+  useQuery({
+    queryKey: queryKeys.football.cfpSeeding(),
+    queryFn: () => getJson<CfpSeedingBallot>(apiUrl("football.cfpSeeding")),
+    ...queryCachePolicy("live"),
+  });
+
+export const useCfpSeedingCrowd = (enabled: boolean) =>
+  useQuery({
+    queryKey: queryKeys.football.cfpSeedingCrowd(),
+    queryFn: () => getJson<CfpSeedingCrowd>(apiUrl("football.cfpSeedingCrowd")),
+    enabled,
+    ...queryCachePolicy("live"),
+  });
+
+export const useSubmitCfpSeeding = () =>
+  useMutation({
+    mutationFn: async (body: { client_id: string; order: string[]; g5_order: string[] }) => {
+      const res = await fetch(apiUrl("football.cfpSeedingSubmit"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) {
+        const detail = await res.json().catch(() => null);
+        throw new Error(detail?.details || detail?.error || `Submit failed: ${res.status}`);
+      }
+      return (await res.json()) as CfpSeedingResult;
+    },
+  });

@@ -333,6 +333,15 @@ export const SPORTS: Record<Sport, SportConfig> = {
         sitemap: weekly(0.75),
       },
       {
+        slug: "cfpseeding",
+        title: "CFP Seeding Ballot | Rank the Conference Championship Results",
+        description:
+          "Rank how the CFP committee should treat each conference championship winner and loser, then see the chance each team lands at every College Football Playoff seed.",
+        archive: false,
+        indexed: true,
+        sitemap: daily(0.7),
+      },
+      {
         slug: "whatifanalysis",
         title: "Football What-If Scenario Analytics",
         description:

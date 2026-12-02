@@ -80,6 +80,13 @@ export const REQUEST_SCHEMAS = {
     plan_only: z.boolean().optional(),
     game_ids: z.array(id).max(200).optional(),
   }),
+  // A CFP seeding ballot: entry ids in the visitor's order (the backend
+  // checks they are the ballot's entries and within the move limit).
+  "football.cfpSeedingSubmit": z.object({
+    client_id: z.string().uuid(),
+    order: z.array(z.string().regex(/^[a-z0-9-]{1,60}$/)).min(1).max(40),
+    g5_order: z.array(z.string().regex(/^[a-z0-9-]{1,60}$/)).min(1).max(40),
+  }),
   "basketball.statisticsEvent": z.union([siteUsageEvent, z.object({ events: z.array(siteUsageEvent).min(1).max(25) })]),
 } satisfies Partial<Record<EndpointKey, z.ZodTypeAny>>;
 
