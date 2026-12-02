@@ -149,6 +149,11 @@ export default function FootballCfpSeedingContent() {
     return <PageLayoutWrapper title={title} hideTitle isLoading>{null}</PageLayoutWrapper>;
   }
 
+  // An order made under older rules (they're refetched while the page is
+  // open) can't move or submit; say so and offer the new starting order.
+  const rulesChanged =
+    orderState !== null && !isValidOrder(order.filter((id) => byId.has(id)), mainRules);
+
   const onSubmit = () => {
     submit.mutate(
       { client_id: clientId(), order, g5_order: g5Order },
@@ -241,6 +246,14 @@ export default function FootballCfpSeedingContent() {
 
           {!saved && (
             <>
+              {rulesChanged && (
+                <div className="rounded-lg border border-solid border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100">
+                  The ranking rules were updated, and your current order no longer fits them.{" "}
+                  <button type="button" onClick={reset} className="font-semibold underline">
+                    Start from the new order
+                  </button>
+                </div>
+              )}
               <section className="card">
                 <h2 className="mb-2 text-lg font-semibold text-slate-700 dark:text-slate-200">Seeds 1–11</h2>
                 <BallotBoard

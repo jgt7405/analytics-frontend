@@ -123,6 +123,12 @@ export const useCfpSeedingBallot = () =>
     queryKey: queryKeys.football.cfpSeeding(),
     queryFn: () => getJson<CfpSeedingBallot>(apiUrl("football.cfpSeeding")),
     ...queryCachePolicy("live"),
+    // The move rules and starting order can change while a page is open
+    // (2026-12-02: a tab opened before a rules deploy kept the old rules).
+    // The site's default is never to refetch; this page checks again when
+    // the tab regains focus and every 2 minutes while it's visible.
+    refetchOnWindowFocus: true,
+    refetchInterval: 2 * 60 * 1000,
   });
 
 export const useCfpSeedingCrowd = (enabled: boolean) =>
