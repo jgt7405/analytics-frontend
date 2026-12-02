@@ -244,6 +244,10 @@ export default function FootballCfpSeedingContent() {
               ? "Only one place is possible for this team."
               : "Drag the highlighted card between the others (or use its arrows), or keep it where it is."}
           </span>
+          <span className="text-[11px] text-gray-500 dark:text-gray-400">
+            <span className="text-blue-600 dark:text-blue-400">#13</span> = CFP rank, <span className="text-gray-400">r38</span> = rating rank,{" "}
+            <span className="rounded bg-amber-100 px-0.5 ring-1 ring-amber-400 dark:bg-amber-900/60">ringed</span> = title game. Hover a logo for the name.
+          </span>
         </div>
         <BallotCompare
           entry={entry}

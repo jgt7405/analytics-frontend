@@ -30,6 +30,7 @@ export interface CfpOpponent {
   team_name: string;
   rating_rank: number | null;
   cfp_rank: number | null;
+  logo_url?: string;
   /** The conference title game, added for a W / L entry (src/lib/cfp-seeding.ts). */
   title?: boolean;
 }
@@ -42,6 +43,7 @@ export interface CfpTeamStats {
   twv: number | null;
   cfp_twv: number | null;
   cfp_rank: number | null;
+  logo_url?: string;
   /** Best three wins by opponent rating rank. */
   top_wins: CfpOpponent[];
   loss_list: CfpOpponent[];

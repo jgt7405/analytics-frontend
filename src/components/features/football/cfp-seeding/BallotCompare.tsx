@@ -14,28 +14,42 @@ import { useEffect, useRef, useState } from "react";
 import { entryLabel } from "./EntryChip";
 
 const fmt = (v: number | null | undefined, digits = 2) => (v == null ? "–" : v.toFixed(digits));
+const DEFAULT_LOGO = "/images/team_logos/default.png";
 
-function OpponentLines({ label, list }: { label: string; list: CfpOpponent[] }) {
+/** CFP rank in blue (#13), otherwise rating rank in gray (r38). */
+function rankText(o: { cfp_rank: number | null; rating_rank: number | null }) {
+  if (o.cfp_rank != null) return { text: `#${o.cfp_rank}`, cfp: true };
+  if (o.rating_rank != null) return { text: `r${o.rating_rank}`, cfp: false };
+  return { text: "FCS", cfp: false };
+}
+
+/** Opponents as logos with their rank underneath; the title game ringed. */
+function OpponentLogos({ label, list }: { label: string; list: CfpOpponent[] }) {
   return (
     <div className="pt-1">
       <div className="text-gray-500 dark:text-gray-400">{label}</div>
       {list.length ? (
-        <ul className="list-none pl-0">
-          {list.map((o, i) => (
-            <li key={`${o.team_name}-${i}`} className="flex justify-between gap-1">
-              <span className="truncate">
-                {o.team_name}
-                {o.title && (
-                  <span className="ml-1 rounded bg-amber-100 px-0.5 text-[9px] text-amber-800 dark:bg-amber-900 dark:text-amber-200" title="Conference title game">
-                    title
-                  </span>
+        <ul className="mt-0.5 flex list-none flex-wrap gap-x-1 gap-y-0.5 pl-0">
+          {list.map((o, i) => {
+            const rank = rankText(o);
+            const name = `${o.team_name}${o.title ? " (title game)" : ""}`;
+            return (
+              <li
+                key={`${o.team_name}-${i}`}
+                title={name}
+                aria-label={`${name}, ${rank.cfp ? "CFP" : "rating"} rank ${rank.text.slice(1)}`}
+                className={cn(
+                  "flex w-[1.45rem] flex-col items-center rounded",
+                  o.title && "bg-amber-100 ring-1 ring-amber-400 dark:bg-amber-900/60",
                 )}
-              </span>
-              <span className={cn("shrink-0", o.cfp_rank != null ? "text-blue-600 dark:text-blue-400" : "text-gray-400")}>
-                {o.cfp_rank != null ? `CFP ${o.cfp_rank}` : o.rating_rank != null ? `Rtg ${o.rating_rank}` : "FCS"}
-              </span>
-            </li>
-          ))}
+              >
+                <TeamLogo logoUrl={o.logo_url ?? DEFAULT_LOGO} teamName={o.team_name} size={16} noLink showTooltip={false} />
+                <span className={cn("text-[9px] leading-tight", rank.cfp ? "text-blue-600 dark:text-blue-400" : "text-gray-400")}>
+                  {rank.text}
+                </span>
+              </li>
+            );
+          })}
         </ul>
       ) : (
         <div className="text-gray-400">None</div>
@@ -46,9 +60,9 @@ function OpponentLines({ label, list }: { label: string; list: CfpOpponent[] }) 
 
 function StatLine({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex justify-between gap-1 border-b border-gray-100 py-0.5 dark:border-gray-700">
+    <div className="flex justify-between gap-0.5 border-b border-gray-100 py-px dark:border-gray-700">
       <span className="text-gray-500 dark:text-gray-400">{label}</span>
-      <span className="font-medium">{children}</span>
+      <span className="font-medium whitespace-nowrap">{children}</span>
     </div>
   );
 }
@@ -64,42 +78,39 @@ function TeamCard({
 }) {
   return (
     <div
+      title={entryLabel(entry)}
       className={cn(
-        "w-[9.5rem] shrink-0 rounded-lg border px-2 py-1.5 text-[11px] leading-snug text-gray-800 dark:text-gray-100",
+        "h-full w-[5.75rem] shrink-0 rounded-lg border px-1.5 py-1 text-[10px] leading-snug text-gray-800 dark:text-gray-100",
         tone === "current" && "border-blue-500 bg-blue-50 shadow-md ring-2 ring-blue-400 dark:bg-blue-950",
         tone === "normal" && "border-gray-200 bg-white dark:border-gray-600 dark:bg-slate-900",
         tone === "placed" && "border-gray-300 bg-gray-50 dark:border-gray-600 dark:bg-slate-800",
         tone === "boundary" && "border-gray-200 bg-gray-100 opacity-45 grayscale dark:border-gray-700 dark:bg-slate-800",
       )}
     >
-      <div className="mb-1 flex items-center gap-1 text-xs font-semibold">
-        <TeamLogo logoUrl={entry.logo_url} teamName={entry.team_name} size={18} noLink showTooltip={false} />
-        <span className="truncate">{entry.team_name}</span>
-        {entry.result && (
-          <span
-            className={cn(
-              "ml-auto rounded px-1 text-[10px] font-bold",
-              entry.result === "W"
-                ? "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-200"
-                : "bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-200",
-            )}
-          >
-            {entry.result}
-          </span>
-        )}
-        {!entry.result && <span className="ml-auto text-[10px] font-normal text-gray-400">idle</span>}
+      <div className="relative mb-1 flex justify-center pt-0.5">
+        <TeamLogo logoUrl={entry.logo_url} teamName={entry.team_name} size={28} noLink showTooltip={false} />
+        <span
+          className={cn(
+            "absolute top-0 right-0 rounded px-0.5 text-[9px] font-bold",
+            entry.result === "W" && "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-200",
+            entry.result === "L" && "bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-200",
+            !entry.result && "font-normal text-gray-400",
+          )}
+        >
+          {entry.result ?? "idle"}
+        </span>
       </div>
       {stats ? (
         <>
-          <StatLine label="Record">{stats.wins}-{stats.losses}</StatLine>
-          <StatLine label="CFP rank">{stats.cfp_rank ?? "–"}</StatLine>
-          <StatLine label="Rating">
-            {fmt(stats.rating)} <span className="font-normal text-gray-400">#{stats.rating_rank ?? "–"}</span>
+          <StatLine label="Rec">{stats.wins}-{stats.losses}</StatLine>
+          <StatLine label="CFP">{stats.cfp_rank ?? "–"}</StatLine>
+          <StatLine label="Rtg">
+            {fmt(stats.rating)} <span className="font-normal text-gray-400">r{stats.rating_rank ?? "–"}</span>
           </StatLine>
           <StatLine label="TWV">{fmt(stats.twv)}</StatLine>
-          <StatLine label="CFP TWV">{fmt(stats.cfp_twv)}</StatLine>
-          <OpponentLines label="Top 3 wins" list={stats.top_wins} />
-          <OpponentLines label="Losses" list={stats.loss_list} />
+          <StatLine label="cTWV">{fmt(stats.cfp_twv)}</StatLine>
+          <OpponentLogos label="Top wins" list={stats.top_wins} />
+          <OpponentLogos label="Losses" list={stats.loss_list} />
         </>
       ) : null}
     </div>
@@ -224,7 +235,7 @@ export default function BallotCompare({
           onPointerCancel={() => setDrag(null)}
         >
           <TeamCard entry={entry} stats={entryStats(entry, stats, games)} tone="current" />
-          <div className="absolute inset-x-0 -bottom-3 flex justify-center gap-1">
+          <div className="absolute inset-x-0 -bottom-7 flex justify-center gap-1">
             <button
               type="button"
               disabled={prevSpot === undefined}
@@ -263,7 +274,7 @@ export default function BallotCompare({
 
   return (
     <div className="relative">
-      <div ref={stripRef} className="relative flex items-stretch gap-1 overflow-x-auto pb-4">
+      <div ref={stripRef} className="relative flex items-stretch gap-1 overflow-x-auto pb-8">
         {items}
       </div>
       {drag && (

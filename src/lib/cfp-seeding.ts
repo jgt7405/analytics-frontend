@@ -87,6 +87,7 @@ export function entryStats(
     team_name: oppName,
     rating_rank: oppStats?.rating_rank ?? null,
     cfp_rank: oppStats?.cfp_rank ?? null,
+    logo_url: oppStats?.logo_url,
     title: true,
   };
   if (entry.result === "W") {
