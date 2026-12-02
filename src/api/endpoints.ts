@@ -243,6 +243,8 @@ export const ENDPOINTS = [
   // visitor's latest ballot combined.
   get("cfpSeeding", "football", ["football/cfp_seeding"], "/football/cfp_seeding", "live"),
   get("cfpSeedingCrowd", "football", ["football/cfp_seeding/crowd"], "/football/cfp_seeding/crowd", "live"),
+  // /football/cfpseedstats: submission counts, timing and choices.
+  get("cfpSeedingStats", "football", ["football/cfp_seeding/stats"], "/football/cfp_seeding/stats", "uncached", { query: ["days"] }),
 
   post("whatIf", "football", "football/whatif", 120 * S),
   post("gameImpacts", "football", "football/whatif/game-impacts", 240 * S),

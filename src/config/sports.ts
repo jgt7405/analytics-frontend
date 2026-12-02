@@ -342,6 +342,13 @@ export const SPORTS: Record<Sport, SportConfig> = {
         sitemap: daily(0.7),
       },
       {
+        slug: "cfpseedstats",
+        title: "CFP Seeding Ballot Analytics",
+        description: "How often CFP seeding ballots are submitted, when, and what people chose.",
+        archive: false,
+        indexed: false,
+      },
+      {
         slug: "whatifanalysis",
         title: "Football What-If Scenario Analytics",
         description:

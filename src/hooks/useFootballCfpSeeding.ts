@@ -148,3 +148,35 @@ export const useSubmitCfpSeeding = () =>
       return (await res.json()) as CfpSeedingResult;
     },
   });
+
+export interface CfpSeedingStats {
+  period: string;
+  timezone: string;
+  summary: {
+    submissions: number;
+    browsers: number;
+    resubmissions: number;
+    unique_ballots: number;
+    ballots_counted: number;
+    first_submission: string | null;
+    latest_submission: string | null;
+    last_hour: number;
+    last_24h: number;
+  };
+  daily: { date: string; submissions: number; browsers: number }[];
+  hourly: { hour: number; submissions: number }[];
+  /** Seeds 1-11 entries in starting order; spots[i] = ballots with it at place i + 1. */
+  entries: { id: string; default_spot: number; avg_spot: number | null; spots: number[]; moved_up: number; moved_down: number }[];
+  /** G5 entries, most #1 choices first. */
+  g5: { id: string; first: number; avg_spot: number | null }[];
+  seed_rows: CfpSeedRow[];
+  recent: { id: number; submitted_at: string; browser: string; moved: number; top: string[]; g5_top: string | null }[];
+  entry_info: Record<string, { team_name: string; result: "W" | "L" | null; logo_url: string }>;
+}
+
+export const useCfpSeedingStats = (days: string) =>
+  useQuery({
+    queryKey: queryKeys.football.cfpSeedingStats(days),
+    queryFn: () => getJson<CfpSeedingStats>(apiUrl("football.cfpSeedingStats", {}, { days })),
+    ...queryCachePolicy("uncached"),
+  });

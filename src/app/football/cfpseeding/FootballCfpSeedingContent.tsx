@@ -197,9 +197,17 @@ export default function FootballCfpSeedingContent() {
             <h1 className="text-[clamp(1.25rem,2.2vw,1.75rem)] font-bold leading-[1.1] tracking-[-0.035em] text-slate-700 dark:text-slate-300">
               CFP Seeding Ballot
             </h1>
-            <p className="mt-2 max-w-3xl text-sm text-gray-600 dark:text-gray-300">
-              Rank teams the way you think they should fall depending on results of conference championship
-              games.
+            <p className="mt-2 max-w-3xl text-sm text-gray-700 dark:text-gray-200">
+              Rank teams the way you think the committee will after the conference championship games. Click a
+              team and move it to the spot you think fits.
+            </p>
+            <p className="mt-1 max-w-3xl text-sm text-gray-600 dark:text-gray-300">
+              Teams in a title game have two cards: the tag in the upper right shows whether the card is the team
+              winning (W) or losing (L). When you pick a card, green shows its reasonable range; it can&apos;t go
+              outside it.
+            </p>
+            <p className="mt-1 max-w-3xl text-sm text-gray-600 dark:text-gray-300">
+              Submit your ballot to see your results below.
             </p>
           </div>
 
@@ -246,8 +254,7 @@ export default function FootballCfpSeedingContent() {
                 />
                 {/* Explanations go under the board (user, 2026-12-02). */}
                 <p className="mt-2 mb-1 text-xs text-gray-500 dark:text-gray-400">
-                  Teams in a title game have a winning (W) and a losing (L) card. Click a card to pick it, then drag
-                  it: green cards are where it can go, gray is past its limit. Scroll sideways to see every team.
+                  Scroll sideways to see every team. Drag a picked card or use its arrows to move it.
                 </p>
                 {LEGEND}
               </section>
