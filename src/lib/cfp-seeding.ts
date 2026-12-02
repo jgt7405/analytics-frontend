@@ -122,3 +122,45 @@ export function clampSpot(spots: readonly number[], cur: number, target: number)
   if (target > cur) return Math.max(cur, ...spots.filter((s) => s <= target));
   return Math.min(cur, ...spots.filter((s) => s >= target));
 }
+
+/** The seeds each entry can end up at with this order: every combination
+ *  of title-game winners (only the real result for a game already played), keeping the entries that happen (a team not
+ *  playing always; a W / L entry when its team has that result, so a W
+ *  means its opponent's L), and counting the entries that happen ahead of
+ *  it. Entries whose result never happens get an empty list. */
+export function seedRanges(
+  order: readonly string[],
+  byId: ReadonlyMap<string, CfpSeedingEntry>,
+  games: readonly (Pick<CfpSeedingGame, "team" | "opponent"> & { winner?: string | null })[],
+): Map<string, number[]> {
+  const seeds = new Map(order.map((id) => [id, new Set<number>()]));
+  for (let mask = 0; mask < 1 << games.length; mask++) {
+    const result = new Map<string, "W" | "L">();
+    // A game already played has only its real result.
+    const possible = games.every((g, i) => {
+      const teamWins = (mask & (1 << i)) === 0;
+      result.set(g.team, teamWins ? "W" : "L");
+      result.set(g.opponent, teamWins ? "L" : "W");
+      return !g.winner || g.winner === (teamWins ? g.team : g.opponent);
+    });
+    if (!possible) continue;
+    let seed = 0;
+    for (const id of order) {
+      const entry = byId.get(id);
+      if (!entry) continue;
+      if (entry.result === null || result.get(entry.team_name) === entry.result) {
+        seed += 1;
+        seeds.get(id)!.add(seed);
+      }
+    }
+  }
+  return new Map([...seeds].map(([id, s]) => [id, [...s].sort((a, b) => a - b)]));
+}
+
+/** "3", "3/4" or "3-5" (empty when it never happens). */
+export function formatSeedRange(seeds: readonly number[]): string {
+  if (!seeds.length) return "–";
+  if (seeds.length === 1) return String(seeds[0]);
+  if (seeds.length === 2) return `${seeds[0]}/${seeds[1]}`;
+  return `${seeds[0]}-${seeds[seeds.length - 1]}`;
+}

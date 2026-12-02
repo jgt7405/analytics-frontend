@@ -37,6 +37,7 @@ export default function BallotBoard({
   rules,
   stats,
   games,
+  corners,
   onChange,
 }: {
   order: readonly string[];
@@ -44,6 +45,9 @@ export default function BallotBoard({
   rules: BallotRules;
   stats: Record<string, CfpTeamStats> | undefined;
   games: readonly CfpSeedingGame[];
+  /** Corner text per entry id (e.g. possible seeds); the place in the list
+   *  when missing. */
+  corners?: ReadonlyMap<string, { text: string; title: string }>;
   onChange: (order: string[]) => void;
 }) {
   const boardRef = useRef<HTMLDivElement>(null);
@@ -168,7 +172,10 @@ export default function BallotBoard({
               }}
               onPointerCancel={() => setDrag(null)}
             >
-              <TeamCard entry={entry} stats={entryStats(entry, stats, games)} tone={toneFor(entry)} position={i + 1} />
+              <TeamCard entry={entry} stats={entryStats(entry, stats, games)} tone={toneFor(entry)}
+                corner={corners?.get(id)?.text ?? String(i + 1)}
+                cornerTitle={corners?.get(id)?.title ?? `Place ${i + 1}`}
+              />
               {isSelected && (
                 <div className="absolute inset-x-0 -bottom-7 flex justify-center gap-1">
                   <button

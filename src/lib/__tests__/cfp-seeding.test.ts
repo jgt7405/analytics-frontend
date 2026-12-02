@@ -1,4 +1,4 @@
-import { allowedSpots, clampSpot, entryStats, isValidOrder, moveEntry, type BallotRules } from "../cfp-seeding";
+import { allowedSpots, clampSpot, entryStats, formatSeedRange, seedRanges, isValidOrder, moveEntry, type BallotRules } from "../cfp-seeding";
 import type { CfpSeedingEntry, CfpSeedingGame, CfpTeamStats } from "@/hooks/useFootballCfpSeeding";
 
 const rules: BallotRules = {
@@ -102,5 +102,43 @@ describe("clampSpot", () => {
     expect(clampSpot(spots, 5, 12)).toBe(7);
     expect(clampSpot(spots, 5, 0)).toBe(3);
     expect(clampSpot([5], 5, 9)).toBe(5);
+  });
+});
+
+describe("seedRanges", () => {
+  const e = (id: string, team_name: string, result: "W" | "L" | null): CfpSeedingEntry => ({
+    id, team_name, result, logo_url: "", win_prob: null, played: null,
+  });
+  const entries = [
+    e("gw", "Georgia", "W"), e("uw", "Utah", "W"), e("gl", "Georgia", "L"), e("ul", "Utah", "L"),
+    e("txw", "Texas", "W"), e("nd", "Notre Dame", null), e("txl", "Texas", "L"), e("ttw", "Texas Tech", "W"),
+    e("ttl", "Texas Tech", "L"),
+  ];
+  const byId = new Map(entries.map((x) => [x.id, x]));
+  const games = [{ team: "Georgia", opponent: "Texas" }, { team: "Utah", opponent: "Texas Tech" }];
+  const order = entries.map((x) => x.id);
+
+  it("Notre Dame is 3 or 4: Georgia and Utah ahead either way, Texas only when it wins", () => {
+    const r = seedRanges(order, byId, games);
+    expect(r.get("nd")).toEqual([3, 4]);
+    expect(formatSeedRange(r.get("nd")!)).toBe("3/4");
+    expect(r.get("gw")).toEqual([1]);
+    // Utah W is behind Georgia W only: 1 when Texas wins (Georgia L is behind it).
+    expect(r.get("uw")).toEqual([1, 2]);
+    // Texas L: Georgia W, Utah (W or L) and Notre Dame ahead; Texas Tech W/L behind.
+    expect(r.get("txl")).toEqual([4]);
+  });
+
+  it("uses only the real result once a game is played", () => {
+    const played = [{ team: "Georgia", opponent: "Texas", winner: "Texas" }, games[1]];
+    const r = seedRanges(order, byId, played);
+    expect(r.get("nd")).toEqual([4]);
+    expect(r.get("gw")).toEqual([]);
+  });
+
+  it("formats ranges of three or more as a span", () => {
+    expect(formatSeedRange([3, 4, 5])).toBe("3-5");
+    expect(formatSeedRange([7])).toBe("7");
+    expect(formatSeedRange([])).toBe("–");
   });
 });

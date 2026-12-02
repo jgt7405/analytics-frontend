@@ -74,13 +74,16 @@ export default function TeamCard({
   entry,
   stats,
   tone,
-  position,
+  corner,
+  cornerTitle,
 }: {
   entry: CfpSeedingEntry;
   stats: CfpTeamStats | undefined;
   tone: CardTone;
-  /** 1-based place in the list, shown in the corner. */
-  position?: number;
+  /** Shown in the top-left corner: the seeds it can get, or its place. */
+  corner?: string;
+  /** Tooltip for the corner. */
+  cornerTitle?: string;
 }) {
   return (
     <div
@@ -95,8 +98,10 @@ export default function TeamCard({
       )}
     >
       <div className="relative mb-1 flex justify-center pt-0.5">
-        {position != null && (
-          <span className="absolute top-0 left-0 text-[9px] font-semibold text-gray-400">{position}</span>
+        {corner != null && (
+          <span title={cornerTitle} className="absolute top-0 left-0 text-[10px] font-bold text-slate-600 dark:text-slate-300">
+            {corner}
+          </span>
         )}
         <TeamLogo logoUrl={entry.logo_url} teamName={entry.team_name} size={28} noLink showTooltip={false} />
         <span
@@ -107,7 +112,8 @@ export default function TeamCard({
             !entry.result && "font-normal text-gray-400",
           )}
         >
-          {entry.result ?? "idle"}
+          {/* A played game shows its real result. */}
+          {entry.played ? (entry.played === "W" ? "Won" : "Lost") : (entry.result ?? "idle")}
         </span>
       </div>
       {stats ? (

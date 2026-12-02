@@ -17,7 +17,7 @@ import {
   type CfpSeedRow,
   type CfpSeedingEntry,
 } from "@/hooks/useFootballCfpSeeding";
-import type { BallotRules } from "@/lib/cfp-seeding";
+import { formatSeedRange, isValidOrder, seedRanges, type BallotRules } from "@/lib/cfp-seeding";
 import type { TitleSeedRow } from "@/types/football";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -65,7 +65,8 @@ const LEGEND = (
     Ranks: <span className="text-blue-600 dark:text-blue-400">#1–25</span> CFP ranking,{" "}
     <span className="text-gray-400">#26+</span> composite rating order;{" "}
     <span className="rounded bg-amber-100 px-0.5 ring-1 ring-amber-400 dark:bg-amber-900/60">ringed</span> = title
-    game. Rtg = rank in our composite rating; SOR / SOS = ESPN strength of record / schedule ranks (current);
+    game. The number in each card&apos;s corner is the seeds it can get with your order (3/4 = seed 3 or 4,
+    3-5 = seeds 3 to 5), depending on the other title games. Rtg = rank in our composite rating; SOR / SOS = ESPN strength of record / schedule ranks (current);
     TWV includes each card&apos;s title-game result, TWV* leaves out a title-game loss. Hover a logo for the name.
   </p>
 );
@@ -114,6 +115,21 @@ export default function FootballCfpSeedingContent() {
     [ballot],
   );
 
+  // Each Seeds 1-11 card's possible seeds with the current order.
+  const seedCorners = useMemo(() => {
+    const mainGames = (ballot?.games ?? []).filter((g) => g.group === "main");
+    const ranges = seedRanges(order, byId, mainGames);
+    return new Map(
+      [...ranges].map(([id, seeds]) => [
+        id,
+        {
+          text: formatSeedRange(seeds),
+          title: seeds.length ? `Possible seeds: ${seeds.join(", ")}` : "Can't happen (game already played)",
+        },
+      ]),
+    );
+  }, [order, byId, ballot]);
+
   const title = "CFP Seeding Ballot";
   if (error) {
     return (
@@ -146,8 +162,14 @@ export default function FootballCfpSeedingContent() {
   // Back to the ballot as it was submitted.
   const changeBallot = () => {
     if (saved) {
-      setOrder(saved.order);
-      setG5Order(saved.g5Order);
+      // Cards removed since (a game was played) drop out; an order that no
+      // longer fits the rules goes back to the starting order.
+      const restore = (ids: string[], rules: BallotRules) => {
+        const keep = ids.filter((id) => byId.has(id));
+        return keep.length === rules.defaults.length && isValidOrder(keep, rules) ? keep : null;
+      };
+      setOrder(restore(saved.order.filter((id) => mainRules.defaults.includes(id)), mainRules));
+      setG5Order(restore(saved.g5Order.filter((id) => g5Rules.defaults.includes(id)), g5Rules));
     }
     setSaved(null);
     submit.reset();
@@ -218,6 +240,7 @@ export default function FootballCfpSeedingContent() {
                   rules={mainRules}
                   stats={ballot.team_stats}
                   games={ballot.games}
+                  corners={seedCorners}
                   onChange={setOrder}
                 />
               </section>
