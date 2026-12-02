@@ -2,8 +2,10 @@
 //
 // A ballot is one ordered list of entries. The visitor picks any entry (a
 // title-game result or a team not playing) and moves it to any spot where,
-// afterwards, every entry is still within `maxMove` spots of its starting
-// place and every win entry is ahead of the same team's loss entry.
+// afterwards, every (ahead, behind) pair is still in order (for seeds 1-11
+// the backend's main_pairs: W ahead of L, Georgia W first and the per-entry
+// move-down limits) and, when `maxMove` is set, every entry is within that
+// many spots of its starting place.
 // (allowedSpots' `placed` set, entries the move can't pass, is empty on the
 // page today.)
 
@@ -12,7 +14,8 @@ import type { CfpOpponent, CfpSeedingEntry, CfpSeedingGame, CfpTeamStats } from 
 export interface BallotRules {
   /** Entry ids in starting order. */
   defaults: readonly string[];
-  maxMove: number;
+  /** null: no distance limit (the pairs alone set the range). */
+  maxMove: number | null;
   /** [ahead, behind] pairs that must keep that order. */
   pairs: readonly (readonly [string, string])[];
 }
@@ -28,7 +31,8 @@ export function isValidOrder(order: readonly string[], rules: BallotRules): bool
   const pos = new Map(order.map((id, i) => [id, i]));
   for (let i = 0; i < rules.defaults.length; i++) {
     const at = pos.get(rules.defaults[i]);
-    if (at === undefined || Math.abs(at - i) > rules.maxMove) return false;
+    if (at === undefined) return false;
+    if (rules.maxMove != null && Math.abs(at - i) > rules.maxMove) return false;
   }
   return rules.pairs.every(([a, b]) => (pos.get(a) ?? 0) < (pos.get(b) ?? 0));
 }

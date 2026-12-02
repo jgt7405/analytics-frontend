@@ -106,12 +106,17 @@ export default function FootballCfpSeedingContent() {
   const mainRules: BallotRules | null = useMemo(
     () =>
       ballot
-        ? { defaults: ballot.entries.map((e) => e.id), maxMove: ballot.max_move, pairs: ballot.win_before_loss }
+        ? {
+            defaults: ballot.entries.map((e) => e.id),
+            // A backend from before the per-entry limits sends only max_move.
+            maxMove: ballot.main_max_move !== undefined ? ballot.main_max_move : ballot.max_move,
+            pairs: ballot.pairs ?? ballot.win_before_loss,
+          }
         : null,
     [ballot],
   );
   const g5Rules: BallotRules | null = useMemo(
-    () => (ballot ? { defaults: ballot.g5_entries.map((e) => e.id), maxMove: ballot.max_move, pairs: [] } : null),
+    () => (ballot ? { defaults: ballot.g5_entries.map((e) => e.id), maxMove: ballot.g5_max_move ?? ballot.max_move, pairs: [] } : null),
     [ballot],
   );
 
@@ -187,9 +192,8 @@ export default function FootballCfpSeedingContent() {
               Rank each conference championship result the way you think the committee will: every
               team in a title game has a winning (W) and a losing (L) card, and teams not playing have
               one card. Click any card to pick it: the cards it can move among
-              turn green, the rest gray. Drag it into place (each card can move up to {ballot.max_move}{" "}
-              places, and a win always ranks ahead of the same team&apos;s loss). The Big Ten loser is
-              out. We combine your ranking with our odds for every title game to show the chance each
+              turn green, the rest gray. Drag it into place (each card has limits on how far it can move,
+              and a win always ranks ahead of the same team&apos;s loss). The Big Ten loser is out. We combine your ranking with our odds for every title game to show the chance each
               team lands at each seed.
             </p>
           </div>

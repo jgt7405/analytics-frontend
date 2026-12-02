@@ -142,3 +142,20 @@ describe("seedRanges", () => {
     expect(formatSeedRange([])).toBe("–");
   });
 });
+
+describe("pair-only rules (no distance limit)", () => {
+  const rules: BallotRules = {
+    defaults: ["gw", "uw", "nd", "ul", "iowa"],
+    maxMove: null,
+    pairs: [["gw", "uw"], ["gw", "nd"], ["gw", "ul"], ["gw", "iowa"], ["uw", "ul"]],
+  };
+  it("lets a card move any distance the pairs allow", () => {
+    // Iowa can go anywhere behind Georgia W.
+    expect(allowedSpots(rules.defaults, "iowa", new Set(), rules)).toEqual([1, 2, 3, 4]);
+    // Utah W can't pass Utah L: without Utah W the list is gw, nd, ul, iowa,
+    // so it can go just behind gw (1) or just behind nd (2).
+    expect(allowedSpots(rules.defaults, "uw", new Set(), rules)).toEqual([1, 2]);
+    expect(isValidOrder(["gw", "iowa", "nd", "uw", "ul"], rules)).toBe(true);
+    expect(isValidOrder(["uw", "gw", "nd", "ul", "iowa"], rules)).toBe(false);
+  });
+});

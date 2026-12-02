@@ -64,7 +64,13 @@ export interface CfpTeamStats {
 
 export interface CfpSeedingBallot {
   ballot: string;
+  /** Old single limit; main_max_move / g5_max_move replace it. */
   max_move: number;
+  /** Seeds 1-11 distance limit (null = none: `pairs` set the range). */
+  main_max_move?: number | null;
+  g5_max_move?: number;
+  /** Seeds 1-11 (ahead, behind) rules. */
+  pairs?: [string, string][];
   entries: CfpSeedingEntry[];
   g5_entries: CfpSeedingEntry[];
   win_before_loss: [string, string][];
