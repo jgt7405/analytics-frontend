@@ -1,28 +1,26 @@
 "use client";
 
-// /football/cfpseeding: visitors rank the conference-title-game results,
-// the backend stores the ballot and returns each team's seed odds. Ballot
-// rules: src/lib/cfp-seeding.ts; backend app/api/football/cfp_seeding.py.
+// /football/cfpseeding: visitors rank the conference-title-game results
+// (all entries at once, as stat cards: pick one, drag it), the backend
+// stores the ballot and returns each team's seed odds. Ballot rules:
+// src/lib/cfp-seeding.ts; backend app/api/football/cfp_seeding.py.
 
-import BallotCompare from "@/components/features/football/cfp-seeding/BallotCompare";
-import { EntryChip, ResultBadge } from "@/components/features/football/cfp-seeding/EntryChip";
+import BallotBoard from "@/components/features/football/cfp-seeding/BallotBoard";
+import { EntryChip } from "@/components/features/football/cfp-seeding/EntryChip";
 import SeedingTable from "@/components/features/football/whatif/SeedingTable";
 import PageLayoutWrapper from "@/components/layout/PageLayoutWrapper";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
-import TeamLogo from "@/components/ui/TeamLogo";
 import {
   useCfpSeedingBallot,
   useCfpSeedingCrowd,
   useSubmitCfpSeeding,
   type CfpSeedRow,
-  type CfpSeedingBallot,
   type CfpSeedingEntry,
 } from "@/hooks/useFootballCfpSeeding";
-import { allowedSpots, moveEntry, type BallotRules } from "@/lib/cfp-seeding";
-import { cn } from "@/lib/utils";
+import type { BallotRules } from "@/lib/cfp-seeding";
 import type { TitleSeedRow } from "@/types/football";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 // Crowd totals stay hidden until switched on here (?crowd=1 previews them).
 const SHOW_CROWD = false;
@@ -33,14 +31,6 @@ interface Saved {
   order: string[];
   g5Order: string[];
   rows: CfpSeedRow[];
-}
-
-interface Draft {
-  order: string[];
-  g5Order: string[];
-  step: number;
-  /** Lists as they were when each step started (Back / Edit). */
-  history: { order: string[]; g5Order: string[] }[];
 }
 
 function clientId(): string {
@@ -70,14 +60,14 @@ function toTableRows(rows: CfpSeedRow[]): TitleSeedRow[] {
     }));
 }
 
-function freshDraft(ballot: CfpSeedingBallot): Draft {
-  return {
-    order: ballot.entries.map((e) => e.id),
-    g5Order: ballot.g5_entries.map((e) => e.id),
-    step: 0,
-    history: [],
-  };
-}
+const LEGEND = (
+  <p className="mb-3 text-[11px] text-gray-500 dark:text-gray-400">
+    Ranks: <span className="text-blue-600 dark:text-blue-400">#1–25</span> CFP ranking,{" "}
+    <span className="text-gray-400">#26+</span> composite rating order;{" "}
+    <span className="rounded bg-amber-100 px-0.5 ring-1 ring-amber-400 dark:bg-amber-900/60">ringed</span> = title
+    game. Hover a logo for the name.
+  </p>
+);
 
 export default function FootballCfpSeedingContent() {
   const searchParams = useSearchParams();
@@ -86,16 +76,12 @@ export default function FootballCfpSeedingContent() {
   const crowd = useCfpSeedingCrowd(showCrowd);
   const submit = useSubmitCfpSeeding();
 
-  const [draftState, setDraftState] = useState<Draft | null>(null);
+  // The visitor's orders; null = the starting order.
+  const [orderState, setOrder] = useState<string[] | null>(null);
+  const [g5State, setG5Order] = useState<string[] | null>(null);
   const [saved, setSaved] = useState<Saved | null>(null);
-  // Until the first pick, the draft is the starting order.
-  const draft = useMemo(
-    () => draftState ?? (ballot ? freshDraft(ballot) : null),
-    [draftState, ballot],
-  );
-  const setDraft = (update: (d: Draft) => Draft) => {
-    if (ballot) setDraftState((d) => update(d ?? freshDraft(ballot)));
-  };
+  const order = useMemo(() => orderState ?? ballot?.entries.map((e) => e.id) ?? [], [orderState, ballot]);
+  const g5Order = useMemo(() => g5State ?? ballot?.g5_entries.map((e) => e.id) ?? [], [g5State, ballot]);
 
   // A ballot already submitted from this browser (localStorage exists only
   // after hydration, so this can't be the initial state).
@@ -110,15 +96,6 @@ export default function FootballCfpSeedingContent() {
       // A bad saved copy just means starting over.
     }
   }, [ballotId]);
-
-  // Bring the newly opened row into view after Next / Back / Change (not on load).
-  const step = draft?.step ?? 0;
-  const lastStep = useRef(step);
-  useEffect(() => {
-    if (lastStep.current === step) return;
-    lastStep.current = step;
-    document.querySelector("[data-active-row]")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, [step]);
 
   const byId = useMemo(
     () => new Map([...(ballot?.entries ?? []), ...(ballot?.g5_entries ?? [])].map((e) => [e.id, e])),
@@ -135,17 +112,6 @@ export default function FootballCfpSeedingContent() {
     () => (ballot ? { defaults: ballot.g5_entries.map((e) => e.id), maxMove: ballot.max_move, pairs: [] } : null),
     [ballot],
   );
-  // Rows: every title-game result in starting order, then the G5 winners.
-  const rows = useMemo(
-    () =>
-      ballot
-        ? [
-            ...ballot.entries.filter((e) => e.result !== null).map((e) => ({ id: e.id, group: "main" as const })),
-            ...ballot.g5_entries.map((e) => ({ id: e.id, group: "g5" as const })),
-          ]
-        : [],
-    [ballot],
-  );
 
   const title = "CFP Seeding Ballot";
   if (error) {
@@ -155,36 +121,16 @@ export default function FootballCfpSeedingContent() {
       </PageLayoutWrapper>
     );
   }
-  if (isLoading || !ballot || !draft || !mainRules || !g5Rules) {
+  if (isLoading || !ballot || !mainRules || !g5Rules) {
     return <PageLayoutWrapper title={title} hideTitle isLoading>{null}</PageLayoutWrapper>;
   }
 
-  const done = draft.step >= rows.length;
-  const placedIn = (group: "main" | "g5") =>
-    new Set(rows.slice(0, draft.step).filter((r) => r.group === group).map((r) => r.id));
-
-  const pick = (group: "main" | "g5", id: string, spot: number) =>
-    setDraft((d) => {
-      const list = group === "main" ? d.order : d.g5Order;
-      const moved = moveEntry(list, list.indexOf(id), spot);
-      return group === "main" ? { ...d, order: moved } : { ...d, g5Order: moved };
-    });
-  const next = () =>
-    setDraft((d) => ({ ...d, step: d.step + 1, history: [...d.history, { order: d.order, g5Order: d.g5Order }] }));
-  const goTo = (step: number) =>
-    setDraft((d) => {
-      if (step >= d.step) return d;
-      // history[k] is the state after row k was placed; row `step` starts from history[step - 1].
-      const start = step === 0 ? { order: freshDraft(ballot).order, g5Order: freshDraft(ballot).g5Order } : d.history[step - 1];
-      return { ...d, ...start, step, history: d.history.slice(0, step) };
-    });
-
   const onSubmit = () => {
     submit.mutate(
-      { client_id: clientId(), order: draft.order, g5_order: draft.g5Order },
+      { client_id: clientId(), order, g5_order: g5Order },
       {
         onSuccess: (result) => {
-          const value = { order: draft.order, g5Order: draft.g5Order, rows: result.seed_rows };
+          const value = { order, g5Order, rows: result.seed_rows };
           setSaved(value);
           localStorage.setItem(savedKey(ballot.ballot), JSON.stringify(value));
           window.scrollTo({ top: 0, behavior: "smooth" });
@@ -192,89 +138,19 @@ export default function FootballCfpSeedingContent() {
       },
     );
   };
-  const startOver = () => {
-    setDraftState(null);
+  const reset = () => {
+    setOrder(null);
+    setG5Order(null);
+  };
+  // Back to the ballot as it was submitted.
+  const changeBallot = () => {
+    if (saved) {
+      setOrder(saved.order);
+      setG5Order(saved.g5Order);
+    }
     setSaved(null);
     submit.reset();
   };
-
-  const mainGames = ballot.games.filter((g) => g.group === "main");
-  const g5Games = ballot.games.filter((g) => g.group === "g5");
-
-  const renderRow = (row: (typeof rows)[number], k: number) => {
-    const entry = byId.get(row.id) as CfpSeedingEntry;
-    const list = row.group === "main" ? draft.order : draft.g5Order;
-    const rules = row.group === "main" ? mainRules : g5Rules;
-    const active = k === draft.step;
-    const past = k < draft.step;
-    const label = (
-      <div className="flex w-44 shrink-0 items-center gap-1.5">
-        <TeamLogo logoUrl={entry.logo_url} teamName={entry.team_name} size={20} noLink showTooltip={false} />
-        <span className="font-medium">{entry.team_name}</span>
-        <ResultBadge result={entry.result} />
-      </div>
-    );
-    if (!active) {
-      const idx = list.indexOf(entry.id);
-      const prev = idx > 0 ? byId.get(list[idx - 1])?.team_name : null;
-      return (
-        <li key={row.id} className={cn("flex items-center gap-3 px-3 py-1.5 text-sm", !past && "opacity-40")}>
-          {label}
-          {past && (
-            <>
-              <span className="text-xs text-gray-500 dark:text-gray-400">
-                {prev ? `behind ${byId.get(list[idx - 1])?.result === "L" ? `losing ${prev}` : byId.get(list[idx - 1])?.result === "W" ? `winning ${prev}` : prev}` : "first"}
-              </span>
-              <button type="button" onClick={() => goTo(k)} className="ml-auto text-xs text-blue-600 hover:underline dark:text-blue-400">
-                Change
-              </button>
-            </>
-          )}
-        </li>
-      );
-    }
-    const placed = placedIn(row.group);
-    const spots = allowedSpots(list, entry.id, placed, rules);
-    return (
-      <li key={row.id} data-active-row className="scroll-mt-24 rounded-lg border border-blue-200 bg-blue-50/40 px-3 py-3 dark:border-blue-900 dark:bg-blue-950/30">
-        <div className="mb-2 flex flex-wrap items-center gap-3 text-sm">
-          {label}
-          <span className="text-xs text-gray-600 dark:text-gray-300">
-            {spots.length === 1
-              ? "Only one place is possible for this team."
-              : "Drag the highlighted card between the others (or use its arrows), or keep it where it is."}
-          </span>
-          <span className="text-[11px] text-gray-500 dark:text-gray-400">
-            <span className="text-blue-600 dark:text-blue-400">#13</span> = CFP rank, <span className="text-gray-400">r38</span> = rating rank,{" "}
-            <span className="rounded bg-amber-100 px-0.5 ring-1 ring-amber-400 dark:bg-amber-900/60">ringed</span> = title game. Hover a logo for the name.
-          </span>
-        </div>
-        <BallotCompare
-          entry={entry}
-          order={list}
-          spots={spots}
-          placed={placed}
-          byId={byId}
-          stats={ballot.team_stats}
-          games={ballot.games}
-          onPick={(spot) => pick(row.group, entry.id, spot)}
-        />
-        <div className="mt-3 flex gap-2">
-          {k > 0 && (
-            <button type="button" onClick={() => goTo(k - 1)} className="rounded-md border border-gray-300 px-3 py-1 text-sm dark:border-gray-600">
-              Back
-            </button>
-          )}
-          <button type="button" onClick={next} className="rounded-md bg-blue-600 px-4 py-1 text-sm font-medium text-white hover:bg-blue-700">
-            {k === rows.length - 1 ? "Review" : "Next"}
-          </button>
-        </div>
-      </li>
-    );
-  };
-
-  const mainRows = rows.map((r, k) => [r, k] as const).filter(([r]) => r.group === "main");
-  const g5Rows = rows.map((r, k) => [r, k] as const).filter(([r]) => r.group === "g5");
 
   return (
     <ErrorBoundary level="page">
@@ -285,18 +161,20 @@ export default function FootballCfpSeedingContent() {
               CFP Seeding Ballot
             </h1>
             <p className="mt-2 max-w-3xl text-sm text-gray-600 dark:text-gray-300">
-              Rank each conference championship result the way you think the committee will: a winning
-              and a losing version of each team. Teams not playing stay in their current order, and the
-              Big Ten loser is out. Seed 12 goes to the Group of 5 champion you rank highest. Each team
-              can move up to {ballot.max_move} places. We combine your ranking with our odds for every
-              title game to show the chance each team lands at each seed.
+              Rank each conference championship result the way you think the committee will: every
+              team in a title game has a winning (W) and a losing (L) card, and teams not playing have
+              one card that stays in order. Click a W or L card to pick it: the cards it can move among
+              turn green, the rest gray. Drag it into place (each card can move up to {ballot.max_move}{" "}
+              places, and a win always ranks ahead of the same team&apos;s loss). The Big Ten loser is
+              out. We combine your ranking with our odds for every title game to show the chance each
+              team lands at each seed.
             </p>
           </div>
 
           <section className="card">
             <h2 className="mb-2 text-sm font-semibold text-gray-700 dark:text-gray-200">Title game odds</h2>
             <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-gray-600 dark:text-gray-300">
-              {[...mainGames, ...g5Games].map((g) => (
+              {ballot.games.map((g) => (
                 <span key={g.team}>
                   <span className="text-gray-400">{g.conference}:</span>{" "}
                   {g.winner ? (
@@ -315,7 +193,7 @@ export default function FootballCfpSeedingContent() {
             <section className="card space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-lg font-semibold text-slate-700 dark:text-slate-200">Your CFP seed odds</h2>
-                <button type="button" onClick={startOver} className="rounded-md border border-gray-300 px-3 py-1 text-sm dark:border-gray-600">
+                <button type="button" onClick={changeBallot} className="rounded-md border border-gray-300 px-3 py-1 text-sm dark:border-gray-600">
                   Change my ballot
                 </button>
               </div>
@@ -332,39 +210,45 @@ export default function FootballCfpSeedingContent() {
             <>
               <section className="card">
                 <h2 className="mb-1 text-lg font-semibold text-slate-700 dark:text-slate-200">Seeds 1–11</h2>
-                <p className="mb-3 text-xs text-gray-500 dark:text-gray-400">
-                  Grayed teams at either end are as far as this team can go.
-                </p>
-                <ol className="list-none space-y-1 pl-0">{mainRows.map(([r, k]) => renderRow(r, k))}</ol>
+                {LEGEND}
+                <BallotBoard
+                  order={order}
+                  byId={byId}
+                  rules={mainRules}
+                  stats={ballot.team_stats}
+                  games={ballot.games}
+                  onChange={setOrder}
+                />
               </section>
               <section className="card">
                 <h2 className="mb-1 text-lg font-semibold text-slate-700 dark:text-slate-200">Seed 12: Group of 5 champion</h2>
                 <p className="mb-3 text-xs text-gray-500 dark:text-gray-400">
-                  Rank the possible champions. The highest one that wins its title game is seed 12.
+                  Rank the Group of 5 teams with a real shot at seed 12. The highest one that wins its
+                  title game is seed 12 (if all of them lose, the next-best Group of 5 champion is).
                 </p>
-                <ol className="list-none space-y-1 pl-0">{g5Rows.map(([r, k]) => renderRow(r, k))}</ol>
+                <BallotBoard
+                  order={g5Order}
+                  byId={byId}
+                  rules={g5Rules}
+                  stats={ballot.team_stats}
+                  games={ballot.games}
+                  onChange={setG5Order}
+                />
               </section>
-              {done && (
-                <section className="card space-y-3">
-                  <h2 className="text-lg font-semibold text-slate-700 dark:text-slate-200">Review and submit</h2>
-                  <RankingList title="Your ranking" ids={draft.order} byId={byId} />
-                  <RankingList title="Your Group of 5 order" ids={draft.g5Order} byId={byId} />
-                  <div className="flex gap-2">
-                    <button type="button" onClick={() => goTo(rows.length - 1)} className="rounded-md border border-gray-300 px-3 py-1 text-sm dark:border-gray-600">
-                      Back
-                    </button>
-                    <button
-                      type="button"
-                      onClick={onSubmit}
-                      disabled={submit.isPending}
-                      className="rounded-md bg-blue-600 px-4 py-1 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
-                    >
-                      {submit.isPending ? "Submitting…" : "Submit ballot"}
-                    </button>
-                  </div>
-                  {submit.error && <p className="text-sm text-red-600">{submit.error.message}</p>}
-                </section>
-              )}
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={onSubmit}
+                  disabled={submit.isPending}
+                  className="rounded-md bg-blue-600 px-5 py-1.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+                >
+                  {submit.isPending ? "Submitting…" : "Submit ballot"}
+                </button>
+                <button type="button" onClick={reset} className="rounded-md border border-gray-300 px-3 py-1.5 text-sm dark:border-gray-600">
+                  Reset
+                </button>
+                {submit.error && <p className="text-sm text-red-600">{submit.error.message}</p>}
+              </div>
             </>
           )}
 

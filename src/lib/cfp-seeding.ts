@@ -1,12 +1,12 @@
 // Ballot rules for /football/cfpseeding (backend: app/api/football/cfp_seeding.py).
 //
-// A ballot is one ordered list of entries. The visitor places the movable
-// entries (title-game results) one row at a time, in starting order. Each
-// row's entry can go anywhere between the nearest already-placed entries
-// above and below it, as long as afterwards every entry is still within
-// `maxMove` spots of its starting place and every win entry is ahead of the
-// same team's loss entry. Entries that aren't movable (teams not playing)
-// are never rows, but placed entries can pass them.
+// A ballot is one ordered list of entries. The visitor picks a movable entry
+// (a title-game result) and moves it to any spot where, afterwards, every
+// entry is still within `maxMove` spots of its starting place and every win
+// entry is ahead of the same team's loss entry. Entries that aren't movable
+// (teams not playing) are never picked, but moved entries can pass them.
+// (allowedSpots' `placed` set, entries the move can't pass, is empty on the
+// page today.)
 
 import type { CfpOpponent, CfpSeedingEntry, CfpSeedingGame, CfpTeamStats } from "@/hooks/useFootballCfpSeeding";
 
@@ -64,12 +64,14 @@ export function allowedSpots(
   return spots;
 }
 
-const byRatingRank = (a: CfpOpponent, b: CfpOpponent) =>
-  (a.rating_rank ?? 999) - (b.rating_rank ?? 999);
+/** Strongest opponent first, by rank (CFP 1-25, then composite rating
+ *  order); FCS teams last. Same order as the backend's team_stats. */
+export const strongestFirst = (a: CfpOpponent, b: CfpOpponent) =>
+  (a.rank ?? 10_000) - (b.rank ?? 10_000);
 
 /** A team's stats as they'd be with this entry's title-game result: a W
- *  entry adds the win to the record and its top wins (re-sorted, best 3),
- *  an L entry adds the loss to the record and its losses. Unchanged for a
+ *  entry adds the win to the record and its top wins (best first, top 3),
+ *  an L entry adds the loss to the record and its losses (worst first). Unchanged for a
  *  team not playing, and once the game is played (the backend's stats then
  *  already count it). */
 export function entryStats(
@@ -85,6 +87,7 @@ export function entryStats(
   const oppStats = stats?.[oppName];
   const opp: CfpOpponent = {
     team_name: oppName,
+    rank: oppStats?.rank ?? null,
     rating_rank: oppStats?.rating_rank ?? null,
     cfp_rank: oppStats?.cfp_rank ?? null,
     logo_url: oppStats?.logo_url,
@@ -94,8 +97,16 @@ export function entryStats(
     return {
       ...base,
       wins: base.wins + 1,
-      top_wins: [...base.top_wins, opp].sort(byRatingRank).slice(0, 3),
+      top_wins: [...base.top_wins, opp].sort(strongestFirst).slice(0, 3),
     };
   }
-  return { ...base, losses: base.losses + 1, loss_list: [...base.loss_list, opp].sort(byRatingRank) };
+  return { ...base, losses: base.losses + 1, loss_list: [...base.loss_list, opp].sort((a, b) => strongestFirst(b, a)) };
+}
+
+/** Where a drop at `target` lands: the target itself when allowed,
+ *  otherwise the furthest allowed spot toward it from `cur`. */
+export function clampSpot(spots: readonly number[], cur: number, target: number): number {
+  if (spots.includes(target)) return target;
+  if (target > cur) return Math.max(cur, ...spots.filter((s) => s <= target));
+  return Math.min(cur, ...spots.filter((s) => s >= target));
 }

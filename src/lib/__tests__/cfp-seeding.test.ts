@@ -1,4 +1,4 @@
-import { allowedSpots, entryStats, isValidOrder, moveEntry, type BallotRules } from "../cfp-seeding";
+import { allowedSpots, clampSpot, entryStats, isValidOrder, moveEntry, type BallotRules } from "../cfp-seeding";
 import type { CfpSeedingEntry, CfpSeedingGame, CfpTeamStats } from "@/hooks/useFootballCfpSeeding";
 
 const rules: BallotRules = {
@@ -35,13 +35,13 @@ describe("cfp seeding ballot rules", () => {
 
 describe("entryStats", () => {
   const team = (rating_rank: number, extra: Partial<CfpTeamStats> = {}): CfpTeamStats => ({
-    wins: 11, losses: 1, rating: 1, rating_rank, twv: 0, cfp_twv: 0, cfp_rank: rating_rank,
+    rank: rating_rank, wins: 11, losses: 1, rating: 1, rating_rank, twv: 0, cfp_twv: 0, cfp_rank: rating_rank,
     top_wins: [
-      { team_name: "A", rating_rank: 7, cfp_rank: 13 },
-      { team_name: "B", rating_rank: 15, cfp_rank: null },
-      { team_name: "C", rating_rank: 18, cfp_rank: null },
+      { team_name: "A", rank: 13, rating_rank: 7, cfp_rank: 13 },
+      { team_name: "B", rank: 30, rating_rank: 15, cfp_rank: null },
+      { team_name: "C", rank: 33, rating_rank: 18, cfp_rank: null },
     ],
-    loss_list: [{ team_name: "D", rating_rank: 22, cfp_rank: 23 }],
+    loss_list: [{ team_name: "D", rank: 23, rating_rank: 22, cfp_rank: 23 }],
     ...extra,
   });
   const stats = { Georgia: team(1), Texas: team(3) };
@@ -56,17 +56,42 @@ describe("entryStats", () => {
     const s = entryStats(entry("W"), stats, games)!;
     expect(`${s.wins}-${s.losses}`).toBe("12-1");
     expect(s.top_wins.map((o) => o.team_name)).toEqual(["Texas", "A", "B"]);
-    expect(s.top_wins[0]).toMatchObject({ rating_rank: 3, cfp_rank: 3, title: true });
+    expect(s.top_wins[0]).toMatchObject({ rank: 3, cfp_rank: 3, title: true });
   });
 
   it("adds a title-game loss to the record and losses", () => {
     const s = entryStats(entry("L"), stats, games)!;
     expect(`${s.wins}-${s.losses}`).toBe("11-2");
-    expect(s.loss_list.map((o) => o.team_name)).toEqual(["Texas", "D"]);
+    // Worst loss first: D (CFP 23) before Texas (CFP 3).
+    expect(s.loss_list.map((o) => o.team_name)).toEqual(["D", "Texas"]);
+  });
+
+  it("orders wins best first by rank (CFP 1-25, then composite order)", () => {
+    const s = entryStats(entry("W"), {
+      ...stats,
+      Georgia: team(1, {
+        top_wins: [
+          { team_name: "Rank 26", rank: 26, rating_rank: 5, cfp_rank: null },
+          { team_name: "CFP 21", rank: 21, rating_rank: 15, cfp_rank: 21 },
+          { team_name: "CFP 13", rank: 13, rating_rank: 7, cfp_rank: 13 },
+        ],
+      }),
+    }, games)!;
+    expect(s.top_wins.map((o) => o.team_name)).toEqual(["Texas", "CFP 13", "CFP 21"]);
   });
 
   it("leaves teams not playing and played games alone", () => {
     expect(entryStats(entry(null), stats, games)).toBe(stats.Georgia);
     expect(entryStats(entry("W", "W"), stats, games)).toBe(stats.Georgia);
+  });
+});
+
+describe("clampSpot", () => {
+  it("lands on the target when allowed, else the furthest allowed spot toward it", () => {
+    const spots = [3, 4, 5, 6, 7];
+    expect(clampSpot(spots, 5, 6)).toBe(6);
+    expect(clampSpot(spots, 5, 12)).toBe(7);
+    expect(clampSpot(spots, 5, 0)).toBe(3);
+    expect(clampSpot([5], 5, 9)).toBe(5);
   });
 });

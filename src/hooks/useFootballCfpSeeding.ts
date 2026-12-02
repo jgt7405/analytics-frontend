@@ -28,6 +28,9 @@ export interface CfpSeedingGame {
 
 export interface CfpOpponent {
   team_name: string;
+  /** CFP rank 1-25, then FBS teams in composite rating order (26, 27, ...);
+   *  null for FCS teams. Missing from older backend responses. */
+  rank?: number | null;
   rating_rank: number | null;
   cfp_rank: number | null;
   logo_url?: string;
@@ -36,6 +39,8 @@ export interface CfpOpponent {
 }
 
 export interface CfpTeamStats {
+  /** Same sequence as CfpOpponent.rank. */
+  rank?: number | null;
   wins: number;
   losses: number;
   rating: number | null;
