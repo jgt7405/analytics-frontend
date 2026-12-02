@@ -1,12 +1,13 @@
 "use client";
 
-// Team summary under the CFP seeding ballot: pick a team, see its chance of
-// each seed with the visitor's ranking, each possible first opponent, and
-// the chance the two actually play (src/lib/cfp-seeding.ts teamSummary).
+// Team summary under the CFP seeding ballot, with the visitor's ranking:
+// every team's chance of each seed (seeds across the top, totals above and
+// below), then for the team picked in the dropdown (highlighted in the
+// table) each possible first opponent and the chance the two play.
 
 import TeamLogo from "@/components/ui/TeamLogo";
 import type { CfpSeedingBallot, CfpSeedingEntry } from "@/hooks/useFootballCfpSeeding";
-import { teamSummary } from "@/lib/cfp-seeding";
+import { possibleFields, seedMatrix, teamSummary } from "@/lib/cfp-seeding";
 import { cn } from "@/lib/utils";
 import { useMemo, useState } from "react";
 
@@ -34,9 +35,69 @@ export default function TeamSummary({
   const logoOf = useMemo(() => new Map(teams.map((t) => [t.name, t.logo])), [teams]);
   const [team, setTeam] = useState(teams[0]?.name ?? "");
 
+  // Every team that can make the field, best average seed first. Totals
+  // come from the rows shown (a hidden sliver can leave a seed a hair under
+  // 100%).
+  const matrix = useMemo(() => {
+    const m = seedMatrix(possibleFields(order, g5Order, byId, ballot.games));
+    const avg = (s: number[]) => {
+      const t = s.reduce((a, b) => a + b, 0);
+      return t ? s.reduce((a, p, i) => a + p * (i + 1), 0) / t : 99;
+    };
+    // Rows under 0.05% (they'd show blank) are left out; ties on average
+    // seed (the G5 teams, all 12) go to the likelier one.
+    return [...m]
+      .map(([name, seeds]) => ({ name, seeds, total: seeds.reduce((a, b) => a + b, 0) }))
+      .filter((r) => r.total >= 0.0005)
+      .sort((a, b) => avg(a.seeds) - avg(b.seeds) || b.total - a.total);
+  }, [order, g5Order, byId, ballot]);
+  const seedTotals = Array.from({ length: 12 }, (_, i) => matrix.reduce((t, r) => t + r.seeds[i], 0));
+  const grandTotal = seedTotals.reduce((a, b) => a + b, 0);
+
   const summary = useMemo(
     () => teamSummary(team, order, g5Order, byId, ballot.games, ballot.ratings, ballot.win_model),
     [team, order, g5Order, byId, ballot],
+  );
+
+  // First-opponent table: the seeds this team can get across the top,
+  // each opponent's chance of being its first game at that seed.
+  const teamSeeds = summary.seeds.map((p, i) => (p >= 0.0005 ? i + 1 : 0)).filter(Boolean);
+  const oppRows = summary.opponents.filter((o) => o.plays >= 0.0005);
+  const oppTotalsRow = (key: string) => (
+    <tr
+      key={key}
+      className={cn(
+        "border-0 border-solid border-gray-300 font-semibold text-gray-600 dark:border-gray-600 dark:text-gray-300",
+        key === "top" ? "border-b" : "border-t",
+      )}
+    >
+      <td className="py-1 pr-6">Total</td>
+      {teamSeeds.map((s) => (
+        <td key={s} className="py-1 text-center">
+          {pct(oppRows.reduce((t, o) => t + o.playsBySeed[s - 1], 0))}
+        </td>
+      ))}
+      <td className="py-1 text-center">{pct(oppRows.reduce((t, o) => t + o.plays, 0))}</td>
+    </tr>
+  );
+
+  const totalsRow = (key: string) => (
+    <tr
+      key={key}
+      className={cn(
+        "border-0 border-solid border-gray-300 font-semibold text-gray-600 dark:border-gray-600 dark:text-gray-300",
+        key === "top" ? "border-b" : "border-t",
+      )}
+    >
+      <td className="py-1 pr-3">Total</td>
+      {seedTotals.map((p, i) => (
+        <td key={i} className="py-1 text-center">
+          {pct(p) || "–"}
+        </td>
+      ))}
+      {/* Each seed is 100%, so the grand total is the field size. */}
+      <td className="py-1 text-center">{grandTotal ? `${Math.round(grandTotal)} teams` : "–"}</td>
+    </tr>
   );
 
   return (
@@ -68,8 +129,8 @@ export default function TeamSummary({
           <thead>
             <tr className="text-gray-500 dark:text-gray-400">
               <th className="py-1 pr-3 text-left font-normal">Seed</th>
-              {summary.seeds.map((_, i) => (
-                <th key={i} className="w-12 py-1 text-center font-normal">
+              {seedTotals.map((_, i) => (
+                <th key={i} className="w-12 py-1 text-center font-semibold">
                   {i + 1}
                 </th>
               ))}
@@ -77,64 +138,99 @@ export default function TeamSummary({
             </tr>
           </thead>
           <tbody>
-            <tr className="border-0 border-t border-solid border-gray-200 dark:border-gray-700">
-              <td className="py-1.5 pr-3 text-gray-500 dark:text-gray-400">Chance</td>
-              {summary.seeds.map((p, i) => (
-                <td
-                  key={i}
-                  className={cn(
-                    "py-1.5 text-center",
-                    p >= 0.0005 ? "bg-blue-50 font-semibold dark:bg-blue-950/40" : "text-gray-300 dark:text-gray-600",
-                  )}
-                >
-                  {pct(p) || "–"}
+            {totalsRow("top")}
+            {matrix.map((r) => (
+              <tr
+                key={r.name}
+                onClick={() => setTeam(r.name)}
+                className={cn(
+                  "cursor-pointer border-0 border-t border-solid border-gray-100 dark:border-gray-700",
+                  r.name === team && "outline outline-2 outline-blue-400",
+                )}
+              >
+                <td className="py-1 pr-3 whitespace-nowrap">
+                  <span className="flex items-center gap-1.5">
+                    <TeamLogo logoUrl={logoOf.get(r.name) ?? DEFAULT_LOGO} teamName={r.name} size={16} noLink showTooltip={false} />
+                    <span className={cn(r.name === team && "font-semibold")}>{r.name}</span>
+                  </span>
                 </td>
-              ))}
-              <td className="py-1.5 text-center font-bold">{pct(summary.inField) || "0%"}</td>
-            </tr>
+                {r.seeds.map((p, i) => (
+                  <td
+                    key={i}
+                    className="py-1 text-center"
+                    // Shade by chance, like a heat map.
+                    style={p >= 0.0005 ? { backgroundColor: `rgba(0, 151, 178, ${0.08 + 0.5 * p})` } : undefined}
+                  >
+                    {pct(p)}
+                  </td>
+                ))}
+                <td className="py-1 text-center font-semibold">{pct(r.total) || "–"}</td>
+              </tr>
+            ))}
+            {totalsRow("bottom")}
           </tbody>
         </table>
+        <p className="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
+          Click a row to see that team&apos;s first opponents below.
+        </p>
       </div>
 
       <div>
         <h3 className="mb-1 text-sm font-semibold text-gray-700 dark:text-gray-200">First opponent</h3>
-        {summary.opponents.some((o) => o.plays >= 0.0005) ? (
-          <table className="text-xs">
-            <thead>
-              <tr className="text-gray-500 dark:text-gray-400">
-                <th className="py-1 pr-6 text-left font-normal">Opponent</th>
-                <th className="py-1 text-right font-normal" title="Chance the two teams play each other in this team's first game">
-                  Chance they play
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {summary.opponents
-                .filter((o) => o.plays >= 0.0005)
-                .map((o) => (
+        {oppRows.length ? (
+          <div className="overflow-x-auto">
+            <table className="text-xs">
+              <thead>
+                <tr className="text-gray-500 dark:text-gray-400">
+                  <th className="py-1 pr-6 text-left font-normal">
+                    {team} as seed
+                  </th>
+                  {teamSeeds.map((s) => (
+                    <th key={s} className="w-16 py-1 text-center font-semibold">
+                      {s}
+                    </th>
+                  ))}
+                  <th className="w-16 py-1 text-center font-semibold">Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                {oppTotalsRow("top")}
+                {oppRows.map((o) => (
                   <tr key={o.team} className="border-0 border-t border-solid border-gray-100 dark:border-gray-700">
-                    <td className="py-1 pr-6">
+                    <td className="py-1 pr-6 whitespace-nowrap">
                       <span className="flex items-center gap-1.5">
                         <TeamLogo logoUrl={logoOf.get(o.team) ?? DEFAULT_LOGO} teamName={o.team} size={16} noLink showTooltip={false} />
                         {o.team}
                       </span>
                     </td>
-                    <td className="py-1 text-right font-semibold">{pct(o.plays)}</td>
+                    {teamSeeds.map((s) => {
+                      const p = o.playsBySeed[s - 1];
+                      return (
+                        <td
+                          key={s}
+                          className="py-1 text-center"
+                          title={p >= 0.0005 ? `${team} as the ${s} seed plays ${o.team} ${pct(p)} of the time` : undefined}
+                          style={p >= 0.0005 ? { backgroundColor: `rgba(0, 151, 178, ${0.08 + 0.5 * p})` } : undefined}
+                        >
+                          {pct(p)}
+                        </td>
+                      );
+                    })}
+                    <td className="py-1 text-center font-semibold">{pct(o.plays)}</td>
                   </tr>
                 ))}
-              <tr className="border-0 border-t border-solid border-gray-300 dark:border-gray-600">
-                <td className="py-1 pr-6 font-semibold">Total</td>
-                <td className="py-1 text-right font-bold">{pct(summary.opponents.reduce((t, o) => t + o.plays, 0))}</td>
-              </tr>
-            </tbody>
-          </table>
+                {oppTotalsRow("bottom")}
+              </tbody>
+            </table>
+          </div>
         ) : (
           <p className="text-xs text-gray-500 dark:text-gray-400">Not in the field with your ranking.</p>
         )}
         <p className="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
           Seeds 5–12 play first (5 v 12, 6 v 11, 7 v 10, 8 v 9, at the higher seed). Seeds 1–4 have a bye and play the
           winner of 8 v 9, 7 v 10, 6 v 11 or 5 v 12, so that team also has to win (our rating model, home field to the
-          higher seed). The total is the chance of making the field.
+          higher seed). Each seed&apos;s total is the chance of getting that seed; the overall total is the chance of
+          making the field.
         </p>
       </div>
     </section>

@@ -1,4 +1,4 @@
-import { allowedSpots, clampSpot, entryStats, fieldFor, formatSeedRange, seedRanges, teamSummary, isValidOrder, moveEntry, type BallotRules } from "../cfp-seeding";
+import { allowedSpots, clampSpot, entryStats, fieldFor, formatSeedRange, seedMatrix, seedRanges, teamSummary, isValidOrder, moveEntry, type BallotRules } from "../cfp-seeding";
 import type { CfpSeedingEntry, CfpSeedingGame, CfpTeamStats } from "@/hooks/useFootballCfpSeeding";
 
 const rules: BallotRules = {
@@ -195,10 +195,27 @@ describe("teamSummary and fieldFor", () => {
     // Seed 11 (X) plays seed 6 directly.
     const x = teamSummary("X", order, g5, byId, games, undefined, undefined);
     expect(x.seeds[10]).toBeCloseTo(1);
-    expect(x.opponents).toEqual([{ team: "F", paired: 1, plays: 1 }]);
+    expect(x.opponents).toEqual([
+      { team: "F", paired: 1, plays: 1, playsBySeed: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0] },
+    ]);
+    // C plays F only as the 3 seed.
+    expect(f.playsBySeed[2]).toBeCloseTo(f.plays);
   });
 
   it("builds the field from picked winners", () => {
     expect(fieldFor(order, g5, byId, games, { A: "B", X: "X" })).toEqual(["B", "A", ...names.slice(2), "X"]);
+  });
+});
+
+describe("seedMatrix", () => {
+  it("adds up to 100% at every seed", () => {
+    const fields = [
+      { p: 0.75, field: ["A", "B", "C"] },
+      { p: 0.25, field: ["B", "A", "C"] },
+    ];
+    const m = seedMatrix(fields);
+    expect(m.get("A")!.slice(0, 3)).toEqual([0.75, 0.25, 0]);
+    expect(m.get("C")![2]).toBe(1);
+    for (let i = 0; i < 3; i++) expect([...m.values()].reduce((t, s) => t + s[i], 0)).toBeCloseTo(1);
   });
 });
