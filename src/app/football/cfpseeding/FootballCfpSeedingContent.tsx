@@ -6,6 +6,7 @@
 // src/lib/cfp-seeding.ts; backend app/api/football/cfp_seeding.py.
 
 import BallotBoard from "@/components/features/football/cfp-seeding/BallotBoard";
+import LogoBoard from "@/components/features/football/cfp-seeding/LogoBoard";
 import BracketPicker from "@/components/features/football/cfp-seeding/BracketPicker";
 import TeamSummary from "@/components/features/football/cfp-seeding/TeamSummary";
 import { EntryChip } from "@/components/features/football/cfp-seeding/EntryChip";
@@ -28,6 +29,8 @@ import { useEffect, useMemo, useState } from "react";
 const SHOW_CROWD = false;
 const CLIENT_ID_KEY = "cfpSeedingClientId";
 const savedKey = (ballot: string) => `cfpSeeding:${ballot}`;
+const VIEW_KEY = "cfpSeedingView";
+type View = "simple" | "detailed";
 
 interface Saved {
   order: string[];
@@ -84,6 +87,24 @@ export default function FootballCfpSeedingContent() {
   const [orderState, setOrder] = useState<string[] | null>(null);
   const [g5State, setG5Order] = useState<string[] | null>(null);
   const [saved, setSaved] = useState<Saved | null>(null);
+  // Logos only, or the stat cards; both edit the same order.
+  const [view, setViewState] = useState<View>("detailed");
+  useEffect(() => {
+    try {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reads browser storage once
+      if (localStorage.getItem(VIEW_KEY) === "simple") setViewState("simple");
+    } catch {
+      // No storage: stay on the default view.
+    }
+  }, []);
+  const setView = (v: View) => {
+    setViewState(v);
+    try {
+      localStorage.setItem(VIEW_KEY, v);
+    } catch {
+      // Not remembered; the view still changes.
+    }
+  };
   const order = useMemo(() => orderState ?? ballot?.entries.map((e) => e.id) ?? [], [orderState, ballot]);
   const g5Order = useMemo(() => g5State ?? ballot?.g5_entries.map((e) => e.id) ?? [], [g5State, ballot]);
 
@@ -254,33 +275,52 @@ export default function FootballCfpSeedingContent() {
                   </button>
                 </div>
               )}
+              <ViewToggle view={view} onChange={setView} />
               <section className="card">
                 <h2 className="mb-2 text-lg font-semibold text-slate-700 dark:text-slate-200">Seeds 1–11</h2>
-                <BallotBoard
-                  order={order}
-                  byId={byId}
-                  rules={mainRules}
-                  stats={ballot.team_stats}
-                  games={ballot.games}
-                  corners={seedCorners}
-                  onChange={setOrder}
-                />
+                {view === "simple" ? (
+                  <LogoBoard order={order} byId={byId} rules={mainRules} corners={seedCorners} onChange={setOrder} />
+                ) : (
+                  <BallotBoard
+                    order={order}
+                    byId={byId}
+                    rules={mainRules}
+                    stats={ballot.team_stats}
+                    games={ballot.games}
+                    corners={seedCorners}
+                    onChange={setOrder}
+                  />
+                )}
                 {/* Explanations go under the board (user, 2026-12-02). */}
-                <p className="mt-2 mb-1 text-xs text-gray-500 dark:text-gray-400">
-                  Scroll sideways to see every team. Drag a picked card or use its arrows to move it.
-                </p>
-                {LEGEND}
+                {view === "simple" ? (
+                  <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                    Tap a logo, then tap a green logo to move it to that spot. The number in each corner is the
+                    seeds it can get with your order, depending on the other title games. Hover a logo for the
+                    name; switch to Detailed for each team&apos;s stats.
+                  </p>
+                ) : (
+                  <>
+                    <p className="mt-2 mb-1 text-xs text-gray-500 dark:text-gray-400">
+                      Scroll sideways to see every team. Drag a picked card or use its arrows to move it.
+                    </p>
+                    {LEGEND}
+                  </>
+                )}
               </section>
               <section className="card">
                 <h2 className="mb-2 text-lg font-semibold text-slate-700 dark:text-slate-200">Seed 12: Group of 5</h2>
-                <BallotBoard
-                  order={g5Order}
-                  byId={byId}
-                  rules={g5Rules}
-                  stats={ballot.team_stats}
-                  games={ballot.games}
-                  onChange={setG5Order}
-                />
+                {view === "simple" ? (
+                  <LogoBoard order={g5Order} byId={byId} rules={g5Rules} onChange={setG5Order} />
+                ) : (
+                  <BallotBoard
+                    order={g5Order}
+                    byId={byId}
+                    rules={g5Rules}
+                    stats={ballot.team_stats}
+                    games={ballot.games}
+                    onChange={setG5Order}
+                  />
+                )}
                 <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
                   Rank the Group of 5 teams in title games. The highest one that wins its title game is
                   seed 12.
@@ -353,6 +393,38 @@ function RankingList({
           ) : null;
         })}
       </ol>
+    </div>
+  );
+}
+
+function ViewToggle({ view, onChange }: { view: View; onChange: (v: View) => void }) {
+  const options: { value: View; label: string; hint: string }[] = [
+    { value: "simple", label: "Simple", hint: "Logos only" },
+    { value: "detailed", label: "Detailed", hint: "Stat cards" },
+  ];
+  return (
+    <div className="flex flex-wrap items-center gap-2 text-sm">
+      <span className="text-gray-600 dark:text-gray-300">View:</span>
+      <div role="radiogroup" aria-label="Ballot view" className="inline-flex rounded-md border border-gray-300 p-0.5 dark:border-gray-600">
+        {options.map((o) => (
+          <button
+            key={o.value}
+            type="button"
+            role="radio"
+            aria-checked={view === o.value}
+            title={o.hint}
+            onClick={() => onChange(o.value)}
+            className={
+              view === o.value
+                ? "rounded bg-blue-600 px-3 py-1 font-medium text-white"
+                : "rounded px-3 py-1 text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-slate-700"
+            }
+          >
+            {o.label}
+          </button>
+        ))}
+      </div>
+      <span className="text-xs text-gray-500 dark:text-gray-400">Both views edit the same ballot.</span>
     </div>
   );
 }
