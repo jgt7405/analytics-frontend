@@ -94,6 +94,9 @@ export default function FootballCfpSeedingContent({ testPage = false }: { testPa
   const [orderState, setOrder] = useState<string[] | null>(null);
   const [g5State, setG5Order] = useState<string[] | null>(null);
   const [saved, setSaved] = useState<Saved | null>(null);
+  // The Seeds 1-11 entry picked on the main page: shared by the sideways
+  // ladder and the stat cards, so picking one highlights it in both.
+  const [picked, setPicked] = useState<string | null>(null);
   // Logos only, or the stat cards; both edit the same order.
   const [viewState, setViewState] = useState<View>("guided");
   const view: View = testPage ? viewState : "detailed";
@@ -249,15 +252,33 @@ export default function FootballCfpSeedingContent({ testPage = false }: { testPa
             <h1 className="text-[clamp(1.25rem,2.2vw,1.75rem)] font-bold leading-[1.1] tracking-[-0.035em] text-slate-700 dark:text-slate-300">
               CFP Seeding Ballot
             </h1>
-            <p className="mt-2 max-w-3xl text-sm text-gray-700 dark:text-gray-200">
-              Rank teams the way you think the committee will after the conference championship games. Click a
-              team and move it to the spot you think fits.
-            </p>
-            <p className="mt-1 max-w-3xl text-sm text-gray-600 dark:text-gray-300">
-              Teams in a title game have two cards: the tag in the upper right shows whether the card is the team
-              winning (W) or losing (L). When you pick a card, green shows its reasonable range; it can&apos;t go
-              outside it.
-            </p>
+            {testPage ? (
+              <>
+              <p className="mt-2 max-w-3xl text-sm text-gray-700 dark:text-gray-200">
+                Rank teams the way you think the committee will after the conference championship games. Click a
+                team and move it to the spot you think fits.
+              </p>
+              <p className="mt-1 max-w-3xl text-sm text-gray-600 dark:text-gray-300">
+                Teams in a title game have two cards: the tag in the upper right shows whether the card is the team
+                winning (W) or losing (L). When you pick a card, green shows its reasonable range; it can&apos;t go
+                outside it.
+              </p>
+              </>
+            ) : (
+              <>
+                <p className="mt-2 max-w-3xl text-sm text-gray-700 dark:text-gray-200">
+                  Rank teams the way you think the committee will after the conference championship games. Use
+                  either the ladder or the stat cards under it: they show the same order, and a change in one shows
+                  in the other.
+                </p>
+                <p className="mt-1 max-w-3xl text-sm text-gray-600 dark:text-gray-300">
+                  On the ladder, teams not playing sit on the line, title-game winners (W) above it and losers (L)
+                  below. Tap a team, then a green + to move it. On the stat cards, pick a card and drag it or use its
+                  arrows; green shows its reasonable range, and it can&apos;t go outside it. Teams in a title game
+                  have two spots, one for each result.
+                </p>
+              </>
+            )}
             <p className="mt-1 max-w-3xl text-sm text-gray-600 dark:text-gray-300">
               Submit your ballot to see your results below.
             </p>
@@ -338,11 +359,19 @@ export default function FootballCfpSeedingContent({ testPage = false }: { testPa
                             stat cards; both edit the same order (user, 2026-12-02). */}
                         {!testPage && (
                           <div className="mb-4">
-                            <LadderRow order={order} byId={byId} rules={mainRules} corners={seedCorners} onChange={setOrder} />
+                            <LadderRow
+                              order={order}
+                              byId={byId}
+                              rules={mainRules}
+                              corners={seedCorners}
+                              onChange={setOrder}
+                              selected={picked}
+                              onSelect={setPicked}
+                            />
                             <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                              Teams not playing sit on the line and stay put; title-game winners are above it, losers
-                              below. Tap a logo, then a green + to move it there. The stat cards below follow the same
-                              order.
+                              Teams not playing sit on the line; title-game winners are above it, losers below. Tap a
+                              logo, then a green + to move it there. The stat cards below follow the same order, and
+                              a team picked in one is picked in the other.
                             </p>
                           </div>
                         )}
@@ -354,6 +383,7 @@ export default function FootballCfpSeedingContent({ testPage = false }: { testPa
                           games={ballot.games}
                           corners={seedCorners}
                           onChange={setOrder}
+                          {...(!testPage && { selected: picked, onSelect: setPicked })}
                         />
                       </>
                     )}

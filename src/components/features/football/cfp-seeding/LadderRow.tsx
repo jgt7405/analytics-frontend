@@ -2,7 +2,8 @@
 
 // The CFP seeding ballot as a sideways ladder (on /football/cfpseeding,
 // above the stat cards): one column per ballot place, left to right, on a
-// horizontal line. Teams not playing sit on the line and never move; a
+// horizontal line. Teams not playing sit on the line and don't move here
+// (tapping one picks its stat card); a
 // title-game winner (W) hangs above the line, a loser (L) below it. Tap a W
 // or L logo to pick it (its other card is ringed): green "+" marks appear on
 // its side at every gap it can move to; tap one to move it there. Same order
@@ -13,8 +14,9 @@ import TeamLogo from "@/components/ui/TeamLogo";
 import type { CfpSeedingEntry } from "@/hooks/useFootballCfpSeeding";
 import { allowedSpots, moveEntry, type BallotRules } from "@/lib/cfp-seeding";
 import { cn } from "@/lib/utils";
-import { useMemo, useState } from "react";
+import { useMemo, useRef } from "react";
 import { entryLabel } from "./EntryChip";
+import { useRevealInRow, useSelection, type SharedSelection } from "./selection";
 
 const NO_PLACED: ReadonlySet<string> = new Set();
 
@@ -24,7 +26,9 @@ export default function LadderRow({
   rules,
   corners,
   onChange,
-}: {
+  selected: sharedSelected,
+  onSelect,
+}: SharedSelection & {
   order: readonly string[];
   byId: ReadonlyMap<string, CfpSeedingEntry>;
   rules: BallotRules;
@@ -32,7 +36,10 @@ export default function LadderRow({
   corners?: ReadonlyMap<string, { text: string; title: string }>;
   onChange: (order: string[]) => void;
 }) {
-  const [selected, setSelected] = useState<string | null>(null);
+  // Shared with the stat cards under it.
+  const [selected, setSelected] = useSelection({ selected: sharedSelected, onSelect });
+  const rowRef = useRef<HTMLDivElement>(null);
+  useRevealInRow(rowRef, selected);
   const cur = selected ? order.indexOf(selected) : -1;
   const picked = selected ? byId.get(selected) : undefined;
   const spots = useMemo(
@@ -51,7 +58,9 @@ export default function LadderRow({
   // the last column for k = order.length), in the strip past the tiles.
   const plus = (k: number, side: "top" | "bottom") => {
     const to = gapTarget(k);
-    if (!picked || to === null || !spots.has(to)) return null;
+    // A team not playing can be picked on the stat cards (it is ringed here),
+    // but it moves there, not on the ladder.
+    if (!picked?.result || to === null || !spots.has(to)) return null;
     if ((picked.result === "W") !== (side === "top")) return null;
     const atEnd = k === order.length;
     return (
@@ -74,7 +83,7 @@ export default function LadderRow({
   };
 
   return (
-    <div className="overflow-x-auto pb-1">
+    <div ref={rowRef} className="overflow-x-auto pb-1">
       <div className="flex min-w-max">
         {/* Lane labels, kept in view while the row scrolls. */}
         <div
@@ -127,7 +136,7 @@ export default function LadderRow({
             );
             const connector = <span aria-hidden className="h-2 w-0.5 bg-gray-300 dark:bg-gray-600" />;
             return (
-              <li key={id} className="relative flex w-[3.25rem] shrink-0 flex-col items-center">
+              <li key={id} data-entry={id} className="relative flex w-[3.25rem] shrink-0 flex-col items-center">
                 <span
                   className="h-4 text-[10px] leading-4 font-semibold text-gray-500 tabular-nums dark:text-gray-400"
                   title={corner?.title ?? `Place ${i + 1}`}
@@ -158,14 +167,21 @@ export default function LadderRow({
                   {entry.result ? (
                     <span aria-hidden className="relative h-2.5 w-2.5 rounded-full bg-gray-400 dark:bg-gray-500" />
                   ) : (
-                    <span
-                      role="img"
+                    <button
+                      type="button"
+                      onClick={() => setSelected(isSelected ? null : id)}
+                      aria-pressed={isSelected}
                       aria-label={`${i + 1}. ${entryLabel(entry)}`}
-                      title={`${entryLabel(entry)} (fixed)`}
-                      className="relative flex h-10 w-10 items-center justify-center rounded-full border-2 border-gray-400 bg-gray-50 dark:border-gray-500 dark:bg-slate-800"
+                      title={`${entryLabel(entry)}: stays put on the ladder (moves on its stat card)`}
+                      className={cn(
+                        "relative flex h-10 w-10 items-center justify-center rounded-full border-2 bg-gray-50 dark:bg-slate-800",
+                        isSelected
+                          ? "border-blue-600 ring-2 ring-blue-500"
+                          : "border-gray-400 dark:border-gray-500",
+                      )}
                     >
                       <TeamLogo logoUrl={entry.logo_url} teamName={entry.team_name} size={26} noLink showTooltip={false} />
-                    </span>
+                    </button>
                   )}
                 </span>
                 {/* Losers: tile at the top of the lane, the + strip below it. */}
