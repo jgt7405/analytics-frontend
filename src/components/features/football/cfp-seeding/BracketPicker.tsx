@@ -6,9 +6,10 @@
 
 import TeamLogo from "@/components/ui/TeamLogo";
 import type { CfpSeedingBallot, CfpSeedingEntry, CfpSeedingGame } from "@/hooks/useFootballCfpSeeding";
-import { FIRST_ROUND, fieldFor } from "@/lib/cfp-seeding";
+import { fieldFor } from "@/lib/cfp-seeding";
 import { cn } from "@/lib/utils";
 import { useMemo, useState } from "react";
+import CfpBracket from "./CfpBracket";
 
 const DEFAULT_LOGO = "/images/team_logos/default.png";
 
@@ -41,23 +42,6 @@ export default function BracketPicker({
   const logo = (team: string, size = 18) => (
     <TeamLogo logoUrl={logoOf.get(team) ?? DEFAULT_LOGO} teamName={team} size={size} noLink showTooltip={false} />
   );
-  const seeded = (seed: number) => {
-    const team = field[seed - 1];
-    return (
-      <span className="flex items-center gap-1.5">
-        <span className="w-5 text-right text-[11px] font-semibold text-gray-500">{seed}</span>
-        {team ? (
-          <>
-            {logo(team)}
-            <span className="truncate">{team}</span>
-          </>
-        ) : (
-          <span className="text-gray-400">–</span>
-        )}
-      </span>
-    );
-  };
-
   const gameRow = (g: CfpSeedingGame) => {
     const pick = pickOf(g);
     const button = (team: string) => (
@@ -75,6 +59,11 @@ export default function BracketPicker({
       >
         {logo(team, 16)}
         {team}
+        {!g.winner && (
+          <span className="font-normal text-gray-500 dark:text-gray-400">
+            {Math.round(team === g.team ? g.team_prob : 100 - g.team_prob)}%
+          </span>
+        )}
       </button>
     );
     return (
@@ -108,17 +97,7 @@ export default function BracketPicker({
         <h3 className="mb-2 text-sm font-semibold text-gray-700 dark:text-gray-200">
           Bracket from your ranking
         </h3>
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          {FIRST_ROUND.map((r) => (
-            <div key={r.plays} className="rounded-lg border border-gray-200 p-2 text-sm dark:border-gray-600">
-              <div className="mb-1 text-[11px] text-gray-500 dark:text-gray-400">First round (at #{r.hi})</div>
-              {seeded(r.hi)}
-              {seeded(r.lo)}
-              <div className="mt-2 mb-1 text-[11px] text-gray-500 dark:text-gray-400">Winner plays (bye)</div>
-              {seeded(r.plays)}
-            </div>
-          ))}
-        </div>
+        <CfpBracket field={field} logoOf={logoOf} />
       </div>
     </section>
   );

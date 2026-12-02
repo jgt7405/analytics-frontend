@@ -59,61 +59,73 @@ export default function TeamSummary({
           </select>
         </label>
         <span className="text-xs text-gray-500 dark:text-gray-400">
-          With your ranking above and our odds for each title game. Makes the field: {pct(summary.inField) || "0%"}
+          With your ranking above and our odds for each title game.
         </span>
       </div>
 
-      <div>
-        <h3 className="mb-1 text-sm font-semibold text-gray-700 dark:text-gray-200">Seed</h3>
-        <div className="flex flex-wrap gap-1">
-          {summary.seeds.map((p, i) => (
-            <div
-              key={i}
-              className={cn(
-                "w-14 rounded border px-1 py-1 text-center text-xs",
-                p >= 0.0005
-                  ? "border-blue-200 bg-blue-50 dark:border-blue-800 dark:bg-blue-950/40"
-                  : "border-gray-200 text-gray-300 dark:border-gray-700 dark:text-gray-600",
-              )}
-            >
-              <div className="text-[10px] text-gray-500 dark:text-gray-400">#{i + 1}</div>
-              <div className="font-semibold">{pct(p) || "–"}</div>
-            </div>
-          ))}
-        </div>
+      <div className="overflow-x-auto">
+        <table className="text-xs">
+          <thead>
+            <tr className="text-gray-500 dark:text-gray-400">
+              <th className="py-1 pr-3 text-left font-normal">Seed</th>
+              {summary.seeds.map((_, i) => (
+                <th key={i} className="w-12 py-1 text-center font-normal">
+                  {i + 1}
+                </th>
+              ))}
+              <th className="w-14 py-1 text-center font-semibold">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr className="border-0 border-t border-solid border-gray-200 dark:border-gray-700">
+              <td className="py-1.5 pr-3 text-gray-500 dark:text-gray-400">Chance</td>
+              {summary.seeds.map((p, i) => (
+                <td
+                  key={i}
+                  className={cn(
+                    "py-1.5 text-center",
+                    p >= 0.0005 ? "bg-blue-50 font-semibold dark:bg-blue-950/40" : "text-gray-300 dark:text-gray-600",
+                  )}
+                >
+                  {pct(p) || "–"}
+                </td>
+              ))}
+              <td className="py-1.5 text-center font-bold">{pct(summary.inField) || "0%"}</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
       <div>
         <h3 className="mb-1 text-sm font-semibold text-gray-700 dark:text-gray-200">First opponent</h3>
-        {summary.opponents.length ? (
+        {summary.opponents.some((o) => o.plays >= 0.0005) ? (
           <table className="text-xs">
             <thead>
               <tr className="text-gray-500 dark:text-gray-400">
-                <th className="py-1 pr-4 text-left font-normal">Opponent</th>
-                <th
-                  className="py-1 pr-4 text-right font-normal"
-                  title="Chance this team is in the bracket slot: the opponent, or for a 1-4 seed one of the two teams playing for the spot"
-                >
-                  In their path
-                </th>
-                <th className="py-1 text-right font-normal" title="Chance the two teams play each other in this team's next game">
-                  They play
+                <th className="py-1 pr-6 text-left font-normal">Opponent</th>
+                <th className="py-1 text-right font-normal" title="Chance the two teams play each other in this team's first game">
+                  Chance they play
                 </th>
               </tr>
             </thead>
             <tbody>
-              {summary.opponents.map((o) => (
-                <tr key={o.team} className="border-t border-gray-100 dark:border-gray-700">
-                  <td className="py-1 pr-4">
-                    <span className="flex items-center gap-1.5">
-                      <TeamLogo logoUrl={logoOf.get(o.team) ?? DEFAULT_LOGO} teamName={o.team} size={16} noLink showTooltip={false} />
-                      {o.team}
-                    </span>
-                  </td>
-                  <td className="py-1 pr-4 text-right">{pct(o.paired)}</td>
-                  <td className="py-1 text-right font-semibold">{pct(o.plays)}</td>
-                </tr>
-              ))}
+              {summary.opponents
+                .filter((o) => o.plays >= 0.0005)
+                .map((o) => (
+                  <tr key={o.team} className="border-0 border-t border-solid border-gray-100 dark:border-gray-700">
+                    <td className="py-1 pr-6">
+                      <span className="flex items-center gap-1.5">
+                        <TeamLogo logoUrl={logoOf.get(o.team) ?? DEFAULT_LOGO} teamName={o.team} size={16} noLink showTooltip={false} />
+                        {o.team}
+                      </span>
+                    </td>
+                    <td className="py-1 text-right font-semibold">{pct(o.plays)}</td>
+                  </tr>
+                ))}
+              <tr className="border-0 border-t border-solid border-gray-300 dark:border-gray-600">
+                <td className="py-1 pr-6 font-semibold">Total</td>
+                <td className="py-1 text-right font-bold">{pct(summary.opponents.reduce((t, o) => t + o.plays, 0))}</td>
+              </tr>
             </tbody>
           </table>
         ) : (
@@ -121,8 +133,8 @@ export default function TeamSummary({
         )}
         <p className="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
           Seeds 5–12 play first (5 v 12, 6 v 11, 7 v 10, 8 v 9, at the higher seed). Seeds 1–4 have a bye and play the
-          winner of 8 v 9, 7 v 10, 6 v 11 or 5 v 12, so &ldquo;They play&rdquo; also needs that team to win (our rating
-          model, home field to the higher seed).
+          winner of 8 v 9, 7 v 10, 6 v 11 or 5 v 12, so that team also has to win (our rating model, home field to the
+          higher seed). The total is the chance of making the field.
         </p>
       </div>
     </section>

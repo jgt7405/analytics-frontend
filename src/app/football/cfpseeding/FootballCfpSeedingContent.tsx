@@ -198,32 +198,15 @@ export default function FootballCfpSeedingContent() {
               CFP Seeding Ballot
             </h1>
             <p className="mt-2 max-w-3xl text-sm text-gray-600 dark:text-gray-300">
-              Rank each conference championship result the way you think the committee will: every
-              team in a title game has a winning (W) and a losing (L) card, and teams not playing have
-              one card. Click any card to pick it: the cards it can move among
-              turn green, the rest gray. Drag it into place (each card has limits on how far it can move,
-              and a win always ranks ahead of the same team&apos;s loss). The Big Ten loser is out. We combine your ranking with our odds for every title game to show the chance each
-              team lands at each seed.
+              Rank teams the way you think they should fall depending on results of conference championship
+              games.
+            </p>
+            <p className="mt-1 max-w-3xl text-xs text-gray-500 dark:text-gray-400">
+              Teams in a title game have a winning (W) and a losing (L) card. Click a card to pick it, then drag
+              it: green cards are where it can go, gray is past its limit.
             </p>
           </div>
 
-          <section className="card">
-            <h2 className="mb-2 text-sm font-semibold text-gray-700 dark:text-gray-200">Title game odds</h2>
-            <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-gray-600 dark:text-gray-300">
-              {ballot.games.map((g) => (
-                <span key={g.team}>
-                  <span className="text-gray-400">{g.conference}:</span>{" "}
-                  {g.winner ? (
-                    <strong>{g.winner} won</strong>
-                  ) : (
-                    <>
-                      {g.team} {g.team_prob.toFixed(0)}% – {g.opponent} {(100 - g.team_prob).toFixed(0)}%
-                    </>
-                  )}
-                </span>
-              ))}
-            </div>
-          </section>
 
           {saved && (
             <section className="card space-y-3">
