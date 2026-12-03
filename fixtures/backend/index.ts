@@ -33,6 +33,9 @@ import basketballTeams from "./basketball.teams.json";
 import basketballUpcomingGames from "./basketball.upcomingGames.json";
 import basketballWhatIfBaseline from "./basketball.whatIfBaseline.json";
 import basketballWhatIfAnalysis from "./basketball.whatIfAnalysis.json";
+import footballCfpSeedingSurvey from "./football.cfpSeedingSurvey.json";
+import footballCfpSeedingSurveyResults from "./football.cfpSeedingSurveyResults.json";
+import footballCfpSeedingSurveyVote from "./football.cfpSeedingSurveyVote.json";
 import footballConfSchedule from "./football.confSchedule.json";
 import footballConferenceData from "./football.conferenceData.json";
 import footballConferenceDataHistory from "./football.conferenceDataHistory.json";
@@ -68,6 +71,9 @@ export const FIXTURES: Partial<Record<EndpointKey, Json>> = {
   "basketball.whatIf": basketballWhatIfBaseline,
   "basketball.whatIfBaseline": basketballWhatIfBaseline,
   "basketball.whatIfAnalysis": basketballWhatIfAnalysis,
+  "football.cfpSeedingSurvey": footballCfpSeedingSurvey,
+  "football.cfpSeedingSurveyResults": footballCfpSeedingSurveyResults,
+  "football.cfpSeedingSurveyVote": footballCfpSeedingSurveyVote,
   "football.confSchedule": footballConfSchedule,
   "football.conferenceData": footballConferenceData,
   "football.conferenceDataHistory": footballConferenceDataHistory,

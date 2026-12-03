@@ -1,0 +1,11 @@
+{
+  "result": {
+    "id": "georgia-l|utah-w",
+    "no": 16,
+    "total": 30,
+    "yes": 14,
+    "yes_pct": 46.7
+  },
+  "saved": true,
+  "_note": "Generated from the backend's route code (app/api/football/cfp_seeding_survey.py) with the database faked: logos by name, made-up vote counts."
+}

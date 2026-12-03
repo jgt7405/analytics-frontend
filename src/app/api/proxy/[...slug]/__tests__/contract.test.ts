@@ -27,6 +27,11 @@ const BODIES: Record<string, unknown> = {
     order: ["georgia-w", "utah-w", "notre-dame"],
     g5_order: ["boise-state-w", "liberty-w"],
   },
+  "football.cfpSeedingSurveyVote": {
+    client_id: "0b6c7f0e-3c1a-4d2e-9f8a-1b2c3d4e5f60",
+    question_id: "georgia-l|texas-w",
+    answer: true,
+  },
   "basketball.statisticsEvent": { event_type: "page_view", path: "/football/wins", sport: "football", page: "wins", visitor_id: "0f2d6e9a-2576-4b36-8846-81b4f94566a1", session_id: "65380de9-0e14-40dd-9228-018c832666d1", entry: true, referrer: "https://www.reddit.com/r/CFB/", utm_source: "reddit", utm_medium: null, utm_campaign: null, utm_term: null, utm_content: null },
 };
 const bodyFor = (segments: string[]) =>

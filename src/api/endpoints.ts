@@ -245,10 +245,15 @@ export const ENDPOINTS = [
   get("cfpSeedingCrowd", "football", ["football/cfp_seeding/crowd"], "/football/cfp_seeding/crowd", "live"),
   // /football/cfpseedstats: submission counts, timing and choices.
   get("cfpSeedingStats", "football", ["football/cfp_seeding/stats"], "/football/cfp_seeding/stats", "uncached", { query: ["days"] }),
+  // /football/cfpseedingsurvey: the yes / no questions, and how everyone
+  // answered (uncached: a visitor's own answers must show at once).
+  get("cfpSeedingSurvey", "football", ["football/cfp_seeding/survey"], "/football/cfp_seeding/survey", "live"),
+  get("cfpSeedingSurveyResults", "football", ["football/cfp_seeding/survey/results"], "/football/cfp_seeding/survey/results", "uncached"),
 
   post("whatIf", "football", "football/whatif", 120 * S),
   post("gameImpacts", "football", "football/whatif/game-impacts", 240 * S),
   post("cfpSeedingSubmit", "football", "football/cfp_seeding/submit", 30 * S),
+  post("cfpSeedingSurveyVote", "football", "football/cfp_seeding/survey/vote", 15 * S),
 ] as const satisfies readonly Endpoint[];
 
 /** Every endpoint key, e.g. "football.standings". */

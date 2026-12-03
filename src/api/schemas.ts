@@ -87,6 +87,12 @@ export const REQUEST_SCHEMAS = {
     order: z.array(z.string().regex(/^[a-z0-9-]{1,60}$/)).min(1).max(40),
     g5_order: z.array(z.string().regex(/^[a-z0-9-]{1,60}$/)).min(1).max(40),
   }),
+  // One CFP seeding survey answer (the backend checks the question id).
+  "football.cfpSeedingSurveyVote": z.object({
+    client_id: z.string().uuid(),
+    question_id: z.string().regex(/^[a-z0-9-]{1,60}\|[a-z0-9-]{1,60}$/),
+    answer: z.boolean(),
+  }),
   "basketball.statisticsEvent": z.union([siteUsageEvent, z.object({ events: z.array(siteUsageEvent).min(1).max(25) })]),
 } satisfies Partial<Record<EndpointKey, z.ZodTypeAny>>;
 

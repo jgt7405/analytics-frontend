@@ -1,0 +1,300 @@
+{
+  "results": [
+    {
+      "id": "georgia-l|utah-w",
+      "no": 16,
+      "total": 30,
+      "yes": 14,
+      "yes_pct": 46.7
+    },
+    {
+      "id": "georgia-l|texas-w",
+      "no": 30,
+      "total": 54,
+      "yes": 24,
+      "yes_pct": 44.4
+    },
+    {
+      "id": "georgia-l|utah-l",
+      "no": 26,
+      "total": 93,
+      "yes": 67,
+      "yes_pct": 72.0
+    },
+    {
+      "id": "georgia-l|notre-dame",
+      "no": 20,
+      "total": 39,
+      "yes": 19,
+      "yes_pct": 48.7
+    },
+    {
+      "id": "georgia-l|miami-w",
+      "no": 39,
+      "total": 68,
+      "yes": 29,
+      "yes_pct": 42.6
+    },
+    {
+      "id": "utah-w|texas-w",
+      "no": 41,
+      "total": 78,
+      "yes": 37,
+      "yes_pct": 47.4
+    },
+    {
+      "id": "utah-l|texas-w",
+      "no": 0,
+      "total": 69,
+      "yes": 69,
+      "yes_pct": 100.0
+    },
+    {
+      "id": "utah-l|notre-dame",
+      "no": 14,
+      "total": 81,
+      "yes": 67,
+      "yes_pct": 82.7
+    },
+    {
+      "id": "utah-l|miami-w",
+      "no": 30,
+      "total": 48,
+      "yes": 18,
+      "yes_pct": 37.5
+    },
+    {
+      "id": "texas-l|notre-dame",
+      "no": 10,
+      "total": 48,
+      "yes": 38,
+      "yes_pct": 79.2
+    },
+    {
+      "id": "texas-l|miami-w",
+      "no": 20,
+      "total": 20,
+      "yes": 0,
+      "yes_pct": 0.0
+    },
+    {
+      "id": "texas-l|wake-forest-w",
+      "no": 36,
+      "total": 52,
+      "yes": 16,
+      "yes_pct": 30.8
+    },
+    {
+      "id": "texas-l|texas-tech-w",
+      "no": 80,
+      "total": 89,
+      "yes": 9,
+      "yes_pct": 10.1
+    },
+    {
+      "id": "miami-w|notre-dame",
+      "no": 74,
+      "total": 86,
+      "yes": 12,
+      "yes_pct": 14.0
+    },
+    {
+      "id": "miami-w|texas-tech-w",
+      "no": 10,
+      "total": 29,
+      "yes": 19,
+      "yes_pct": 65.5
+    },
+    {
+      "id": "miami-l|wake-forest-w",
+      "no": 10,
+      "total": 38,
+      "yes": 28,
+      "yes_pct": 73.7
+    },
+    {
+      "id": "miami-l|texas-tech-w",
+      "no": 38,
+      "total": 65,
+      "yes": 27,
+      "yes_pct": 41.5
+    },
+    {
+      "id": "miami-l|tennessee",
+      "no": 4,
+      "total": 47,
+      "yes": 43,
+      "yes_pct": 91.5
+    },
+    {
+      "id": "miami-l|byu",
+      "no": 19,
+      "total": 86,
+      "yes": 67,
+      "yes_pct": 77.9
+    },
+    {
+      "id": "wake-forest-w|georgia-l",
+      "no": 0,
+      "total": 91,
+      "yes": 91,
+      "yes_pct": 100.0
+    },
+    {
+      "id": "wake-forest-w|utah-l",
+      "no": 36,
+      "total": 47,
+      "yes": 11,
+      "yes_pct": 23.4
+    },
+    {
+      "id": "wake-forest-w|notre-dame",
+      "no": 14,
+      "total": 21,
+      "yes": 7,
+      "yes_pct": 33.3
+    },
+    {
+      "id": "wake-forest-w|texas-tech-w",
+      "no": 15,
+      "total": 38,
+      "yes": 23,
+      "yes_pct": 60.5
+    },
+    {
+      "id": "wake-forest-w|tennessee",
+      "no": 75,
+      "total": 90,
+      "yes": 15,
+      "yes_pct": 16.7
+    },
+    {
+      "id": "wake-forest-l|indiana-w",
+      "no": 8,
+      "total": 86,
+      "yes": 78,
+      "yes_pct": 90.7
+    },
+    {
+      "id": "texas-tech-w|georgia-l",
+      "no": 30,
+      "total": 76,
+      "yes": 46,
+      "yes_pct": 60.5
+    },
+    {
+      "id": "texas-tech-w|utah-l",
+      "no": 20,
+      "total": 39,
+      "yes": 19,
+      "yes_pct": 48.7
+    },
+    {
+      "id": "texas-tech-w|notre-dame",
+      "no": 0,
+      "total": 29,
+      "yes": 29,
+      "yes_pct": 100.0
+    },
+    {
+      "id": "texas-tech-w|tennessee",
+      "no": 16,
+      "total": 51,
+      "yes": 35,
+      "yes_pct": 68.6
+    },
+    {
+      "id": "texas-tech-w|byu",
+      "no": 52,
+      "total": 52,
+      "yes": 0,
+      "yes_pct": 0.0
+    },
+    {
+      "id": "texas-tech-w|wake-forest-l",
+      "no": 3,
+      "total": 36,
+      "yes": 33,
+      "yes_pct": 91.7
+    },
+    {
+      "id": "texas-tech-l|indiana-w",
+      "no": 22,
+      "total": 93,
+      "yes": 71,
+      "yes_pct": 76.3
+    },
+    {
+      "id": "texas-tech-l|ucla-w",
+      "no": 32,
+      "total": 67,
+      "yes": 35,
+      "yes_pct": 52.2
+    },
+    {
+      "id": "texas-tech-l|iowa",
+      "no": 28,
+      "total": 97,
+      "yes": 69,
+      "yes_pct": 71.1
+    },
+    {
+      "id": "indiana-w|tennessee",
+      "no": 8,
+      "total": 91,
+      "yes": 83,
+      "yes_pct": 91.2
+    },
+    {
+      "id": "indiana-w|byu",
+      "no": 16,
+      "total": 48,
+      "yes": 32,
+      "yes_pct": 66.7
+    },
+    {
+      "id": "indiana-w|miami-l",
+      "no": 5,
+      "total": 74,
+      "yes": 69,
+      "yes_pct": 93.2
+    },
+    {
+      "id": "ucla-w|tennessee",
+      "no": 70,
+      "total": 73,
+      "yes": 3,
+      "yes_pct": 4.1
+    },
+    {
+      "id": "ucla-w|byu",
+      "no": 14,
+      "total": 25,
+      "yes": 11,
+      "yes_pct": 44.0
+    },
+    {
+      "id": "ucla-w|miami-l",
+      "no": 6,
+      "total": 88,
+      "yes": 82,
+      "yes_pct": 93.2
+    },
+    {
+      "id": "ucla-w|wake-forest-l",
+      "no": 30,
+      "total": 34,
+      "yes": 4,
+      "yes_pct": 11.8
+    },
+    {
+      "id": "ucla-w|iowa",
+      "no": 32,
+      "total": 85,
+      "yes": 53,
+      "yes_pct": 62.4
+    }
+  ],
+  "voters": 137,
+  "_note": "Generated from the backend's route code (app/api/football/cfp_seeding_survey.py) with the database faked: logos by name, made-up vote counts."
+}

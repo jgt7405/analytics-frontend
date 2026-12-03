@@ -20,29 +20,19 @@ import {
   type CfpSeedRow,
   type CfpSeedingEntry,
 } from "@/hooks/useFootballCfpSeeding";
-import { formatSeedRange, isValidOrder, seedRanges, type BallotRules } from "@/lib/cfp-seeding";
+import { cfpClientId, formatSeedRange, isValidOrder, seedRanges, type BallotRules } from "@/lib/cfp-seeding";
 import type { TitleSeedRow } from "@/types/football";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 
 // Crowd totals stay hidden until switched on here (?crowd=1 previews them).
 const SHOW_CROWD = false;
-const CLIENT_ID_KEY = "cfpSeedingClientId";
 const savedKey = (ballot: string) => `cfpSeeding:${ballot}`;
 
 interface Saved {
   order: string[];
   g5Order: string[];
   rows: CfpSeedRow[];
-}
-
-function clientId(): string {
-  let id = localStorage.getItem(CLIENT_ID_KEY);
-  if (!id) {
-    id = crypto.randomUUID();
-    localStorage.setItem(CLIENT_ID_KEY, id);
-  }
-  return id;
 }
 
 function toTableRows(rows: CfpSeedRow[]): TitleSeedRow[] {
@@ -162,7 +152,7 @@ export default function FootballCfpSeedingContent() {
 
   const onSubmit = () => {
     submit.mutate(
-      { client_id: clientId(), order, g5_order: g5Order },
+      { client_id: cfpClientId(), order, g5_order: g5Order },
       {
         onSuccess: (result) => {
           const value = { order, g5Order, rows: result.seed_rows };

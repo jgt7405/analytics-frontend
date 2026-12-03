@@ -231,3 +231,24 @@ for (const [path, team, bidLabel, backendPath] of [
     if (backendPath) expect(await requestedBackendUrls()).toContain(backendPath);
   });
 }
+
+test("CFP seeding survey: answer a question, see everyone's split, then the results", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/football/cfpseedingsurvey/");
+  await expect(page.getByText("If Georgia loses the SEC title game, should they be ranked behind")).toBeVisible();
+  await expect(page.getByText("Question 1 of 42")).toBeVisible();
+  await page.getByRole("button", { name: "Yes", exact: true }).click();
+  // The vote fixture: 14 yes, 16 no.
+  await expect(page.getByRole("img", { name: "Yes 47%, No 53%" })).toBeVisible();
+  await expect(page.getByText("30 votes · you said yes")).toBeVisible();
+  await page.getByRole("button", { name: "Next question" }).click();
+  await expect(page.getByText("Question 2 of 42")).toBeVisible();
+  await page.getByRole("button", { name: "See results so far" }).click();
+  await expect(page.getByText("How everyone voted (137 people)")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Answer 41 more" })).toBeVisible();
+  // A reload picks up where the visitor left off.
+  await page.reload();
+  await expect(page.getByText("Question 2 of 42")).toBeVisible();
+  await settle(page);
+  expect(errors).toEqual([]);
+});
