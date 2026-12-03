@@ -79,6 +79,41 @@ describe("useGameInUrl", () => {
     expect(window.location.search).toBe("");
   });
 
+  it("selects a game linked from the page after the first restore", () => {
+    setUrl("?game=g1");
+    const { result, rerender } = renderHook(() => useHarness(GAMES));
+    expect(result.current.selectedGame).toEqual({ game_id: "g1" });
+
+    // A <Link> to another game is a client-side navigation: same component.
+    act(() => setUrl("?game=g2"));
+    rerender();
+
+    expect(result.current.selectedGame).toEqual({ game_id: "g2" });
+    expect(window.location.search).toBe("?game=g2");
+  });
+
+  it("selects a linked game when none was selected", () => {
+    const { result, rerender } = renderHook(() => useHarness(GAMES));
+    expect(result.current.selectedGame).toBeNull();
+
+    act(() => setUrl("?game=g1"));
+    rerender();
+
+    expect(result.current.selectedGame).toEqual({ game_id: "g1" });
+    expect(window.location.search).toBe("?game=g1");
+  });
+
+  it("clears the selection on a link to the plain page", () => {
+    setUrl("?game=g1");
+    const { result, rerender } = renderHook(() => useHarness(GAMES));
+
+    act(() => setUrl(""));
+    rerender();
+
+    expect(result.current.selectedGame).toBeNull();
+    expect(window.location.search).toBe("");
+  });
+
   it("keeps other query parameters", () => {
     setUrl("?conf=ACC&game=g1");
     const { result } = renderHook(() => useHarness(GAMES));
