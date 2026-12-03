@@ -3,6 +3,7 @@ import {
   easternToday,
   findPreviewGame,
   indexablePreviewGames,
+  sitemapPreviewGames,
   gameDate,
   gameFavorite,
   gamePreviewDescription,
@@ -101,6 +102,21 @@ describe("game preview search wording", () => {
       "later",
     ]);
     expect(indexablePreviewGames(undefined, today)).toEqual([]);
+  });
+
+  it("lists only today's and tomorrow's games in the sitemap", () => {
+    const games = [
+      game({ game_id: "yesterday", date_sort: "2026-11-29" }),
+      game({ game_id: "today", date_sort: "2026-11-30" }),
+      game({ game_id: "tomorrow", date_sort: "2026-12-01" }),
+      game({ game_id: "later", date_sort: "2026-12-02" }),
+    ];
+    // Month boundary: Nov 30 -> Dec 1.
+    expect(sitemapPreviewGames(games, "2026-11-30").map((g) => g.game_id)).toEqual([
+      "today",
+      "tomorrow",
+    ]);
+    expect(sitemapPreviewGames(undefined, "2026-11-30")).toEqual([]);
   });
 
   it("takes today from the Eastern clock", () => {
