@@ -6,9 +6,7 @@
 // src/lib/cfp-seeding.ts; backend app/api/football/cfp_seeding.py.
 
 import BallotBoard from "@/components/features/football/cfp-seeding/BallotBoard";
-import GuidedBallot from "@/components/features/football/cfp-seeding/GuidedBallot";
 import LadderRow from "@/components/features/football/cfp-seeding/LadderRow";
-import LadderBoard from "@/components/features/football/cfp-seeding/LadderBoard";
 import BracketPicker from "@/components/features/football/cfp-seeding/BracketPicker";
 import TeamSummary from "@/components/features/football/cfp-seeding/TeamSummary";
 import { EntryChip } from "@/components/features/football/cfp-seeding/EntryChip";
@@ -31,10 +29,6 @@ import { useEffect, useMemo, useState } from "react";
 const SHOW_CROWD = false;
 const CLIENT_ID_KEY = "cfpSeedingClientId";
 const savedKey = (ballot: string) => `cfpSeeding:${ballot}`;
-const VIEW_KEY = "cfpSeedingView";
-// "simple" is the ladder (the stored value predates the name).
-type View = "guided" | "simple" | "detailed";
-const VIEWS: readonly View[] = ["guided", "simple", "detailed"];
 
 interface Saved {
   order: string[];
@@ -80,10 +74,7 @@ const LEGEND = (
   </p>
 );
 
-/** testPage: /football/cfpseedingtest, which adds the guided questions
- *  (the default there) and the ladder; /football/cfpseeding has only the
- *  stat cards. */
-export default function FootballCfpSeedingContent({ testPage = false }: { testPage?: boolean }) {
+export default function FootballCfpSeedingContent() {
   const searchParams = useSearchParams();
   const showCrowd = SHOW_CROWD || searchParams.get("crowd") === "1";
   const { data: ballot, isLoading, error } = useCfpSeedingBallot();
@@ -97,27 +88,6 @@ export default function FootballCfpSeedingContent({ testPage = false }: { testPa
   // The Seeds 1-11 entry picked on the main page: shared by the sideways
   // ladder and the stat cards, so picking one highlights it in both.
   const [picked, setPicked] = useState<string | null>(null);
-  // Logos only, or the stat cards; both edit the same order.
-  const [viewState, setViewState] = useState<View>("guided");
-  const view: View = testPage ? viewState : "detailed";
-  useEffect(() => {
-    if (!testPage) return;
-    try {
-      const stored = localStorage.getItem(VIEW_KEY) as View | null;
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- reads browser storage once
-      if (stored && VIEWS.includes(stored)) setViewState(stored);
-    } catch {
-      // No storage: stay on the default view.
-    }
-  }, [testPage]);
-  const setView = (v: View) => {
-    setViewState(v);
-    try {
-      localStorage.setItem(VIEW_KEY, v);
-    } catch {
-      // Not remembered; the view still changes.
-    }
-  };
   const order = useMemo(() => orderState ?? ballot?.entries.map((e) => e.id) ?? [], [orderState, ballot]);
   const g5Order = useMemo(() => g5State ?? ballot?.g5_entries.map((e) => e.id) ?? [], [g5State, ballot]);
 
@@ -190,26 +160,18 @@ export default function FootballCfpSeedingContent({ testPage = false }: { testPa
   const rulesChanged =
     orderState !== null && !isValidOrder(order.filter((id) => byId.has(id)), mainRules);
 
-  const submitOrders = (mainIds: string[], g5Ids: string[]) => {
+  const onSubmit = () => {
     submit.mutate(
-      { client_id: clientId(), order: mainIds, g5_order: g5Ids },
+      { client_id: clientId(), order, g5_order: g5Order },
       {
         onSuccess: (result) => {
-          const value = { order: mainIds, g5Order: g5Ids, rows: result.seed_rows };
+          const value = { order, g5Order, rows: result.seed_rows };
           setSaved(value);
           localStorage.setItem(savedKey(ballot.ballot), JSON.stringify(value));
           window.scrollTo({ top: 0, behavior: "smooth" });
         },
       },
     );
-  };
-  const onSubmit = () => submitOrders(order, g5Order);
-  // The guided questions finish with a whole ballot: it becomes the boards'
-  // order too, then goes in.
-  const onGuidedSubmit = (mainIds: string[], g5Ids: string[]) => {
-    setOrder(mainIds);
-    setG5Order(g5Ids);
-    submitOrders(mainIds, g5Ids);
   };
   const reset = () => {
     setOrder(null);
@@ -236,12 +198,6 @@ export default function FootballCfpSeedingContent({ testPage = false }: { testPa
     }
     setSaved(null);
     submit.reset();
-    // Changes are made on the ladder (the questions start from scratch).
-    if (view === "guided") setView("simple");
-  };
-  const askAgain = () => {
-    startOver();
-    setView("guided");
   };
 
   return (
@@ -252,33 +208,17 @@ export default function FootballCfpSeedingContent({ testPage = false }: { testPa
             <h1 className="text-[clamp(1.25rem,2.2vw,1.75rem)] font-bold leading-[1.1] tracking-[-0.035em] text-slate-700 dark:text-slate-300">
               CFP Seeding Ballot
             </h1>
-            {testPage ? (
-              <>
-              <p className="mt-2 max-w-3xl text-sm text-gray-700 dark:text-gray-200">
-                Rank teams the way you think the committee will after the conference championship games. Click a
-                team and move it to the spot you think fits.
-              </p>
-              <p className="mt-1 max-w-3xl text-sm text-gray-600 dark:text-gray-300">
-                Teams in a title game have two cards: the tag in the upper right shows whether the card is the team
-                winning (W) or losing (L). When you pick a card, green shows its reasonable range; it can&apos;t go
-                outside it.
-              </p>
-              </>
-            ) : (
-              <>
-                <p className="mt-2 max-w-3xl text-sm text-gray-700 dark:text-gray-200">
-                  Rank teams the way you think the committee will after the conference championship games. Use
-                  either the ladder or the stat cards under it: they show the same order, and a change in one shows
-                  in the other.
-                </p>
-                <p className="mt-1 max-w-3xl text-sm text-gray-600 dark:text-gray-300">
-                  On the ladder, teams not playing sit on the line, title-game winners (W) above it and losers (L)
-                  below. Tap a team, then a green + to move it. On the stat cards, pick a card and drag it or use its
-                  arrows; green shows its reasonable range, and it can&apos;t go outside it. Teams in a title game
-                  have two spots, one for each result.
-                </p>
-              </>
-            )}
+            <p className="mt-2 max-w-3xl text-sm text-gray-700 dark:text-gray-200">
+              Rank teams the way you think the committee will after the conference championship games. Use
+              either the ladder or the stat cards under it: they show the same order, and a change in one shows
+              in the other.
+            </p>
+            <p className="mt-1 max-w-3xl text-sm text-gray-600 dark:text-gray-300">
+              On the ladder, teams not playing sit on the line, title-game winners (W) above it and losers (L)
+              below. Tap a team, then a green + to move it. On the stat cards, pick a card and drag it or use its
+              arrows; green shows its reasonable range, and it can&apos;t go outside it. Teams in a title game
+              have two spots, one for each result.
+            </p>
             <p className="mt-1 max-w-3xl text-sm text-gray-600 dark:text-gray-300">
               Submit your ballot to see your results below.
             </p>
@@ -290,11 +230,6 @@ export default function FootballCfpSeedingContent({ testPage = false }: { testPa
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-lg font-semibold text-slate-700 dark:text-slate-200">Your CFP seed odds</h2>
                 <div className="flex flex-wrap gap-2">
-                  {testPage && (
-                    <button type="button" onClick={askAgain} className="rounded-md border border-gray-300 px-3 py-1 text-sm dark:border-gray-600">
-                      Answer the questions again
-                    </button>
-                  )}
                   <button type="button" onClick={changeBallot} className="rounded-md border border-gray-300 px-3 py-1 text-sm dark:border-gray-600">
                     Change my ballot
                   </button>
@@ -312,14 +247,7 @@ export default function FootballCfpSeedingContent({ testPage = false }: { testPa
                 % chance at each seed, from your ranking and our title-game odds.
               </p>
               <SeedingTable rows={toTableRows(saved.rows)} hasCalculated={false} />
-              {testPage ? (
-                <div>
-                  <h3 className="mb-1 text-sm font-semibold text-gray-700 dark:text-gray-200">Your ballot</h3>
-                  <LadderBoard order={saved.order} byId={byId} rules={mainRules} corners={cornersFor(saved.order)} />
-                </div>
-              ) : (
-                <RankingList title="Your ranking" ids={saved.order} byId={byId} />
-              )}
+              <RankingList title="Your ranking" ids={saved.order} byId={byId} />
               <RankingList title="Your Group of 5 order" ids={saved.g5Order} byId={byId} />
             </section>
           )}
@@ -334,111 +262,72 @@ export default function FootballCfpSeedingContent({ testPage = false }: { testPa
                   </button>
                 </div>
               )}
-              {testPage && <ViewToggle view={view} onChange={setView} />}
-              {view === "guided" ? (
-                <section className="card">
-                  <GuidedBallot
+              <section className="card">
+                <h2 className="mb-2 text-lg font-semibold text-slate-700 dark:text-slate-200">Seeds 1–11</h2>
+                {/* The sideways ladder sits above the stat cards; both edit
+                    the same order (user, 2026-12-02). */}
+                <div className="mb-4">
+                  <LadderRow
+                    order={order}
                     byId={byId}
                     rules={mainRules}
-                    g5Rules={g5Rules}
-                    games={ballot.games}
-                    submitting={submit.isPending}
-                    error={submit.error?.message ?? null}
-                    onSubmit={onGuidedSubmit}
+                    corners={seedCorners}
+                    onChange={setOrder}
+                    selected={picked}
+                    onSelect={setPicked}
                   />
-                </section>
-              ) : (
-                <>
-                  <section className="card">
-                    <h2 className="mb-2 text-lg font-semibold text-slate-700 dark:text-slate-200">Seeds 1–11</h2>
-                    {view === "simple" ? (
-                      <LadderBoard order={order} byId={byId} rules={mainRules} corners={seedCorners} onChange={setOrder} />
-                    ) : (
-                      <>
-                        {/* The main page shows the sideways ladder above the
-                            stat cards; both edit the same order (user, 2026-12-02). */}
-                        {!testPage && (
-                          <div className="mb-4">
-                            <LadderRow
-                              order={order}
-                              byId={byId}
-                              rules={mainRules}
-                              corners={seedCorners}
-                              onChange={setOrder}
-                              selected={picked}
-                              onSelect={setPicked}
-                            />
-                            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                              Teams not playing sit on the line; title-game winners are above it, losers below. Tap a
-                              logo, then a green + to move it there. The stat cards below follow the same order, and
-                              a team picked in one is picked in the other.
-                            </p>
-                          </div>
-                        )}
-                        <BallotBoard
-                          order={order}
-                          byId={byId}
-                          rules={mainRules}
-                          stats={ballot.team_stats}
-                          games={ballot.games}
-                          corners={seedCorners}
-                          onChange={setOrder}
-                          {...(!testPage && { selected: picked, onSelect: setPicked })}
-                        />
-                      </>
-                    )}
-                    {/* Explanations go under the board (user, 2026-12-02). */}
-                    {view === "simple" ? (
-                      <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
-                        Teams not playing sit on the line and stay put. Winners of a title game are on the left,
-                        losers on the right. Tap a logo, then tap a green + to move it there (or use its arrows); its
-                        other card is ringed. Seed = the seeds it can get with your order, depending on the other
-                        title games. Hover a logo for the name; switch to Detailed for each team&apos;s stats.
-                      </p>
-                    ) : (
-                      <>
-                        <p className="mt-2 mb-1 text-xs text-gray-500 dark:text-gray-400">
-                          Scroll sideways to see every team. Drag a picked card or use its arrows to move it.
-                        </p>
-                        {LEGEND}
-                      </>
-                    )}
-                  </section>
-                  <section className="card">
-                    <h2 className="mb-2 text-lg font-semibold text-slate-700 dark:text-slate-200">Seed 12: Group of 5</h2>
-                    {view === "simple" ? (
-                      <LadderBoard order={g5Order} byId={byId} rules={g5Rules} onChange={setG5Order} />
-                    ) : (
-                      <BallotBoard
-                        order={g5Order}
-                        byId={byId}
-                        rules={g5Rules}
-                        stats={ballot.team_stats}
-                        games={ballot.games}
-                        onChange={setG5Order}
-                      />
-                    )}
-                    <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
-                      Rank the Group of 5 teams in title games. The highest one that wins its title game is
-                      seed 12.
-                    </p>
-                  </section>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={onSubmit}
-                      disabled={submit.isPending}
-                      className="rounded-md bg-blue-600 px-5 py-1.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
-                    >
-                      {submit.isPending ? "Submitting…" : "Submit ballot"}
-                    </button>
-                    <button type="button" onClick={reset} className="rounded-md border border-gray-300 px-3 py-1.5 text-sm dark:border-gray-600">
-                      Reset
-                    </button>
-                    {submit.error && <p className="text-sm text-red-600">{submit.error.message}</p>}
-                  </div>
-                </>
-              )}
+                  <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                    Teams not playing sit on the line; title-game winners are above it, losers below. Tap a
+                    logo, then a green + to move it there. The stat cards below follow the same order, and
+                    a team picked in one is picked in the other.
+                  </p>
+                </div>
+                <BallotBoard
+                  order={order}
+                  byId={byId}
+                  rules={mainRules}
+                  stats={ballot.team_stats}
+                  games={ballot.games}
+                  corners={seedCorners}
+                  onChange={setOrder}
+                  selected={picked}
+                  onSelect={setPicked}
+                />
+                {/* Explanations go under the board (user, 2026-12-02). */}
+                <p className="mt-2 mb-1 text-xs text-gray-500 dark:text-gray-400">
+                  Scroll sideways to see every team. Drag a picked card or use its arrows to move it.
+                </p>
+                {LEGEND}
+              </section>
+              <section className="card">
+                <h2 className="mb-2 text-lg font-semibold text-slate-700 dark:text-slate-200">Seed 12: Group of 5</h2>
+                <BallotBoard
+                  order={g5Order}
+                  byId={byId}
+                  rules={g5Rules}
+                  stats={ballot.team_stats}
+                  games={ballot.games}
+                  onChange={setG5Order}
+                />
+                <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                  Rank the Group of 5 teams in title games. The highest one that wins its title game is
+                  seed 12.
+                </p>
+              </section>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={onSubmit}
+                  disabled={submit.isPending}
+                  className="rounded-md bg-blue-600 px-5 py-1.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+                >
+                  {submit.isPending ? "Submitting…" : "Submit ballot"}
+                </button>
+                <button type="button" onClick={reset} className="rounded-md border border-gray-300 px-3 py-1.5 text-sm dark:border-gray-600">
+                  Reset
+                </button>
+                {submit.error && <p className="text-sm text-red-600">{submit.error.message}</p>}
+              </div>
             </>
           )}
 
@@ -492,39 +381,6 @@ function RankingList({
           ) : null;
         })}
       </ol>
-    </div>
-  );
-}
-
-function ViewToggle({ view, onChange }: { view: View; onChange: (v: View) => void }) {
-  const options: { value: View; label: string; hint: string }[] = [
-    { value: "guided", label: "Questions", hint: "Answer a few questions, step by step" },
-    { value: "simple", label: "Ladder", hint: "Logos on a line" },
-    { value: "detailed", label: "Detailed", hint: "Stat cards" },
-  ];
-  return (
-    <div className="flex flex-wrap items-center gap-2 text-sm">
-      <span className="text-gray-600 dark:text-gray-300">View:</span>
-      <div role="radiogroup" aria-label="Ballot view" className="inline-flex rounded-md border border-gray-300 p-0.5 dark:border-gray-600">
-        {options.map((o) => (
-          <button
-            key={o.value}
-            type="button"
-            role="radio"
-            aria-checked={view === o.value}
-            title={o.hint}
-            onClick={() => onChange(o.value)}
-            className={
-              view === o.value
-                ? "rounded bg-blue-600 px-3 py-1 font-medium text-white"
-                : "rounded px-3 py-1 text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-slate-700"
-            }
-          >
-            {o.label}
-          </button>
-        ))}
-      </div>
-      <span className="text-xs text-gray-500 dark:text-gray-400">All three make the same ballot.</span>
     </div>
   );
 }

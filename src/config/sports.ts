@@ -342,13 +342,6 @@ export const SPORTS: Record<Sport, SportConfig> = {
         sitemap: daily(0.7),
       },
       {
-        slug: "cfpseedingtest",
-        title: "CFP Seeding Ballot (Simple View Test)",
-        description: "Test version of the CFP seeding ballot with a logos-only view.",
-        archive: false,
-        indexed: false,
-      },
-      {
         slug: "cfpseedstats",
         title: "CFP Seeding Ballot Analytics",
         description: "How often CFP seeding ballots are submitted, when, and what people chose.",

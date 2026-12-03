@@ -7,8 +7,7 @@
 // title-game winner (W) hangs above the line, a loser (L) below it. Tap a W
 // or L logo to pick it (its other card is ringed): green "+" marks appear on
 // its side at every gap it can move to; tap one to move it there. Same order
-// and rules as the stat-card board under it; the vertical version is
-// LadderBoard.
+// and rules as the stat-card board under it.
 
 import TeamLogo from "@/components/ui/TeamLogo";
 import type { CfpSeedingEntry } from "@/hooks/useFootballCfpSeeding";
