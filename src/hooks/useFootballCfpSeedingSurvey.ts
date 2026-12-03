@@ -64,7 +64,7 @@ export const useCfpSurveyVote = () =>
   useMutation({
     // Names the action in failed-request statistics (QueryProvider).
     mutationKey: ["football", "cfp-seeding-survey-vote"],
-    mutationFn: async (body: { client_id: string; question_id: string; answer: boolean }) => {
+    mutationFn: async (body: { client_id: string; answers: { question_id: string; answer: boolean }[] }) => {
       const res = await fetch(apiUrl("football.cfpSeedingSurveyVote"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -74,6 +74,6 @@ export const useCfpSurveyVote = () =>
         const detail = await res.json().catch(() => null);
         throw Object.assign(new Error(detail?.error || `Vote failed: ${res.status}`), { status: res.status });
       }
-      return ((await res.json()) as { result: CfpSurveyResult }).result;
+      return ((await res.json()) as { results: CfpSurveyResult[] }).results;
     },
   });

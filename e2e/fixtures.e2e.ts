@@ -232,23 +232,29 @@ for (const [path, team, bidLabel, backendPath] of [
   });
 }
 
-test("CFP seeding survey: answer a question, see everyone's split, then the results", async ({ page }) => {
+test("CFP seeding survey: sort a result's teams ahead / behind, see everyone's split, then the results", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/football/cfpseedingsurvey/");
-  await expect(page.getByText("If Georgia loses the SEC title game, should they be ranked behind")).toBeVisible();
-  await expect(page.getByText("Question 1 of 42")).toBeVisible();
-  await page.getByRole("button", { name: "Yes", exact: true }).click();
-  // The vote fixture: 14 yes, 16 no.
-  await expect(page.getByRole("img", { name: "Yes 47%, No 53%" })).toBeVisible();
-  await expect(page.getByText("30 votes · you said yes")).toBeVisible();
-  await page.getByRole("button", { name: "Next question" }).click();
-  await expect(page.getByText("Question 2 of 42")).toBeVisible();
-  await page.getByRole("button", { name: "See results so far" }).click();
-  await expect(page.getByText("How everyone voted (137 people)")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Answer 41 more" })).toBeVisible();
+  await expect(page.getByText(/If Georgia loses the SEC title game, which of these should be ranked/)).toBeVisible();
+  await expect(page.getByText("Result 1 of 13 · 0 done")).toBeVisible();
+  const save = page.getByRole("button", { name: "Save and see how everyone sorted" });
+  await expect(save).toBeDisabled();
+  await page.getByRole("button", { name: "Texas winning the SEC title game: ranked ahead of Georgia" }).click();
+  await expect(page.getByRole("button", { name: "Texas winning the SEC title game: ranked behind Georgia" })).toHaveText("↓ Move behind");
+  await page.getByRole("button", { name: "all behind" }).click();
+  await expect(page.getByText("To sort")).toHaveCount(0);
+  await save.click();
+  // The results fixture: 44.4% said yes to "Georgia L behind Texas W?".
+  await expect(page.getByRole("img", { name: "Ahead 44%, behind 56%" })).toBeVisible();
+  await expect(page.getByText("54 votes · you: ahead")).toBeVisible();
+  await page.getByRole("button", { name: "Next result" }).click();
+  await expect(page.getByText("Result 2 of 13 · 1 done")).toBeVisible();
+  await page.getByRole("button", { name: "See all results" }).click();
+  await expect(page.getByText("How everyone sorted (137 people)")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Sort 12 more results" })).toBeVisible();
   // A reload picks up where the visitor left off.
   await page.reload();
-  await expect(page.getByText("Question 2 of 42")).toBeVisible();
+  await expect(page.getByText("Result 2 of 13 · 1 done")).toBeVisible();
   await settle(page);
   expect(errors).toEqual([]);
 });
