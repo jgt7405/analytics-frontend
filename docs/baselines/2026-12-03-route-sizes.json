@@ -1,0 +1,352 @@
+[
+  {
+    "route": "/",
+    "pageKb": 42,
+    "totalKb": 170.8
+  },
+  {
+    "route": "/basketball/[season]/compare",
+    "pageKb": 65.2,
+    "totalKb": 194
+  },
+  {
+    "route": "/basketball/[season]/conf-data",
+    "pageKb": 138.7,
+    "totalKb": 267.5
+  },
+  {
+    "route": "/basketball/[season]/conf-tourney",
+    "pageKb": 84.9,
+    "totalKb": 213.7
+  },
+  {
+    "route": "/basketball/[season]/cwv",
+    "pageKb": 84.9,
+    "totalKb": 213.7
+  },
+  {
+    "route": "/basketball/[season]/home",
+    "pageKb": 65.3,
+    "totalKb": 194.1
+  },
+  {
+    "route": "/basketball/[season]/ncaa-tourney",
+    "pageKb": 84.5,
+    "totalKb": 213.3
+  },
+  {
+    "route": "/basketball/[season]/schedule",
+    "pageKb": 86,
+    "totalKb": 214.8
+  },
+  {
+    "route": "/basketball/[season]/seed",
+    "pageKb": 92.3,
+    "totalKb": 221.1
+  },
+  {
+    "route": "/basketball/[season]/standings",
+    "pageKb": 155.1,
+    "totalKb": 283.9
+  },
+  {
+    "route": "/basketball/[season]/team/[teamname]",
+    "pageKb": 141.6,
+    "totalKb": 270.4
+  },
+  {
+    "route": "/basketball/[season]/teams",
+    "pageKb": 65.2,
+    "totalKb": 194
+  },
+  {
+    "route": "/basketball/[season]/twv",
+    "pageKb": 83.6,
+    "totalKb": 212.4
+  },
+  {
+    "route": "/basketball/[season]/wins",
+    "pageKb": 78.4,
+    "totalKb": 207.2
+  },
+  {
+    "route": "/basketball/chart",
+    "pageKb": 63.1,
+    "totalKb": 191.9
+  },
+  {
+    "route": "/basketball/compare",
+    "pageKb": 64.8,
+    "totalKb": 193.6
+  },
+  {
+    "route": "/basketball/compareanalysis",
+    "pageKb": 72.5,
+    "totalKb": 201.3
+  },
+  {
+    "route": "/basketball/composite-ratings",
+    "pageKb": 58.9,
+    "totalKb": 187.7
+  },
+  {
+    "route": "/basketball/conf-data",
+    "pageKb": 143.9,
+    "totalKb": 272.7
+  },
+  {
+    "route": "/basketball/conf-tourney",
+    "pageKb": 86,
+    "totalKb": 214.8
+  },
+  {
+    "route": "/basketball/cwv",
+    "pageKb": 86,
+    "totalKb": 214.8
+  },
+  {
+    "route": "/basketball/game-preview",
+    "pageKb": 165.3,
+    "totalKb": 294.1
+  },
+  {
+    "route": "/basketball/home",
+    "pageKb": 58.4,
+    "totalKb": 187.2
+  },
+  {
+    "route": "/basketball/ncaa-tourney",
+    "pageKb": 85.6,
+    "totalKb": 214.4
+  },
+  {
+    "route": "/basketball/schedule",
+    "pageKb": 87.1,
+    "totalKb": 215.9
+  },
+  {
+    "route": "/basketball/season-info",
+    "pageKb": 42.4,
+    "totalKb": 171.2
+  },
+  {
+    "route": "/basketball/seed",
+    "pageKb": 93.4,
+    "totalKb": 222.2
+  },
+  {
+    "route": "/basketball/standings",
+    "pageKb": 156.2,
+    "totalKb": 285
+  },
+  {
+    "route": "/basketball/standings/[conf]",
+    "pageKb": 43.1,
+    "totalKb": 171.9
+  },
+  {
+    "route": "/basketball/team/[teamname]",
+    "pageKb": 143,
+    "totalKb": 271.8
+  },
+  {
+    "route": "/basketball/teams",
+    "pageKb": 65.2,
+    "totalKb": 194
+  },
+  {
+    "route": "/basketball/twv",
+    "pageKb": 84.7,
+    "totalKb": 213.5
+  },
+  {
+    "route": "/basketball/whatif",
+    "pageKb": 71,
+    "totalKb": 199.8
+  },
+  {
+    "route": "/basketball/whatifanalysis",
+    "pageKb": 71.9,
+    "totalKb": 200.7
+  },
+  {
+    "route": "/basketball/wins",
+    "pageKb": 77.3,
+    "totalKb": 206.1
+  },
+  {
+    "route": "/football/[season]/cfp",
+    "pageKb": 84.3,
+    "totalKb": 213.1
+  },
+  {
+    "route": "/football/[season]/compare",
+    "pageKb": 56.1,
+    "totalKb": 184.9
+  },
+  {
+    "route": "/football/[season]/conf-champ",
+    "pageKb": 149.5,
+    "totalKb": 278.3
+  },
+  {
+    "route": "/football/[season]/conf-data",
+    "pageKb": 147,
+    "totalKb": 275.8
+  },
+  {
+    "route": "/football/[season]/cwv",
+    "pageKb": 86,
+    "totalKb": 214.8
+  },
+  {
+    "route": "/football/[season]/schedule",
+    "pageKb": 72.2,
+    "totalKb": 201
+  },
+  {
+    "route": "/football/[season]/seed",
+    "pageKb": 86.3,
+    "totalKb": 215.1
+  },
+  {
+    "route": "/football/[season]/standings",
+    "pageKb": 154.1,
+    "totalKb": 282.9
+  },
+  {
+    "route": "/football/[season]/team/[teamname]",
+    "pageKb": 150.7,
+    "totalKb": 279.5
+  },
+  {
+    "route": "/football/[season]/teams",
+    "pageKb": 65.2,
+    "totalKb": 194
+  },
+  {
+    "route": "/football/[season]/twv",
+    "pageKb": 69.1,
+    "totalKb": 197.9
+  },
+  {
+    "route": "/football/[season]/wins",
+    "pageKb": 78.3,
+    "totalKb": 207.1
+  },
+  {
+    "route": "/football/bowlpicks",
+    "pageKb": 63.7,
+    "totalKb": 192.5
+  },
+  {
+    "route": "/football/cfp",
+    "pageKb": 85.4,
+    "totalKb": 214.2
+  },
+  {
+    "route": "/football/cfpseeding",
+    "pageKb": 77.6,
+    "totalKb": 206.4
+  },
+  {
+    "route": "/football/cfpseedingtest",
+    "pageKb": 77.6,
+    "totalKb": 206.4
+  },
+  {
+    "route": "/football/cfpseedstats",
+    "pageKb": 64.6,
+    "totalKb": 193.4
+  },
+  {
+    "route": "/football/compare",
+    "pageKb": 42.3,
+    "totalKb": 171.1
+  },
+  {
+    "route": "/football/compareanalysis",
+    "pageKb": 72.5,
+    "totalKb": 201.3
+  },
+  {
+    "route": "/football/composite-ratings",
+    "pageKb": 59.1,
+    "totalKb": 187.9
+  },
+  {
+    "route": "/football/conf-champ",
+    "pageKb": 150.5,
+    "totalKb": 279.3
+  },
+  {
+    "route": "/football/conf-data",
+    "pageKb": 149.6,
+    "totalKb": 278.4
+  },
+  {
+    "route": "/football/cwv",
+    "pageKb": 86,
+    "totalKb": 214.8
+  },
+  {
+    "route": "/football/home",
+    "pageKb": 66,
+    "totalKb": 194.8
+  },
+  {
+    "route": "/football/schedule",
+    "pageKb": 73.3,
+    "totalKb": 202.1
+  },
+  {
+    "route": "/football/season-info",
+    "pageKb": 42.4,
+    "totalKb": 171.2
+  },
+  {
+    "route": "/football/seed",
+    "pageKb": 86.3,
+    "totalKb": 215.1
+  },
+  {
+    "route": "/football/standings",
+    "pageKb": 154.1,
+    "totalKb": 282.9
+  },
+  {
+    "route": "/football/team/[teamname]",
+    "pageKb": 151.5,
+    "totalKb": 280.3
+  },
+  {
+    "route": "/football/teams",
+    "pageKb": 65.2,
+    "totalKb": 194
+  },
+  {
+    "route": "/football/twv",
+    "pageKb": 70.2,
+    "totalKb": 199
+  },
+  {
+    "route": "/football/whatif",
+    "pageKb": 93.1,
+    "totalKb": 221.9
+  },
+  {
+    "route": "/football/whatifanalysis",
+    "pageKb": 71.9,
+    "totalKb": 200.7
+  },
+  {
+    "route": "/football/wins",
+    "pageKb": 77.2,
+    "totalKb": 206
+  },
+  {
+    "route": "/statistics",
+    "pageKb": 124.1,
+    "totalKb": 252.9
+  }
+]

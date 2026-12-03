@@ -166,6 +166,23 @@ Route sizes are measured with `scripts/route-sizes.mjs`, which reads Next 16's p
 
 Field data after the upgrade: re-check Vercel Speed Insights a week after deploy and add it here.
 
+## 2026-12-03 — bundle budgets re-measured
+
+Every budget in `scripts/bundle-budgets.json` reset to the current build ([data](./2026-12-03-route-sizes.json)): first-load JS min / median / max **170.8 / 212.4 / 294.1 kB** across 70 routes.
+
+The Sep 26 budgets were measured with webpack and React 18, just before the Turbopack and React 19 switch above, and were never reset afterwards. Since then each over-budget route was raised only 0.1-0.3 kB, so most routes sat at the edge of the 5% tolerance and growth went unnoticed. `/` (shared code on every page) went 161.9 -> 170.8 kB, rebuilt at points in between:
+
+| Change | `/` |
+|---|---|
+| Budgets set (webpack, React 18) | 161.9 kB |
+| Turbopack + React 19 (Sep 26), never re-baselined | +3.3 |
+| Header accessibility work (Sep 26 - Oct 31) | +1.3 |
+| Error pages, retry layer, chunk-reload handler (`af5a1ef`, Nov 12) | +1.4 |
+| Site statistics tracking (Nov 16-24) | +1.3 |
+| Next 16.4.6 runtime (Nov 27) | +1.3 -> 170.8 kB |
+
+No single regression; all deliberate features or framework updates. `/basketball/standings/[conf]` dropped from 285 to 171.9 kB: it is only a redirect, and the old number was left over. Raise a budget from here only with a reason in the commit.
+
 ## 2026-09-26 — after step 3a (proxy URLs with trailing slash)
 
 Proxy probe against production from GitHub Actions ([run 36218172541](https://github.com/jgt7405/analytics-frontend/actions/runs/36218172541)), 16 endpoints × 5 rounds, now requested the way the client does after #19:
