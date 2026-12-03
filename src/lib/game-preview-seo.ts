@@ -47,6 +47,19 @@ export function indexablePreviewGames(
   );
 }
 
+/** The indexable previews worth listing in the sitemap: today's and
+ *  tomorrow's games only. A game further out is usually crawled after it is
+ *  played (and noindexed), so listing it only filled Search Console's
+ *  "Discovered - currently not indexed" (+150 URLs from 2026-11-27). */
+export function sitemapPreviewGames(
+  games: UpcomingGame[] | undefined,
+  today: string = easternToday(),
+): UpcomingGame[] {
+  const [year, month, day] = today.split("-").map(Number);
+  const tomorrow = new Date(Date.UTC(year, month - 1, day + 1)).toISOString().slice(0, 10);
+  return indexablePreviewGames(games, today).filter((g) => g.date_sort <= tomorrow);
+}
+
 /** A chance to win as shown: whole percents, but never "100%" or "0%". */
 export function chanceLabel(pct: number): string {
   if (pct >= 100) return ">99%";
