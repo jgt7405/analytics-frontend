@@ -120,6 +120,36 @@ export function trackError(kind: "js_error" | "api_error" | "not_found", message
   if (kind === "not_found") sendQueue();
 }
 
+/** What a failed data request is reported as: its HTTP status, else why it
+ *  got none. Without a status the browser never got an answer, which the
+ *  Dec 2 report couldn't tell apart from a site fault: a phone that went
+ *  offline, a tab hidden mid-request (mobile browsers drop its connections),
+ *  this site's 15 s timeout, or another network failure. */
+export function requestFailureCause(error: unknown): string {
+  const err = error as { status?: unknown; name?: unknown; originalError?: { name?: unknown }; apiError?: { type?: unknown } } | null;
+  if (typeof err?.status === "number") return String(err.status);
+  if (err?.apiError?.type === "validation") return "invalid data";
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return "offline";
+  if (typeof document !== "undefined" && document.visibilityState === "hidden") return "tab hidden";
+  const names = [err?.name, err?.originalError?.name];
+  if (names.includes("TimeoutError") || names.includes("AbortError")) return "timeout";
+  return "network";
+}
+
+/** Errors thrown by browser extensions and wallets rather than this site.
+ *  They filled the Dec 2 error report: a cross-origin "Script error." (the
+ *  browser hides the details of scripts from other origins; this site's own
+ *  chunks are same-origin and always report a real message), a crypto
+ *  wallet's injected `window.ethereum` code and an extension's
+ *  `runtime.sendMessage()`. Safari shows extension scripts as
+ *  webkit-masked-url://hidden/. */
+const FOREIGN_MESSAGE = /^Script error\.?$|window\.ethereum|runtime\.sendMessage|Extension context invalidated/;
+const EXTENSION_URL = /(chrome|moz|safari|safari-web|ms-browser)-extension:\/\/|webkit-masked-url:\/\//;
+
+export function isForeignError(message: string, filename?: string, stack?: string): boolean {
+  return FOREIGN_MESSAGE.test(message) || EXTENSION_URL.test(filename ?? "") || EXTENSION_URL.test(stack ?? "");
+}
+
 export function trackWebVital(name: string, value: number) {
   if (Number.isFinite(value)) enqueue({ event_type: "web_vital", detail: name, metric_value: value });
 }
@@ -183,11 +213,14 @@ function listen() {
   document.addEventListener("visibilitychange", onVisibilityChange);
   window.addEventListener("pagehide", flush);
   window.addEventListener("error", (event) => {
-    trackError("js_error", event.message || "Script error");
+    const message = event.message || "Script error";
+    const stack = event.error instanceof Error ? event.error.stack : undefined;
+    if (!isForeignError(message, event.filename, stack)) trackError("js_error", message);
   });
   window.addEventListener("unhandledrejection", (event) => {
     const reason: unknown = event.reason;
-    trackError("js_error", reason instanceof Error ? reason.message : String(reason ?? "Unhandled rejection"));
+    const message = reason instanceof Error ? reason.message : String(reason ?? "Unhandled rejection");
+    if (!isForeignError(message, undefined, reason instanceof Error ? reason.stack : undefined)) trackError("js_error", message);
   });
   window.addEventListener("appinstalled", () => trackFeature("App installed"));
   const reportVital = (metric: Metric) => trackWebVital(metric.name, metric.value);

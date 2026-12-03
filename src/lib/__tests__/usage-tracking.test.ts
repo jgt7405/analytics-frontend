@@ -11,7 +11,7 @@ jest.mock("@/services/statistics-api", () => ({
   sendSiteUsageEvents: (...args: unknown[]) => sendSiteUsageEvents(...args),
 }));
 
-import { controlName, deviceType, recordPageEvent, scrollPercent, trackCompare, trackError, trackFeature, trackWebVital } from "../usage-tracking";
+import { controlName, deviceType, isForeignError, recordPageEvent, requestFailureCause, scrollPercent, trackCompare, trackError, trackFeature, trackWebVital } from "../usage-tracking";
 
 const view = (path: string, viewId: string): SiteUsageEvent => ({
   event_type: "page_view", path, sport: "basketball", page: "wins",
@@ -132,5 +132,41 @@ describe("recordPageEvent", () => {
     expect(compares).toHaveLength(12);
     expect(schema.safeParse({ events: compares }).success).toBe(true);
     expect(schema.safeParse({ events: [{ ...compares[11], teams: [...teams, "Team 13"] }] }).success).toBe(false);
+  });
+});
+
+describe("isForeignError", () => {
+  it("drops browser-extension and wallet noise from the Dec 2 report", () => {
+    expect(isForeignError("Script error.")).toBe(true);
+    expect(isForeignError("TypeError: undefined is not an object (evaluating 'window.ethereum.selectedAddress = undefined')")).toBe(true);
+    expect(isForeignError("Error: Invalid call to runtime.sendMessage(). Tab not found.")).toBe(true);
+    expect(isForeignError("TypeError: x is null", "chrome-extension://abc/content.js")).toBe(true);
+    expect(isForeignError("TypeError: x is null", undefined, "at f (webkit-masked-url://hidden/:1:2)")).toBe(true);
+  });
+
+  it("keeps the site's own errors", () => {
+    expect(isForeignError("Uncaught Error: Minified React error #418", "https://www.jthomanalytics.com/_next/static/chunks/a.js")).toBe(false);
+    expect(isForeignError("Uncaught TypeError: Cannot read properties of null (reading 'getParsed')")).toBe(false);
+  });
+});
+
+describe("requestFailureCause", () => {
+  afterEach(() => {
+    Object.defineProperty(navigator, "onLine", { value: true, configurable: true });
+    Object.defineProperty(document, "visibilityState", { value: "visible", configurable: true });
+  });
+
+  it("is the HTTP status when there was one", () => {
+    expect(requestFailureCause(Object.assign(new Error("x"), { status: 504 }))).toBe("504");
+  });
+
+  it("says why there was no answer", () => {
+    expect(requestFailureCause(new TypeError("Load failed"))).toBe("network");
+    expect(requestFailureCause({ name: "BasketballApiError", originalError: { name: "TimeoutError" } })).toBe("timeout");
+    expect(requestFailureCause({ name: "BasketballApiError", apiError: { type: "validation" } })).toBe("invalid data");
+    Object.defineProperty(document, "visibilityState", { value: "hidden", configurable: true });
+    expect(requestFailureCause(new TypeError("Load failed"))).toBe("tab hidden");
+    Object.defineProperty(navigator, "onLine", { value: false, configurable: true });
+    expect(requestFailureCause(new TypeError("Failed to fetch"))).toBe("offline");
   });
 });

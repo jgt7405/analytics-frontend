@@ -124,6 +124,13 @@ const nextConfig: NextConfig = {
         destination: sportPagePath(sport, "home"),
         permanent: false,
       })),
+      // The CFP seeding ballot was shared as jthomanalytics.com/cfpseeding,
+      // which 404'd (Dec 2 error report).
+      {
+        source: "/cfpseeding",
+        destination: sportPagePath("football", "cfpseeding"),
+        permanent: false,
+      },
       // The current season has no season in its URLs
       // (docs/decisions/url-policy.md): /football/2026-27/wins/ is the same
       // page as /football/wins/. Temporary (307), because at rollover the

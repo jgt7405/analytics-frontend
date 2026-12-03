@@ -60,6 +60,12 @@ for (const sport of SPORT_IDS) {
   });
 }
 
+test("/cfpseeding/ is a temporary (307) redirect to the football CFP seeding ballot", async ({ request }) => {
+  const response = await request.get("/cfpseeding/", { maxRedirects: 0 });
+  expect(response.status()).toBe(307);
+  expect(response.headers()["location"]).toBe("/football/cfpseeding/");
+});
+
 test("the social preview image exists", async ({ request }) => {
   const response = await request.get("/og-image.png");
   expect(response.status()).toBe(200);
