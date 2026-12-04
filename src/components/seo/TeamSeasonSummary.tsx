@@ -23,6 +23,8 @@ import {
 } from "@/lib/team-summary";
 import { whatIfConferencePath } from "@/lib/whatif-conferences";
 
+const SPORT_TITLE: Record<Sport, string> = { basketball: "Basketball", football: "Football" };
+
 const LINK = "text-gray-600 underline hover:text-slate-900 dark:text-gray-300 dark:hover:text-white";
 
 /** The team's row of its conference's standings projection, or null when
@@ -87,7 +89,7 @@ export default async function TeamSeasonSummary({
     <section aria-label="Season outlook" className="container mx-auto px-4 pb-8">
       <div className="max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-gray-300">
         <h2 className="mb-2 text-base font-bold text-slate-700 dark:text-slate-300">
-          {info.team_name} {sport} season outlook
+          {`${info.team_name} ${SPORT_TITLE[sport]} Season Outlook`}
         </h2>
         <p className="mb-2">{sentences.join(" ")}</p>
         <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0">
