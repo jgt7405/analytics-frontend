@@ -10,6 +10,7 @@ import {
   gamePreviewPath,
   gamePreviewTitle,
   gameSite,
+  teamPreviewGame,
 } from "@/lib/game-preview-seo";
 import type { UpcomingGame } from "@/types/gamePreview";
 
@@ -131,5 +132,25 @@ describe("game preview search wording", () => {
     expect(
       gamePreviewDescription(game({ home_win_prob: 0.997, away_win_prob: 0.003 })),
     ).toContain("Dayton has a >99% chance to win.");
+  });
+});
+
+describe("teamPreviewGame", () => {
+  const today = "2026-11-28";
+  it("finds the team's next indexable game, home or away", () => {
+    const games = [
+      game({ game_id: "later", date_sort: "2026-12-02", home_team: "Duke", away_team: "Harvard" }),
+      game({ game_id: "next", date_sort: "2026-11-29", home_team: "Kansas", away_team: "Duke" }),
+      game({ game_id: "other", date_sort: "2026-11-29" }),
+    ];
+    expect(teamPreviewGame(games, "Duke", today)?.game_id).toBe("next");
+    expect(teamPreviewGame(games, "Dayton", today)?.game_id).toBe("other");
+  });
+
+  it("skips played, non-Division I and placeholder games", () => {
+    expect(teamPreviewGame([game({ date_sort: "2026-11-27" })], "Dayton", today)).toBeNull();
+    expect(teamPreviewGame([game({ away_team_conference: "" })], "Dayton", today)).toBeNull();
+    expect(teamPreviewGame([game({ away_team: "Maui Invitational - TBD" })], "Dayton", today)).toBeNull();
+    expect(teamPreviewGame(undefined, "Dayton", today)).toBeNull();
   });
 });

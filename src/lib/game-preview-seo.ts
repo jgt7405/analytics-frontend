@@ -60,6 +60,22 @@ export function sitemapPreviewGames(
   return indexablePreviewGames(games, today).filter((g) => g.date_sort <= tomorrow);
 }
 
+/** A team's next game with a preview page of its own (indexable), or null:
+ *  the team page links to it, so previews are found through the team pages,
+ *  not only the sitemap (Search Console, Dec 2026: 45 previews "unknown to
+ *  Google"). `games` is the next-game list (next_only). */
+export function teamPreviewGame(
+  games: UpcomingGame[] | undefined,
+  team: string,
+  today: string = easternToday(),
+): UpcomingGame | null {
+  return (
+    indexablePreviewGames(games, today)
+      .filter((g) => g.home_team === team || g.away_team === team)
+      .sort((a, b) => a.date_sort.localeCompare(b.date_sort))[0] ?? null
+  );
+}
+
 /** A chance to win as shown: whole percents, but never "100%" or "0%". */
 export function chanceLabel(pct: number): string {
   if (pct >= 100) return ">99%";
