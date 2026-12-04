@@ -57,6 +57,11 @@ const BACKEND = BACKEND_API_URL;
 // function timed out.
 export const SERVER_FETCH_TIMEOUT_MS = 6000;
 
+// For requests no visitor waits on (the sitemap, regenerated in the
+// background): the upcoming-games list took ~10 s on a cold backend cache,
+// so every regeneration left the game previews out (Dec 2026).
+export const BACKGROUND_FETCH_TIMEOUT_MS = 30_000;
+
 type FetchResult<T> =
   | { ok: true; data: T }
   | { ok: false; status?: number };
@@ -121,8 +126,9 @@ async function fetchEndpoint<T>(
   key: EndpointKey,
   params: EndpointParams = {},
   query: EndpointQuery = {},
+  timeoutMs = SERVER_FETCH_TIMEOUT_MS,
 ): Promise<T | undefined> {
-  const result = await requestEndpoint<T>(key, params, query);
+  const result = await requestEndpoint<T>(key, params, query, timeoutMs);
   return result.ok ? result.data : undefined;
 }
 
@@ -166,11 +172,12 @@ export const getNCAAProjectionsServer = (season?: string) =>
   fetchEndpoint<NCAAProjectionsResponse>("basketball.ncaaProjections", {}, { season });
 
 // --- Basketball game preview (each team's next game, ~100 KB) --------------
-export const getBasketballUpcomingGamesServer = () =>
+export const getBasketballUpcomingGamesServer = (timeoutMs = SERVER_FETCH_TIMEOUT_MS) =>
   fetchEndpoint<{ games?: UpcomingGame[]; conferences?: string[] }>(
     "basketball.upcomingGames",
     {},
     { next_only: "1" },
+    timeoutMs,
   );
 
 // --- Football playoff rankings (season mode) ---------------------------------
