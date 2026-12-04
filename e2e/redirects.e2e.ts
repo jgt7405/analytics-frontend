@@ -99,3 +99,36 @@ for (const sport of SPORT_IDS) {
     expect(response.headers()["location"]).toBe(`/${sport}/team/Texas%20Tech/`);
   });
 }
+
+// Stored conference names and old aliases in ?conf= (src/proxy.ts): one 308
+// to the display name, other parameters kept, so search engines stop
+// splitting a page between ?conf=Southeastern and ?conf=SEC.
+test("current-season ?conf= with a stored name or alias 308s to the display name", async ({ request }) => {
+  for (const [from, to] of [
+    ["/football/whatif/?conf=Southeastern", "/football/whatif/?conf=SEC"],
+    ["/football/whatif/?conf=Mid-American", "/football/whatif/?conf=MAC"],
+    ["/football/whatif/?conf=American%20Athletic", "/football/whatif/?conf=American"],
+    ["/basketball/standings/?conf=MAAC", "/basketball/standings/?conf=Metro"],
+    ["/basketball/conf-tourney/?conf=Big_12", "/basketball/conf-tourney/?conf=Big%2012"],
+    ["/basketball/twv/?conf=Atlantic%20Coast&team=Duke", "/basketball/twv/?conf=ACC&team=Duke"],
+  ]) {
+    const response = await request.get(from, { maxRedirects: 0 });
+    expect(response.status(), from).toBe(308);
+    const location = new URL(response.headers()["location"], "http://x");
+    expect(location.pathname + location.search, from).toBe(to);
+  }
+});
+
+test("display names, unknown values and archive seasons are not redirected", async ({ request }) => {
+  const [season] = archivedSeasons("football");
+  for (const path of [
+    "/football/whatif/?conf=SEC",
+    "/basketball/standings/?conf=Big%2012",
+    "/football/wins/?conf=Independent",
+    "/basketball/wins/?conf=All%20Teams",
+    `/football/${season}/standings/?conf=Southeastern`,
+  ]) {
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect([301, 307, 308], path).not.toContain(response.status());
+  }
+});

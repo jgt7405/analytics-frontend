@@ -98,3 +98,7 @@ Search Console (Nov 2026) showed the what-if conference views (`/football/whatif
 - A short server-rendered section above the footer (`src/components/seo/ConferencePageLinks.tsx`, placed through `BeforeFooterProvider`) gives each view a description and links: the conference's other pages and what-if, and the same page for every other conference. The tables, charts and header are unchanged.
 - The URL form stays `?conf=` (no route change, no redirects). Conference in the path remains a step 9 option; the what-if results suggest the query form indexes well enough.
 - Archive pages are unchanged (`noindex`, Big 12 server-rendered).
+
+## Addendum 2026-12-04: stored conference names in ?conf= redirect
+
+The 2026-10-26 addendum replaced a stored `?conf=` in the browser only. Search engines kept the old URLs as separate pages: in Search Console (Nov 2026) `/football/whatif/?conf=Mid-American` had 3,336 impressions and `?conf=MAC` 40, and `?conf=Southeastern` and `?conf=SEC` split about 5,300 between them. `src/proxy.ts` now answers a current-season page (`/<sport>/<page>/`) whose `?conf=` is a stored name, an alias or has underscores with one **308** to the display name (`?conf=SEC`, `?conf=Big%2012`), keeping the other parameters. Display names and unknown values aren't redirected; archive seasons keep their stored names.
