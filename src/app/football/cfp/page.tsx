@@ -18,17 +18,20 @@ export const metadata: Metadata = {
     "CFP probabilities",
     "College Football Playoff odds",
     "CFP bracket",
+    "CFP bracket odds",
+    "national championship odds",
     "playoff seeding",
     "football analytics",
   ],
   openGraph: {
-    title: "CFP Odds: Every Team's Playoff Chances by Round",
-    description: "College Football Playoff odds for every team, round by round, updated daily",
+    title: "CFP Odds: Bracket and National Title Chances",
+    description:
+      "College Football Playoff bracket and national championship odds for every team, round by round, updated daily",
     url: "/football/cfp/",
   },
   twitter: {
-    title: "CFP Odds by Round",
-    description: "Every team's College Football Playoff chances, updated daily",
+    title: "CFP Bracket Odds by Round",
+    description: "Every team's College Football Playoff and national championship chances, updated daily",
   },
 };
 
@@ -38,9 +41,9 @@ function structuredData() {
     {
       "@context": "https://schema.org",
       "@type": "AnalysisNewsArticle",
-      headline: "College Football Playoff Odds by Round",
+      headline: "College Football Playoff Bracket and National Championship Odds",
       description:
-        "Every team's chances to make the College Football Playoff and reach each round, updated daily from 1,000 simulated seasons.",
+        "Every team's chances to make the College Football Playoff, reach each round and win the national championship, updated daily from 1,000 simulations.",
       dateModified: new Date().toISOString().split("T")[0],
       author: ORGANIZATION,
       // A Thing, not an Event: Google's Event rich result requires startDate
