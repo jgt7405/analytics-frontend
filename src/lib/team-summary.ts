@@ -87,7 +87,7 @@ function mostLikelySeed(distribution: Record<string, number> | null | undefined)
   return seeds.reduce((best, entry) => (entry[1] > best[1] ? entry : best));
 }
 
-function firstPlacePct(distribution: Record<string, number> | null | undefined): number | null {
+export function firstPlacePct(distribution: Record<string, number> | null | undefined): number | null {
   if (!distribution) return null;
   const pct = distribution["1"] ?? distribution["1.0"];
   return typeof pct === "number" ? pct : null;
