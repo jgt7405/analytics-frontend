@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { sportPageMetadata } from "@/app/metadata";
+import ConferenceOutlook from "@/components/seo/ConferenceOutlook";
 import JsonLd, { ORGANIZATION, SITE_URL } from "@/components/seo/JsonLd";
 import {
   BASKETBALL_WHATIF_CONFERENCES,
@@ -82,8 +84,9 @@ const STRUCTURED_DATA = [
 // Plain-language description of the tool. The tool itself waits for the
 // conference list in the browser, so this is the page's text in the server
 // HTML. It sits between the tool and the footer (BasketballWhatIfContent
-// renders the footer, so it is passed in as a child there).
-function AboutSimulator() {
+// renders the footer, so it is passed in as a child there). A conference's
+// own view adds that conference's projections (ConferenceOutlook).
+function AboutSimulator({ conference }: { conference: string | null }) {
   return (
     <section className="container mx-auto px-4 pb-8">
       <div className="max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-gray-300">
@@ -110,6 +113,11 @@ function AboutSimulator() {
           </Link>{" "}
           pages.
         </p>
+        {conference && (
+          <Suspense fallback={null}>
+            <ConferenceOutlook conference={conference} />
+          </Suspense>
+        )}
         <h2 className="mb-2 mt-4 text-base font-bold text-slate-700 dark:text-slate-300">
           Conference tournament seeding scenarios
         </h2>
@@ -137,7 +145,7 @@ export default async function BasketballWhatIfPage({
     <>
       <JsonLd data={STRUCTURED_DATA} />
       <BasketballWhatIfContent initialConference={conference}>
-        <AboutSimulator />
+        <AboutSimulator conference={conference} />
       </BasketballWhatIfContent>
     </>
   );

@@ -133,6 +133,19 @@ function AboutSimulator() {
             </li>
           ))}
         </ul>
+        {/* This page draws most of the site's search traffic; a plain link
+            to the basketball side helps those pages get found and indexed. */}
+        <p className="mt-4">
+          College basketball:{" "}
+          <Link href="/basketball/home/" className="underline">
+            NCAA tournament projections and bracketology
+          </Link>{" "}
+          and{" "}
+          <Link href="/basketball/whatif/" className="underline">
+            conference tournament seeding scenarios
+          </Link>
+          .
+        </p>
       </div>
     </section>
   );
