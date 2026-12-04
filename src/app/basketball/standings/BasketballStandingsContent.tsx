@@ -134,6 +134,7 @@ const BASKETBALL_STANDINGS: StandingsContentConfig<
 export default function BasketballStandingsContent(props: {
   season?: string;
   initialData?: StandingsApiResponse;
+  initialConference?: string;
 }) {
   return <StandingsContent config={BASKETBALL_STANDINGS} {...props} />;
 }

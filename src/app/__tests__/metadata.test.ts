@@ -1,6 +1,6 @@
 import { SPORT_IDS, archivedSeasons } from "@/config/seasons";
 import { SPORTS } from "@/config/sports";
-import { sportPageMetadata, teamPageMetadata } from "../metadata";
+import { conferenceAwareMetadata, sportPageMetadata, teamPageMetadata } from "../metadata";
 
 describe("page metadata from src/config/sports.ts", () => {
   const pages = SPORT_IDS.flatMap((sport) =>
@@ -35,5 +35,20 @@ describe("page metadata from src/config/sports.ts", () => {
 
   it("refuses a page the config doesn't describe", () => {
     expect(() => sportPageMetadata("football", "nope")).toThrow(/src\/config\/sports.ts/);
+  });
+
+  it("conference views get their own title and a canonical with the query string", async () => {
+    const generate = conferenceAwareMetadata("basketball", "standings");
+    const sec = await generate({ searchParams: Promise.resolve({ conf: "SEC" }) });
+    expect(sec.title).toBe("SEC Basketball Standings Projections");
+    expect(sec.alternates?.canonical).toBe("/basketball/standings/?conf=SEC");
+    expect(sec.robots).toBeUndefined();
+  });
+
+  it("other ?conf= values and no ?conf= are the plain page", async () => {
+    const generate = conferenceAwareMetadata("football", "standings");
+    const plain = sportPageMetadata("football", "standings");
+    expect(await generate({ searchParams: Promise.resolve({ conf: "Independent" }) })).toEqual(plain);
+    expect(await generate({ searchParams: Promise.resolve({}) })).toEqual(plain);
   });
 });

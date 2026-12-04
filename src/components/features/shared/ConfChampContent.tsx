@@ -93,6 +93,8 @@ interface ConfChampContentProps<TData, THistory> {
   config: ConfChampContentConfig<TData, THistory>;
   season?: string;
   initialData?: { data: TData; conferences: string[] };
+  /** Conference the server fetched initialData for (?conf=, src/lib/conference-pages.ts). Defaults to Big 12. */
+  initialConference?: string;
 }
 
 function Explainer({
@@ -121,6 +123,7 @@ export default function ConfChampContent<TData, THistory>({
   config,
   season,
   initialData,
+  initialConference = "Big 12",
 }: ConfChampContentProps<TData, THistory>) {
   const { startMeasurement, endMeasurement, trackEvent } = useMonitoring();
   const { preferences, updatePreference } = useUserPreferences();
@@ -152,7 +155,7 @@ export default function ConfChampContent<TData, THistory>({
   } = useChampData(
     selectedConference,
     season,
-    selectedConference === "Big 12" && !season ? initialData : undefined,
+    selectedConference === initialConference && !season ? initialData : undefined,
   );
 
   const useHistoryData = config.useHistoryData;

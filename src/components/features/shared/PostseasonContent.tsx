@@ -81,12 +81,15 @@ interface PostseasonContentProps<TTeam> {
   config: PostseasonContentConfig<TTeam>;
   season?: string;
   initialData?: PostseasonResponse<TTeam>;
+  /** Conference the server fetched initialData for (?conf=, src/lib/conference-pages.ts). Defaults to Big 12. */
+  initialConference?: string;
 }
 
 export default function PostseasonContent<TTeam>({
   config,
   season,
   initialData,
+  initialConference = "Big 12",
 }: PostseasonContentProps<TTeam>) {
   const { startMeasurement, endMeasurement, trackEvent } = useMonitoring();
   const { preferences, updatePreference } = useUserPreferences();
@@ -119,7 +122,7 @@ export default function PostseasonContent<TTeam>({
   } = usePostseasonData(
     selectedConference,
     season,
-    selectedConference === "Big 12" && !season ? initialData : undefined,
+    selectedConference === initialConference && !season ? initialData : undefined,
   );
 
   const hasActualBracket =

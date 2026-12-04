@@ -104,6 +104,7 @@ const FOOTBALL_CONF_CHAMP: ConfChampContentConfig<ChampData, History> = {
 export default function FootballConfChampContent(props: {
   season?: string;
   initialData?: FootballConfChampApiResponse;
+  initialConference?: string;
 }) {
   return <ConfChampContent config={FOOTBALL_CONF_CHAMP} {...props} />;
 }
