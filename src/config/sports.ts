@@ -225,8 +225,8 @@ export const SPORTS: Record<Sport, SportConfig> = {
         description:
           "The composite college basketball rating behind every projection on this site, combining KenPom, Torvik and EvanMiya on a single scale.",
         archive: false,
-        indexed: true,
-        sitemap: weekly(0.6),
+        // The owner's working page, not for search (Dec 2026).
+        indexed: false,
       },
       { slug: "team", archive: true, indexed: true }, // team/<name>/; sitemap entries come from the backend's team list
       {
@@ -446,8 +446,8 @@ export const SPORTS: Record<Sport, SportConfig> = {
         description:
           "A composite college football rating combining 10 independent rating systems, with historical lookup by date.",
         archive: false,
-        indexed: true,
-        sitemap: weekly(0.6),
+        // The owner's working page, not for search (Dec 2026).
+        indexed: false,
       },
       { slug: "team", archive: true, indexed: true }, // team/<name>/; sitemap entries come from the backend's team list
       {
