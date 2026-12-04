@@ -3,7 +3,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { apiUrl } from "@/api/urls";
 import { logger } from "@/lib/logger";
-import { retryWhatIf, whatIfError, whatIfRetryDelay } from "@/lib/whatif-request";
+import { retryWhatIf, whatIfError, whatIfFetch, whatIfRetryDelay } from "@/lib/whatif-request";
 
 export interface GameSelection {
   game_id: number;
@@ -260,7 +260,7 @@ const calculateBasketballWhatIf = async (
   const { season, ...requestBody } = request;
 
   const startedAt = Date.now();
-  const response = await fetch(apiUrl("basketball.whatIf", {}, { season }), {
+  const response = await whatIfFetch(apiUrl("basketball.whatIf", {}, { season }), {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -271,7 +271,7 @@ const calculateBasketballWhatIf = async (
     // in-season they dominate the payload. Lite responses have games: [] -
     // the component keeps its already-loaded games list.
     body: JSON.stringify({ ...requestBody, lite: true }),
-  });
+  }, startedAt);
 
   if (!response.ok) {
     const error = await whatIfError(response, startedAt, "Failed to calculate basketball what-if scenarios");

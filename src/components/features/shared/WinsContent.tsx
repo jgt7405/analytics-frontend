@@ -103,6 +103,8 @@ interface WinsContentProps<TTeam> {
   config: WinsContentConfig<TTeam>;
   season?: string;
   initialData?: WinsStandingsResponse<TTeam>;
+  /** Conference the server fetched initialData for (?conf=, src/lib/conference-pages.ts). Defaults to Big 12. */
+  initialConference?: string;
 }
 
 function Explainer({
@@ -131,6 +133,7 @@ export default function WinsContent<TTeam>({
   config,
   season,
   initialData,
+  initialConference = "Big 12",
 }: WinsContentProps<TTeam>) {
   const { startMeasurement, endMeasurement, trackEvent } = useMonitoring();
   const { updatePreference } = useUserPreferences();
@@ -167,10 +170,10 @@ export default function WinsContent<TTeam>({
   } = useStandingsData(
     selectedConference,
     season,
-    // initialData was server-fetched for the default conference of the
+    // initialData was server-fetched for initialConference (the page's ?conf=, else Big 12) in the
     // page's season (current or archive); apply it just for that conference
     // so the first paint ships real content.
-    selectedConference === "Big 12" ? initialData : undefined,
+    selectedConference === initialConference ? initialData : undefined,
   );
 
   useEffect(() => {

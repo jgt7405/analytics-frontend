@@ -108,6 +108,7 @@ const BASKETBALL_WINS: WinsContentConfig<Standing> = {
 export default function BballWinsContent(props: {
   season?: string;
   initialData?: StandingsApiResponse;
+  initialConference?: string;
 }) {
   return <WinsContent config={BASKETBALL_WINS} {...props} />;
 }

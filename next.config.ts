@@ -126,7 +126,8 @@ const nextConfig: NextConfig = {
         permanent: false,
       })),
       // A page URL without the sport (/ncaa-tourney/, /wins/): that sport's
-      // page, or the home sport's when both sports have it. Temporary (307),
+      // page, or the home sport's when both sports have it. Covers
+      // /cfpseeding/, shared that way (Dec 2 error report). Temporary (307),
       // so switching HOME_SPORT reaches returning visitors.
       ...sportlessPages().map(({ sport, slug }) => ({
         source: `/${slug}`,

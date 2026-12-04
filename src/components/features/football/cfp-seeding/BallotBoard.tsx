@@ -11,6 +11,7 @@ import type { CfpSeedingEntry, CfpSeedingGame, CfpTeamStats } from "@/hooks/useF
 import { allowedSpots, clampSpot, entryStats, moveEntry, type BallotRules } from "@/lib/cfp-seeding";
 import { cn } from "@/lib/utils";
 import { useMemo, useRef, useState } from "react";
+import { useRevealInRow, useSelection, type SharedSelection } from "./selection";
 import { entryLabel } from "./EntryChip";
 import TeamCard, { type CardTone } from "./TeamCard";
 
@@ -39,7 +40,9 @@ export default function BallotBoard({
   games,
   corners,
   onChange,
-}: {
+  selected: sharedSelected,
+  onSelect,
+}: SharedSelection & {
   order: readonly string[];
   byId: ReadonlyMap<string, CfpSeedingEntry>;
   rules: BallotRules;
@@ -51,7 +54,9 @@ export default function BallotBoard({
   onChange: (order: string[]) => void;
 }) {
   const boardRef = useRef<HTMLDivElement>(null);
-  const [selected, setSelected] = useState<string | null>(null);
+  // Shared with the sideways ladder on /football/cfpseeding.
+  const [selected, setSelected] = useSelection({ selected: sharedSelected, onSelect });
+  useRevealInRow(boardRef, selected);
   const [drag, setDrag] = useState<Drag | null>(null);
 
   const cur = selected ? order.indexOf(selected) : -1;
@@ -114,6 +119,7 @@ export default function BallotBoard({
             <div
               key={id}
               data-idx={i}
+              data-entry={id}
               aria-label={`${i + 1}. ${entryLabel(entry)}`}
               aria-pressed={isSelected}
               role="button"

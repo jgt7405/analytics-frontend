@@ -1,0 +1,418 @@
+{
+  "entries": [
+    {
+      "id": "utah-w",
+      "logo_url": "/images/team_logos/utah.png",
+      "played": null,
+      "result": "W",
+      "team_name": "Utah",
+      "win_prob": 58.0
+    },
+    {
+      "id": "texas-w",
+      "logo_url": "/images/team_logos/texas.png",
+      "played": null,
+      "result": "W",
+      "team_name": "Texas",
+      "win_prob": 50.0
+    },
+    {
+      "id": "georgia-l",
+      "logo_url": "/images/team_logos/georgia.png",
+      "played": null,
+      "result": "L",
+      "team_name": "Georgia",
+      "win_prob": 62.0
+    },
+    {
+      "id": "utah-l",
+      "logo_url": "/images/team_logos/utah.png",
+      "played": null,
+      "result": "L",
+      "team_name": "Utah",
+      "win_prob": 58.0
+    },
+    {
+      "id": "notre-dame",
+      "logo_url": "/images/team_logos/notre_dame.png",
+      "played": null,
+      "result": null,
+      "team_name": "Notre Dame",
+      "win_prob": null
+    },
+    {
+      "id": "miami-w",
+      "logo_url": "/images/team_logos/miami.png",
+      "played": null,
+      "result": "W",
+      "team_name": "Miami",
+      "win_prob": 60.0
+    },
+    {
+      "id": "texas-l",
+      "logo_url": "/images/team_logos/texas.png",
+      "played": null,
+      "result": "L",
+      "team_name": "Texas",
+      "win_prob": 50.0
+    },
+    {
+      "id": "wake-forest-w",
+      "logo_url": "/images/team_logos/wake_forest.png",
+      "played": null,
+      "result": "W",
+      "team_name": "Wake Forest",
+      "win_prob": 50.0
+    },
+    {
+      "id": "texas-tech-w",
+      "logo_url": "/images/team_logos/texas_tech.png",
+      "played": null,
+      "result": "W",
+      "team_name": "Texas Tech",
+      "win_prob": 50.0
+    },
+    {
+      "id": "tennessee",
+      "logo_url": "/images/team_logos/tennessee.png",
+      "played": null,
+      "result": null,
+      "team_name": "Tennessee",
+      "win_prob": null
+    },
+    {
+      "id": "byu",
+      "logo_url": "/images/team_logos/byu.png",
+      "played": null,
+      "result": null,
+      "team_name": "BYU",
+      "win_prob": null
+    },
+    {
+      "id": "miami-l",
+      "logo_url": "/images/team_logos/miami.png",
+      "played": null,
+      "result": "L",
+      "team_name": "Miami",
+      "win_prob": 60.0
+    },
+    {
+      "id": "wake-forest-l",
+      "logo_url": "/images/team_logos/wake_forest.png",
+      "played": null,
+      "result": "L",
+      "team_name": "Wake Forest",
+      "win_prob": 50.0
+    },
+    {
+      "id": "indiana-w",
+      "logo_url": "/images/team_logos/indiana.png",
+      "played": null,
+      "result": "W",
+      "team_name": "Indiana",
+      "win_prob": 70.0
+    },
+    {
+      "id": "texas-tech-l",
+      "logo_url": "/images/team_logos/texas_tech.png",
+      "played": null,
+      "result": "L",
+      "team_name": "Texas Tech",
+      "win_prob": 50.0
+    },
+    {
+      "id": "ucla-w",
+      "logo_url": "/images/team_logos/ucla.png",
+      "played": null,
+      "result": "W",
+      "team_name": "UCLA",
+      "win_prob": 50.0
+    },
+    {
+      "id": "iowa",
+      "logo_url": "/images/team_logos/iowa.png",
+      "played": null,
+      "result": null,
+      "team_name": "Iowa",
+      "win_prob": null
+    }
+  ],
+  "games": [
+    {
+      "conference": "SEC",
+      "opponent": "Texas",
+      "team": "Georgia"
+    },
+    {
+      "conference": "Big 12",
+      "opponent": "Texas Tech",
+      "team": "Utah"
+    },
+    {
+      "conference": "ACC",
+      "opponent": "Wake Forest",
+      "team": "Miami"
+    },
+    {
+      "conference": "Big Ten",
+      "opponent": "UCLA",
+      "team": "Indiana"
+    }
+  ],
+  "questions": [
+    {
+      "ask": "behind",
+      "card": "georgia-l",
+      "id": "georgia-l|utah-w",
+      "other": "utah-w"
+    },
+    {
+      "ask": "behind",
+      "card": "georgia-l",
+      "id": "georgia-l|texas-w",
+      "other": "texas-w"
+    },
+    {
+      "ask": "behind",
+      "card": "georgia-l",
+      "id": "georgia-l|utah-l",
+      "other": "utah-l"
+    },
+    {
+      "ask": "behind",
+      "card": "georgia-l",
+      "id": "georgia-l|notre-dame",
+      "other": "notre-dame"
+    },
+    {
+      "ask": "behind",
+      "card": "georgia-l",
+      "id": "georgia-l|miami-w",
+      "other": "miami-w"
+    },
+    {
+      "ask": "ahead",
+      "card": "utah-w",
+      "id": "utah-w|texas-w",
+      "other": "texas-w"
+    },
+    {
+      "ask": "behind",
+      "card": "utah-l",
+      "id": "utah-l|texas-w",
+      "other": "texas-w"
+    },
+    {
+      "ask": "behind",
+      "card": "utah-l",
+      "id": "utah-l|notre-dame",
+      "other": "notre-dame"
+    },
+    {
+      "ask": "behind",
+      "card": "utah-l",
+      "id": "utah-l|miami-w",
+      "other": "miami-w"
+    },
+    {
+      "ask": "behind",
+      "card": "texas-l",
+      "id": "texas-l|notre-dame",
+      "other": "notre-dame"
+    },
+    {
+      "ask": "behind",
+      "card": "texas-l",
+      "id": "texas-l|miami-w",
+      "other": "miami-w"
+    },
+    {
+      "ask": "behind",
+      "card": "texas-l",
+      "id": "texas-l|wake-forest-w",
+      "other": "wake-forest-w"
+    },
+    {
+      "ask": "behind",
+      "card": "texas-l",
+      "id": "texas-l|texas-tech-w",
+      "other": "texas-tech-w"
+    },
+    {
+      "ask": "ahead",
+      "card": "miami-w",
+      "id": "miami-w|notre-dame",
+      "other": "notre-dame"
+    },
+    {
+      "ask": "ahead",
+      "card": "miami-w",
+      "id": "miami-w|texas-tech-w",
+      "other": "texas-tech-w"
+    },
+    {
+      "ask": "behind",
+      "card": "miami-l",
+      "id": "miami-l|wake-forest-w",
+      "other": "wake-forest-w"
+    },
+    {
+      "ask": "behind",
+      "card": "miami-l",
+      "id": "miami-l|texas-tech-w",
+      "other": "texas-tech-w"
+    },
+    {
+      "ask": "behind",
+      "card": "miami-l",
+      "id": "miami-l|tennessee",
+      "other": "tennessee"
+    },
+    {
+      "ask": "behind",
+      "card": "miami-l",
+      "id": "miami-l|byu",
+      "other": "byu"
+    },
+    {
+      "ask": "ahead",
+      "card": "wake-forest-w",
+      "id": "wake-forest-w|georgia-l",
+      "other": "georgia-l"
+    },
+    {
+      "ask": "ahead",
+      "card": "wake-forest-w",
+      "id": "wake-forest-w|utah-l",
+      "other": "utah-l"
+    },
+    {
+      "ask": "ahead",
+      "card": "wake-forest-w",
+      "id": "wake-forest-w|notre-dame",
+      "other": "notre-dame"
+    },
+    {
+      "ask": "ahead",
+      "card": "wake-forest-w",
+      "id": "wake-forest-w|texas-tech-w",
+      "other": "texas-tech-w"
+    },
+    {
+      "ask": "ahead",
+      "card": "wake-forest-w",
+      "id": "wake-forest-w|tennessee",
+      "other": "tennessee"
+    },
+    {
+      "ask": "behind",
+      "card": "wake-forest-l",
+      "id": "wake-forest-l|indiana-w",
+      "other": "indiana-w"
+    },
+    {
+      "ask": "ahead",
+      "card": "texas-tech-w",
+      "id": "texas-tech-w|georgia-l",
+      "other": "georgia-l"
+    },
+    {
+      "ask": "ahead",
+      "card": "texas-tech-w",
+      "id": "texas-tech-w|utah-l",
+      "other": "utah-l"
+    },
+    {
+      "ask": "ahead",
+      "card": "texas-tech-w",
+      "id": "texas-tech-w|notre-dame",
+      "other": "notre-dame"
+    },
+    {
+      "ask": "ahead",
+      "card": "texas-tech-w",
+      "id": "texas-tech-w|tennessee",
+      "other": "tennessee"
+    },
+    {
+      "ask": "ahead",
+      "card": "texas-tech-w",
+      "id": "texas-tech-w|byu",
+      "other": "byu"
+    },
+    {
+      "ask": "ahead",
+      "card": "texas-tech-w",
+      "id": "texas-tech-w|wake-forest-l",
+      "other": "wake-forest-l"
+    },
+    {
+      "ask": "behind",
+      "card": "texas-tech-l",
+      "id": "texas-tech-l|indiana-w",
+      "other": "indiana-w"
+    },
+    {
+      "ask": "behind",
+      "card": "texas-tech-l",
+      "id": "texas-tech-l|ucla-w",
+      "other": "ucla-w"
+    },
+    {
+      "ask": "behind",
+      "card": "texas-tech-l",
+      "id": "texas-tech-l|iowa",
+      "other": "iowa"
+    },
+    {
+      "ask": "ahead",
+      "card": "indiana-w",
+      "id": "indiana-w|tennessee",
+      "other": "tennessee"
+    },
+    {
+      "ask": "ahead",
+      "card": "indiana-w",
+      "id": "indiana-w|byu",
+      "other": "byu"
+    },
+    {
+      "ask": "ahead",
+      "card": "indiana-w",
+      "id": "indiana-w|miami-l",
+      "other": "miami-l"
+    },
+    {
+      "ask": "ahead",
+      "card": "ucla-w",
+      "id": "ucla-w|tennessee",
+      "other": "tennessee"
+    },
+    {
+      "ask": "ahead",
+      "card": "ucla-w",
+      "id": "ucla-w|byu",
+      "other": "byu"
+    },
+    {
+      "ask": "ahead",
+      "card": "ucla-w",
+      "id": "ucla-w|miami-l",
+      "other": "miami-l"
+    },
+    {
+      "ask": "ahead",
+      "card": "ucla-w",
+      "id": "ucla-w|wake-forest-l",
+      "other": "wake-forest-l"
+    },
+    {
+      "ask": "ahead",
+      "card": "ucla-w",
+      "id": "ucla-w|iowa",
+      "other": "iowa"
+    }
+  ],
+  "survey": "2026-title-week",
+  "_note": "Generated from the backend's route code (app/api/football/cfp_seeding_survey.py) with the database faked: logos by name, made-up vote counts."
+}

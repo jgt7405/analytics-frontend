@@ -7,12 +7,12 @@ import { useState } from "react";
 import { queryCachePolicy } from "@/lib/cache-policy";
 
 /** Counts a failed data request in the site statistics, by what was being
- *  loaded (the query key's first parts) and the status. Loaded on first use. */
-function reportQueryError(error: unknown, queryKey: readonly unknown[]) {
-  const status = (error as { status?: number } | null)?.status;
+ *  loaded (the query key's first parts) and the status, or why there was
+ *  none (offline, tab hidden, timeout, network). Loaded on first use. */
+function reportQueryError(error: unknown, queryKey: readonly unknown[], startedAt?: number) {
   const what = queryKey.slice(0, 3).filter((part) => typeof part === "string").join(" / ");
   void import("@/lib/usage-tracking")
-    .then(({ trackError }) => trackError("api_error", `${what}${status ? ` (${status})` : ""}`))
+    .then(({ trackError, requestFailureCause }) => trackError("api_error", `${what} (${requestFailureCause(error, startedAt)})`))
     .catch(() => undefined);
 }
 
@@ -27,7 +27,7 @@ export function QueryProvider({ children }: { children: React.ReactNode }) {
         // Calculate failed for 2 h and none of it was counted.
         mutationCache: new MutationCache({
           onError: (error, _variables, _context, mutation) =>
-            reportQueryError(error, mutation.options.mutationKey ?? ["action"]),
+            reportQueryError(error, mutation.options.mutationKey ?? ["action"], mutation.state.submittedAt || undefined),
         }),
         defaultOptions: {
           queries: {

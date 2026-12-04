@@ -84,6 +84,7 @@ const BASKETBALL_CONF_TOURNEY: ConfChampContentConfig<TourneyData, History> = {
 export default function BasketballConfTourneyContent(props: {
   season?: string;
   initialData?: ConfTourneyApiResponse;
+  initialConference?: string;
 }) {
   return <ConfChampContent config={BASKETBALL_CONF_TOURNEY} {...props} />;
 }
