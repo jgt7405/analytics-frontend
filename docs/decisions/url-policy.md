@@ -88,3 +88,7 @@ Some stored conference and team names aren't the ones fans use, or are out of da
 - A conference or team renamed again keeps its earlier display names as `aliases` ("MAAC" for the Metro): links that used them still lead to the current name.
 - Archive URLs keep the stored names (`/basketball/2025-26/team/New%20Orleans/`).
 - "Independent" (football) keeps its name: thirteen places in the code compare against it.
+
+## Addendum 2026-12-04: stored conference names in ?conf= redirect
+
+The 2026-10-26 addendum replaced a stored `?conf=` in the browser only. Search engines kept the old URLs as separate pages: in Search Console (Nov 2026) `/football/whatif/?conf=Mid-American` had 3,336 impressions and `?conf=MAC` 40, and `?conf=Southeastern` and `?conf=SEC` split about 5,300 between them. `src/proxy.ts` now answers a current-season page (`/<sport>/<page>/`) whose `?conf=` is a stored name, an alias or has underscores with one **308** to the display name (`?conf=SEC`, `?conf=Big%2012`), keeping the other parameters. Display names and unknown values aren't redirected; archive seasons keep their stored names.
