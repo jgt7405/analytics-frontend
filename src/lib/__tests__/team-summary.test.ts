@@ -1,4 +1,4 @@
-import { formatPct, projectedRecord, teamSummarySentences } from "@/lib/team-summary";
+import { formatPct, teamSummarySentences } from "@/lib/team-summary";
 
 const BASKETBALL_SCHEDULE = [
   { opponent: "Virginia", location: "Home", status: "W", team_win_prob: 0.81 },
@@ -13,19 +13,6 @@ describe("formatPct", () => {
     expect(formatPct(100)).toBe("100%");
     expect(formatPct(0.2)).toBe("under 1%");
     expect(formatPct(0)).toBe("0%");
-  });
-});
-
-describe("projectedRecord", () => {
-  it("adds the expected wins of the games left", () => {
-    // 14-2 with 0.55 + 0.9 = 1.45 expected wins in 2 games: 15-3.
-    expect(projectedRecord("14-2", BASKETBALL_SCHEDULE)).toEqual({ wins: 15, losses: 3, gamesLeft: 2 });
-  });
-
-  it("is null when the season is over or a game has no probability", () => {
-    expect(projectedRecord("14-2", [{ opponent: "A", status: "W" }])).toBeNull();
-    expect(projectedRecord("14-2", [{ opponent: "A", status: "2026-02-07", team_win_prob: null }])).toBeNull();
-    expect(projectedRecord(undefined, BASKETBALL_SCHEDULE)).toBeNull();
   });
 });
 
@@ -48,7 +35,6 @@ describe("teamSummarySentences", () => {
     );
     expect(sentences).toEqual([
       "Duke is 14-2 overall and 5-0 in ACC play, ranked #4 by KenPom.",
-      "With 2 games left on its schedule, Duke projects to finish about 15-3.",
       "Duke's chance of making the NCAA tournament is 99%, with an average projected seed of 1.6 (most often a 1 seed, 52% of simulations).",
       "Next game: at North Carolina on Feb 7, with a 55% chance to win.",
     ]);
@@ -72,7 +58,6 @@ describe("teamSummarySentences", () => {
     );
     expect(sentences).toEqual([
       "Alabama is 11-1 overall and 7-1 in SEC play.",
-      "With 1 game left on its schedule, Alabama projects to finish about 11-2.",
       "Alabama's chance of making the College Football Playoff is 87% (41% as SEC champion, 46% at large).",
       "Next game: vs Georgia on Dec 5, with a 48% chance to win.",
     ]);

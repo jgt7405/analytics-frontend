@@ -1,5 +1,8 @@
 // A team page's season outlook in plain sentences, from the data the page
 // already fetches on the server (src/components/seo/TeamSeasonSummary.tsx).
+// Only numbers the page itself shows (its header and tables), so the text
+// never disagrees with them: no projected record, which the page takes from
+// the season simulations, not from the schedule's win probabilities.
 // Gives each team page text of its own, with the numbers people search for
 // ("duke tournament odds", "rutgers football standings"). Search Console
 // (Nov 2026): football team pages showed in results 1,119 times at an
@@ -43,11 +46,6 @@ export function formatPct(pct: number): string {
   return `${Math.round(pct)}%`;
 }
 
-function parseRecord(record: string | undefined): [number, number] | null {
-  const match = record?.match(/^(\d+)-(\d+)/);
-  return match ? [Number(match[1]), Number(match[2])] : null;
-}
-
 function formatDate(status: string): string | null {
   const match = status.match(/^\d{4}-(\d{2})-(\d{2})$/);
   return match ? `${MONTHS[Number(match[1]) - 1]} ${Number(match[2])}` : null;
@@ -55,21 +53,6 @@ function formatDate(status: string): string | null {
 
 function venue(location: string | undefined): "vs" | "at" {
   return location?.toLowerCase() === "away" ? "at" : "vs";
-}
-
-/** Projected final record: current record plus the expected wins of the
- *  games left, or null when a game left has no win probability. */
-export function projectedRecord(
-  overallRecord: string | undefined,
-  schedule: readonly SummaryGame[],
-): { wins: number; losses: number; gamesLeft: number } | null {
-  const record = parseRecord(overallRecord);
-  const left = schedule.filter((game) => !PLAYED.has(game.status));
-  if (!record || left.length === 0) return null;
-  if (left.some((game) => typeof game.team_win_prob !== "number")) return null;
-  const expected = left.reduce((sum, game) => sum + (game.team_win_prob as number), 0);
-  const wins = Math.round(record[0] + expected);
-  return { wins, losses: record[0] + record[1] + left.length - wins, gamesLeft: left.length };
 }
 
 function mostLikelySeed(distribution: Record<string, number> | null | undefined): [string, number] | null {
@@ -97,13 +80,6 @@ export function teamSummarySentences(
   if (info.overall_record && info.conference_record) {
     sentences.push(
       `${team} is ${info.overall_record} overall and ${info.conference_record} in ${conferenceName} play${rankText}.`,
-    );
-  }
-
-  const projected = projectedRecord(info.overall_record, schedule);
-  if (projected) {
-    sentences.push(
-      `With ${projected.gamesLeft} ${projected.gamesLeft === 1 ? "game" : "games"} left on its schedule, ${team} projects to finish about ${projected.wins}-${projected.losses}.`,
     );
   }
 

@@ -7,7 +7,7 @@ import type { Sport } from "@/config/seasons";
 import { sportPagePath } from "@/config/sports";
 import {
   conferencePageConferences,
-  conferencePageCopy,
+  conferencePageLinkLabel,
   conferencePagePath,
   conferenceSearchName,
 } from "@/lib/conference-pages";
@@ -34,7 +34,7 @@ export default function TeamSeasonSummary({
       ? [
           {
             href: conferencePagePath(sport, "standings", info.conference),
-            label: conferencePageCopy(sport, "standings", info.conference).title,
+            label: `${conferenceName} ${conferencePageLinkLabel(sport, "standings")}`,
           },
           { href: whatIfConferencePath(info.conference, sport), label: `${conferenceName} what-if scenarios` },
         ]
