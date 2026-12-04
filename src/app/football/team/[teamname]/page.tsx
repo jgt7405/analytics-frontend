@@ -5,6 +5,7 @@ import { teamPageMetadata } from "@/app/metadata";
 import PageLoading from "@/components/ui/PageLoading";
 import { teamPagePath } from "@/lib/display-names";
 import { getFootballTeamPageServer, isListedTeam } from "@/lib/server-api";
+import TeamSeasonSummary from "@/components/seo/TeamSeasonSummary";
 import FootballTeamContent from "./FootballTeamContent";
 
 export const revalidate = 3600;
@@ -56,8 +57,14 @@ async function FootballTeam({ teamname, teamName }: { teamname: string; teamName
   // initialDataUpdatedAt in useFootballTeam). Keeps the crawlable HTML light.
   const initialData = data && { ...data, all_schedule_data: undefined };
   return (
-    <Suspense fallback={null}>
-      <FootballTeamContent params={{ teamname }} initialData={initialData} />
-    </Suspense>
+    <>
+      <Suspense fallback={null}>
+        <FootballTeamContent params={{ teamname }} initialData={initialData} />
+      </Suspense>
+      {/* The season in sentences, below the page (src/lib/team-summary.ts). */}
+      {data?.team_info && (
+        <TeamSeasonSummary sport="football" info={data.team_info} schedule={data.schedule ?? []} />
+      )}
+    </>
   );
 }
