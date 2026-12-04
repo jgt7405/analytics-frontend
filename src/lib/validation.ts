@@ -3,47 +3,62 @@ import type {
   ScheduleApiResponse,
   StandingsApiResponse,
 } from "@/types/basketball";
-import { z } from "zod";
+// zod/mini rather than the full "zod" API: these schemas run in the browser
+// (basketball-api checks responses client-side), and mini's functional form
+// tree-shakes to a fraction of the full API's bundle size.
+import * as z from "zod/mini";
 
 // ============================================================================
 // Basic Input Validation Schemas
 // ============================================================================
 
-export const ConferenceSchema = z
-  .string()
-  .min(1, "Conference is required")
-  .max(50, "Conference name too long")
-  .regex(/^[a-zA-Z0-9\s\-]+$/, "Invalid conference name");
+export const ConferenceSchema = z.string().check(
+  z.minLength(1, "Conference is required"),
+  z.maxLength(50, "Conference name too long"),
+  z.regex(/^[a-zA-Z0-9\s\-]+$/, "Invalid conference name"),
+);
 
-export const TeamNameSchema = z
-  .string()
-  .min(1, "Team name is required")
-  .max(100, "Team name too long")
-  .regex(/^[a-zA-Z0-9\s\-&'().]+$/, "Invalid characters in team name");
+export const TeamNameSchema = z.string().check(
+  z.minLength(1, "Team name is required"),
+  z.maxLength(100, "Team name too long"),
+  z.regex(/^[a-zA-Z0-9\s\-&'().]+$/, "Invalid characters in team name"),
+);
 
 // ============================================================================
 // API Response Schemas (Zod Validation)
 // ============================================================================
 
+const optNumber = z.optional(z.number());
+const optString = z.optional(z.string());
+const nonNegative = z.number().check(z.minimum(0));
+const nonNegativeInt = z.int().check(z.minimum(0));
+
+// Distributions arrive keyed by place/seed/wins, with numeric or numeric-string values.
+const NumberRecord = z.record(
+  z.string(),
+  z.union([z.number(), z.pipe(z.string(), z.coerce.number())]),
+);
+
 // Standing schema with flexible optional fields
 const StandingSchema = z.object({
   team_name: z.string(),
-  logo_url: z.string().url().or(z.string()),
+  // Was url().or(string()), which accepts any string.
+  logo_url: z.string(),
   conference: z.string(),
-  primary_color: z.string().optional(),
-  secondary_color: z.string().optional(),
-  total_scenarios: z.number().min(0),
+  primary_color: optString,
+  secondary_color: optString,
+  total_scenarios: nonNegative,
   conference_record: z.string(),
-  overall_record: z.string().optional(),
-  conference_wins: z.number().min(0),
-  conference_losses: z.number().min(0),
-  record: z.string().optional(),
+  overall_record: optString,
+  conference_wins: nonNegative,
+  conference_losses: nonNegative,
+  record: optString,
   avg_standing: z.number(),
-  standings_distribution: z.record(z.union([z.number(), z.string().pipe(z.coerce.number())])),
-  Conf_Standing_No_Ties_Avg: z.number().optional(),
-  Standing_Dist_No_Ties: z.record(z.union([z.number(), z.string().pipe(z.coerce.number())])).optional(),
+  standings_distribution: NumberRecord,
+  Conf_Standing_No_Ties_Avg: optNumber,
+  Standing_Dist_No_Ties: z.optional(NumberRecord),
   avg_projected_conf_wins: z.number(),
-  conf_wins_distribution: z.record(z.union([z.number(), z.string().pipe(z.coerce.number())])),
+  conf_wins_distribution: NumberRecord,
   wins_conf_percentiles: z.object({
     p5: z.number(),
     p25: z.number(),
@@ -51,30 +66,30 @@ const StandingSchema = z.object({
     p75: z.number(),
     p95: z.number(),
   }),
-  wins_conf_05: z.number().optional(),
-  wins_conf_25: z.number().optional(),
-  wins_conf_50: z.number().optional(),
-  wins_conf_75: z.number().optional(),
-  wins_conf_95: z.number().optional(),
-  tournament_bid_pct: z.number().optional(),
-  avg_seed: z.number().optional(),
-  seed_distribution: z.record(z.union([z.number(), z.string().pipe(z.coerce.number())])).optional(),
-  total_wins_distribution: z.record(z.union([z.number(), z.string().pipe(z.coerce.number())])).optional(),
-  avg_projected_total_wins: z.number().optional(),
-  wins_total_05: z.number().optional(),
-  wins_total_25: z.number().optional(),
-  wins_total_50: z.number().optional(),
-  wins_total_75: z.number().optional(),
-  wins_total_95: z.number().optional(),
-  reg_wins_distribution: z.record(z.union([z.number(), z.string().pipe(z.coerce.number())])).optional(),
-  avg_reg_season_wins: z.number().optional(),
-  avg_rk50_reg_season_wins: z.number().optional(),
-  reg_season_twv_50: z.number().optional(),
-  wins_reg_05: z.number().optional(),
-  wins_reg_25: z.number().optional(),
-  wins_reg_50: z.number().optional(),
-  wins_reg_75: z.number().optional(),
-  wins_reg_95: z.number().optional(),
+  wins_conf_05: optNumber,
+  wins_conf_25: optNumber,
+  wins_conf_50: optNumber,
+  wins_conf_75: optNumber,
+  wins_conf_95: optNumber,
+  tournament_bid_pct: optNumber,
+  avg_seed: optNumber,
+  seed_distribution: z.optional(NumberRecord),
+  total_wins_distribution: z.optional(NumberRecord),
+  avg_projected_total_wins: optNumber,
+  wins_total_05: optNumber,
+  wins_total_25: optNumber,
+  wins_total_50: optNumber,
+  wins_total_75: optNumber,
+  wins_total_95: optNumber,
+  reg_wins_distribution: z.optional(NumberRecord),
+  avg_reg_season_wins: optNumber,
+  avg_rk50_reg_season_wins: optNumber,
+  reg_season_twv_50: optNumber,
+  wins_reg_05: optNumber,
+  wins_reg_25: optNumber,
+  wins_reg_50: optNumber,
+  wins_reg_75: optNumber,
+  wins_reg_95: optNumber,
 });
 
 export const StandingsApiResponseSchema = z.object({
@@ -85,27 +100,27 @@ export const StandingsApiResponseSchema = z.object({
 // CWV schemas
 const CWVTeamSchema = z.object({
   team_name: z.string(),
-  logo_url: z.string().url().or(z.string()),
+  logo_url: z.string(),
   cwv: z.number(),
   current_record: z.string(),
   est_avg_record: z.string(),
-  primary_color: z.string().optional(),
-  secondary_color: z.string().optional(),
+  primary_color: optString,
+  secondary_color: optString,
 });
 
 const CWVGameSchema = z.object({
-  rank: z.number().int().min(1),
+  rank: z.int().check(z.minimum(1)),
   team: z.string(),
   // 0-100, same scale as football - the shared CWVTable tooltip rounds it
   // straight to a percent.
-  win_prob: z.number().min(0).max(100),
-  date: z.string().optional(),
-  opponent: z.string().optional(),
-  opponent_logo: z.string().optional(),
-  location: z.string().optional(),
+  win_prob: z.number().check(z.minimum(0), z.maximum(100)),
+  date: optString,
+  opponent: optString,
+  opponent_logo: optString,
+  location: optString,
   // "W"/"L" once played; unplayed games carry the game date (or "") from
   // bball_team_schedule, and CWVTable treats anything but W/L as unplayed.
-  status: z.string().optional(),
+  status: optString,
 });
 
 const CWVDataSchema = z.object({
@@ -122,18 +137,18 @@ export const CWVApiResponseSchema = z.object({
 const ScheduleDataSchema = z.object({
   Loc: z.string(),
   Team: z.string(),
-  Win_Pct: z.string().optional(),
-  Win_Pct_Raw: z.number().optional(),
+  Win_Pct: optString,
+  Win_Pct_Raw: optNumber,
   games: z.union([z.record(z.string(), z.string()), z.string()]),
 });
 
 const ScheduleSummarySchema = z.object({
-  total_games: z.number().int().min(0),
-  expected_wins: z.number().min(0),
-  top_quartile: z.number().int().min(0),
-  second_quartile: z.number().int().min(0),
-  third_quartile: z.number().int().min(0),
-  bottom_quartile: z.number().int().min(0),
+  total_games: nonNegativeInt,
+  expected_wins: nonNegative,
+  top_quartile: nonNegativeInt,
+  second_quartile: nonNegativeInt,
+  third_quartile: nonNegativeInt,
+  bottom_quartile: nonNegativeInt,
 });
 
 export const ScheduleApiResponseSchema = z.object({

@@ -2,6 +2,7 @@ import bundleAnalyzer from "@next/bundle-analyzer";
 import type { NextConfig } from "next";
 import { CONTENT_SECURITY_POLICY, REPORTING_ENDPOINTS } from "./src/config/csp";
 import { HOME_SPORT, SEASONS, SPORT_IDS } from "./src/config/seasons";
+import { sportlessPages } from "./src/config/sportless-redirects";
 import { sportPagePath } from "./src/config/sports";
 
 const withBundleAnalyzer = bundleAnalyzer({
@@ -124,13 +125,15 @@ const nextConfig: NextConfig = {
         destination: sportPagePath(sport, "home"),
         permanent: false,
       })),
-      // The CFP seeding ballot was shared as jthomanalytics.com/cfpseeding,
-      // which 404'd (Dec 2 error report).
-      {
-        source: "/cfpseeding",
-        destination: sportPagePath("football", "cfpseeding"),
+      // A page URL without the sport (/ncaa-tourney/, /wins/): that sport's
+      // page, or the home sport's when both sports have it. Covers
+      // /cfpseeding/, shared that way (Dec 2 error report). Temporary (307),
+      // so switching HOME_SPORT reaches returning visitors.
+      ...sportlessPages().map(({ sport, slug }) => ({
+        source: `/${slug}`,
+        destination: sportPagePath(sport, slug),
         permanent: false,
-      },
+      })),
       // The current season has no season in its URLs
       // (docs/decisions/url-policy.md): /football/2026-27/wins/ is the same
       // page as /football/wins/. Temporary (307), because at rollover the

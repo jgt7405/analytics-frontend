@@ -66,6 +66,18 @@ test("/cfpseeding/ is a temporary (307) redirect to the football CFP seeding bal
   expect(response.headers()["location"]).toBe("/football/cfpseeding/");
 });
 
+test("a page only one sport has, without the sport, goes to that sport", async ({ request }) => {
+  const response = await request.get("/ncaa-tourney/", { maxRedirects: 0 });
+  expect(response.status()).toBe(307);
+  expect(response.headers()["location"]).toBe("/basketball/ncaa-tourney/");
+});
+
+test("a page both sports have, without the sport, goes to the home sport", async ({ request }) => {
+  const response = await request.get("/wins/", { maxRedirects: 0 });
+  expect(response.status()).toBe(307);
+  expect(response.headers()["location"]).toBe(`/${HOME_SPORT}/wins/`);
+});
+
 test("the social preview image exists", async ({ request }) => {
   const response = await request.get("/og-image.png");
   expect(response.status()).toBe(200);
