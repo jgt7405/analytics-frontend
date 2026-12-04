@@ -12,7 +12,7 @@ import {
   conferencePageSlugs,
 } from "@/lib/conference-pages";
 import { gamePreviewPath, sitemapPreviewGames } from "@/lib/game-preview-seo";
-import { getBasketballUpcomingGamesServer } from "@/lib/server-api";
+import { BACKGROUND_FETCH_TIMEOUT_MS, getBasketballUpcomingGamesServer } from "@/lib/server-api";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.jthomanalytics.com';
@@ -111,9 +111,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // until it is played (src/app/basketball/game-preview/page.tsx). The sitemap
   // lists only today's and tomorrow's (~40 of ~150): later ones were mostly
   // crawled after tip-off, when they are noindexed. The rest stay linked from
-  // the base preview page. ~100 KB fetch.
+  // the base preview page. ~50 KB fetch, given the background timeout: with
+  // the pages' 6 s limit a cold backend left every preview out.
   const gamePreviewPages: MetadataRoute.Sitemap = sitemapPreviewGames(
-    (await getBasketballUpcomingGamesServer())?.games,
+    (await getBasketballUpcomingGamesServer(BACKGROUND_FETCH_TIMEOUT_MS))?.games,
   ).map((game) => ({
     url: `${baseUrl}${gamePreviewPath(game.game_id)}`,
     changeFrequency: "daily" as const,
