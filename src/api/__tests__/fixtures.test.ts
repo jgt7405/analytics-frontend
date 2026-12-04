@@ -32,7 +32,7 @@ const SCENARIOS: Scenario[] = ["normal", "empty", "missingFields", "preseason", 
 const keys = Object.keys(FIXTURES) as EndpointKey[];
 
 const server = setupServer(...backendHandlers(BACKEND_API_URL));
-beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
+beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
 afterAll(() => server.close());
 beforeEach(() => {
   requestLog.length = 0;
