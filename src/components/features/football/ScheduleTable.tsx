@@ -355,7 +355,7 @@ function FootballScheduleTable({
           <div className={styles.cardHeader}>
             <div className={styles.titleGroup} data-screenshot-hide="true">
               <h2 id="football-schedule-title" className={styles.title}>
-                Full Schedule
+                Full Conference Schedule
               </h2>
             </div>
             {headerRight && (
