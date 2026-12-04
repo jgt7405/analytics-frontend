@@ -13,7 +13,12 @@ import {
   conferencePagePath,
   conferenceSearchName,
 } from "@/lib/conference-pages";
-import { getFootballStandingsServer, getStandingsServer } from "@/lib/server-api";
+import { gamePreviewPath, matchupName, teamPreviewGame } from "@/lib/game-preview-seo";
+import {
+  getBasketballUpcomingGamesServer,
+  getFootballStandingsServer,
+  getStandingsServer,
+} from "@/lib/server-api";
 import {
   type SummaryGame,
   type SummaryStanding,
@@ -67,11 +72,21 @@ export default async function TeamSeasonSummary({
   schedule: readonly SummaryGame[];
 }) {
   const conferenceName = conferenceSearchName(sport, info.conference);
-  const standing = await teamStanding(sport, info.team_name, info.conference);
+  const [standing, previewGame] = await Promise.all([
+    teamStanding(sport, info.team_name, info.conference),
+    sport === "basketball"
+      ? getBasketballUpcomingGamesServer().then((r) => teamPreviewGame(r?.games, info.team_name))
+      : null,
+  ]);
   const sentences = teamSummarySentences(sport, info, schedule, conferenceName, standing);
   if (sentences.length === 0) return null;
   const hasConferencePages = conferencePageConferences(sport).includes(info.conference);
   const links: { href: string; label: string }[] = [
+    // The next game's preview (basketball): previews are otherwise linked
+    // only from the sitemap and a browser-drawn chart.
+    ...(previewGame
+      ? [{ href: gamePreviewPath(previewGame.game_id), label: `${matchupName(previewGame)} prediction` }]
+      : []),
     ...(hasConferencePages
       ? [
           {
