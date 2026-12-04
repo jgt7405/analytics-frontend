@@ -2,6 +2,8 @@
 // sentences below its team page (src/lib/team-summary.ts), with links to its
 // conference's pages. Styled like the notes under the what-if and conference
 // pages. Current-season team pages only; archives are noindex.
+// Async: it fetches the conference's standings projection itself, so the
+// team page streams without waiting for it (render it inside <Suspense>).
 import Link from "next/link";
 import type { Sport } from "@/config/seasons";
 import { sportPagePath } from "@/config/sports";
@@ -11,12 +13,49 @@ import {
   conferencePagePath,
   conferenceSearchName,
 } from "@/lib/conference-pages";
-import { type SummaryGame, type SummaryTeamInfo, teamSummarySentences } from "@/lib/team-summary";
+import { getFootballStandingsServer, getStandingsServer } from "@/lib/server-api";
+import {
+  type SummaryGame,
+  type SummaryStanding,
+  type SummaryTeamInfo,
+  settledPlace,
+  teamSummarySentences,
+} from "@/lib/team-summary";
 import { whatIfConferencePath } from "@/lib/whatif-conferences";
 
 const LINK = "text-gray-600 underline hover:text-slate-900 dark:text-gray-300 dark:hover:text-white";
 
-export default function TeamSeasonSummary({
+/** The team's row of its conference's standings projection, or null when
+ *  the backend didn't answer. */
+async function teamStanding(sport: Sport, team: string, conference: string): Promise<SummaryStanding | null> {
+  const rows: {
+    team_name: string;
+    avg_standing?: number | null;
+    standings_distribution?: Record<string, number> | null;
+    projected_conf_wins?: number | null;
+  }[] =
+    sport === "basketball"
+      ? ((await getStandingsServer(conference))?.data ?? []).map((t) => ({
+          team_name: t.team_name,
+          avg_standing: t.avg_standing,
+          standings_distribution: t.standings_distribution,
+          projected_conf_wins: t.avg_projected_conf_wins,
+        }))
+      : ((await getFootballStandingsServer(conference))?.data ?? []).map((t) => ({
+          team_name: t.team_name,
+          avg_standing: t.avg_standing,
+          standings_distribution: t.standings_distribution,
+          projected_conf_wins: t.conf_wins_proj,
+        }));
+  const row = rows.find((t) => t.team_name === team);
+  if (!row) return null;
+  const place = settledPlace(row.standings_distribution);
+  const settledPlaceTeams =
+    place === null ? undefined : rows.filter((t) => settledPlace(t.standings_distribution) === place).length;
+  return { ...row, settled_place_teams: settledPlaceTeams };
+}
+
+export default async function TeamSeasonSummary({
   sport,
   info,
   schedule,
@@ -26,7 +65,8 @@ export default function TeamSeasonSummary({
   schedule: readonly SummaryGame[];
 }) {
   const conferenceName = conferenceSearchName(sport, info.conference);
-  const sentences = teamSummarySentences(sport, info, schedule, conferenceName);
+  const standing = await teamStanding(sport, info.team_name, info.conference);
+  const sentences = teamSummarySentences(sport, info, schedule, conferenceName, standing);
   if (sentences.length === 0) return null;
   const hasConferencePages = conferencePageConferences(sport).includes(info.conference);
   const links: { href: string; label: string }[] = [
