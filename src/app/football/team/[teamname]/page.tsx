@@ -63,7 +63,9 @@ async function FootballTeam({ teamname, teamName }: { teamname: string; teamName
       </Suspense>
       {/* The season in sentences, below the page (src/lib/team-summary.ts). */}
       {data?.team_info && (
-        <TeamSeasonSummary sport="football" info={data.team_info} schedule={data.schedule ?? []} />
+        <Suspense fallback={null}>
+          <TeamSeasonSummary sport="football" info={data.team_info} schedule={data.schedule ?? []} />
+        </Suspense>
       )}
     </>
   );
