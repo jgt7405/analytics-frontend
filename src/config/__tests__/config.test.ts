@@ -8,6 +8,7 @@ import {
   sportAndSeasonFromPath,
 } from "../seasons";
 import { SPORTS, navPages, sportPagePath } from "../sports";
+import { sportlessPages } from "../sportless-redirects";
 
 const APP_DIR = path.join(__dirname, "../../app");
 
@@ -62,5 +63,24 @@ describe("src/config/sports.ts matches src/app", () => {
     expect(sportPagePath("football", "wins")).toBe("/football/wins/");
     expect(sportPagePath("football", "wins", "2025-26")).toBe("/football/2025-26/wins/");
     expect(sportPagePath("football", "whatif", "2025-26")).toBe("/football/whatif/");
+  });
+});
+
+describe("sportlessPages", () => {
+  const target = (home: "basketball" | "football", slug: string) =>
+    sportlessPages(home).find((page) => page.slug === slug)?.sport;
+
+  it("sends a page only one sport has to that sport", () => {
+    expect(target("football", "ncaa-tourney")).toBe("basketball");
+    expect(target("basketball", "cfp")).toBe("football");
+  });
+
+  it("sends a page both sports have to the home sport", () => {
+    expect(target("football", "wins")).toBe("football");
+    expect(target("basketball", "wins")).toBe("basketball");
+  });
+
+  it("leaves out team pages, which need a name", () => {
+    expect(target("football", "team")).toBeUndefined();
   });
 });
