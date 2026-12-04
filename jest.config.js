@@ -26,7 +26,7 @@ const customJestConfig = {
 
 // ESM-only packages MSW depends on (fixtures/backend); Jest runs tests as
 // CommonJS, so these are compiled like source.
-const ESM_PACKAGES = ['rettime', 'until-async', '@open-draft/deferred-promise']
+const ESM_PACKAGES = ['msw', '@msw', '@mswjs', 'rettime', 'until-async', '@open-draft/deferred-promise', '@open-draft/until', 'cookie']
 
 // createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async
 module.exports = async () => {
