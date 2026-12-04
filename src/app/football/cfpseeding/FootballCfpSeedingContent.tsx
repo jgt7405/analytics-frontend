@@ -6,6 +6,7 @@
 // src/lib/cfp-seeding.ts; backend app/api/football/cfp_seeding.py.
 
 import BallotBoard from "@/components/features/football/cfp-seeding/BallotBoard";
+import LadderRow from "@/components/features/football/cfp-seeding/LadderRow";
 import BracketPicker from "@/components/features/football/cfp-seeding/BracketPicker";
 import TeamSummary from "@/components/features/football/cfp-seeding/TeamSummary";
 import { EntryChip } from "@/components/features/football/cfp-seeding/EntryChip";
@@ -19,29 +20,19 @@ import {
   type CfpSeedRow,
   type CfpSeedingEntry,
 } from "@/hooks/useFootballCfpSeeding";
-import { formatSeedRange, isValidOrder, seedRanges, type BallotRules } from "@/lib/cfp-seeding";
+import { cfpClientId, formatSeedRange, isValidOrder, seedRanges, type BallotRules } from "@/lib/cfp-seeding";
 import type { TitleSeedRow } from "@/types/football";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 
 // Crowd totals stay hidden until switched on here (?crowd=1 previews them).
 const SHOW_CROWD = false;
-const CLIENT_ID_KEY = "cfpSeedingClientId";
 const savedKey = (ballot: string) => `cfpSeeding:${ballot}`;
 
 interface Saved {
   order: string[];
   g5Order: string[];
   rows: CfpSeedRow[];
-}
-
-function clientId(): string {
-  let id = localStorage.getItem(CLIENT_ID_KEY);
-  if (!id) {
-    id = crypto.randomUUID();
-    localStorage.setItem(CLIENT_ID_KEY, id);
-  }
-  return id;
 }
 
 function toTableRows(rows: CfpSeedRow[]): TitleSeedRow[] {
@@ -84,6 +75,9 @@ export default function FootballCfpSeedingContent() {
   const [orderState, setOrder] = useState<string[] | null>(null);
   const [g5State, setG5Order] = useState<string[] | null>(null);
   const [saved, setSaved] = useState<Saved | null>(null);
+  // The Seeds 1-11 entry picked on the main page: shared by the sideways
+  // ladder and the stat cards, so picking one highlights it in both.
+  const [picked, setPicked] = useState<string | null>(null);
   const order = useMemo(() => orderState ?? ballot?.entries.map((e) => e.id) ?? [], [orderState, ballot]);
   const g5Order = useMemo(() => g5State ?? ballot?.g5_entries.map((e) => e.id) ?? [], [g5State, ballot]);
 
@@ -122,10 +116,10 @@ export default function FootballCfpSeedingContent() {
     [ballot],
   );
 
-  // Each Seeds 1-11 card's possible seeds with the current order.
-  const seedCorners = useMemo(() => {
+  // Each Seeds 1-11 card's possible seeds with an order.
+  const cornersFor = (ids: readonly string[]) => {
     const mainGames = (ballot?.games ?? []).filter((g) => g.group === "main");
-    const ranges = seedRanges(order, byId, mainGames);
+    const ranges = seedRanges(ids, byId, mainGames);
     return new Map(
       [...ranges].map(([id, seeds]) => [
         id,
@@ -135,7 +129,9 @@ export default function FootballCfpSeedingContent() {
         },
       ]),
     );
-  }, [order, byId, ballot]);
+  };
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- cornersFor reads only ballot and byId
+  const seedCorners = useMemo(() => cornersFor(order), [order, byId, ballot]);
 
   const title = "CFP Seeding Ballot";
   if (error) {
@@ -156,7 +152,7 @@ export default function FootballCfpSeedingContent() {
 
   const onSubmit = () => {
     submit.mutate(
-      { client_id: clientId(), order, g5_order: g5Order },
+      { client_id: cfpClientId(), order, g5_order: g5Order },
       {
         onSuccess: (result) => {
           const value = { order, g5Order, rows: result.seed_rows };
@@ -203,13 +199,15 @@ export default function FootballCfpSeedingContent() {
               CFP Seeding Ballot
             </h1>
             <p className="mt-2 max-w-3xl text-sm text-gray-700 dark:text-gray-200">
-              Rank teams the way you think the committee will after the conference championship games. Click a
-              team and move it to the spot you think fits.
+              Rank teams the way you think the committee will after the conference championship games. Use
+              either the ladder or the stat cards under it: they show the same order, and a change in one shows
+              in the other.
             </p>
             <p className="mt-1 max-w-3xl text-sm text-gray-600 dark:text-gray-300">
-              Teams in a title game have two cards: the tag in the upper right shows whether the card is the team
-              winning (W) or losing (L). When you pick a card, green shows its reasonable range; it can&apos;t go
-              outside it.
+              On the ladder, teams not playing sit on the line, title-game winners (W) above it and losers (L)
+              below. Tap a team, then a green + to move it. On the stat cards, pick a card and drag it or use its
+              arrows; green shows its reasonable range, and it can&apos;t go outside it. Teams in a title game
+              have two spots, one for each result.
             </p>
             <p className="mt-1 max-w-3xl text-sm text-gray-600 dark:text-gray-300">
               Submit your ballot to see your results below.
@@ -221,7 +219,7 @@ export default function FootballCfpSeedingContent() {
             <section className="card space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-lg font-semibold text-slate-700 dark:text-slate-200">Your CFP seed odds</h2>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <button type="button" onClick={changeBallot} className="rounded-md border border-gray-300 px-3 py-1 text-sm dark:border-gray-600">
                     Change my ballot
                   </button>
@@ -256,6 +254,24 @@ export default function FootballCfpSeedingContent() {
               )}
               <section className="card">
                 <h2 className="mb-2 text-lg font-semibold text-slate-700 dark:text-slate-200">Seeds 1–11</h2>
+                {/* The sideways ladder sits above the stat cards; both edit
+                    the same order (user, 2026-12-02). */}
+                <div className="mb-4">
+                  <LadderRow
+                    order={order}
+                    byId={byId}
+                    rules={mainRules}
+                    corners={seedCorners}
+                    onChange={setOrder}
+                    selected={picked}
+                    onSelect={setPicked}
+                  />
+                  <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                    Teams not playing sit on the line; title-game winners are above it, losers below. Tap a
+                    logo, then a green + to move it there. The stat cards below follow the same order, and
+                    a team picked in one is picked in the other.
+                  </p>
+                </div>
                 <BallotBoard
                   order={order}
                   byId={byId}
@@ -264,6 +280,8 @@ export default function FootballCfpSeedingContent() {
                   games={ballot.games}
                   corners={seedCorners}
                   onChange={setOrder}
+                  selected={picked}
+                  onSelect={setPicked}
                 />
                 {/* Explanations go under the board (user, 2026-12-02). */}
                 <p className="mt-2 mb-1 text-xs text-gray-500 dark:text-gray-400">

@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  */
-import { postWhatIf, retryWhatIf, whatIfError, whatIfRetryDelay } from "../whatif-request";
+import { retryWhatIf, whatIfError, whatIfFetch, whatIfRetryDelay } from "../whatif-request";
 
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status });
 
@@ -44,39 +44,21 @@ describe("what-if retries", () => {
     expect(retryWhatIf(0, new TypeError("Failed to fetch"))).toBe(false);
   });
 
-  it("retries a dropped connection once, unless it was slow", () => {
-    const dropped = (elapsedMs: number) => Object.assign(new Error("e"), { network: true, elapsedMs });
-    expect(retryWhatIf(0, dropped(500))).toBe(true);
-    expect(retryWhatIf(1, dropped(500))).toBe(false);
-    expect(retryWhatIf(0, dropped(60_000))).toBe(false);
+  it("tries once more when the request got no answer", async () => {
+    const originalFetch = global.fetch;
+    global.fetch = jest.fn().mockRejectedValue(new TypeError("Load failed"));
+    try {
+      const error = await whatIfFetch("/api/proxy/football/whatif/", { method: "POST" }, Date.now()).catch((e: unknown) => e);
+      expect(error).toMatchObject({ network: true, message: expect.stringMatching(/Couldn't reach the calculator/) });
+      expect((error as { originalError: Error }).originalError.message).toBe("Load failed");
+      expect(retryWhatIf(0, error)).toBe(true);
+      expect(retryWhatIf(1, error)).toBe(false);
+    } finally {
+      global.fetch = originalFetch;
+    }
   });
 
   it("waits 3 s then 6 s", () => {
     expect([whatIfRetryDelay(0), whatIfRetryDelay(1)]).toEqual([3000, 6000]);
-  });
-});
-
-describe("postWhatIf", () => {
-  const realFetch = global.fetch;
-  afterEach(() => {
-    global.fetch = realFetch;
-  });
-
-  it("returns the body of a successful answer", async () => {
-    global.fetch = jest.fn().mockResolvedValue(json(200, { success: true }));
-    await expect(postWhatIf("/api/proxy/x/", {}, "x")).resolves.toEqual({ success: true });
-  });
-
-  it("turns a request that got no answer into a connection error", async () => {
-    global.fetch = jest.fn().mockRejectedValue(new TypeError("Load failed"));
-    await expect(postWhatIf("/api/proxy/x/", {}, "x")).rejects.toMatchObject({
-      network: true,
-      message: expect.stringMatching(/check your connection/i),
-    });
-  });
-
-  it("keeps the status of a failed answer", async () => {
-    global.fetch = jest.fn().mockResolvedValue(json(502, {}));
-    await expect(postWhatIf("/api/proxy/x/", {}, "x")).rejects.toMatchObject({ status: 502 });
   });
 });

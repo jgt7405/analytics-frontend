@@ -6,7 +6,12 @@ import { logger } from "@/lib/logger";
 import { SPORT_IDS } from "@/config/seasons";
 import { SPORTS, sportPagePath } from "@/config/sports";
 import { whatIfConferencePath, whatIfConferences } from "@/lib/whatif-conferences";
-import { gamePreviewPath, indexablePreviewGames } from "@/lib/game-preview-seo";
+import {
+  conferencePageConferences,
+  conferencePagePath,
+  conferencePageSlugs,
+} from "@/lib/conference-pages";
+import { gamePreviewPath, sitemapPreviewGames } from "@/lib/game-preview-seo";
 import { getBasketballUpcomingGamesServer } from "@/lib/server-api";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -32,6 +37,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: 0.7,
     })),
+  );
+
+  // Each conference's view of standings, wins, tournament odds and so on is
+  // its own page too (src/lib/conference-pages.ts).
+  const conferencePages: MetadataRoute.Sitemap = SPORT_IDS.flatMap((sport) =>
+    conferencePageSlugs(sport).flatMap((slug) =>
+      conferencePageConferences(sport).map((conference) => ({
+        url: `${baseUrl}${conferencePagePath(sport, slug, conference)}`,
+        changeFrequency: "daily" as const,
+        priority: 0.6,
+      })),
+    ),
   );
 
   // Fetch team pages from backend
@@ -91,10 +108,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   // Each upcoming basketball game's preview is its own page for the few days
-  // until it is played (src/app/basketball/game-preview/page.tsx), so the
-  // sitemap lists the indexable ones among the games in the picker (~100 KB
-  // fetch).
-  const gamePreviewPages: MetadataRoute.Sitemap = indexablePreviewGames(
+  // until it is played (src/app/basketball/game-preview/page.tsx). The sitemap
+  // lists only today's and tomorrow's (~40 of ~150): later ones were mostly
+  // crawled after tip-off, when they are noindexed. The rest stay linked from
+  // the base preview page. ~100 KB fetch.
+  const gamePreviewPages: MetadataRoute.Sitemap = sitemapPreviewGames(
     (await getBasketballUpcomingGamesServer())?.games,
   ).map((game) => ({
     url: `${baseUrl}${gamePreviewPath(game.game_id)}`,
@@ -102,5 +120,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...staticPages, ...whatIfConferencePages, ...teamPages, ...gamePreviewPages];
+  return [
+    ...staticPages,
+    ...whatIfConferencePages,
+    ...conferencePages,
+    ...teamPages,
+    ...gamePreviewPages,
+  ];
 }

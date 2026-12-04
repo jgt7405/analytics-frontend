@@ -107,6 +107,7 @@ const BASKETBALL_SEED: SeedContentConfig<SeedRow> = {
 export default function BasketballSeedContent(props: {
   season?: string;
   initialData?: SeedApiResponse;
+  initialConference?: string;
 }) {
   return <SeedContent config={BASKETBALL_SEED} {...props} />;
 }

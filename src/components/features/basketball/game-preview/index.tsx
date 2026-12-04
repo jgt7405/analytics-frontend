@@ -373,6 +373,15 @@ export default function GamePreviewPageContent({
                     }}
                   >
                     <option value="">— Choose an upcoming game —</option>
+                    {/* A game opened from a link can sit outside the filter
+                        (another conference, or not both teams' next game);
+                        list it so the dropdown shows what is open. */}
+                    {selectedGame &&
+                      !filteredGames.some((g) => g.game_id === selectedGame.game_id) && (
+                        <option value={selectedGame.game_id}>
+                          {gameLabel(selectedGame)}
+                        </option>
+                      )}
                     {filteredGames.map((g) => (
                       <option key={g.game_id} value={g.game_id}>
                         {gameLabel(g)}

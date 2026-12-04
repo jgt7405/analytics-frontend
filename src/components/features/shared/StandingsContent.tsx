@@ -127,6 +127,8 @@ interface StandingsContentProps<
   config: StandingsContentConfig<TTeam, TTimeline, TFirstPlace>;
   season?: string;
   initialData?: { data: TTeam[]; conferences: string[] };
+  /** Conference the server fetched initialData for (?conf=, src/lib/conference-pages.ts). Defaults to Big 12. */
+  initialConference?: string;
 }
 
 function Explainer({
@@ -159,6 +161,7 @@ export default function StandingsContent<
   config,
   season,
   initialData,
+  initialConference = "Big 12",
 }: StandingsContentProps<TTeam, TTimeline, TFirstPlace>) {
   const { startMeasurement, endMeasurement, trackEvent } = useMonitoring();
   const { preferences, updatePreference } = useUserPreferences();
@@ -195,10 +198,10 @@ export default function StandingsContent<
   } = useStandingsData(
     selectedConference,
     season,
-    // Server-fetched initialData is for the default conference of the
+    // Server-fetched initialData is for initialConference (the page's ?conf=, else Big 12) in the
     // page's season (current or archive; only the page's own season is ever
     // passed).
-    selectedConference === "Big 12" ? initialData : undefined,
+    selectedConference === initialConference ? initialData : undefined,
   );
 
   const useHistoryData = config.useHistoryData;

@@ -3,7 +3,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { apiUrl } from "@/api/urls";
 import { logger } from "@/lib/logger";
-import { postWhatIf, retryWhatIf, whatIfRetryDelay, type WhatIfRequestError } from "@/lib/whatif-request";
+import { retryWhatIf, whatIfError, whatIfFetch, whatIfRetryDelay } from "@/lib/whatif-request";
 
 export interface GameSelection {
   game_id: number;
@@ -259,19 +259,27 @@ const calculateBasketballWhatIf = async (
   // Remove season from the request body sent to the API
   const { season, ...requestBody } = request;
 
-  // lite mode skips scenario_results/debug_scenarios in the response.
-  // The calculation itself is identical (same stored scenarios with the
-  // selected games overridden); those fields are just never rendered, and
-  // in-season they dominate the payload. Lite responses have games: [] -
-  // the component keeps its already-loaded games list.
-  const data = await postWhatIf<BackendWhatIfResponse>(
-    apiUrl("basketball.whatIf", {}, { season }),
-    { ...requestBody, lite: true },
-    "Failed to calculate basketball what-if scenarios",
-  ).catch((error: WhatIfRequestError) => {
-    logger.error("Basketball what-if API error:", { status: error.status, network: error.network });
+  const startedAt = Date.now();
+  const response = await whatIfFetch(apiUrl("basketball.whatIf", {}, { season }), {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    // lite mode skips scenario_results/debug_scenarios in the response.
+    // The calculation itself is identical (same stored scenarios with the
+    // selected games overridden); those fields are just never rendered, and
+    // in-season they dominate the payload. Lite responses have games: [] -
+    // the component keeps its already-loaded games list.
+    body: JSON.stringify({ ...requestBody, lite: true }),
+  }, startedAt);
+
+  if (!response.ok) {
+    const error = await whatIfError(response, startedAt, "Failed to calculate basketball what-if scenarios");
+    logger.error("Basketball what-if API error:", { status: error.status });
     throw error;
-  });
+  }
+
+  const data = (await response.json()) as BackendWhatIfResponse;
 
   // Map the backend response to the frontend format
   const mappedData: WhatIfResponse = {

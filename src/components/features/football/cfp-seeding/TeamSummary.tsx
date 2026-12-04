@@ -1,8 +1,8 @@
 "use client";
 
 // Team summary under the CFP seeding ballot, with the visitor's ranking:
-// every team's chance of each seed (seeds across the top, totals above and
-// below), then for the team picked in the dropdown (highlighted in the
+// every team's chance of each seed (seeds across the top, totals below;
+// the totals row above was dropped, user 2026-12-02), then for the team picked in the dropdown (highlighted in the
 // table) each possible first opponent and the chance the two play.
 
 import TeamLogo from "@/components/ui/TeamLogo";
@@ -138,7 +138,6 @@ export default function TeamSummary({
             </tr>
           </thead>
           <tbody>
-            {totalsRow("top")}
             {matrix.map((r) => (
               <tr
                 key={r.name}

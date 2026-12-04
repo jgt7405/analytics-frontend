@@ -5,6 +5,7 @@ import { teamPageMetadata } from "@/app/metadata";
 import PageLoading from "@/components/ui/PageLoading";
 import { teamPagePath } from "@/lib/display-names";
 import { getBasketballTeamPageServer, isListedTeam } from "@/lib/server-api";
+import TeamSeasonSummary from "@/components/seo/TeamSeasonSummary";
 import BasketballTeamContent from "./BasketballTeamContent";
 
 export const revalidate = 3600;
@@ -53,8 +54,16 @@ async function BasketballTeam({ teamname, teamName }: { teamname: string; teamNa
   const { data, missing } = await getBasketballTeamPageServer(teamName);
   if (missing) notFound();
   return (
-    <Suspense fallback={null}>
-      <BasketballTeamContent params={{ teamname }} initialData={data} />
-    </Suspense>
+    <>
+      <Suspense fallback={null}>
+        <BasketballTeamContent params={{ teamname }} initialData={data} />
+      </Suspense>
+      {/* The season in sentences, below the page (src/lib/team-summary.ts). */}
+      {data?.team_info && (
+        <Suspense fallback={null}>
+          <TeamSeasonSummary sport="basketball" info={data.team_info} schedule={data.schedule ?? []} />
+        </Suspense>
+      )}
+    </>
   );
 }

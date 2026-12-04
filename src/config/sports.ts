@@ -342,6 +342,14 @@ export const SPORTS: Record<Sport, SportConfig> = {
         sitemap: daily(0.7),
       },
       {
+        slug: "cfpseedingsurvey",
+        title: "CFP Seeding Survey | Where Should Each Title-Game Result Rank?",
+        description:
+          "Yes or no, one question at a time: should each conference championship winner be ranked ahead of, and each loser behind, the teams around them? Then see how everyone voted.",
+        archive: false,
+        indexed: false,
+      },
+      {
         slug: "cfpseedstats",
         title: "CFP Seeding Ballot Analytics",
         description: "How often CFP seeding ballots are submitted, when, and what people chose.",

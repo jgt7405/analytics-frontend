@@ -8,21 +8,37 @@
 // nobody waits minutes. The message says what to do, and the error carries
 // the status for the failed-request statistics (QueryProvider).
 //
-// On 2026-12-01 eleven Calculates (of about 800) got no answer at all: the
-// browser's request failed ("Load failed"), which wasn't retried and showed
-// the browser's own wording. A dropped connection is now retried once, like
-// a fast server failure, and the visitor is told to check their connection.
+// A request that gets no answer at all (Dec 3: 5 football visitors, while
+// the backend answered every calculation in 3-12 s) used to show the
+// browser's bare "Failed to fetch" / "Load failed" and was never retried.
+// It now says what happened and is tried once more.
 
-export type WhatIfRequestError = Error & { status?: number; network?: boolean; elapsedMs: number };
+export type WhatIfRequestError = Error & { status: number; elapsedMs: number };
+export type WhatIfNetworkError = Error & { network: true; elapsedMs: number; originalError: unknown };
 
 const BUSY = "The calculator is very busy right now. Please try again in a moment.";
-const NO_ANSWER = "Couldn't reach the calculator. Check your connection and try again.";
 const TOO_FAST = "You're calculating faster than the calculator allows. Please wait a few seconds and try again.";
+const UNREACHABLE = "Couldn't reach the calculator. Check your connection and try again.";
 
 // Retry only failures that came back quickly: those are blips, and a
 // retry is cheap. A slow failure already cost the visitor that long.
 const RETRY_IF_FASTER_THAN_MS = 20_000;
 const MAX_RETRIES = 2;
+
+/** fetch() for a what-if calculation. A request the browser got no answer
+ *  to throws a WhatIfNetworkError, keeping the browser's error for the
+ *  statistics (an abort's name says "timeout"). */
+export async function whatIfFetch(url: string, init: RequestInit, startedAt: number): Promise<Response> {
+  try {
+    return await fetch(url, init);
+  } catch (error) {
+    throw Object.assign(new Error(UNREACHABLE), {
+      network: true as const,
+      elapsedMs: Date.now() - startedAt,
+      originalError: error,
+    });
+  }
+}
 
 /** Builds the error for a failed what-if response. Reads the body itself
  *  (the backend's message is kept for 4xx answers, which are about the request). */
@@ -39,39 +55,16 @@ export async function whatIfError(response: Response, startedAt: number, fallbac
   return Object.assign(new Error(message), { status, elapsedMs: Date.now() - startedAt });
 }
 
-/** POSTs a what-if request and returns the response body. A request that
- *  gets no answer (fetch throws, or the body is cut off) becomes a `network`
- *  error; a failed answer becomes `whatIfError`'s. */
-export async function postWhatIf<T>(url: string, body: unknown, fallback: string): Promise<T> {
-  const startedAt = Date.now();
-  let response: Response;
-  try {
-    response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
-    if (response.ok) return (await response.json()) as T;
-  } catch (cause) {
-    // A body that isn't JSON is a different problem: let it through as is.
-    if (cause instanceof SyntaxError) throw cause;
-    throw Object.assign(new Error(NO_ANSWER), { network: true, elapsedMs: Date.now() - startedAt, cause });
-  }
-  throw await whatIfError(response, startedAt, fallback);
-}
-
 /** Mutation `retry` option: up to two more tries for a fast server failure,
- *  one for a dropped connection (not while the browser says it's offline). */
+ *  one more for a request that got no answer (the calculation is the same
+ *  and the backend caches it). React Query holds a retry while the device is
+ *  offline, so a visitor back from another app gets a fresh try. */
 export function retryWhatIf(failureCount: number, error: unknown): boolean {
-  const { status, network, elapsedMs } = (error ?? {}) as Partial<WhatIfRequestError>;
-  if ((elapsedMs ?? Infinity) >= RETRY_IF_FASTER_THAN_MS) return false;
-  if (network) {
-    const offline = typeof navigator !== "undefined" && navigator.onLine === false;
-    return failureCount < 1 && !offline;
-  }
+  const { status, elapsedMs, network } = (error ?? {}) as Partial<WhatIfRequestError & WhatIfNetworkError>;
+  if (network) return failureCount < 1;
   if (failureCount >= MAX_RETRIES) return false;
   if (status === undefined) return false; // a bug: show it
-  return status >= 500;
+  return status >= 500 && (elapsedMs ?? Infinity) < RETRY_IF_FASTER_THAN_MS;
 }
 
 /** Mutation `retryDelay`: 3 s, then 6 s. */

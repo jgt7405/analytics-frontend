@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { sportPageMetadata } from "@/app/metadata";
+import { BeforeFooterProvider } from "@/components/layout/BeforeFooter";
+import CfpOddsSummary from "@/components/seo/CfpOddsSummary";
 import { getFootballCFPServer } from "@/lib/server-api";
 import FootballCFPContent from "./FootballCFPContent";
 import JsonLd, { ORGANIZATION, footballBreadcrumb } from "@/components/seo/JsonLd";
@@ -53,12 +55,19 @@ function structuredData() {
 }
 
 export default async function FootballCFPPage() {
-  const initialData = await getFootballCFPServer("Big 12");
+  // The table opens on Big 12; every team's odds feed the text summary above
+  // the footer (src/components/seo/CfpOddsSummary.tsx).
+  const [initialData, allTeams] = await Promise.all([
+    getFootballCFPServer("Big 12"),
+    getFootballCFPServer("All Teams"),
+  ]);
   return (
     <>
       <JsonLd data={structuredData()} />
       <Suspense fallback={null}>
-        <FootballCFPContent initialData={initialData} />
+        <BeforeFooterProvider content={<CfpOddsSummary data={allTeams} />}>
+          <FootballCFPContent initialData={initialData} />
+        </BeforeFooterProvider>
       </Suspense>
     </>
   );

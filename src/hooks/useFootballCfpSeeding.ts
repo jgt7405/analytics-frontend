@@ -141,6 +141,9 @@ export const useCfpSeedingCrowd = (enabled: boolean) =>
 
 export const useSubmitCfpSeeding = () =>
   useMutation({
+    // Names the action in failed-request statistics (QueryProvider); it
+    // showed up there as "action".
+    mutationKey: ["football", "cfp-seeding-submit"],
     mutationFn: async (body: { client_id: string; order: string[]; g5_order: string[] }) => {
       const res = await fetch(apiUrl("football.cfpSeedingSubmit"), {
         method: "POST",
@@ -149,7 +152,7 @@ export const useSubmitCfpSeeding = () =>
       });
       if (!res.ok) {
         const detail = await res.json().catch(() => null);
-        throw new Error(detail?.details || detail?.error || `Submit failed: ${res.status}`);
+        throw Object.assign(new Error(detail?.details || detail?.error || `Submit failed: ${res.status}`), { status: res.status });
       }
       return (await res.json()) as CfpSeedingResult;
     },

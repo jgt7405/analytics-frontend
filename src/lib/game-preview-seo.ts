@@ -47,6 +47,35 @@ export function indexablePreviewGames(
   );
 }
 
+/** The indexable previews worth listing in the sitemap: today's and
+ *  tomorrow's games only. A game further out is usually crawled after it is
+ *  played (and noindexed), so listing it only filled Search Console's
+ *  "Discovered - currently not indexed" (+150 URLs from 2026-11-27). */
+export function sitemapPreviewGames(
+  games: UpcomingGame[] | undefined,
+  today: string = easternToday(),
+): UpcomingGame[] {
+  const [year, month, day] = today.split("-").map(Number);
+  const tomorrow = new Date(Date.UTC(year, month - 1, day + 1)).toISOString().slice(0, 10);
+  return indexablePreviewGames(games, today).filter((g) => g.date_sort <= tomorrow);
+}
+
+/** A team's next game with a preview page of its own (indexable), or null:
+ *  the team page links to it, so previews are found through the team pages,
+ *  not only the sitemap (Search Console, Dec 2026: 45 previews "unknown to
+ *  Google"). `games` is the next-game list (next_only). */
+export function teamPreviewGame(
+  games: UpcomingGame[] | undefined,
+  team: string,
+  today: string = easternToday(),
+): UpcomingGame | null {
+  return (
+    indexablePreviewGames(games, today)
+      .filter((g) => g.home_team === team || g.away_team === team)
+      .sort((a, b) => a.date_sort.localeCompare(b.date_sort))[0] ?? null
+  );
+}
+
 /** A chance to win as shown: whole percents, but never "100%" or "0%". */
 export function chanceLabel(pct: number): string {
   if (pct >= 100) return ">99%";

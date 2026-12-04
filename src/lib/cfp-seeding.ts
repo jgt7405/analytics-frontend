@@ -20,6 +20,19 @@ export interface BallotRules {
   pairs: readonly (readonly [string, string])[];
 }
 
+const CLIENT_ID_KEY = "cfpSeedingClientId";
+
+/** This browser's random id for CFP seeding ballots and survey answers
+ *  (kept in localStorage; no other identifier is sent). */
+export function cfpClientId(): string {
+  let id = localStorage.getItem(CLIENT_ID_KEY);
+  if (!id) {
+    id = crypto.randomUUID();
+    localStorage.setItem(CLIENT_ID_KEY, id);
+  }
+  return id;
+}
+
 export function moveEntry(order: readonly string[], from: number, to: number): string[] {
   const next = [...order];
   const [item] = next.splice(from, 1);

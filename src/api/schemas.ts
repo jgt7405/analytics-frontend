@@ -67,6 +67,11 @@ const siteUsageEvent = z.object({
   teams: z.array(z.string().min(1).max(60)).min(1).max(12).optional(),
 });
 
+const surveyAnswer = z.object({
+  question_id: z.string().regex(/^[a-z0-9-]{1,60}\|[a-z0-9-]{1,60}$/),
+  answer: z.boolean(),
+});
+
 export const REQUEST_SCHEMAS = {
   "basketball.whatIf": conferenceAndSelections.extend({ lite: z.boolean().optional() }),
   "basketball.whatIfBaseline": z.object({ conference }),
@@ -87,6 +92,12 @@ export const REQUEST_SCHEMAS = {
     order: z.array(z.string().regex(/^[a-z0-9-]{1,60}$/)).min(1).max(40),
     g5_order: z.array(z.string().regex(/^[a-z0-9-]{1,60}$/)).min(1).max(40),
   }),
+  // CFP seeding survey answers: one, or a screen of them (the backend
+  // checks the question ids).
+  "football.cfpSeedingSurveyVote": z.union([
+    z.object({ client_id: z.string().uuid(), ...surveyAnswer.shape }),
+    z.object({ client_id: z.string().uuid(), answers: z.array(surveyAnswer).min(1).max(60) }),
+  ]),
   "basketball.statisticsEvent": z.union([siteUsageEvent, z.object({ events: z.array(siteUsageEvent).min(1).max(25) })]),
 } satisfies Partial<Record<EndpointKey, z.ZodTypeAny>>;
 
