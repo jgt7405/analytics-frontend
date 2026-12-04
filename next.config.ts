@@ -5,6 +5,9 @@ import { HOME_SPORT, SEASONS, SPORT_IDS } from "./src/config/seasons";
 import { sportlessPages } from "./src/config/sportless-redirects";
 import { sportPagePath } from "./src/config/sports";
 
+// The one host the site is served from (src/app/metadata.ts canonicals).
+const CANONICAL_HOST = "www.jthomanalytics.com";
+
 const withBundleAnalyzer = bundleAnalyzer({
   enabled: process.env.ANALYZE === "true",
 });
@@ -110,6 +113,25 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      // In production, any host but www (the Vercel alias
+      // analytics-frontend-new.vercel.app, a deployment's own URL) served the
+      // whole site as a second copy (SEO audit, Dec 2026). Send it to the same
+      // path and query on www in one permanent hop. Listed first, so it runs
+      // before the redirects below. Previews, CI and local builds have no
+      // VERCEL_ENV=production and are left alone; the apex jthomanalytics.com
+      // is sent to www by Vercel's domain settings before it gets here.
+      ...(process.env.VERCEL_ENV === "production"
+        ? [
+            {
+              // (.*), not *: `:path*` drops the trailing slash, which made
+              // /basketball/standings/ a second hop on www to add it back.
+              source: "/:path(.*)",
+              missing: [{ type: "host" as const, value: CANONICAL_HOST }],
+              destination: `https://${CANONICAL_HOST}/:path`,
+              permanent: true,
+            },
+          ]
+        : []),
       // The front page shows HOME_SPORT (src/config/seasons.ts). Temporary
       // (307) so switching sports reaches returning visitors: browsers cache
       // a permanent redirect.
