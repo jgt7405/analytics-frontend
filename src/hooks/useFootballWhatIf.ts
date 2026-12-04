@@ -4,7 +4,7 @@ import { AllTeamCFPEntry, TitleSeedRow, WhatIfGame, WhatIfTeamResult } from "@/t
 import { useMutation } from "@tanstack/react-query";
 import { apiUrl } from "@/api/urls";
 import { logger } from "@/lib/logger";
-import { retryWhatIf, whatIfError, whatIfRetryDelay } from "@/lib/whatif-request";
+import { retryWhatIf, whatIfError, whatIfFetch, whatIfRetryDelay } from "@/lib/whatif-request";
 
 export interface GameSelection {
   game_id: number;
@@ -108,13 +108,13 @@ const calculateWhatIf = async (
   const { season, ...requestBody } = request;
 
   const startedAt = Date.now();
-  const response = await fetch(apiUrl("football.whatIf", {}, { season }), {
+  const response = await whatIfFetch(apiUrl("football.whatIf", {}, { season }), {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
     },
     body: JSON.stringify(requestBody),
-  });
+  }, startedAt);
 
   if (!response.ok) {
     const error = await whatIfError(response, startedAt, "Failed to calculate what-if scenarios");

@@ -30,6 +30,9 @@ let errorsThisView = 0;
 let queue: SiteUsageEvent[] = [];
 let listening = false;
 let scrollFrame = 0;
+// When the page was last hidden (Date.now()), so a request that failed after
+// the visitor came back still counts as dropped in the background.
+let lastHiddenAt = -Infinity;
 
 /** Phone, tablet or desktop, from the screen's short side and whether the
  *  main pointer is a finger. */
@@ -124,8 +127,15 @@ export function trackError(kind: "js_error" | "api_error" | "not_found", message
  *  got none. Without a status the browser never got an answer, which the
  *  Dec 2 report couldn't tell apart from a site fault: a phone that went
  *  offline, a tab hidden mid-request (mobile browsers drop its connections),
- *  this site's 15 s timeout, or another network failure. */
-export function requestFailureCause(error: unknown): string {
+ *  this site's 15 s timeout, or another network failure.
+ *
+ *  `startedAt` is when the request began (Date.now()). A phone that switches
+ *  apps mid-request often reports the failure only once the visitor is back,
+ *  with the tab visible again: the Dec 3 report's 5 football what-if
+ *  "network" failures, on calculations the backend finished in 3-12 s. So a
+ *  tab hidden at any point since then counts too. Without it, the last
+ *  minute (a query's tries and their 15 s timeouts). */
+export function requestFailureCause(error: unknown, startedAt: number = Date.now() - 60_000): string {
   const err = error as { status?: unknown; name?: unknown; originalError?: { name?: unknown }; apiError?: { type?: unknown } } | null;
   if (typeof err?.status === "number") return String(err.status);
   if (err?.apiError?.type === "validation") return "invalid data";
@@ -133,6 +143,7 @@ export function requestFailureCause(error: unknown): string {
   if (typeof document !== "undefined" && document.visibilityState === "hidden") return "tab hidden";
   const names = [err?.name, err?.originalError?.name];
   if (names.includes("TimeoutError") || names.includes("AbortError")) return "timeout";
+  if (lastHiddenAt >= startedAt) return "tab hidden";
   return "network";
 }
 
@@ -148,6 +159,34 @@ const EXTENSION_URL = /(chrome|moz|safari|safari-web|ms-browser)-extension:\/\/|
 
 export function isForeignError(message: string, filename?: string, stack?: string): boolean {
   return FOREIGN_MESSAGE.test(message) || EXTENSION_URL.test(filename ?? "") || EXTENSION_URL.test(stack ?? "");
+}
+
+/** The label a script error is counted under. Browsers word one error
+ *  differently ("Uncaught Error: ..." or "Error: ..."), and React's
+ *  production errors are mostly a link to its docs, cut off at 200
+ *  characters: the Dec 3 report split hydration error #418 into five groups.
+ *  A minified React error becomes "React error #418 (HTML)". A translated
+ *  page is marked: Chrome's translator rewrites the text, and adds
+ *  translated-ltr/rtl to <html>, often before React hydrates, which fails
+ *  the same way. */
+export function scriptErrorLabel(message: string, root?: Element | null): string {
+  const text = message.replace(/^Uncaught /, "");
+  const react = /Minified React error #(\d+)(?:;\s*visit \S+?\/errors\/\d+(?:\?(\S*))?)?/.exec(text);
+  if (!react) return text;
+  const args = (react[2] ?? "")
+    .split("&")
+    .filter((part) => part.startsWith("args[]="))
+    .map((part) => {
+      const value = part.slice("args[]=".length);
+      try {
+        return decodeURIComponent(value);
+      } catch {
+        return value;
+      }
+    })
+    .filter(Boolean);
+  const translated = root?.classList.contains("translated-ltr") || root?.classList.contains("translated-rtl");
+  return `React error #${react[1]}${args.length ? ` (${args.join(", ")})` : ""}${translated ? " on a translated page" : ""}`;
 }
 
 export function trackWebVital(name: string, value: number) {
@@ -201,8 +240,12 @@ function onScroll() {
 }
 
 function onVisibilityChange() {
-  if (document.visibilityState === "hidden") flush();
-  else resumeClock();
+  if (document.visibilityState === "hidden") {
+    lastHiddenAt = Date.now();
+    flush();
+  } else {
+    resumeClock();
+  }
 }
 
 function listen() {
@@ -215,12 +258,16 @@ function listen() {
   window.addEventListener("error", (event) => {
     const message = event.message || "Script error";
     const stack = event.error instanceof Error ? event.error.stack : undefined;
-    if (!isForeignError(message, event.filename, stack)) trackError("js_error", message);
+    if (!isForeignError(message, event.filename, stack)) {
+      trackError("js_error", scriptErrorLabel(message, document.documentElement));
+    }
   });
   window.addEventListener("unhandledrejection", (event) => {
     const reason: unknown = event.reason;
     const message = reason instanceof Error ? reason.message : String(reason ?? "Unhandled rejection");
-    if (!isForeignError(message, undefined, reason instanceof Error ? reason.stack : undefined)) trackError("js_error", message);
+    if (!isForeignError(message, undefined, reason instanceof Error ? reason.stack : undefined)) {
+      trackError("js_error", scriptErrorLabel(message, document.documentElement));
+    }
   });
   window.addEventListener("appinstalled", () => trackFeature("App installed"));
   const reportVital = (metric: Metric) => trackWebVital(metric.name, metric.value);
