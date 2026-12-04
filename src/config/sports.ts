@@ -385,9 +385,12 @@ export const SPORTS: Record<Sport, SportConfig> = {
       },
       {
         slug: "cfp",
-        title: "CFP Odds: Every Team's Playoff Chances by Round",
+        // Bracket and title odds in the title: after selection Sunday searches
+        // turn from "playoff predictor" to "cfp bracket odds" and "national
+        // championship odds"; the description still covers making the field.
+        title: "CFP Odds: Bracket and National Title Chances",
         description:
-          "College Football Playoff odds for every team: chances to make the playoff, reach the quarterfinals, semifinals and title game, and win it all, from 1,000 simulated seasons. Updated daily.",
+          "College Football Playoff odds for every team: chances to make the playoff, reach the quarterfinals, semifinals and title game, and win the national championship, from 1,000 simulations. Updated daily.",
         navLabel: "CFP",
         navDescription: "College Football Playoff projections",
         archive: true,
