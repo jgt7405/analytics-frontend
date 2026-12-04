@@ -2,6 +2,7 @@
 "use client";
 
 import { ReactNode } from "react";
+import { BeforeFooterSlot } from "./BeforeFooter";
 import Footer from "./Footer";
 
 interface PageLayoutWrapperProps {
@@ -67,6 +68,7 @@ export default function PageLayoutWrapper({
         </div>
         {children}
       </div>
+      <BeforeFooterSlot />
       <Footer />
     </>
   );

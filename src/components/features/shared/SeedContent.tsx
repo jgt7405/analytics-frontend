@@ -81,6 +81,8 @@ interface SeedContentProps<TTeam> {
   config: SeedContentConfig<TTeam>;
   season?: string;
   initialData?: { data: TTeam[]; conferences: string[] };
+  /** Conference the server fetched initialData for (?conf=, src/lib/conference-pages.ts). Defaults to Big 12. */
+  initialConference?: string;
 }
 
 function Explainer({
@@ -109,6 +111,7 @@ export default function SeedContent<TTeam>({
   config,
   season,
   initialData,
+  initialConference = "Big 12",
 }: SeedContentProps<TTeam>) {
   const { startMeasurement, endMeasurement, trackEvent } = useMonitoring();
   const { preferences, updatePreference } = useUserPreferences();
@@ -142,10 +145,10 @@ export default function SeedContent<TTeam>({
   } = useSeedData(
     selectedConference,
     season,
-    // Server-fetched initialData is for the default conference of the
+    // Server-fetched initialData is for initialConference (the page's ?conf=, else Big 12) in the
     // page's season (current or archive; only the page's own season is ever
     // passed).
-    selectedConference === "Big 12" ? initialData : undefined,
+    selectedConference === initialConference ? initialData : undefined,
   );
 
   useEffect(() => {

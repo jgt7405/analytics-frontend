@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import type { Sport } from "@/config/seasons";
 import { sportPage, sportPagePath } from "@/config/sports";
+import { conferencePageCopy, conferencePagePath, pageConference } from "@/lib/conference-pages";
 
 export const baseMetadata: Metadata = {
   metadataBase: new URL(
@@ -137,6 +138,40 @@ export function sportPageMetadata(sport: Sport, slug: string, season?: string | 
       path: sportPagePath(sport, slug, season),
     }),
     robots: ARCHIVE_ROBOTS,
+  };
+}
+
+/**
+ * Metadata for a conference's view of a page (`/basketball/standings/?conf=SEC`,
+ * src/lib/conference-pages.ts): its own title, description and
+ * self-referencing canonical, query string included. Current season only.
+ */
+export function conferencePageMetadata(sport: Sport, slug: string, conference: string): Metadata {
+  const { title, description } = conferencePageCopy(sport, slug, conference);
+  const path = conferencePagePath(sport, slug, conference);
+  return {
+    title,
+    description,
+    openGraph: { title, description, url: path },
+    twitter: { title, description },
+    alternates: { canonical: path },
+  };
+}
+
+/**
+ * generateMetadata for a page with conference views: the conference's own
+ * metadata for a ?conf= that is a page of its own, else the page's.
+ */
+export function conferenceAwareMetadata(sport: Sport, slug: string) {
+  return async function generateMetadata({
+    searchParams,
+  }: {
+    searchParams: Promise<{ conf?: string | string[] }>;
+  }): Promise<Metadata> {
+    const conference = pageConference(sport, slug, (await searchParams).conf);
+    return conference
+      ? conferencePageMetadata(sport, slug, conference)
+      : sportPageMetadata(sport, slug);
   };
 }
 

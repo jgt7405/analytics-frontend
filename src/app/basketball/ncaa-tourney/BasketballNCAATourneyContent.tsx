@@ -49,6 +49,7 @@ const BASKETBALL_NCAA: PostseasonContentConfig<NCAARow> = {
 export default function BasketballNCAATourneyContent(props: {
   season?: string;
   initialData?: NCAATeamApiResponse;
+  initialConference?: string;
 }) {
   return <PostseasonContent config={BASKETBALL_NCAA} {...props} />;
 }

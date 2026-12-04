@@ -6,6 +6,11 @@ import { logger } from "@/lib/logger";
 import { SPORT_IDS } from "@/config/seasons";
 import { SPORTS, sportPagePath } from "@/config/sports";
 import { whatIfConferencePath, whatIfConferences } from "@/lib/whatif-conferences";
+import {
+  conferencePageConferences,
+  conferencePagePath,
+  conferencePageSlugs,
+} from "@/lib/conference-pages";
 import { gamePreviewPath, sitemapPreviewGames } from "@/lib/game-preview-seo";
 import { getBasketballUpcomingGamesServer } from "@/lib/server-api";
 
@@ -32,6 +37,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: 0.7,
     })),
+  );
+
+  // Each conference's view of standings, wins, tournament odds and so on is
+  // its own page too (src/lib/conference-pages.ts).
+  const conferencePages: MetadataRoute.Sitemap = SPORT_IDS.flatMap((sport) =>
+    conferencePageSlugs(sport).flatMap((slug) =>
+      conferencePageConferences(sport).map((conference) => ({
+        url: `${baseUrl}${conferencePagePath(sport, slug, conference)}`,
+        changeFrequency: "daily" as const,
+        priority: 0.6,
+      })),
+    ),
   );
 
   // Fetch team pages from backend
@@ -103,5 +120,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...staticPages, ...whatIfConferencePages, ...teamPages, ...gamePreviewPages];
+  return [
+    ...staticPages,
+    ...whatIfConferencePages,
+    ...conferencePages,
+    ...teamPages,
+    ...gamePreviewPages,
+  ];
 }
