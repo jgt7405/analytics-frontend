@@ -6,8 +6,9 @@
 // rest gray. Dragging the picked card (mouse or touch) moves it; a drop in a
 // gray area lands at the furthest spot it can reach that way. Its arrows
 // move it one place. Every card can be picked, teams not playing too. An
-// optional `tail` card sits after the last one, fixed: it can't be picked and
-// nothing moves past it (seed 12 once decided; user, 2026-12-05).
+// optional `tail` card sits after the last one, fixed (seed 12 once decided;
+// user, 2026-12-05): it can be picked but never moves, and nothing moves
+// past it.
 
 import type { CfpSeedingEntry, CfpSeedingGame, CfpTeamStats } from "@/hooks/useFootballCfpSeeding";
 import { allowedSpots, clampSpot, entryStats, moveEntry, type BallotRules } from "@/lib/cfp-seeding";
@@ -95,9 +96,10 @@ export default function BallotBoard({
     return clampSpot(spots, cur, target);
   };
 
+  const tailPicked = !!tail && selected === tail.entry.id;
   const toneFor = (entry: CfpSeedingEntry): CardTone => {
     if (entry.id === selected) return "selected";
-    if (selected) return reach.has(entry.id) ? "reach" : "out";
+    if (selected && !tailPicked) return reach.has(entry.id) ? "reach" : "out";
     return entry.result ? "normal" : "fixed"; // "fixed" = not playing (look only)
   };
 
@@ -223,14 +225,34 @@ export default function BallotBoard({
         })}
         {markerBefore === "__end" && marker("m-end")}
         {tail && (
-          <div aria-label={`${tail.corner}. ${entryLabel(tail.entry)} (fixed)`} title={tail.title}>
+          <div
+            data-entry={tail.entry.id}
+            role="button"
+            tabIndex={0}
+            aria-pressed={tailPicked}
+            aria-label={`${tail.corner}. ${entryLabel(tail.entry)} (fixed)`}
+            title={`${tail.title}: can't be moved`}
+            className="relative cursor-pointer select-none [&_img]:pointer-events-none"
+            onClick={() => setSelected(tailPicked ? null : tail.entry.id)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setSelected(tailPicked ? null : tail.entry.id);
+              }
+            }}
+          >
             <TeamCard
               entry={tail.entry}
               stats={entryStats(tail.entry, stats, games)}
-              tone="fixed"
+              tone={tailPicked ? "selected" : "normal"}
               corner={tail.corner}
               cornerTitle={tail.title}
             />
+            {tailPicked && (
+              <div className="absolute inset-x-0 -bottom-6 text-center text-[10px] text-gray-500 dark:text-gray-400">
+                Fixed at seed {tail.corner}
+              </div>
+            )}
           </div>
         )}
       </div>
