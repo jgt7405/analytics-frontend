@@ -132,6 +132,14 @@ export default function FootballCfpSeedingContent() {
   };
   // eslint-disable-next-line react-hooks/exhaustive-deps -- cornersFor reads only ballot and byId
   const seedCorners = useMemo(() => cornersFor(order), [order, byId, ballot]);
+  // Seed 12 is settled once the G5 team ranked first has won its title game:
+  // the G5 order no longer matters, so it isn't asked for (user, 2026-12-05).
+  const g5Decided = ballot?.g5_entries[0]?.played === "W";
+  // ...and is shown as a fixed 12th team at the end of the ladder and cards.
+  const seed12 =
+    g5Decided && ballot
+      ? { entry: ballot.g5_entries[0], corner: "12", title: `Seed 12: ${ballot.g5_entries[0].team_name} (decided)` }
+      : undefined;
 
   const title = "CFP Seeding Ballot";
   if (error) {
@@ -238,7 +246,7 @@ export default function FootballCfpSeedingContent() {
               </p>
               <SeedingTable rows={toTableRows(saved.rows)} hasCalculated={false} />
               <RankingList title="Your ranking" ids={saved.order} byId={byId} />
-              <RankingList title="Your Group of 5 order" ids={saved.g5Order} byId={byId} />
+              {!g5Decided && <RankingList title="Your Group of 5 order" ids={saved.g5Order} byId={byId} />}
             </section>
           )}
 
@@ -253,7 +261,9 @@ export default function FootballCfpSeedingContent() {
                 </div>
               )}
               <section className="card">
-                <h2 className="mb-2 text-lg font-semibold text-slate-700 dark:text-slate-200">Seeds 1–11</h2>
+                <h2 className="mb-2 text-lg font-semibold text-slate-700 dark:text-slate-200">
+                  Your Proposed CFP Seeding Ballot
+                </h2>
                 {/* The sideways ladder sits above the stat cards; both edit
                     the same order (user, 2026-12-02). */}
                 <div className="mb-4">
@@ -262,6 +272,7 @@ export default function FootballCfpSeedingContent() {
                     byId={byId}
                     rules={mainRules}
                     corners={seedCorners}
+                    tail={seed12}
                     onChange={setOrder}
                     selected={picked}
                     onSelect={setPicked}
@@ -279,6 +290,7 @@ export default function FootballCfpSeedingContent() {
                   stats={ballot.team_stats}
                   games={ballot.games}
                   corners={seedCorners}
+                  tail={seed12}
                   onChange={setOrder}
                   selected={picked}
                   onSelect={setPicked}
@@ -289,6 +301,7 @@ export default function FootballCfpSeedingContent() {
                 </p>
                 {LEGEND}
               </section>
+              {!g5Decided && (
               <section className="card">
                 <h2 className="mb-2 text-lg font-semibold text-slate-700 dark:text-slate-200">Seed 12: Group of 5</h2>
                 <BallotBoard
@@ -304,6 +317,7 @@ export default function FootballCfpSeedingContent() {
                   seed 12.
                 </p>
               </section>
+              )}
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
@@ -337,7 +351,9 @@ export default function FootballCfpSeedingContent() {
                   </p>
                   <SeedingTable rows={toTableRows(crowd.data.seed_rows)} hasCalculated={false} />
                   <RankingList title="Consensus ranking (by average place)" ids={crowd.data.entries.map((e) => e.id)} byId={byId} />
-                  <RankingList title="Consensus Group of 5 order" ids={crowd.data.g5_entries.map((e) => e.id)} byId={byId} />
+                  {!g5Decided && (
+                    <RankingList title="Consensus Group of 5 order" ids={crowd.data.g5_entries.map((e) => e.id)} byId={byId} />
+                  )}
                 </>
               )}
             </section>

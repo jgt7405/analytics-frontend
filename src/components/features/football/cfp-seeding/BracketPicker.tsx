@@ -2,8 +2,9 @@
 
 // Under the CFP seeding ballot: pick each title game's winner (the What If
 // page's GameTile, same look) and see the 12-team bracket your ranking gives
-// (src/lib/cfp-seeding.ts fieldFor). Picks start on the favorite; a played
-// game is fixed to its result.
+// (src/lib/cfp-seeding.ts fieldFor). Picks start on the favorite. A played
+// game is fixed to its result and isn't shown as a pick; neither are the G5
+// games once seed 12 is decided (user, 2026-12-05).
 
 import type { CfpSeedingBallot, CfpSeedingEntry, CfpSeedingGame } from "@/hooks/useFootballCfpSeeding";
 import { fieldFor } from "@/lib/cfp-seeding";
@@ -70,14 +71,18 @@ export default function BracketPicker({
     if (!g || g.winner) return; // a played game keeps its result
     setPicks((p) => ({ ...p, [g.team]: Number(teamId) === 2 * gameId - 1 ? g.team : g.opponent }));
   };
-  const tileGroup = (label: string, group: "main" | "g5") => (
+  // Seed 12 is settled once the G5 team ranked first has won its title game.
+  const g5Decided = ballot.g5_entries[0]?.played === "W";
+  const finals = ballot.games.filter((g) => g.winner);
+  const tileGroup = (label: string, group: "main" | "g5") =>
+    tiles.some((t) => t.g.group === group && !t.g.winner) && (
     <div>
       <div className="mb-1 px-1 text-xs font-bold text-gray-600 dark:text-gray-300">{label}</div>
       {/* Fixed-width tiles (the What If page's are sized by its narrow
           picker column; a full-width grid stretched them). */}
       <div className="flex flex-wrap gap-1.5">
         {tiles
-          .filter((t) => t.g.group === group)
+          .filter((t) => t.g.group === group && !t.g.winner)
           .map((t) => (
             <div key={t.game.game_id} className="w-28" title={`${t.g.conference}${t.g.winner ? " (final)" : ""}`}>
               <div className="mb-0.5 text-center text-[10px] text-gray-500 dark:text-gray-400">{t.g.conference}</div>
@@ -102,7 +107,15 @@ export default function BracketPicker({
       </div>
       <div className="space-y-3">
         {tileGroup("Power conference title games", "main")}
-        {tileGroup("Group of 5 title games", "g5")}
+        {!g5Decided && tileGroup("Group of 5 title games", "g5")}
+        {finals.length > 0 && (
+          <p className="px-1 text-xs text-gray-500 dark:text-gray-400">
+            Final:{" "}
+            {finals
+              .map((g) => `${g.conference}, ${g.winner} beat ${g.winner === g.team ? g.opponent : g.team}`)
+              .join("; ")}
+          </p>
+        )}
       </div>
 
       <div>

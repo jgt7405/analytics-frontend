@@ -5,7 +5,9 @@
 // card picks it: the cards it can move among turn green and the
 // rest gray. Dragging the picked card (mouse or touch) moves it; a drop in a
 // gray area lands at the furthest spot it can reach that way. Its arrows
-// move it one place. Every card can be picked, teams not playing too.
+// move it one place. Every card can be picked, teams not playing too. An
+// optional `tail` card sits after the last one, fixed: it can't be picked and
+// nothing moves past it (seed 12 once decided; user, 2026-12-05).
 
 import type { CfpSeedingEntry, CfpSeedingGame, CfpTeamStats } from "@/hooks/useFootballCfpSeeding";
 import { allowedSpots, clampSpot, entryStats, moveEntry, type BallotRules } from "@/lib/cfp-seeding";
@@ -39,6 +41,7 @@ export default function BallotBoard({
   stats,
   games,
   corners,
+  tail,
   onChange,
   selected: sharedSelected,
   onSelect,
@@ -51,6 +54,8 @@ export default function BallotBoard({
   /** Corner text per entry id (e.g. possible seeds); the place in the list
    *  when missing. */
   corners?: ReadonlyMap<string, { text: string; title: string }>;
+  /** A fixed last card and its corner text. */
+  tail?: { entry: CfpSeedingEntry; corner: string; title: string };
   onChange: (order: string[]) => void;
 }) {
   const boardRef = useRef<HTMLDivElement>(null);
@@ -217,6 +222,17 @@ export default function BallotBoard({
           ];
         })}
         {markerBefore === "__end" && marker("m-end")}
+        {tail && (
+          <div aria-label={`${tail.corner}. ${entryLabel(tail.entry)} (fixed)`} title={tail.title}>
+            <TeamCard
+              entry={tail.entry}
+              stats={entryStats(tail.entry, stats, games)}
+              tone="fixed"
+              corner={tail.corner}
+              cornerTitle={tail.title}
+            />
+          </div>
+        )}
       </div>
       {drag?.moving && selected && byId.get(selected) && (
         <div

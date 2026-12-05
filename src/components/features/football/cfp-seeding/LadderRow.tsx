@@ -7,7 +7,9 @@
 // title-game winner (W) hangs above the line, a loser (L) below it. Tap a W
 // or L logo to pick it (its other card is ringed): green "+" marks appear on
 // its side at every gap it can move to; tap one to move it there. Same order
-// and rules as the stat-card board under it.
+// and rules as the stat-card board under it. An optional `tail` team sits on
+// the line after the last column, fixed (seed 12 once decided; user,
+// 2026-12-05): it can't be picked and nothing moves past it.
 
 import TeamLogo from "@/components/ui/TeamLogo";
 import type { CfpSeedingEntry } from "@/hooks/useFootballCfpSeeding";
@@ -24,6 +26,7 @@ export default function LadderRow({
   byId,
   rules,
   corners,
+  tail,
   onChange,
   selected: sharedSelected,
   onSelect,
@@ -33,6 +36,8 @@ export default function LadderRow({
   rules: BallotRules;
   /** Possible seeds per entry id; the place in the list when missing. */
   corners?: ReadonlyMap<string, { text: string; title: string }>;
+  /** A fixed last team and its column label. */
+  tail?: { entry: CfpSeedingEntry; corner: string; title: string };
   onChange: (order: string[]) => void;
 }) {
   // Shared with the stat cards under it.
@@ -160,7 +165,7 @@ export default function LadderRow({
                     className={cn(
                       "absolute top-1/2 h-0.5 -translate-y-1/2 bg-gray-300 dark:bg-gray-600",
                       i === 0 ? "left-1/2" : "left-0",
-                      last ? "right-1/2" : "right-0",
+                      last && !tail ? "right-1/2" : "right-0",
                     )}
                   />
                   {entry.result ? (
@@ -197,6 +202,28 @@ export default function LadderRow({
               </li>
             );
           })}
+          {tail && (
+            <li className="relative flex w-[3.25rem] shrink-0 flex-col items-center">
+              <span
+                className="h-4 text-[10px] leading-4 font-semibold text-gray-500 tabular-nums dark:text-gray-400"
+                title={tail.title}
+              >
+                {tail.corner}
+              </span>
+              <span className="h-[4.5rem] w-full" />
+              <span className="relative flex h-11 w-full items-center justify-center">
+                <span aria-hidden className="absolute top-1/2 right-1/2 left-0 h-0.5 -translate-y-1/2 bg-gray-300 dark:bg-gray-600" />
+                <span
+                  aria-label={`${tail.corner}. ${entryLabel(tail.entry)} (fixed)`}
+                  title={tail.title}
+                  className="relative flex h-10 w-10 items-center justify-center rounded-full border-2 border-gray-400 bg-gray-50 dark:border-gray-500 dark:bg-slate-800"
+                >
+                  <TeamLogo logoUrl={tail.entry.logo_url} teamName={tail.entry.team_name} size={26} noLink showTooltip={false} />
+                </span>
+              </span>
+              <span className="h-[4.5rem] w-full" />
+            </li>
+          )}
         </ol>
       </div>
     </div>
