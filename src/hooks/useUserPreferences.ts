@@ -26,7 +26,8 @@ const DEFAULT_PREFERENCES: UserPreferences = {
 
 export function useUserPreferences() {
   const { trackEvent } = useMonitoring();
-  const [preferences, setPreferences] = useLocalStorage<UserPreferences>(
+  // preferencesLoaded: false until localStorage has been read (after hydration).
+  const [preferences, setPreferences, preferencesLoaded] = useLocalStorage<UserPreferences>(
     "basketball-analytics-preferences",
     DEFAULT_PREFERENCES
   );
@@ -102,6 +103,7 @@ export function useUserPreferences() {
 
   return {
     preferences,
+    preferencesLoaded,
     updatePreference,
     addFavoriteTeam,
     removeFavoriteTeam,

@@ -73,7 +73,7 @@ export default function TeamsContent({
   initialData,
 }: TeamsContentProps) {
   const { trackEvent } = useMonitoring();
-  const { preferences, updatePreference } = useUserPreferences();
+  const { preferences, preferencesLoaded, updatePreference } = useUserPreferences();
   const { isMobile } = useResponsive();
   const searchParams = useSearchParams();
 
@@ -82,8 +82,17 @@ export default function TeamsContent({
     // An old stored name (?conf=Metro_Atlantic_Athletic) selects the
     // conference by the name the list shows (src/lib/display-names.ts).
     if (confParam) return conferenceLabel(config.sport, decodeURIComponent(confParam), season);
-    return preferences.defaultConference;
+    return "Big 12";
   });
+
+  // The saved conference is only known once localStorage has been read,
+  // after hydration (useLocalStorage); choosing it in the first render made
+  // the page differ from the server's HTML (React error #418).
+  const savedConference = preferencesLoaded ? preferences.defaultConference : null;
+  const hasConfParam = searchParams.has("conf");
+  useEffect(() => {
+    if (savedConference && !hasConfParam) setSelectedConference(savedConference);
+  }, [savedConference, hasConfParam]);
 
   useEffect(() => {
     trackEvent({
@@ -106,12 +115,12 @@ export default function TeamsContent({
   const rows = teamList?.data;
 
   const availableConferences = useMemo(() => {
-    if (!Array.isArray(rows)) return ["All Teams", preferences.defaultConference];
+    if (!Array.isArray(rows)) return Array.from(new Set(["All Teams", selectedConference]));
     const unique = Array.from(new Set(rows.map((team) => team.conference)))
       .filter(Boolean)
       .sort();
     return ["All Teams", ...unique];
-  }, [rows, preferences.defaultConference]);
+  }, [rows, selectedConference]);
 
   const { getBidPct } = config;
   const teamsData: Team[] = useMemo(() => {
