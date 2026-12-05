@@ -1,68 +1,27 @@
 "use client";
 
-// /football/cfpseeding: visitors rank the conference-title-game results
-// (all entries at once, as stat cards: pick one, drag it), the backend
-// stores the ballot and returns each team's seed odds. Ballot rules:
+// /football/cfpseeding: visitors rank the conference-title-game results on
+// a ladder and stat cards; the seed odds, summary and bracket below follow
+// the order live. Nothing is stored (user, 2026-12-05): each move is counted
+// as a "feature" event for the site statistics page instead. Ballot rules:
 // src/lib/cfp-seeding.ts; backend app/api/football/cfp_seeding.py.
 
 import BallotBoard from "@/components/features/football/cfp-seeding/BallotBoard";
 import LadderRow from "@/components/features/football/cfp-seeding/LadderRow";
 import BracketPicker from "@/components/features/football/cfp-seeding/BracketPicker";
 import TeamSummary from "@/components/features/football/cfp-seeding/TeamSummary";
-import { EntryChip } from "@/components/features/football/cfp-seeding/EntryChip";
-import SeedingTable from "@/components/features/football/whatif/SeedingTable";
 import PageLayoutWrapper from "@/components/layout/PageLayoutWrapper";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
-import {
-  useCfpSeedingBallot,
-  useCfpSeedingCrowd,
-  useSubmitCfpSeeding,
-  type CfpSeedRow,
-  type CfpSeedingEntry,
-} from "@/hooks/useFootballCfpSeeding";
-import { cfpClientId, formatSeedRange, isValidOrder, seedRanges, type BallotRules } from "@/lib/cfp-seeding";
-import type { TitleSeedRow } from "@/types/football";
-import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useCfpSeedingBallot } from "@/hooks/useFootballCfpSeeding";
+import { formatSeedRange, isValidOrder, seedRanges, type BallotRules } from "@/lib/cfp-seeding";
+import { useMemo, useState } from "react";
 
-// Crowd totals stay hidden until switched on here (?crowd=1 previews them).
-const SHOW_CROWD = false;
-const savedKey = (ballot: string) => `cfpSeeding:${ballot}`;
-
-interface Saved {
-  order: string[];
-  g5Order: string[];
-  rows: CfpSeedRow[];
-}
-
-function toTableRows(rows: CfpSeedRow[]): TitleSeedRow[] {
-  return rows
-    .filter((r) => r.in_field > 0)
-    .map((r, i) => ({
-      team_id: i + 1,
-      team_name: r.team_name,
-      conference: r.conference ?? "",
-      logo_url: r.logo_url ?? "/images/team_logos/default.png",
-      in_title_game: true,
-      title_current: 0,
-      title_whatif: null,
-      seeds_current: r.seeds,
-      seeds_whatif: null,
-      avg_seed_current: r.avg_seed,
-      avg_seed_whatif: null,
-    }));
-}
-
-/** A saved order for the current ballot: cards removed since (a game was
- *  played) drop out; one that no longer fits the rules gives null (the
- *  starting order). */
-function restoreOrder(
-  ids: readonly string[],
-  rules: BallotRules,
-  byId: ReadonlyMap<string, CfpSeedingEntry>,
-): string[] | null {
-  const keep = ids.filter((id) => byId.has(id) && rules.defaults.includes(id));
-  return keep.length === rules.defaults.length && isValidOrder(keep, rules) ? keep : null;
+/** Counts a use on the site statistics page (Feature usage). The tracker
+ *  loads on first use, as elsewhere (PageTracker). */
+function track(name: string) {
+  void import("@/lib/usage-tracking")
+    .then(({ trackFeature }) => trackFeature(name))
+    .catch(() => undefined);
 }
 
 const LEGEND = (
@@ -77,35 +36,16 @@ const LEGEND = (
 );
 
 export default function FootballCfpSeedingContent() {
-  const searchParams = useSearchParams();
-  const showCrowd = SHOW_CROWD || searchParams.get("crowd") === "1";
   const { data: ballot, isLoading, error } = useCfpSeedingBallot();
-  const crowd = useCfpSeedingCrowd(showCrowd);
-  const submit = useSubmitCfpSeeding();
 
   // The visitor's orders; null = the starting order.
   const [orderState, setOrder] = useState<string[] | null>(null);
   const [g5State, setG5Order] = useState<string[] | null>(null);
-  const [saved, setSaved] = useState<Saved | null>(null);
   // The Seeds 1-11 entry picked on the main page: shared by the sideways
   // ladder and the stat cards, so picking one highlights it in both.
   const [picked, setPicked] = useState<string | null>(null);
   const order = useMemo(() => orderState ?? ballot?.entries.map((e) => e.id) ?? [], [orderState, ballot]);
   const g5Order = useMemo(() => g5State ?? ballot?.g5_entries.map((e) => e.id) ?? [], [g5State, ballot]);
-
-  // A ballot already submitted from this browser (localStorage exists only
-  // after hydration, so this can't be the initial state).
-  const ballotId = ballot?.ballot;
-  useEffect(() => {
-    if (!ballotId) return;
-    try {
-      const raw = localStorage.getItem(savedKey(ballotId));
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- reads browser storage once
-      if (raw) setSaved(JSON.parse(raw) as Saved);
-    } catch {
-      // A bad saved copy just means starting over.
-    }
-  }, [ballotId]);
 
   const byId = useMemo(
     () => new Map([...(ballot?.entries ?? []), ...(ballot?.g5_entries ?? [])].map((e) => [e.id, e])),
@@ -127,17 +67,6 @@ export default function FootballCfpSeedingContent() {
     () => (ballot ? { defaults: ballot.g5_entries.map((e) => e.id), maxMove: ballot.g5_max_move !== undefined ? ballot.g5_max_move : ballot.max_move, pairs: [] } : null),
     [ballot],
   );
-
-  // A ballot submitted earlier from this browser: the board starts in its
-  // order (once, when it loads), so it's on screen without another click.
-  const [restoredFor, setRestoredFor] = useState<string | null>(null);
-  useEffect(() => {
-    if (!saved || !ballotId || !mainRules || !g5Rules || restoredFor === ballotId) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time restore of the saved order
-    setRestoredFor(ballotId);
-    setOrder(restoreOrder(saved.order, mainRules, byId));
-    setG5Order(restoreOrder(saved.g5Order, g5Rules, byId));
-  }, [saved, ballotId, mainRules, g5Rules, byId, restoredFor]);
 
   // Each Seeds 1-11 card's possible seeds with an order.
   const cornersFor = (ids: readonly string[]) => {
@@ -177,25 +106,19 @@ export default function FootballCfpSeedingContent() {
   }
 
   // An order made under older rules (they're refetched while the page is
-  // open) can't move or submit; say so and offer the new starting order.
+  // open) can't move; say so and offer the new starting order.
   const rulesChanged =
     orderState !== null && !isValidOrder(order.filter((id) => byId.has(id)), mainRules);
 
-  const onSubmit = () => {
-    submit.mutate(
-      { client_id: cfpClientId(), order, g5_order: g5Order },
-      {
-        onSuccess: (result) => {
-          const value = { order, g5Order, rows: result.seed_rows };
-          setSaved(value);
-          localStorage.setItem(savedKey(ballot.ballot), JSON.stringify(value));
-        },
-      },
-    );
-  };
   const reset = () => {
     setOrder(null);
     setG5Order(null);
+    track("CFP seeding: reset");
+  };
+  // A move on the ladder or the stat cards (counted separately).
+  const moveOn = (where: "ladder" | "cards" | "G5 cards") => (next: string[]) => {
+    (where === "G5 cards" ? setG5Order : setOrder)(next);
+    track(`CFP seeding: move (${where})`);
   };
   return (
     <ErrorBoundary level="page">
@@ -217,14 +140,11 @@ export default function FootballCfpSeedingContent() {
               have two spots, one for each result.
             </p>
             <p className="mt-1 max-w-3xl text-sm text-gray-600 dark:text-gray-300">
-              Your seed odds show in the Team summary below and change as you move teams. Submit your ballot when you&apos;re done.
+              Your seed odds show in the Team summary below and change as you move teams. Reset puts every
+              team back where it started.
             </p>
           </div>
 
-
-          {/* The board stays up after submitting (user, 2026-12-05): it keeps
-              the submitted order. */}
-          <>
               {rulesChanged && (
                 <div className="rounded-lg border border-solid border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100">
                   The ranking rules were updated, and your current order no longer fits them.{" "}
@@ -246,7 +166,7 @@ export default function FootballCfpSeedingContent() {
                     rules={mainRules}
                     corners={seedCorners}
                     tail={seed12}
-                    onChange={setOrder}
+                    onChange={moveOn("ladder")}
                     selected={picked}
                     onSelect={setPicked}
                   />
@@ -264,7 +184,7 @@ export default function FootballCfpSeedingContent() {
                   games={ballot.games}
                   corners={seedCorners}
                   tail={seed12}
-                  onChange={setOrder}
+                  onChange={moveOn("cards")}
                   selected={picked}
                   onSelect={setPicked}
                 />
@@ -283,7 +203,7 @@ export default function FootballCfpSeedingContent() {
                   rules={g5Rules}
                   stats={ballot.team_stats}
                   games={ballot.games}
-                  onChange={setG5Order}
+                  onChange={moveOn("G5 cards")}
                 />
                 <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
                   Rank the Group of 5 teams in title games. The highest one that wins its title game is
@@ -292,79 +212,17 @@ export default function FootballCfpSeedingContent() {
               </section>
               )}
               <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={onSubmit}
-                  disabled={submit.isPending}
-                  className="rounded-md bg-blue-600 px-5 py-1.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
-                >
-                  {submit.isPending ? "Submitting…" : saved ? "Update ballot" : "Submit ballot"}
-                </button>
                 <button type="button" onClick={reset} className="rounded-md border border-gray-300 px-3 py-1.5 text-sm dark:border-gray-600">
                   Reset
                 </button>
-                {submit.error && <p className="text-sm text-red-600">{submit.error.message}</p>}
-                {/* The seed odds are the Team summary table below (it follows
-                    the ladder), so a submit only confirms (user, 2026-12-05). */}
-                {submit.isSuccess && !submit.isPending && (
-                  <p className="text-sm text-green-700 dark:text-green-400">Ballot submitted.</p>
-                )}
               </div>
-          </>
-
 
           {/* Summary and bracket follow the board. */}
           <TeamSummary ballot={ballot} order={order} g5Order={g5Order} byId={byId} />
           <BracketPicker ballot={ballot} order={order} g5Order={g5Order} byId={byId} />
 
-          {showCrowd && crowd.data && (
-            <section className="card space-y-3">
-              <h2 className="text-lg font-semibold text-slate-700 dark:text-slate-200">
-                Everyone&apos;s ballots ({crowd.data.ballots.toLocaleString()})
-              </h2>
-              {crowd.data.ballots > 0 && (
-                <>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">
-                    Seed odds averaged over every visitor&apos;s latest ballot.
-                  </p>
-                  <SeedingTable rows={toTableRows(crowd.data.seed_rows)} hasCalculated={false} />
-                  <RankingList title="Consensus ranking (by average place)" ids={crowd.data.entries.map((e) => e.id)} byId={byId} />
-                  {!g5Decided && (
-                    <RankingList title="Consensus Group of 5 order" ids={crowd.data.g5_entries.map((e) => e.id)} byId={byId} />
-                  )}
-                </>
-              )}
-            </section>
-          )}
         </div>
       </PageLayoutWrapper>
     </ErrorBoundary>
-  );
-}
-
-function RankingList({
-  title,
-  ids,
-  byId,
-}: {
-  title: string;
-  ids: readonly string[];
-  byId: ReadonlyMap<string, CfpSeedingEntry>;
-}) {
-  return (
-    <div>
-      <h3 className="mb-1 text-sm font-semibold text-gray-700 dark:text-gray-200">{title}</h3>
-      <ol className="flex flex-wrap gap-1">
-        {ids.map((id, i) => {
-          const entry = byId.get(id);
-          return entry ? (
-            <li key={id} className="flex items-center gap-0.5 text-xs text-gray-400">
-              <span>{i + 1}.</span>
-              <EntryChip entry={entry} muted={entry.result === null} />
-            </li>
-          ) : null;
-        })}
-      </ol>
-    </div>
   );
 }
