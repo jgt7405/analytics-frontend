@@ -53,6 +53,18 @@ function toTableRows(rows: CfpSeedRow[]): TitleSeedRow[] {
     }));
 }
 
+/** A saved order for the current ballot: cards removed since (a game was
+ *  played) drop out; one that no longer fits the rules gives null (the
+ *  starting order). */
+function restoreOrder(
+  ids: readonly string[],
+  rules: BallotRules,
+  byId: ReadonlyMap<string, CfpSeedingEntry>,
+): string[] | null {
+  const keep = ids.filter((id) => byId.has(id) && rules.defaults.includes(id));
+  return keep.length === rules.defaults.length && isValidOrder(keep, rules) ? keep : null;
+}
+
 const LEGEND = (
   <p className="text-[11px] text-gray-500 dark:text-gray-400">
     Ranks: <span className="text-blue-600 dark:text-blue-400">#1–25</span> CFP ranking,{" "}
@@ -116,6 +128,17 @@ export default function FootballCfpSeedingContent() {
     [ballot],
   );
 
+  // A ballot submitted earlier from this browser: the board starts in its
+  // order (once, when it loads), so it's on screen without another click.
+  const [restoredFor, setRestoredFor] = useState<string | null>(null);
+  useEffect(() => {
+    if (!saved || !ballotId || !mainRules || !g5Rules || restoredFor === ballotId) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time restore of the saved order
+    setRestoredFor(ballotId);
+    setOrder(restoreOrder(saved.order, mainRules, byId));
+    setG5Order(restoreOrder(saved.g5Order, g5Rules, byId));
+  }, [saved, ballotId, mainRules, g5Rules, byId, restoredFor]);
+
   // Each Seeds 1-11 card's possible seeds with an order.
   const cornersFor = (ids: readonly string[]) => {
     const mainGames = (ballot?.games ?? []).filter((g) => g.group === "main");
@@ -166,7 +189,10 @@ export default function FootballCfpSeedingContent() {
           const value = { order, g5Order, rows: result.seed_rows };
           setSaved(value);
           localStorage.setItem(savedKey(ballot.ballot), JSON.stringify(value));
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          // The results render under the buttons; bring them into view.
+          requestAnimationFrame(() =>
+            document.getElementById("cfp-seeding-results")?.scrollIntoView({ behavior: "smooth", block: "start" }),
+          );
         },
       },
     );
@@ -175,29 +201,6 @@ export default function FootballCfpSeedingContent() {
     setOrder(null);
     setG5Order(null);
   };
-  // From the results: back to the board in the starting order, away from
-  // the submitted ballot (which stays saved until a new one is submitted).
-  const startOver = () => {
-    reset();
-    setSaved(null);
-    submit.reset();
-  };
-  // Back to the ballot as it was submitted.
-  const changeBallot = () => {
-    if (saved) {
-      // Cards removed since (a game was played) drop out; an order that no
-      // longer fits the rules goes back to the starting order.
-      const restore = (ids: string[], rules: BallotRules) => {
-        const keep = ids.filter((id) => byId.has(id));
-        return keep.length === rules.defaults.length && isValidOrder(keep, rules) ? keep : null;
-      };
-      setOrder(restore(saved.order.filter((id) => mainRules.defaults.includes(id)), mainRules));
-      setG5Order(restore(saved.g5Order.filter((id) => g5Rules.defaults.includes(id)), g5Rules));
-    }
-    setSaved(null);
-    submit.reset();
-  };
-
   return (
     <ErrorBoundary level="page">
       <PageLayoutWrapper title={title} hideTitle isLoading={false}>
@@ -223,35 +226,9 @@ export default function FootballCfpSeedingContent() {
           </div>
 
 
-          {saved && (
-            <section className="card space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-lg font-semibold text-slate-700 dark:text-slate-200">Your CFP seed odds</h2>
-                <div className="flex flex-wrap gap-2">
-                  <button type="button" onClick={changeBallot} className="rounded-md border border-gray-300 px-3 py-1 text-sm dark:border-gray-600">
-                    Change my ballot
-                  </button>
-                  <button
-                    type="button"
-                    onClick={startOver}
-                    title="Back to the starting order"
-                    className="rounded-md border border-gray-300 px-3 py-1 text-sm dark:border-gray-600"
-                  >
-                    Reset
-                  </button>
-                </div>
-              </div>
-              <p className="text-xs text-gray-500 dark:text-gray-400">
-                % chance at each seed, from your ranking and our title-game odds.
-              </p>
-              <SeedingTable rows={toTableRows(saved.rows)} hasCalculated={false} />
-              <RankingList title="Your ranking" ids={saved.order} byId={byId} />
-              {!g5Decided && <RankingList title="Your Group of 5 order" ids={saved.g5Order} byId={byId} />}
-            </section>
-          )}
-
-          {!saved && (
-            <>
+          {/* The board stays up after submitting (user, 2026-12-05): it keeps
+              the submitted order, and the results show under the buttons. */}
+          <>
               {rulesChanged && (
                 <div className="rounded-lg border border-solid border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100">
                   The ranking rules were updated, and your current order no longer fits them.{" "}
@@ -325,19 +302,31 @@ export default function FootballCfpSeedingContent() {
                   disabled={submit.isPending}
                   className="rounded-md bg-blue-600 px-5 py-1.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
                 >
-                  {submit.isPending ? "Submitting…" : "Submit ballot"}
+                  {submit.isPending ? "Submitting…" : saved ? "Update ballot" : "Submit ballot"}
                 </button>
                 <button type="button" onClick={reset} className="rounded-md border border-gray-300 px-3 py-1.5 text-sm dark:border-gray-600">
                   Reset
                 </button>
                 {submit.error && <p className="text-sm text-red-600">{submit.error.message}</p>}
               </div>
-            </>
+          </>
+
+          {saved && (
+            <section id="cfp-seeding-results" className="card scroll-mt-20 space-y-3">
+              <h2 className="text-lg font-semibold text-slate-700 dark:text-slate-200">Your CFP seed odds</h2>
+              <p className="text-xs text-gray-500 dark:text-gray-400">
+                % chance at each seed, from your submitted ranking and our title-game odds. Change the
+                ladder and press Update ballot to update them.
+              </p>
+              <SeedingTable rows={toTableRows(saved.rows)} hasCalculated={false} />
+              <RankingList title="Your submitted ranking" ids={saved.order} byId={byId} />
+              {!g5Decided && <RankingList title="Your Group of 5 order" ids={saved.g5Order} byId={byId} />}
+            </section>
           )}
 
-          {/* Summary and bracket follow the board (or the submitted ballot). */}
-          <TeamSummary ballot={ballot} order={saved ? saved.order : order} g5Order={saved ? saved.g5Order : g5Order} byId={byId} />
-          <BracketPicker ballot={ballot} order={saved ? saved.order : order} g5Order={saved ? saved.g5Order : g5Order} byId={byId} />
+          {/* Summary and bracket follow the board. */}
+          <TeamSummary ballot={ballot} order={order} g5Order={g5Order} byId={byId} />
+          <BracketPicker ballot={ballot} order={order} g5Order={g5Order} byId={byId} />
 
           {showCrowd && crowd.data && (
             <section className="card space-y-3">
