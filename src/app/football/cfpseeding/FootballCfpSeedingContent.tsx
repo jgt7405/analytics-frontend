@@ -189,10 +189,6 @@ export default function FootballCfpSeedingContent() {
           const value = { order, g5Order, rows: result.seed_rows };
           setSaved(value);
           localStorage.setItem(savedKey(ballot.ballot), JSON.stringify(value));
-          // The results render under the buttons; bring them into view.
-          requestAnimationFrame(() =>
-            document.getElementById("cfp-seeding-results")?.scrollIntoView({ behavior: "smooth", block: "start" }),
-          );
         },
       },
     );
@@ -221,13 +217,13 @@ export default function FootballCfpSeedingContent() {
               have two spots, one for each result.
             </p>
             <p className="mt-1 max-w-3xl text-sm text-gray-600 dark:text-gray-300">
-              Submit your ballot to see your results below.
+              Your seed odds show in the Team summary below and change as you move teams. Submit your ballot when you&apos;re done.
             </p>
           </div>
 
 
           {/* The board stays up after submitting (user, 2026-12-05): it keeps
-              the submitted order, and the results show under the buttons. */}
+              the submitted order. */}
           <>
               {rulesChanged && (
                 <div className="rounded-lg border border-solid border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100">
@@ -308,21 +304,14 @@ export default function FootballCfpSeedingContent() {
                   Reset
                 </button>
                 {submit.error && <p className="text-sm text-red-600">{submit.error.message}</p>}
+                {/* The seed odds are the Team summary table below (it follows
+                    the ladder), so a submit only confirms (user, 2026-12-05). */}
+                {submit.isSuccess && !submit.isPending && (
+                  <p className="text-sm text-green-700 dark:text-green-400">Ballot submitted.</p>
+                )}
               </div>
           </>
 
-          {saved && (
-            <section id="cfp-seeding-results" className="card scroll-mt-20 space-y-3">
-              <h2 className="text-lg font-semibold text-slate-700 dark:text-slate-200">Your CFP seed odds</h2>
-              <p className="text-xs text-gray-500 dark:text-gray-400">
-                % chance at each seed, from your submitted ranking and our title-game odds. Change the
-                ladder and press Update ballot to update them.
-              </p>
-              <SeedingTable rows={toTableRows(saved.rows)} hasCalculated={false} />
-              <RankingList title="Your submitted ranking" ids={saved.order} byId={byId} />
-              {!g5Decided && <RankingList title="Your Group of 5 order" ids={saved.g5Order} byId={byId} />}
-            </section>
-          )}
 
           {/* Summary and bracket follow the board. */}
           <TeamSummary ballot={ballot} order={order} g5Order={g5Order} byId={byId} />
