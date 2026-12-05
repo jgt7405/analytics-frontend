@@ -262,7 +262,7 @@ export default function FootballCfpSeedingContent() {
               )}
               <section className="card">
                 <h2 className="mb-2 text-lg font-semibold text-slate-700 dark:text-slate-200">
-                  Your Proposed CFP Seeding Ballot
+                  Your CFP Seeding Ladder
                 </h2>
                 {/* The sideways ladder sits above the stat cards; both edit
                     the same order (user, 2026-12-02). */}

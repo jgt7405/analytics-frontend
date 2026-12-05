@@ -121,7 +121,12 @@ export default function LadderRow({
                     ? "border-blue-600 bg-blue-100 ring-2 ring-blue-500 dark:bg-blue-900"
                     : isPartner
                       ? "border-amber-400 ring-2 ring-amber-300"
-                      : "border-gray-300 hover:border-blue-400 dark:border-gray-600",
+                      : // A played title game: green outline won, red lost.
+                        entry.played === "W"
+                        ? "border-2 border-green-500"
+                        : entry.played === "L"
+                          ? "border-2 border-red-500"
+                          : "border-gray-300 hover:border-blue-400 dark:border-gray-600",
                 )}
               >
                 <span className="pointer-events-none">
@@ -223,7 +228,7 @@ export default function LadderRow({
                     "relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border",
                     selected === tail.entry.id
                       ? "border-blue-600 bg-blue-100 ring-2 ring-blue-500 dark:bg-blue-900"
-                      : "border-gray-300 bg-white hover:border-blue-400 dark:border-gray-600 dark:bg-slate-900",
+                      : "border-2 border-green-500 bg-white dark:bg-slate-900",
                   )}
                 >
                   <span className="pointer-events-none">

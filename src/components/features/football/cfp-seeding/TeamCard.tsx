@@ -95,6 +95,11 @@ export default function TeamCard({
         tone === "out" && "border-gray-200 bg-gray-100 opacity-40 grayscale dark:border-gray-700 dark:bg-slate-800",
         tone === "normal" && "border-gray-200 bg-white hover:border-blue-400 dark:border-gray-600 dark:bg-slate-900",
         tone === "fixed" && "border-gray-200 bg-gray-50 hover:border-blue-400 dark:border-gray-700 dark:bg-slate-800",
+        // A title game already played: green outline for the winner, red for
+        // the loser (user, 2026-12-05); a picked card keeps its blue.
+        // (an inset ring: the card's border doesn't show inside the ballot's card)
+        tone !== "selected" && entry.played === "W" && "ring-2 ring-green-500 ring-inset",
+        tone !== "selected" && entry.played === "L" && "ring-2 ring-red-500 ring-inset",
       )}
     >
       <div className="relative mb-1 flex justify-center pt-0.5">
