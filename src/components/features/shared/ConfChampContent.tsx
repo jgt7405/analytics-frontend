@@ -126,7 +126,7 @@ export default function ConfChampContent<TData, THistory>({
   initialConference = "Big 12",
 }: ConfChampContentProps<TData, THistory>) {
   const { startMeasurement, endMeasurement, trackEvent } = useMonitoring();
-  const { preferences, updatePreference } = useUserPreferences();
+  const { updatePreference } = useUserPreferences();
   const { isMobile } = useResponsive();
   const searchParams = useSearchParams();
   const pageId = config.pageId;
@@ -134,10 +134,12 @@ export default function ConfChampContent<TData, THistory>({
   const [selectedConference, setSelectedConference] = useState(() => {
     const confParam = searchParams.get("conf");
     if (confParam) return decodeURIComponent(confParam);
-    return preferences.defaultConference || "Big 12";
+    // What the server rendered: the saved conference (localStorage) can't
+    // be known there, and useConferenceUrl keeps Big 12 without ?conf=.
+    return "Big 12";
   });
   const [availableConferences, setAvailableConferences] = useState<string[]>([
-    preferences.defaultConference || "Big 12",
+    "Big 12",
   ]);
 
   const { handleConferenceChange: handleUrlChange } = useConferenceUrl(

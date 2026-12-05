@@ -164,7 +164,7 @@ export default function StandingsContent<
   initialConference = "Big 12",
 }: StandingsContentProps<TTeam, TTimeline, TFirstPlace>) {
   const { startMeasurement, endMeasurement, trackEvent } = useMonitoring();
-  const { preferences, updatePreference } = useUserPreferences();
+  const { updatePreference } = useUserPreferences();
   const { isMobile } = useResponsive();
   const searchParams = useSearchParams();
   const pageId = config.pageId;
@@ -177,10 +177,12 @@ export default function StandingsContent<
         ? config.resolveInitialConference(decoded)
         : decoded;
     }
-    return preferences.defaultConference;
+    // What the server rendered: the saved conference (localStorage) can't
+    // be known there, and useConferenceUrl keeps Big 12 without ?conf=.
+    return "Big 12";
   });
   const [availableConferences, setAvailableConferences] = useState<string[]>([
-    preferences.defaultConference,
+    "Big 12",
   ]);
 
   const { handleConferenceChange: handleUrlChange } = useConferenceUrl(

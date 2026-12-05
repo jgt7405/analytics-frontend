@@ -92,7 +92,7 @@ export default function PostseasonContent<TTeam>({
   initialConference = "Big 12",
 }: PostseasonContentProps<TTeam>) {
   const { startMeasurement, endMeasurement, trackEvent } = useMonitoring();
-  const { preferences, updatePreference } = useUserPreferences();
+  const { updatePreference } = useUserPreferences();
   const { isMobile } = useResponsive();
   const searchParams = useSearchParams();
   const pageId = config.pageId;
@@ -100,11 +100,13 @@ export default function PostseasonContent<TTeam>({
   const [selectedConference, setSelectedConference] = useState(() => {
     const confParam = searchParams.get("conf");
     if (confParam) return decodeURIComponent(confParam);
-    return preferences.defaultConference;
+    // What the server rendered: the saved conference (localStorage) can't
+    // be known there, and useConferenceUrl keeps Big 12 without ?conf=.
+    return "Big 12";
   });
   const [availableConferences, setAvailableConferences] = useState<string[]>([
     "All Teams",
-    preferences.defaultConference,
+    "Big 12",
   ]);
 
   const { handleConferenceChange: handleUrlChange } = useConferenceUrl(
