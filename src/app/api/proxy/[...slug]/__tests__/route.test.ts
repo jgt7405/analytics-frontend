@@ -248,6 +248,18 @@ describe("proxy rejections (never reach the backend)", () => {
     expect(res.status).toBe(400);
     expect(backendFetch).not.toHaveBeenCalled();
   });
+
+  it("logs why it rejected a request (Dec 5 what-if 400s)", async () => {
+    const res = await call("POST", "basketball/whatif/", {
+      conference: "Big 12",
+      selections: [{ game_id: 4, winner_team_id: null }],
+    });
+    expect(res.status).toBe(400);
+    const logged = (console.warn as jest.Mock).mock.calls.map((args) => args.join(" ")).join("\n");
+    expect(logged).toContain("Proxy rejected request");
+    expect(logged).toContain("basketball.whatIf");
+    expect(logged).toContain("selections.0.winner_team_id");
+  });
 });
 
 // Display names (src/lib/display-names.ts): labels in, stored names to the
