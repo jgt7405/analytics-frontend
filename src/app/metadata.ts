@@ -76,6 +76,35 @@ export const baseMetadata: Metadata = {
   manifest: "/site.webmanifest",
 };
 
+// A page's own openGraph/twitter replaces the root layout's whole object
+// (Next merges metadata one key deep), so a page that set only its title
+// and description shipped no image and a small "summary" card: shared links
+// showed as plain text. Every page builds them here instead.
+const SHARE_IMAGE = {
+  url: "/og-image.png",
+  width: 1200,
+  height: 630,
+  alt: "JThom Analytics Sports Data",
+};
+
+/** openGraph for a page: its title, description and URL, plus the site's
+ *  share image, name, type and locale. */
+export function shareOpenGraph(fields: {
+  title: string;
+  description: string;
+  url: string;
+}): NonNullable<Metadata["openGraph"]> {
+  return { type: "website", locale: "en_US", siteName: "JThom Analytics", images: [SHARE_IMAGE], ...fields };
+}
+
+/** twitter for a page: its title and description as a large-image card. */
+export function shareTwitter(fields: {
+  title: string;
+  description: string;
+}): NonNullable<Metadata["twitter"]> {
+  return { card: "summary_large_image", images: [SHARE_IMAGE.url], creator: "@jthom_analytics", ...fields };
+}
+
 export function generatePageMetadata({
   title,
   description,
@@ -95,15 +124,8 @@ export function generatePageMetadata({
   return {
     title: fullTitle,
     description: fullDescription,
-    openGraph: {
-      title: fullTitle,
-      description: fullDescription,
-      url: path,
-    },
-    twitter: {
-      title: fullTitle,
-      description: fullDescription,
-    },
+    openGraph: shareOpenGraph({ title: fullTitle, description: fullDescription, url: path }),
+    twitter: shareTwitter({ title: fullTitle, description: fullDescription }),
     alternates: {
       canonical: path,
     },
@@ -152,8 +174,8 @@ export function conferencePageMetadata(sport: Sport, slug: string, conference: s
   return {
     title,
     description,
-    openGraph: { title, description, url: path },
-    twitter: { title, description },
+    openGraph: shareOpenGraph({ title, description, url: path }),
+    twitter: shareTwitter({ title, description }),
     alternates: { canonical: path },
   };
 }

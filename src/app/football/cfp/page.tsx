@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { sportPageMetadata } from "@/app/metadata";
+import { shareOpenGraph, shareTwitter, sportPageMetadata } from "@/app/metadata";
 import { BeforeFooterProvider } from "@/components/layout/BeforeFooter";
 import CfpOddsSummary from "@/components/seo/CfpOddsSummary";
 import { getFootballCFPServer } from "@/lib/server-api";
@@ -23,16 +23,16 @@ export const metadata: Metadata = {
     "playoff seeding",
     "football analytics",
   ],
-  openGraph: {
+  openGraph: shareOpenGraph({
     title: "CFP Odds: Bracket and National Title Chances",
     description:
       "College Football Playoff bracket and national championship odds for every team, round by round, updated daily",
     url: "/football/cfp/",
-  },
-  twitter: {
+  }),
+  twitter: shareTwitter({
     title: "CFP Bracket Odds by Round",
     description: "Every team's College Football Playoff and national championship chances, updated daily",
-  },
+  }),
 };
 
 function structuredData() {

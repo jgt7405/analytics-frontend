@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { sportPageMetadata } from "@/app/metadata";
+import { shareOpenGraph, shareTwitter, sportPageMetadata } from "@/app/metadata";
 import { Suspense } from "react";
 import Link from "next/link";
 import FootballWhatIfContent from "@/components/features/football/whatif";
@@ -37,15 +37,15 @@ const BASE_METADATA: Metadata = {
     "conference standings simulator",
     "game outcome simulator",
   ],
-  openGraph: {
+  openGraph: shareOpenGraph({
     title: "College Football What-If Simulator",
     description: "Simulate game outcomes and see the instant impact on CFP seeding and playoff odds",
     url: "/football/whatif/",
-  },
-  twitter: {
+  }),
+  twitter: shareTwitter({
     title: "College Football What-If Simulator",
     description: "Simulate game outcomes to see CFP impact",
-  },
+  }),
 };
 
 // Title, description and canonical from src/config/sports.ts. A ?conf= naming
@@ -69,8 +69,8 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { title, description, url: path },
-    twitter: { title, description },
+    openGraph: shareOpenGraph({ title, description, url: path }),
+    twitter: shareTwitter({ title, description }),
   };
 }
 
