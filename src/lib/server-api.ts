@@ -180,6 +180,13 @@ export const getBasketballUpcomingGamesServer = (timeoutMs = SERVER_FETCH_TIMEOU
     timeoutMs,
   );
 
+// --- One basketball conference's remaining conference games ----------------
+// (its what-if page, src/components/seo/ConferenceRemainingGames.tsx)
+export const getBasketballConferenceGamesServer = (c: string) =>
+  fetchEndpoint<{ games?: UpcomingGame[] }>("basketball.upcomingGames", {}, {
+    conference: c.replace(/ /g, "_"),
+  });
+
 // --- Football playoff rankings (season mode) ---------------------------------
 // The backend path has no conference segment; the endpoint list maps the
 // client's /All_Teams placeholder away (src/api/endpoints.ts).

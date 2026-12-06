@@ -168,8 +168,10 @@ export function storedParams(
 }
 
 /** A query parameter with labels turned back into stored names: `teams`
- *  is a comma-separated list of team names. */
+ *  is a comma-separated list of team names, `conference` one conference
+ *  (spaces as `_`, like the path parameter). */
 export function storedQueryValue(sport: Sport, name: string, value: string): string {
+  if (name === "conference") return storedConferenceParam(sport, value);
   return name === "teams"
     ? value
         .split(",")

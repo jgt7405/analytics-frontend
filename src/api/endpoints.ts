@@ -38,7 +38,8 @@ export type QueryParam =
   | "dimension2"
   | "value2"
   | "twv_weight"
-  | "include_same_conf";
+  | "include_same_conf"
+  | "conference";
 
 export interface Endpoint {
   /** Unique id, `<sport>.<name>`. */
@@ -100,6 +101,7 @@ const QUERY_PATTERNS: Record<QueryParam, RegExp> = {
   value2: /^(?!.*\.\.)[^<>{}\[\]]{1,240}$/,
   twv_weight: /^(100|[1-9]?\d)$/,
   include_same_conf: /^1$/,
+  conference: /^[A-Za-z0-9_ .-]{1,80}$/,
 };
 
 export function isValidQueryValue(name: QueryParam, value: string): boolean {
@@ -192,7 +194,7 @@ export const ENDPOINTS = [
   get("ncaaProjections", "basketball", ["basketball/ncaa-projections"], "/basketball/ncaa-projections", "currentStandings", { query: ["season", "mode"] }),
   // ?next_only=1: only games that are both teams' next game, all the site
   // uses (the full season list is ~4 MB, over the proxy's 2 MB cache limit).
-  get("upcomingGames", "basketball", ["basketball/upcoming_games"], "/basketball/upcoming_games", "live", { query: ["season", "next_only"] }),
+  get("upcomingGames", "basketball", ["basketball/upcoming_games"], "/basketball/upcoming_games", "live", { query: ["season", "next_only", "conference"] }),
   get("compositeRatings", "basketball", ["basketball/composite_ratings"], "/basketball/composite_ratings", "currentStandings"),
   get("compositeRatingsTimeline", "basketball", ["basketball/composite_ratings/timeline"], "/basketball/composite_ratings/timeline", "history", { query: ["teams"] }),
   get("seasonHighlights", "basketball", ["basketball/season_highlights"], "/basketball/season_highlights", "currentStandings"),

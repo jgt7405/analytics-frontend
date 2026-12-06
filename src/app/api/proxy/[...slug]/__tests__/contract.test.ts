@@ -66,6 +66,7 @@ const QUERY_SAMPLE: Record<QueryParam, string> = {
   value2: "SEC",
   twv_weight: "50",
   include_same_conf: "1",
+  conference: "Big_12",
 };
 const ALL_QUERY = Object.keys(QUERY_SAMPLE) as QueryParam[];
 

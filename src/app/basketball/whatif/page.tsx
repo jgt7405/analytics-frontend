@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { sportPageMetadata } from "@/app/metadata";
 import ConferenceOutlook from "@/components/seo/ConferenceOutlook";
+import ConferenceRemainingGames from "@/components/seo/ConferenceRemainingGames";
 import JsonLd, { ORGANIZATION, SITE_URL } from "@/components/seo/JsonLd";
 import {
   BASKETBALL_WHATIF_CONFERENCES,
@@ -85,7 +86,8 @@ const STRUCTURED_DATA = [
 // conference list in the browser, so this is the page's text in the server
 // HTML. It sits between the tool and the footer (BasketballWhatIfContent
 // renders the footer, so it is passed in as a child there). A conference's
-// own view adds that conference's projections (ConferenceOutlook).
+// own view adds that conference's projections (ConferenceOutlook) and its
+// upcoming games (ConferenceRemainingGames).
 function AboutSimulator({ conference }: { conference: string | null }) {
   return (
     <section className="container mx-auto px-4 pb-8">
@@ -116,6 +118,11 @@ function AboutSimulator({ conference }: { conference: string | null }) {
         {conference && (
           <Suspense fallback={null}>
             <ConferenceOutlook conference={conference} />
+          </Suspense>
+        )}
+        {conference && (
+          <Suspense fallback={null}>
+            <ConferenceRemainingGames conference={conference} />
           </Suspense>
         )}
         <h2 className="mb-2 mt-4 text-base font-bold text-slate-700 dark:text-slate-300">
