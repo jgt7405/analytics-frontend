@@ -119,6 +119,16 @@ function logRequest(request: NextRequest, response: Response, started: number) {
   });
 }
 
+// A request the proxy turns away itself (400) never reaches the backend, so
+// only this log says why: the Dec 5 error report had two failed what-if
+// Calculates and nothing to tell whether the proxy or the backend refused
+// them. The reason names the field and rule, not the visitor's values.
+// `request` is the endpoint key, or the method and path when none matched.
+function rejected(request: string, reason: string): NextResponse {
+  logger.warn("Proxy rejected request", { request: request.slice(0, 120), status: 400, reason });
+  return NextResponse.json({ error: reason }, { status: 400 });
+}
+
 async function handle(
   method: "GET" | "POST",
   request: NextRequest,
@@ -136,19 +146,13 @@ async function handle(
         { status: 405, headers: { Allow: match.allowed.join(", ") } },
       );
     case "invalidParam":
-      return NextResponse.json(
-        { error: `Invalid path segment: ${match.param}` },
-        { status: 400 },
-      );
+      return rejected(`${method} ${slug.join("/")}`, `Invalid path segment: ${match.param}`);
   }
 
   const { endpoint } = match;
   const query = checkQuery(endpoint, request.nextUrl.searchParams);
   if (!query.ok) {
-    return NextResponse.json(
-      { error: `Query parameter not allowed: ${query.param}` },
-      { status: 400 },
-    );
+    return rejected(endpoint.key, `Query parameter not allowed: ${query.param}`);
   }
 
   const backendPath = buildBackendPath(endpoint, storedParams(endpoint.sport, match.params));
@@ -324,7 +328,7 @@ async function forwardPost(
 ): Promise<NextResponse> {
   const body = await readPostBody(endpoint, request);
   if ("error" in body) {
-    return NextResponse.json({ error: body.error }, { status: 400 });
+    return rejected(endpoint.key, body.error);
   }
   // The backend rate-limits POSTs per visitor; every request reaches it from
   // Vercel's addresses, so pass the visitor's (Vercel sets x-forwarded-for).
