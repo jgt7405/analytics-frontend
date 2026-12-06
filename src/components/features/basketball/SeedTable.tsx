@@ -9,6 +9,7 @@ import type { SeedTeam } from "@/types/basketball";
 import { useRouter } from "next/navigation";
 import { memo, ReactNode, useMemo, useState } from "react";
 import styles from "./SeedTable.module.css";
+import { useConferencePageHeading } from "@/hooks/useConferencePageHeading";
 
 interface SeedTableProps {
   seedData: SeedTeam[];
@@ -36,6 +37,7 @@ function SeedTable({
   season,
   headerRight,
 }: SeedTableProps) {
+  const conferenceHeading = useConferencePageHeading("basketball", "seed", season);
   const { isMobile } = useResponsive();
   const router = useRouter();
   const [sortColumn, setSortColumn] = useState<SortColumn | null>(null);
@@ -231,7 +233,9 @@ function SeedTable({
     <div className={cn(styles.card, "seed-table", className)}>
       <div className={styles.cardHeader}>
         <div className={styles.titleGroup} data-screenshot-hide="true">
-          <h1 className={styles.title}>NCAA Tournament Seed Projections</h1>
+          <h1 className={styles.title}>
+            {conferenceHeading ?? "NCAA Tournament Seed Projections"}
+          </h1>
         </div>
         {headerRight && <div data-screenshot-hide="true">{headerRight}</div>}
       </div>

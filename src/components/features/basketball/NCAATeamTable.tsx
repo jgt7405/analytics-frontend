@@ -9,6 +9,7 @@ import { NCAATeam } from "@/types/basketball";
 import { useRouter } from "next/navigation";
 import { memo, ReactNode, useEffect, useMemo, useState } from "react";
 import styles from "./NCAATeamTable.module.css";
+import { useConferencePageHeading } from "@/hooks/useConferencePageHeading";
 
 interface NCAATeamTableProps {
   ncaaData: NCAATeam[];
@@ -61,6 +62,7 @@ function NCAATeamTable({
   season,
   headerRight,
 }: NCAATeamTableProps) {
+  const conferenceHeading = useConferencePageHeading("basketball", "ncaa-tourney", season);
   const { isMobile } = useResponsive();
   const router = useRouter();
   const [sortColumn, setSortColumn] = useState<RoundKey | null>(null);
@@ -179,7 +181,7 @@ function NCAATeamTable({
       <div className={styles.cardHeader}>
         <div className={styles.titleGroup} data-screenshot-hide="true">
           <h1 id="ncaa-tourney-title" className={styles.title}>
-            NCAA Tournament Odds by Round
+            {conferenceHeading ?? "NCAA Tournament Odds by Round"}
           </h1>
         </div>
         {headerRight && <div data-screenshot-hide="true">{headerRight}</div>}

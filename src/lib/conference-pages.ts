@@ -24,6 +24,9 @@ interface ConferencePageCopy {
   linkLabel: string;
   /** Link text in the other-conference list on the plain page. */
   conferenceLinkLabel: (name: string) => string;
+  /** The page's h1 on a conference's view, where the table's own heading
+   *  would otherwise name no conference ("Conference Tournament Odds"). */
+  heading?: (name: string) => string;
 }
 
 const formerlyNote = (formerly: string | null) => (formerly ? ` (formerly ${formerly})` : "");
@@ -49,6 +52,7 @@ const BASKETBALL: Record<string, ConferencePageCopy> = {
       `${name}${formerlyNote(formerly)} Tournament odds: each team's chance to reach every round and win the ${name} Tournament and its automatic NCAA bid, from 1,000 simulated seasons. Updated daily.`,
     linkLabel: "conference tournament odds",
     conferenceLinkLabel: (name) => `${name} Tournament odds`,
+    heading: (name) => `${name} Tournament Odds`,
   },
   seed: {
     title: (name) => `${name} NCAA Tournament Seed Projections`,
@@ -56,6 +60,7 @@ const BASKETBALL: Record<string, ConferencePageCopy> = {
       `Projected NCAA tournament seeds for ${name}${formerlyNote(formerly)} basketball teams: each team's seed line, ceiling and floor from 1,000 simulated seasons. Updated daily.`,
     linkLabel: "NCAA seed projections",
     conferenceLinkLabel: (name) => `${name} NCAA seeds`,
+    heading: (name) => `${name} NCAA Tournament Seed Projections`,
   },
   "ncaa-tourney": {
     title: (name) => `${name} NCAA Tournament Odds by Round`,
@@ -63,6 +68,7 @@ const BASKETBALL: Record<string, ConferencePageCopy> = {
       `${name}${formerlyNote(formerly)} teams' NCAA tournament odds: the chance of making the field and reaching each round, through the national championship, from 1,000 simulated seasons. Updated daily.`,
     linkLabel: "NCAA tournament odds",
     conferenceLinkLabel: (name) => `${name} NCAA odds`,
+    heading: (name) => `${name} NCAA Tournament Odds by Round`,
   },
 };
 
@@ -149,4 +155,16 @@ export function conferenceLinkLabel(sport: Sport, slug: string, conference: stri
   const copy = COPY[sport][slug];
   const name = conferenceSearchName(sport, conference);
   return copy ? copy.conferenceLinkLabel(name) : name;
+}
+
+/** The h1 of a conference's view of a page, or null where the page has no
+ *  conference heading or the conference no page of its own. */
+export function conferencePageHeading(
+  sport: Sport,
+  slug: string,
+  raw: string | string[] | null | undefined,
+): string | null {
+  const heading = COPY[sport][slug]?.heading;
+  const conference = pageConference(sport, slug, raw);
+  return heading && conference ? heading(conferenceSearchName(sport, conference)) : null;
 }

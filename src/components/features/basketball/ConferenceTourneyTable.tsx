@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 import { memo, ReactNode, useMemo } from "react";
 import styles from "./ConferenceTourneyTable.module.css";
+import { useConferencePageHeading } from "@/hooks/useConferencePageHeading";
 
 interface TourneyTeam {
   team_name: string;
@@ -57,6 +58,7 @@ function ConferenceTourneyTable({
   season,
   headerRight,
 }: ConferenceTourneyTableProps) {
+  const conferenceHeading = useConferencePageHeading("basketball", "conf-tourney", season);
   const router = useRouter();
 
   const navigateToTeam = (teamName: string) => {
@@ -108,7 +110,7 @@ function ConferenceTourneyTable({
       <div className={styles.cardHeader}>
         <div className={styles.titleGroup} data-screenshot-hide="true">
           <h1 id="conf-tourney-title" className={styles.title}>
-            Conference Tournament Odds
+            {conferenceHeading ?? "Conference Tournament Odds"}
           </h1>
         </div>
         {headerRight && <div data-screenshot-hide="true">{headerRight}</div>}

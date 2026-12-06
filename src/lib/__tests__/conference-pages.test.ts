@@ -1,6 +1,7 @@
 import {
   conferencePageConferences,
   conferencePageCopy,
+  conferencePageHeading,
   conferencePagePath,
   conferencePageSlugs,
   pageConference,
@@ -58,5 +59,23 @@ describe("conference page copy and paths", () => {
 
   it("refuses a page without conference views", () => {
     expect(() => conferencePageCopy("basketball", "twv", "SEC")).toThrow(/conference pages/);
+  });
+});
+
+describe("conferencePageHeading", () => {
+  it("names the conference on pages with a conference heading", () => {
+    expect(conferencePageHeading("basketball", "conf-tourney", "SEC")).toBe("SEC Tournament Odds");
+    expect(conferencePageHeading("basketball", "seed", "Metro")).toBe(
+      "Metro Conference NCAA Tournament Seed Projections",
+    );
+    expect(conferencePageHeading("basketball", "ncaa-tourney", "Big_12")).toBe(
+      "Big 12 NCAA Tournament Odds by Round",
+    );
+  });
+
+  it("is null without a page conference or a heading", () => {
+    expect(conferencePageHeading("basketball", "conf-tourney", null)).toBeNull();
+    expect(conferencePageHeading("basketball", "conf-tourney", "Nowhere")).toBeNull();
+    expect(conferencePageHeading("basketball", "standings", "SEC")).toBeNull();
   });
 });
