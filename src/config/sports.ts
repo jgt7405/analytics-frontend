@@ -457,6 +457,13 @@ export const SPORTS: Record<Sport, SportConfig> = {
         archive: false,
         indexed: false,
       },
+      {
+        slug: "inputbowlpicks",
+        title: "Enter Bowl Picks",
+        description: "Enter bowl game and College Football Playoff picks.",
+        archive: false,
+        indexed: false,
+      },
     ],
   },
 };

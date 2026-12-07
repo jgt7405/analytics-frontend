@@ -1,0 +1,73 @@
+import {
+  BOWL_PICK_GAMES,
+  BOWL_PICKS_INPUT_SEASON,
+  BOWL_PICKS_PARTICIPANTS,
+  fixedPoints,
+  isBowlPicksParticipant,
+  prunePicks,
+  resolveTeam,
+} from "../bowl-picks-input";
+import { currentSeason } from "../seasons";
+import { matchupProbability, teamKey } from "@/lib/bowl-picks-probability";
+import type { WhatIfGame } from "@/types/football";
+
+const game = (n: number) => BOWL_PICK_GAMES.find((g) => g.number === n)!;
+
+describe("bowl picks entry sheet config", () => {
+  it("is for the current football season", () => {
+    expect(BOWL_PICKS_INPUT_SEASON).toBe(currentSeason("football"));
+  });
+
+  it("numbers games 1..N in date order", () => {
+    expect(BOWL_PICK_GAMES.map((g) => g.number)).toEqual(BOWL_PICK_GAMES.map((_, i) => i + 1));
+    const dates = BOWL_PICK_GAMES.map((g) => g.date);
+    expect([...dates].sort()).toEqual(dates);
+  });
+
+  it("only refers to the winners of earlier games", () => {
+    for (const g of BOWL_PICK_GAMES) {
+      for (const ref of [g.team1, g.team2]) {
+        if (typeof ref !== "string") expect(ref.winnerOf).toBeLessThan(g.number);
+      }
+    }
+  });
+
+  it("fixes CFP quarterfinal, semifinal and title points", () => {
+    const byRound = (round: string) => BOWL_PICK_GAMES.filter((g) => g.round === round).map(fixedPoints);
+    expect(byRound("cfpQuarterfinal")).toEqual([40, 40, 40, 40]);
+    expect(byRound("cfpSemifinal")).toEqual([60, 60]);
+    expect(byRound("cfpChampionship")).toEqual([80]);
+    expect(fixedPoints(game(1))).toBeNull();
+    expect(byRound("cfpFirstRound")).toEqual([null, null, null, null]);
+  });
+
+  it("has a page for each person", () => {
+    expect(BOWL_PICKS_PARTICIPANTS).toEqual(["Jacob", "Newland", "Abe", "Jeff", "Glen", "Ben", "Claire", "Logan"]);
+    expect(isBowlPicksParticipant("Jacob")).toBe(true);
+    expect(isBowlPicksParticipant("jacob")).toBe(false);
+  });
+
+  it("fills later CFP games with the person's own picks and clears them when an earlier pick changes", () => {
+    const fiesta = game(33);
+    let picks = prunePicks({ 9: { winner: "Texas Tech", points: 5 }, 33: { winner: "Texas Tech", points: null } });
+    expect(resolveTeam(fiesta.team2, picks)).toBe("Texas Tech");
+    expect(picks[33].winner).toBe("Texas Tech");
+
+    picks = prunePicks({ ...picks, 9: { winner: "Miami (FL)", points: 5 } });
+    expect(resolveTeam(fiesta.team2, picks)).toBe("Miami (FL)");
+    expect(picks[33].winner).toBe("");
+  });
+});
+
+describe("JThom probability matching", () => {
+  const futureGame = (home: string, away: string, p: number) =>
+    ({ home_team: home, away_team: away, home_probability: p, away_probability: 1 - p }) as WhatIfGame;
+
+  it("matches names loosely and in either order", () => {
+    expect(teamKey("Miami (FL)")).toBe("miami");
+    expect(teamKey("Pittsburgh")).toBe("pitt");
+    const games = [futureGame("James Madison", "Pitt", 0.6)];
+    expect(matchupProbability("Pittsburgh", "James Madison", games)).toEqual({ team1: 0.4, team2: 0.6 });
+    expect(matchupProbability("Utah", "Texas", games)).toBeNull();
+  });
+});

@@ -241,6 +241,8 @@ export const ENDPOINTS = [
   get("compareAnalysis", "football", ["football/compare/analysis"], "/football/compare/analysis", "live", { query: ["days"] }),
   get("bowlPicks", "football", ["football/bowl-picks"], "/football/bowl-picks", "live"),
   get("bowlScoreboard", "football", ["football/bowl-scoreboard"], "/football/bowl-scoreboard", "live"),
+  // /football/inputbowlpicks/<person>: that person's saved picks.
+  get("bowlPicksEntry", "football", ["football/bowl-picks/entry/:person"], "/football/bowl-picks/entry/:person", "uncached", { params: { person: "segment" }, query: [] }),
   // /football/cfpseeding ballot: the entries and title-game odds, and every
   // visitor's latest ballot combined.
   get("cfpSeeding", "football", ["football/cfp_seeding"], "/football/cfp_seeding", "live"),
@@ -255,6 +257,7 @@ export const ENDPOINTS = [
   post("whatIf", "football", "football/whatif", 120 * S),
   post("gameImpacts", "football", "football/whatif/game-impacts", 240 * S),
   post("cfpSeedingSubmit", "football", "football/cfp_seeding/submit", 30 * S),
+  post("bowlPicksSubmit", "football", "football/bowl-picks/submit", 30 * S),
   post("cfpSeedingSurveyVote", "football", "football/cfp_seeding/survey/vote", 15 * S),
 ] as const satisfies readonly Endpoint[];
 
