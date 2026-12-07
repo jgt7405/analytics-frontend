@@ -2,6 +2,9 @@
 // this season's postseason games. Edit this file when the schedule, a
 // matchup or a line changes; the pages read nothing else for the game list.
 //
+// Team names are the site's (football team list), so they match the
+// backend's team data; "Miami" is Miami (FL).
+//
 // Sources (checked 2026-12-07): schedule, kickoff times and TV from
 // NCAA.com's 2026-27 bowl schedule (Dec. 6 update), with SI and CBS for the
 // CFP quarterfinal networks. Spreads are the opening lines Yahoo Sports
@@ -83,7 +86,7 @@ export const BOWL_PICK_GAMES: readonly BowlPickGame[] = [
   g(6, "CFP First Round", "Indiana", "BYU", "2026-12-18", "8:00 PM", "ESPN", "BYU -1.5", "cfpFirstRound"),
   g(7, "CFP First Round", "Iowa", "Tennessee", "2026-12-19", "12:00 PM", "ABC/ESPN", "Tennessee -4.5", "cfpFirstRound"),
   g(8, "CFP First Round", "Boise State", "Texas", "2026-12-19", "3:30 PM", "TNT/truTV", "Texas -20.5", "cfpFirstRound"),
-  g(9, "CFP First Round", "Texas Tech", "Miami (FL)", "2026-12-19", "7:30 PM", "TNT/truTV", "Miami (FL) -6.5", "cfpFirstRound"),
+  g(9, "CFP First Round", "Texas Tech", "Miami", "2026-12-19", "7:30 PM", "TNT/truTV", "Miami -6.5", "cfpFirstRound"),
   g(10, "Myrtle Beach Bowl", "Appalachian State", "Middle Tennessee", "2026-12-21", "11:00 AM", "ESPN", "Appalachian State -3.5"),
   g(11, "Famous Idaho Potato Bowl", "Western Michigan", "Texas State", "2026-12-21", "2:30 PM", "ESPN", "Texas State -7.5"),
   g(12, "Puerto Rico Bowl", "Miami (OH)", "Delaware", "2026-12-22", "1:30 PM", "ESPN", "Miami (OH) -2.5"),
@@ -128,7 +131,6 @@ export const BOWL_PICK_GAMES: readonly BowlPickGame[] = [
 // underscores; these teams' files go by another name.
 const LOGO_FILE_OVERRIDES: Record<string, string> = {
   UConn: "connecticut",
-  "Miami (FL)": "miami",
   Louisiana: "louisiana-lafayette",
 };
 
@@ -140,6 +142,17 @@ export function parseSpread(spread: string): { favorite: string; line: string } 
   const i = spread.lastIndexOf(" ");
   return { favorite: spread.slice(0, i), line: spread.slice(i + 1) };
 }
+
+/** One named team per game whose schedule gives that game's JThom win
+ *  probability (CFP games later than the quarterfinals have none). */
+export const probabilitySourceTeams = (): string[] => [
+  ...new Set(
+    BOWL_PICK_GAMES.flatMap((game) => {
+      const named = [game.team1, game.team2].find((ref): ref is string => typeof ref === "string");
+      return named ? [named] : [];
+    }),
+  ),
+];
 
 /** One person's pick for one game. */
 export interface BowlPick {

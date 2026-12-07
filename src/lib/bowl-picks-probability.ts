@@ -1,51 +1,35 @@
-// JThom win probabilities for the bowl picks entry sheet, matched by team
-// name from the football future-games list (WhatIfGame). The sheet's team
-// names come from published schedules, so they are compared loosely.
+// JThom win probabilities for the bowl picks entry sheet. They come from
+// each team's postseason schedule (football/team/<name>: team_win_prob,
+// the number the team page shows), collected on the server by
+// getBowlWinProbabilitiesServer and matched to games by team name.
 
-import type { WhatIfGame } from "@/types/football";
-
-const ALIASES: Record<string, string> = {
-  miamifl: "miami",
-  pittsburgh: "pitt",
-  connecticut: "uconn",
-  centralflorida: "ucf",
-  southernmethodist: "smu",
-  louisianastateuniversity: "lsu",
-  texassanantonio: "utsa",
-  nevadalasvegas: "unlv",
-  louisianalafayette: "louisiana",
-  appstate: "appalachianstate",
-  middletennesseestate: "middletennessee",
-  jacksonvillest: "jacksonvillestate",
-  sandiegost: "sandiegostate",
-};
-
-/** Lowercase letters and digits only, with common alternate names folded. */
-export function teamKey(name: string): string {
-  const key = name
-    .toLowerCase()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]/g, "");
-  return ALIASES[key] ?? key;
+/** One team's JThom chance (0-1) of beating one postseason opponent. */
+export interface BowlWinProbability {
+  team: string;
+  opponent: string;
+  probability: number;
 }
 
+/** Lowercase letters and digits only, so "Hawai'i" matches "Hawaii". */
+export const teamKey = (name: string): string => name.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]/g, "");
+
 /**
- * Each team's JThom win probability (0-1) for the game between `team1` and
- * `team2`, or null when the future-games list doesn't have it.
+ * Each team's JThom win probability for the game between `team1` and
+ * `team2`, from whichever team's schedule has it; null when neither does.
  */
 export function matchupProbability(
   team1: string,
   team2: string,
-  games: readonly WhatIfGame[] | undefined,
+  probabilities: readonly BowlWinProbability[] | undefined,
 ): { team1: number; team2: number } | null {
-  if (!games) return null;
+  if (!probabilities) return null;
   const a = teamKey(team1);
   const b = teamKey(team2);
-  for (const game of games) {
-    const home = teamKey(game.home_team);
-    const away = teamKey(game.away_team);
-    if (home === a && away === b) return { team1: game.home_probability, team2: game.away_probability };
-    if (home === b && away === a) return { team1: game.away_probability, team2: game.home_probability };
+  for (const entry of probabilities) {
+    const team = teamKey(entry.team);
+    const opponent = teamKey(entry.opponent);
+    if (team === a && opponent === b) return { team1: entry.probability, team2: 1 - entry.probability };
+    if (team === b && opponent === a) return { team1: 1 - entry.probability, team2: entry.probability };
   }
   return null;
 }

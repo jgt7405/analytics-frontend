@@ -2,7 +2,7 @@
 
 // One person's bowl picks entry sheet (/football/inputbowlpicks/<person>/).
 // Games and lines come from src/config/bowl-picks-input.ts, JThom win
-// probabilities from the future-games list. Picks save to the backend; a
+// probabilities from the teams' postseason schedules (fetched by the page). Picks save to the backend; a
 // copy is kept in this browser so nothing is lost if the save fails.
 
 import Link from "next/link";
@@ -26,8 +26,7 @@ import {
   useBowlPicksEntry,
   useSubmitBowlPicks,
 } from "@/hooks/useFootballBowlPicksEntry";
-import { useFootballFutureGames } from "@/hooks/useFootballFutureGames";
-import { matchupProbability } from "@/lib/bowl-picks-probability";
+import { matchupProbability, type BowlWinProbability } from "@/lib/bowl-picks-probability";
 import { kickoffMinutes, nextSort, sortBowlRows, spreadSize, type BowlSortKey, type BowlSortState } from "@/lib/bowl-picks-sort";
 import { LogoValue, PointsPicker, SortHeader, TeamCell, WinnerPicker } from "./BowlPicksInputCells";
 
@@ -102,15 +101,28 @@ function csvFor(person: string, picks: BowlPicks): string {
   return [header, ...rows].map((row) => row.map(cell).join(",")).join("\n");
 }
 
-export default function BowlPicksInputSheet({ person }: { person: string }) {
+export default function BowlPicksInputSheet({
+  person,
+  probabilities,
+}: {
+  person: string;
+  probabilities: readonly BowlWinProbability[];
+}) {
   const entry = useBowlPicksEntry(person);
   // Wait for the saved sheet (or its absence) so the form starts from it.
   if (entry.isLoading) return <p className="text-sm text-gray-600">Loading {person}&apos;s picks…</p>;
-  return <Sheet person={person} saved={entry.data ? picksFromRows(entry.data.picks) : null} />;
+  return <Sheet person={person} probabilities={probabilities} saved={entry.data ? picksFromRows(entry.data.picks) : null} />;
 }
 
-function Sheet({ person, saved }: { person: string; saved: BowlPicks | null }) {
-  const futureGames = useFootballFutureGames();
+function Sheet({
+  person,
+  probabilities,
+  saved,
+}: {
+  person: string;
+  probabilities: readonly BowlWinProbability[];
+  saved: BowlPicks | null;
+}) {
   const submit = useSubmitBowlPicks();
 
   // A local draft with unsaved changes wins over the saved sheet;
@@ -188,7 +200,7 @@ function Sheet({ person, saved }: { person: string; saved: BowlPicks | null }) {
       BOWL_PICK_GAMES.map((game) => {
         const team1 = resolveTeam(game.team1, picks);
         const team2 = resolveTeam(game.team2, picks);
-        const prob = team1 && team2 ? matchupProbability(team1, team2, futureGames.data?.games) : null;
+        const prob = team1 && team2 ? matchupProbability(team1, team2, probabilities) : null;
         const favorite =
           team1 && team2 && prob ? (prob.team1 >= prob.team2 ? { team: team1, p: prob.team1 } : { team: team2, p: prob.team2 }) : null;
         const pick = picks[game.number];
@@ -208,7 +220,7 @@ function Sheet({ person, saved }: { person: string; saved: BowlPicks | null }) {
         };
         return { ...sortValues, number: game.number, game, team1, team2, favorite };
       }),
-    [picks, futureGames.data],
+    [picks, probabilities],
   );
 
   const download = () => {

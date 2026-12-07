@@ -16,7 +16,6 @@ import {
 } from "../bowl-picks-input";
 import { currentSeason } from "../seasons";
 import { matchupProbability, teamKey } from "@/lib/bowl-picks-probability";
-import type { WhatIfGame } from "@/types/football";
 
 const game = (n: number) => BOWL_PICK_GAMES.find((g) => g.number === n)!;
 
@@ -91,21 +90,22 @@ describe("bowl picks entry sheet config", () => {
     expect(resolveTeam(fiesta.team2, picks)).toBe("Texas Tech");
     expect(picks[33].winner).toBe("Texas Tech");
 
-    picks = prunePicks({ ...picks, 9: { winner: "Miami (FL)", points: 5 } });
-    expect(resolveTeam(fiesta.team2, picks)).toBe("Miami (FL)");
+    picks = prunePicks({ ...picks, 9: { winner: "Miami", points: 5 } });
+    expect(resolveTeam(fiesta.team2, picks)).toBe("Miami");
     expect(picks[33].winner).toBe("");
   });
 });
 
 describe("JThom probability matching", () => {
-  const futureGame = (home: string, away: string, p: number) =>
-    ({ home_team: home, away_team: away, home_probability: p, away_probability: 1 - p }) as WhatIfGame;
+  const probs = [
+    { team: "James Madison", opponent: "Pittsburgh", probability: 0.6 },
+    { team: "Tulsa", opponent: "Kennesaw State", probability: 0.85 },
+  ];
 
-  it("matches names loosely and in either order", () => {
-    expect(teamKey("Miami (FL)")).toBe("miami");
-    expect(teamKey("Pittsburgh")).toBe("pitt");
-    const games = [futureGame("James Madison", "Pitt", 0.6)];
-    expect(matchupProbability("Pittsburgh", "James Madison", games)).toEqual({ team1: 0.4, team2: 0.6 });
-    expect(matchupProbability("Utah", "Texas", games)).toBeNull();
+  it("matches either team's entry, names compared loosely", () => {
+    expect(teamKey("Hawai'i")).toBe(teamKey("Hawaii"));
+    expect(matchupProbability("Pittsburgh", "James Madison", probs)).toEqual({ team1: 0.4, team2: 0.6 });
+    expect(matchupProbability("Kennesaw State", "Tulsa", probs)?.team2).toBe(0.85);
+    expect(matchupProbability("Utah", "Texas", probs)).toBeNull();
   });
 });
