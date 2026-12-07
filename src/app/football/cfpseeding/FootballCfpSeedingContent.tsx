@@ -24,13 +24,16 @@ function track(name: string) {
     .catch(() => undefined);
 }
 
-const LEGEND = (
+const legend = (locked: boolean) => (
   <p className="text-[11px] text-gray-500 dark:text-gray-400">
     Ranks: <span className="text-blue-600 dark:text-blue-400">#1–25</span> CFP ranking,{" "}
     <span className="text-gray-400">#26+</span> composite rating order;{" "}
     <span className="rounded bg-amber-100 px-0.5 ring-1 ring-amber-400 dark:bg-amber-900/60">ringed</span> = title
-    game. The number in each card&apos;s corner is the seeds it can get with your order (3/4 = seed 3 or 4,
-    3-5 = seeds 3 to 5), depending on the other title games. Rtg = rank in our composite rating; SOR / SOS = ESPN strength of record / schedule ranks (current);
+    game.{" "}
+    {locked
+      ? "The number in each card's corner is its seed."
+      : "The number in each card's corner is the seeds it can get with your order (3/4 = seed 3 or 4, 3-5 = seeds 3 to 5), depending on the other title games."}{" "}
+    Rtg = rank in our composite rating; SOR / SOS = ESPN strength of record / schedule ranks (current);
     TWV includes each card&apos;s title-game result, TWV* leaves out a title-game loss. Hover a logo for the name.
   </p>
 );
@@ -44,7 +47,13 @@ export default function FootballCfpSeedingContent() {
   // The Seeds 1-11 entry picked on the main page: shared by the sideways
   // ladder and the stat cards, so picking one highlights it in both.
   const [picked, setPicked] = useState<string | null>(null);
-  const order = useMemo(() => orderState ?? ballot?.entries.map((e) => e.id) ?? [], [orderState, ballot]);
+  // Locked: every title game is played and the backend sends the
+  // committee's final seeding, which can't be changed (user, 2026-12-07).
+  const locked = ballot?.locked === true;
+  const order = useMemo(
+    () => (locked ? null : orderState) ?? ballot?.entries.map((e) => e.id) ?? [],
+    [locked, orderState, ballot],
+  );
   const g5Order = useMemo(() => g5State ?? ballot?.g5_entries.map((e) => e.id) ?? [], [g5State, ballot]);
 
   const byId = useMemo(
@@ -108,7 +117,7 @@ export default function FootballCfpSeedingContent() {
   // An order made under older rules (they're refetched while the page is
   // open) can't move; say so and offer the new starting order.
   const rulesChanged =
-    orderState !== null && !isValidOrder(order.filter((id) => byId.has(id)), mainRules);
+    !locked && orderState !== null && !isValidOrder(order.filter((id) => byId.has(id)), mainRules);
 
   const reset = () => {
     setOrder(null);
@@ -126,8 +135,15 @@ export default function FootballCfpSeedingContent() {
         <div className="-mt-2 space-y-5 md:-mt-6">
           <div>
             <h1 className="text-[clamp(1.25rem,2.2vw,1.75rem)] font-bold leading-[1.1] tracking-[-0.035em] text-slate-700 dark:text-slate-300">
-              CFP Seeding Ballot
+              {locked ? "Final CFP Seeding" : "CFP Seeding Ballot"}
             </h1>
+            {locked ? (
+              <p className="mt-2 max-w-3xl text-sm text-gray-700 dark:text-gray-200">
+                The committee&apos;s final seeding after the conference championship games. The ladder and the
+                stat cards show the 12 seeds in order; the Team summary and bracket below follow it.
+              </p>
+            ) : (
+            <>
             <p className="mt-2 max-w-3xl text-sm text-gray-700 dark:text-gray-200">
               Rank teams the way you think the committee will after the conference championship games. Use
               either the ladder or the stat cards under it: they show the same order, and a change in one shows
@@ -143,6 +159,8 @@ export default function FootballCfpSeedingContent() {
               Your seed odds show in the Team summary below and change as you move teams. Reset puts every
               team back where it started.
             </p>
+            </>
+            )}
           </div>
 
               {rulesChanged && (
@@ -155,7 +173,7 @@ export default function FootballCfpSeedingContent() {
               )}
               <section className="card">
                 <h2 className="mb-2 text-lg font-semibold text-slate-700 dark:text-slate-200">
-                  Your CFP Seeding Ladder
+                  {locked ? "CFP Seeding Ladder" : "Your CFP Seeding Ladder"}
                 </h2>
                 {/* The sideways ladder sits above the stat cards; both edit
                     the same order (user, 2026-12-02). */}
@@ -169,11 +187,12 @@ export default function FootballCfpSeedingContent() {
                     onChange={moveOn("ladder")}
                     selected={picked}
                     onSelect={setPicked}
+                    locked={locked}
                   />
                   <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    Teams not playing sit on the line; title-game winners are above it, losers below. Tap a
-                    logo, then a green + to move it there. The stat cards below follow the same order, and
-                    a team picked in one is picked in the other.
+                    {locked
+                      ? "Teams that didn't play a title game sit on the line; title-game winners are above it, losers below."
+                      : "Teams not playing sit on the line; title-game winners are above it, losers below. Tap a logo, then a green + to move it there. The stat cards below follow the same order, and a team picked in one is picked in the other."}
                   </p>
                 </div>
                 <BallotBoard
@@ -187,14 +206,17 @@ export default function FootballCfpSeedingContent() {
                   onChange={moveOn("cards")}
                   selected={picked}
                   onSelect={setPicked}
+                  locked={locked}
                 />
                 {/* Explanations go under the board (user, 2026-12-02). */}
                 <p className="mt-2 mb-1 text-xs text-gray-500 dark:text-gray-400">
-                  Scroll sideways to see every team. Drag a picked card or use its arrows to move it.
+                  {locked
+                    ? "Scroll sideways to see every team."
+                    : "Scroll sideways to see every team. Drag a picked card or use its arrows to move it."}
                 </p>
-                {LEGEND}
+                {legend(locked)}
               </section>
-              {!g5Decided && (
+              {!g5Decided && !locked && (
               <section className="card">
                 <h2 className="mb-2 text-lg font-semibold text-slate-700 dark:text-slate-200">Seed 12: Group of 5</h2>
                 <BallotBoard
@@ -211,11 +233,13 @@ export default function FootballCfpSeedingContent() {
                 </p>
               </section>
               )}
+              {!locked && (
               <div className="flex flex-wrap items-center gap-2">
                 <button type="button" onClick={reset} className="rounded-md border border-gray-300 px-3 py-1.5 text-sm dark:border-gray-600">
                   Reset
                 </button>
               </div>
+              )}
 
           {/* Summary and bracket follow the board. */}
           <TeamSummary ballot={ballot} order={order} g5Order={g5Order} byId={byId} />

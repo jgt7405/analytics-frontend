@@ -31,6 +31,7 @@ export default function LadderRow({
   onChange,
   selected: sharedSelected,
   onSelect,
+  locked = false,
 }: SharedSelection & {
   order: readonly string[];
   byId: ReadonlyMap<string, CfpSeedingEntry>;
@@ -40,9 +41,13 @@ export default function LadderRow({
   /** A fixed last team and its column label. */
   tail?: { entry: CfpSeedingEntry; corner: string; title: string };
   onChange: (order: string[]) => void;
+  /** Final seeding: nothing can be picked or moved. */
+  locked?: boolean;
 }) {
-  // Shared with the stat cards under it.
-  const [selected, setSelected] = useSelection({ selected: sharedSelected, onSelect });
+  // Shared with the stat cards under it. Locked: nothing is ever picked.
+  const [pickedId, setPickedId] = useSelection({ selected: sharedSelected, onSelect });
+  const selected = locked ? null : pickedId;
+  const setSelected = locked ? () => undefined : setPickedId;
   const rowRef = useRef<HTMLDivElement>(null);
   useRevealInRow(rowRef, selected);
   const cur = selected ? order.indexOf(selected) : -1;
@@ -111,6 +116,7 @@ export default function LadderRow({
             const tile = entry.result && (
               <button
                 type="button"
+                disabled={locked}
                 onClick={() => setSelected(isSelected ? null : id)}
                 aria-pressed={isSelected}
                 aria-label={`${i + 1}. ${entryLabel(entry)}${isSelected ? ", picked" : ""}`}
@@ -126,6 +132,8 @@ export default function LadderRow({
                         ? "border-2 border-green-500"
                         : entry.played === "L"
                           ? "border-2 border-red-500"
+                          : locked
+                          ? "border-gray-300 dark:border-gray-600"
                           : "border-gray-300 hover:border-blue-400 dark:border-gray-600",
                 )}
               >
@@ -179,6 +187,7 @@ export default function LadderRow({
                   ) : (
                     <button
                       type="button"
+                      disabled={locked}
                       onClick={() => setSelected(isSelected ? null : id)}
                       aria-pressed={isSelected}
                       aria-label={`${i + 1}. ${entryLabel(entry)}`}
@@ -220,6 +229,7 @@ export default function LadderRow({
                 <button
                   type="button"
                   data-entry={tail.entry.id}
+                  disabled={locked}
                   onClick={() => setSelected(selected === tail.entry.id ? null : tail.entry.id)}
                   aria-pressed={selected === tail.entry.id}
                   aria-label={`${tail.corner}. ${entryLabel(tail.entry)} (fixed)`}

@@ -64,6 +64,9 @@ export interface CfpTeamStats {
 
 export interface CfpSeedingBallot {
   ballot: string;
+  /** Every title game is played: `entries` is the committee's final
+   *  seeding and can't be reordered. Older responses don't have it. */
+  locked?: boolean;
   /** Old single limit; main_max_move / g5_max_move replace it. */
   max_move: number;
   /** Seeds 1-11 distance limit (null = none: `pairs` set the range). */

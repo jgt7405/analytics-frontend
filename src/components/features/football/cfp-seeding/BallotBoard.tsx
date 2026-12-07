@@ -46,6 +46,7 @@ export default function BallotBoard({
   onChange,
   selected: sharedSelected,
   onSelect,
+  locked = false,
 }: SharedSelection & {
   order: readonly string[];
   byId: ReadonlyMap<string, CfpSeedingEntry>;
@@ -58,10 +59,15 @@ export default function BallotBoard({
   /** A fixed last card and its corner text. */
   tail?: { entry: CfpSeedingEntry; corner: string; title: string };
   onChange: (order: string[]) => void;
+  /** Final seeding: the cards are shown only; nothing can be picked,
+   *  dragged or moved. */
+  locked?: boolean;
 }) {
   const boardRef = useRef<HTMLDivElement>(null);
   // Shared with the sideways ladder on /football/cfpseeding.
-  const [selected, setSelected] = useSelection({ selected: sharedSelected, onSelect });
+  const [pickedId, setPickedId] = useSelection({ selected: sharedSelected, onSelect });
+  const selected = locked ? null : pickedId;
+  const setSelected = locked ? () => undefined : setPickedId;
   useRevealInRow(boardRef, selected);
   const [drag, setDrag] = useState<Drag | null>(null);
 
@@ -128,12 +134,12 @@ export default function BallotBoard({
               data-idx={i}
               data-entry={id}
               aria-label={`${i + 1}. ${entryLabel(entry)}`}
-              aria-pressed={isSelected}
-              role="button"
-              tabIndex={0}
+              aria-pressed={locked ? undefined : isSelected}
+              role={locked ? undefined : "button"}
+              tabIndex={locked ? undefined : 0}
               className={cn(
                 "relative [&_img]:pointer-events-none",
-                "cursor-pointer select-none",
+                !locked && "cursor-pointer select-none",
                 isSelected && "cursor-grab touch-none",
                 drag?.moving && isSelected && "cursor-grabbing opacity-40",
               )}
@@ -145,7 +151,7 @@ export default function BallotBoard({
                 }
               }}
               onPointerDown={(e) => {
-                if ((e.target as HTMLElement).closest("button")) return;
+                if (locked || (e.target as HTMLElement).closest("button")) return;
                 // Touch: a first tap only picks the card, so swiping over
                 // cards still scrolls the page. Mouse / pen: press and drag.
                 if (!isSelected && e.pointerType === "touch") return;
@@ -190,7 +196,7 @@ export default function BallotBoard({
                   return;
                 }
                 // Touch tap on a card not yet picked.
-                if (!(e.target as HTMLElement).closest("button")) setSelected(id);
+                if (!locked && !(e.target as HTMLElement).closest("button")) setSelected(id);
               }}
               onPointerCancel={() => setDrag(null)}
             >
@@ -227,12 +233,12 @@ export default function BallotBoard({
         {tail && (
           <div
             data-entry={tail.entry.id}
-            role="button"
-            tabIndex={0}
-            aria-pressed={tailPicked}
+            role={locked ? undefined : "button"}
+            tabIndex={locked ? undefined : 0}
+            aria-pressed={locked ? undefined : tailPicked}
             aria-label={`${tail.corner}. ${entryLabel(tail.entry)} (fixed)`}
             title={`${tail.title}: can't be moved`}
-            className="relative cursor-pointer select-none [&_img]:pointer-events-none"
+            className={cn("relative [&_img]:pointer-events-none", !locked && "cursor-pointer select-none")}
             onClick={() => setSelected(tailPicked ? null : tail.entry.id)}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
