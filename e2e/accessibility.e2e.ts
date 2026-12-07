@@ -318,7 +318,7 @@ test.describe("keyboard and focus", () => {
 
   test("a team link in the standings table opens with Enter", async ({ page }) => {
     await page.goto("/football/standings/");
-    const view = page.getByRole("button", { name: "View Alabama" }).first();
+    const view = page.getByRole("link", { name: "View Alabama" }).first();
     await tabTo(page, view);
     await expect.poll(() => hasVisibleFocus(view)).toBe(true);
     await page.keyboard.press("Enter");

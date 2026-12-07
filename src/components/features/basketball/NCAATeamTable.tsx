@@ -6,10 +6,10 @@ import { useResponsive } from "@/hooks/useResponsive";
 import { getCellColor } from "@/lib/color-utils";
 import { cn } from "@/lib/utils";
 import { NCAATeam } from "@/types/basketball";
-import { useRouter } from "next/navigation";
 import { memo, ReactNode, useEffect, useMemo, useState } from "react";
 import styles from "./NCAATeamTable.module.css";
 import { useConferencePageHeading } from "@/hooks/useConferencePageHeading";
+import TeamPageLink, { teamPagePath } from "@/components/ui/TeamPageLink";
 
 interface NCAATeamTableProps {
   ncaaData: NCAATeam[];
@@ -64,7 +64,6 @@ function NCAATeamTable({
 }: NCAATeamTableProps) {
   const conferenceHeading = useConferencePageHeading("basketball", "ncaa-tourney", season);
   const { isMobile } = useResponsive();
-  const router = useRouter();
   const [sortColumn, setSortColumn] = useState<RoundKey | null>(null);
   const [rowsToShow, setRowsToShow] = useState<number>(ncaaData.length);
   const [inputValue, setInputValue] = useState<string>(
@@ -79,12 +78,7 @@ function NCAATeamTable({
     }
   }, [showAllTeams, ncaaData.length]);
 
-  const navigateToTeam = (teamName: string) => {
-    const path = season
-      ? `/basketball/${season}/team/${encodeURIComponent(teamName)}`
-      : `/basketball/team/${encodeURIComponent(teamName)}`;
-    router.push(path);
-  };
+  const teamHref = (teamName: string) => teamPagePath("basketball", season, teamName);
 
   const sortedTeams = useMemo(() => {
     const teams = [...ncaaData];
@@ -265,13 +259,14 @@ function NCAATeamTable({
                     : index + 1}
                 </td>
                 <td className={cn(styles.stickyBody, styles.teamCol, styles.teamCell)}>
-                  <button
-                    type="button"
+                  <TeamPageLink
+                    buttonLike
+                    href={teamHref(team.team_name)}
                     className={styles.teamButton}
-                    onClick={() => navigateToTeam(team.team_name)}
                     aria-label={`View ${team.team_name}`}
                   >
                     <TeamLogo
+                      noLink
                       logoUrl={team.logo_url}
                       teamName={team.team_name}
                       size={24}
@@ -279,7 +274,7 @@ function NCAATeamTable({
                       className={styles.teamLogo}
                     />
                     <span className={styles.teamName}>{team.team_name}</span>
-                  </button>
+                  </TeamPageLink>
                 </td>
                 {ROUND_ORDER.map((round) => {
                   const value = (team[round as keyof NCAATeam] as number) || 0;

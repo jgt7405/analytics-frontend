@@ -5,9 +5,9 @@ import { useResponsive } from "@/hooks/useResponsive";
 import { formatTeamName } from "@/lib/formatTeamName";
 import { cn } from "@/lib/utils";
 import { FootballStanding } from "@/types/football";
-import { useRouter } from "next/navigation";
 import { ReactNode, useEffect, useMemo, useState } from "react";
 import styles from "./FootballBoxWhiskerChart.module.css";
+import TeamPageLink, { teamPagePath } from "@/components/ui/TeamPageLink";
 
 interface FootballBoxWhiskerChartProps {
   standings: FootballStanding[];
@@ -47,7 +47,6 @@ export default function FootballBoxWhiskerChart({
   season,
   headerRight,
 }: FootballBoxWhiskerChartProps) {
-  const router = useRouter();
   const { isMobile } = useResponsive();
   const [mounted, setMounted] = useState(false);
   const [isDark, setIsDark] = useState(false);
@@ -102,12 +101,7 @@ export default function FootballBoxWhiskerChart({
     return white.includes(color.toLowerCase());
   };
 
-  const navigateToTeam = (teamName: string) => {
-    const path = season
-      ? `/football/${season}/team/${encodeURIComponent(teamName)}`
-      : `/football/team/${encodeURIComponent(teamName)}`;
-    router.push(path);
-  };
+  const teamHref = (teamName: string) => teamPagePath("football", season, teamName);
 
   if (!standings || standings.length === 0) {
     return (
@@ -429,12 +423,14 @@ export default function FootballBoxWhiskerChart({
                         left: 0,
                       }}
                     >
-                      <TeamLogo
-                        logoUrl={team.logo_url}
-                        teamName={team.team_name}
-                        size={logoSize}
-                        onClick={() => navigateToTeam(team.team_name)}
-                      />
+                      <TeamPageLink href={teamHref(team.team_name)} className="flex">
+                        <TeamLogo
+                          noLink
+                          logoUrl={team.logo_url}
+                          teamName={team.team_name}
+                          size={logoSize}
+                        />
+                      </TeamPageLink>
                     </div>
 
                     {/* Team name */}

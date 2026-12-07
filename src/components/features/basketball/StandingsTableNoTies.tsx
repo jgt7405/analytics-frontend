@@ -6,9 +6,9 @@ import { formatTeamName } from "@/lib/formatTeamName";
 import { cn } from "@/lib/utils";
 import { getWinCellColor } from "@/lib/winCellColor";
 import { Standing } from "@/types/basketball";
-import { useRouter } from "next/navigation";
-import { memo, useCallback, useMemo } from "react";
+import { memo, useMemo } from "react";
 import styles from "./StandingsTableNoTies.module.css";
+import TeamPageLink, { teamPagePath } from "@/components/ui/TeamPageLink";
 
 interface StandingsTableNoTiesProps {
   standings: Standing[];
@@ -40,17 +40,8 @@ function StandingsTableNoTies({
   className,
   season,
 }: StandingsTableNoTiesProps) {
-  const router = useRouter();
 
-  const navigateToTeam = useCallback(
-    (teamName: string) => {
-      const path = season
-        ? `/basketball/${season}/team/${encodeURIComponent(teamName)}`
-        : `/basketball/team/${encodeURIComponent(teamName)}`;
-      router.push(path);
-    },
-    [router, season],
-  );
+  const teamHref = (teamName: string) => teamPagePath("basketball", season, teamName);
 
   const sortedTeams = useMemo(
     () =>
@@ -110,13 +101,14 @@ function StandingsTableNoTies({
                   scope="col"
                   data-screenshot-team-header="true"
                 >
-                  <button
-                    type="button"
+                  <TeamPageLink
+                    buttonLike
+                    href={teamHref(team.team_name)}
                     className={styles.teamButton}
-                    onClick={() => navigateToTeam(team.team_name)}
                     aria-label={`View ${team.team_name}`}
                   >
                     <TeamLogo
+                      noLink
                       logoUrl={team.logo_url}
                       teamName={team.team_name}
                       size={32}
@@ -126,7 +118,7 @@ function StandingsTableNoTies({
                     <span className={styles.teamName}>
                       {formatTeamName(team.team_name)}
                     </span>
-                  </button>
+                  </TeamPageLink>
                 </th>
               ))}
             </tr>

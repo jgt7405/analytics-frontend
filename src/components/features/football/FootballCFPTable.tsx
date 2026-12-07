@@ -6,9 +6,9 @@ import { useResponsive } from "@/hooks/useResponsive";
 import { getCellColor } from "@/lib/color-utils";
 import { cn } from "@/lib/utils";
 import { FootballCFPTeam } from "@/types/football";
-import { useRouter } from "next/navigation";
 import { memo, ReactNode, useEffect, useMemo, useState } from "react";
 import styles from "./FootballCFPTable.module.css";
+import TeamPageLink, { teamPagePath } from "@/components/ui/TeamPageLink";
 
 interface FootballCFPTableProps {
   cfpData: FootballCFPTeam[];
@@ -34,7 +34,6 @@ function FootballCFPTable({
   headerRight,
 }: FootballCFPTableProps) {
   const { isMobile } = useResponsive();
-  const router = useRouter();
   const [sortColumn, setSortColumn] = useState<RoundKey | null>(null);
   const [rowsToShow, setRowsToShow] = useState<number>(cfpData.length);
   const [inputValue, setInputValue] = useState<string>(
@@ -49,12 +48,7 @@ function FootballCFPTable({
     }
   }, [showAllTeams, cfpData.length]);
 
-  const navigateToTeam = (teamName: string) => {
-    const path = season
-      ? `/football/${season}/team/${encodeURIComponent(teamName)}`
-      : `/football/team/${encodeURIComponent(teamName)}`;
-    router.push(path);
-  };
+  const teamHref = (teamName: string) => teamPagePath("football", season, teamName);
 
   const roundOrder = useMemo(
     () =>
@@ -288,10 +282,13 @@ function FootballCFPTable({
                     paddingLeft: "0.5rem",
                     left: rankColWidth,
                   }}
-                  onClick={() => navigateToTeam(team.team_name)}
                 >
-                  <div className="flex items-center gap-2">
+                  <TeamPageLink
+                    href={teamHref(team.team_name)}
+                    className="flex items-center gap-2"
+                  >
                     <TeamLogo
+                      noLink
                       logoUrl={team.logo_url}
                       teamName={team.team_name}
                       size={28}
@@ -299,7 +296,7 @@ function FootballCFPTable({
                     <span className="whitespace-normal break-words leading-tight text-[0.88rem] font-semibold">
                       {team.team_name}
                     </span>
-                  </div>
+                  </TeamPageLink>
                 </td>
                 {/* Round cells */}
                 {allRounds.map((round) => {

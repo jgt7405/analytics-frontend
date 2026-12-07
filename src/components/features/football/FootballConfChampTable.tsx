@@ -2,9 +2,9 @@
 
 import TeamLogo from "@/components/ui/TeamLogo";
 import { cn } from "@/lib/utils";
-import { useRouter } from "next/navigation";
 import { memo, ReactNode, useMemo } from "react";
 import styles from "./FootballConfChampTable.module.css";
+import TeamPageLink, { teamPagePath } from "@/components/ui/TeamPageLink";
 
 interface FootballConfChampTeam {
   team_name: string;
@@ -54,14 +54,8 @@ function FootballConfChampTable({
   season,
   headerRight,
 }: FootballConfChampTableProps) {
-  const router = useRouter();
 
-  const navigateToTeam = (teamName: string) => {
-    const path = season
-      ? `/football/${season}/team/${encodeURIComponent(teamName)}`
-      : `/football/team/${encodeURIComponent(teamName)}`;
-    router.push(path);
-  };
+  const teamHref = (teamName: string) => teamPagePath("football", season, teamName);
 
   const activeColumns = useMemo(() => {
     const columns = ["Champ_Game", "Champion"] as const;
@@ -129,13 +123,14 @@ function FootballConfChampTable({
             {sortedTeams.map((team, index) => (
               <tr key={`${team.team_name}-${index}`} className={styles.bodyRow}>
                 <td className={cn(styles.stickyTeam, styles.teamCell)}>
-                  <button
-                    type="button"
+                  <TeamPageLink
+                    buttonLike
+                    href={teamHref(team.team_name)}
                     className={styles.teamButton}
-                    onClick={() => navigateToTeam(team.team_name)}
                     aria-label={`View ${team.team_name}`}
                   >
                     <TeamLogo
+                      noLink
                       logoUrl={team.logo_url}
                       teamName={team.team_name}
                       size={24}
@@ -143,7 +138,7 @@ function FootballConfChampTable({
                       className={styles.teamLogo}
                     />
                     <span className={styles.teamName}>{team.team_name}</span>
-                  </button>
+                  </TeamPageLink>
                 </td>
                 {activeColumns.map((column) => {
                   const value = team[column] || 0;

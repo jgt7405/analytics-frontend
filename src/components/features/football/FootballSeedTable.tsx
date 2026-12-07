@@ -5,9 +5,9 @@ import TeamLogo from "@/components/ui/TeamLogo";
 import { useResponsive } from "@/hooks/useResponsive";
 import { getCellColor } from "@/lib/color-utils";
 import { cn } from "@/lib/utils";
-import { useRouter } from "next/navigation";
 import { memo, ReactNode, useEffect, useMemo, useState } from "react";
 import styles from "./FootballSeedTable.module.css";
+import TeamPageLink, { teamPagePath } from "@/components/ui/TeamPageLink";
 
 interface FootballSeedTeam {
   team_name: string;
@@ -50,7 +50,6 @@ function FootballSeedTable({
   headerRight,
 }: FootballSeedTableProps) {
   const { isMobile } = useResponsive();
-  const router = useRouter();
   const [sortColumn, setSortColumn] = useState<SortColumn>(null);
   const [rowsToShow, setRowsToShow] = useState<number>(seedData.length);
   const [inputValue, setInputValue] = useState<string>(
@@ -65,12 +64,7 @@ function FootballSeedTable({
     }
   }, [showAllTeams, seedData.length]);
 
-  const navigateToTeam = (teamName: string) => {
-    const path = season
-      ? `/football/${season}/team/${encodeURIComponent(teamName)}`
-      : `/football/team/${encodeURIComponent(teamName)}`;
-    router.push(path);
-  };
+  const teamHref = (teamName: string) => teamPagePath("football", season, teamName);
 
   const sortedTeams = useMemo(() => {
     const teams = [...seedData];
@@ -591,12 +585,14 @@ function FootballSeedTable({
                     }}
                   >
                     <div className="flex items-center gap-2">
-                      <TeamLogo
-                        logoUrl={team.logo_url}
-                        teamName={team.team_name}
-                        size={28}
-                        onClick={() => navigateToTeam(team.team_name)}
-                      />
+                      <TeamPageLink href={teamHref(team.team_name)} className="flex">
+                        <TeamLogo
+                          noLink
+                          logoUrl={team.logo_url}
+                          teamName={team.team_name}
+                          size={28}
+                        />
+                      </TeamPageLink>
                       {!isMobile && (
                         <span className="truncate text-[0.88rem] font-semibold">
                           {team.team_name}
