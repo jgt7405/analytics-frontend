@@ -11,8 +11,10 @@ import {
   BOWL_PICK_GAMES,
   BOWL_PICKS_INPUT_SEASON,
   fixedPoints,
+  parseSpread,
   prunePicks,
   resolveTeam,
+  teamLogoUrl,
   teamRefLabel,
   type BowlPickGame,
   type BowlPicks,
@@ -25,6 +27,7 @@ import {
 } from "@/hooks/useFootballBowlPicksEntry";
 import { useFootballFutureGames } from "@/hooks/useFootballFutureGames";
 import { matchupProbability } from "@/lib/bowl-picks-probability";
+import TeamLogo from "@/components/ui/TeamLogo";
 
 interface Draft {
   picks: BowlPicks;
@@ -79,6 +82,54 @@ function csvFor(person: string, picks: BowlPicks): string {
     ];
   });
   return [header, ...rows].map((row) => row.map(cell).join(",")).join("\n");
+}
+
+/** A team's logo (name on hover), or the "Winner of #n" label until the
+ *  person has picked that earlier game. */
+function TeamCell({ team, fallback }: { team: string | null; fallback: string }) {
+  if (!team) return <span className="whitespace-nowrap text-xs text-gray-400">{fallback}</span>;
+  return <TeamLogo logoUrl={teamLogoUrl(team)} teamName={team} size={28} noLink />;
+}
+
+/** The two teams' logos; click one to pick it, click it again to clear. */
+function WinnerPicker({
+  game,
+  teams,
+  winner,
+  onPick,
+}: {
+  game: BowlPickGame;
+  teams: [string, string] | null;
+  winner: string;
+  onPick: (team: string) => void;
+}) {
+  if (!teams) return <span className="whitespace-nowrap text-xs text-gray-400">Pick earlier games</span>;
+  return (
+    <div role="group" aria-label={`Winner of game ${game.number}, ${game.bowl}`} className="flex items-center gap-2">
+      {teams.map((team) => {
+        const selected = winner === team;
+        return (
+          <button
+            key={team}
+            type="button"
+            aria-pressed={selected}
+            aria-label={`Pick ${team}`}
+            title={team}
+            onClick={() => onPick(selected ? "" : team)}
+            className={`rounded-full p-0.5 transition ${
+              selected
+                ? "ring-2 ring-blue-600 ring-offset-1"
+                : winner
+                  ? "opacity-30 grayscale hover:opacity-70 hover:grayscale-0"
+                  : "hover:ring-2 hover:ring-gray-300"
+            }`}
+          >
+            <TeamLogo logoUrl={teamLogoUrl(team)} teamName={team} size={28} noLink showTooltip={false} />
+          </button>
+        );
+      })}
+    </div>
+  );
 }
 
 export default function BowlPicksInputSheet({ person }: { person: string }) {
@@ -211,8 +262,8 @@ function Sheet({ person, saved }: { person: string; saved: BowlPicks | null }) {
       {!message && unsaved && <p className="text-sm text-amber-700">Unsaved changes (kept in this browser until you save).</p>}
 
       <p className="text-xs text-gray-500">
-        CFP quarterfinals are worth 40 points, semifinals 60 and the national championship 80. Later CFP games list the
-        teams you picked to advance. Spreads are opening lines and may have moved. Times are Eastern.
+        Click a logo to pick the winner (hover to see the team). CFP quarterfinals are worth 40 points, semifinals 60 and the
+        national championship 80. Later CFP games list the teams you picked to advance. Spreads are opening lines and may have moved. Times are Eastern.
       </p>
 
       <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white">
@@ -245,23 +296,18 @@ function Sheet({ person, saved }: { person: string; saved: BowlPicks | null }) {
                 <tr key={game.number} className={isCfp ? "bg-blue-50/40" : undefined}>
                   <td className="sticky left-0 bg-white px-2 py-1.5 text-center tabular-nums text-gray-500">{game.number}</td>
                   <td className="whitespace-nowrap px-2 py-1.5 font-medium text-gray-900">{game.bowl}</td>
-                  <td className="whitespace-nowrap px-2 py-1.5">{team1 ?? <span className="text-gray-400">{teamRefLabel(game.team1)}</span>}</td>
-                  <td className="whitespace-nowrap px-2 py-1.5">{team2 ?? <span className="text-gray-400">{teamRefLabel(game.team2)}</span>}</td>
+                  <td className="px-2 py-1.5"><TeamCell team={team1} fallback={teamRefLabel(game.team1)} /></td>
+                  <td className="px-2 py-1.5"><TeamCell team={team2} fallback={teamRefLabel(game.team2)} /></td>
                   <td className="whitespace-nowrap px-2 py-1.5 text-gray-700">{formatDate(game.date)}</td>
                   <td className="whitespace-nowrap px-2 py-1.5 text-gray-700">{game.time}</td>
                   <td className="whitespace-nowrap px-2 py-1.5 text-gray-700">{game.tv}</td>
                   <td className="px-2 py-1.5">
-                    <select
-                      aria-label={`Winner of game ${game.number}, ${game.bowl}`}
-                      value={pick?.winner ?? ""}
-                      onChange={(e) => setWinner(game, e.target.value)}
-                      disabled={!team1 || !team2}
-                      className="w-44 rounded border border-gray-300 bg-white px-1.5 py-1 text-sm disabled:bg-gray-100 disabled:text-gray-400"
-                    >
-                      <option value="">{team1 && team2 ? "Select winner" : "Pick earlier games"}</option>
-                      {team1 && <option value={team1}>{team1}</option>}
-                      {team2 && <option value={team2}>{team2}</option>}
-                    </select>
+                    <WinnerPicker
+                      game={game}
+                      teams={team1 && team2 ? [team1, team2] : null}
+                      winner={pick?.winner ?? ""}
+                      onPick={(team) => setWinner(game, team)}
+                    />
                   </td>
                   <td className="px-2 py-1.5">
                     {fixed != null ? (
@@ -280,10 +326,24 @@ function Sheet({ person, saved }: { person: string; saved: BowlPicks | null }) {
                     )}
                   </td>
                   <td className="whitespace-nowrap px-2 py-1.5 tabular-nums text-gray-700">
-                    {favorite ? `${favorite.team} ${pct(favorite.p)}` : <span className="text-gray-400">—</span>}
+                    {favorite?.team ? (
+                      <span className="inline-flex items-center gap-1.5">
+                        <TeamLogo logoUrl={teamLogoUrl(favorite.team)} teamName={favorite.team} size={20} noLink />
+                        {pct(favorite.p)}
+                      </span>
+                    ) : (
+                      <span className="text-gray-400">—</span>
+                    )}
                   </td>
                   <td className="whitespace-nowrap px-2 py-1.5 tabular-nums text-gray-700">
-                    {game.spread ?? <span className="text-gray-400">—</span>}
+                    {game.spread ? (
+                      <span className="inline-flex items-center gap-1.5">
+                        <TeamLogo logoUrl={teamLogoUrl(parseSpread(game.spread).favorite)} teamName={parseSpread(game.spread).favorite} size={20} noLink />
+                        {parseSpread(game.spread).line}
+                      </span>
+                    ) : (
+                      <span className="text-gray-400">—</span>
+                    )}
                   </td>
                 </tr>
               );

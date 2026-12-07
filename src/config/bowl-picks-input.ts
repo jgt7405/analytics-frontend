@@ -124,6 +124,23 @@ export const BOWL_PICK_GAMES: readonly BowlPickGame[] = [
   g(47, "CFP National Championship", { winnerOf: 45 }, { winnerOf: 46 }, "2027-01-25", "7:30 PM", "ABC", null, "cfpChampionship"),
 ];
 
+// Logo files in public/images/team_logos are the lowercased name with
+// underscores; these teams' files go by another name.
+const LOGO_FILE_OVERRIDES: Record<string, string> = {
+  UConn: "connecticut",
+  "Miami (FL)": "miami",
+  Louisiana: "louisiana-lafayette",
+};
+
+export const teamLogoUrl = (team: string): string =>
+  `/images/team_logos/${LOGO_FILE_OVERRIDES[team] ?? team.toLowerCase().replace(/ /g, "_")}.png`;
+
+/** "Tulsa -7.5" -> { favorite: "Tulsa", line: "-7.5" }. */
+export function parseSpread(spread: string): { favorite: string; line: string } {
+  const i = spread.lastIndexOf(" ");
+  return { favorite: spread.slice(0, i), line: spread.slice(i + 1) };
+}
+
 /** One person's pick for one game. */
 export interface BowlPick {
   winner: string;

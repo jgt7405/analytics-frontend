@@ -1,11 +1,15 @@
+import fs from "fs";
+import path from "path";
 import {
   BOWL_PICK_GAMES,
   BOWL_PICKS_INPUT_SEASON,
   BOWL_PICKS_PARTICIPANTS,
   fixedPoints,
   isBowlPicksParticipant,
+  parseSpread,
   prunePicks,
   resolveTeam,
+  teamLogoUrl,
 } from "../bowl-picks-input";
 import { currentSeason } from "../seasons";
 import { matchupProbability, teamKey } from "@/lib/bowl-picks-probability";
@@ -39,6 +43,20 @@ describe("bowl picks entry sheet config", () => {
     expect(byRound("cfpChampionship")).toEqual([80]);
     expect(fixedPoints(game(1))).toBeNull();
     expect(byRound("cfpFirstRound")).toEqual([null, null, null, null]);
+  });
+
+  it("has a logo file for every team, and every spread's favorite plays in the game", () => {
+    for (const g of BOWL_PICK_GAMES) {
+      const teams = [g.team1, g.team2].filter((t): t is string => typeof t === "string");
+      for (const team of teams) {
+        expect([team, fs.existsSync(path.join(process.cwd(), "public", teamLogoUrl(team)))]).toEqual([team, true]);
+      }
+      if (g.spread) {
+        const { favorite, line } = parseSpread(g.spread);
+        expect(teams).toContain(favorite);
+        expect(line).toMatch(/^-\d+(\.5)?$/);
+      }
+    }
   });
 
   it("has a page for each person", () => {
