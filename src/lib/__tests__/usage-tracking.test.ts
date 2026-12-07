@@ -11,7 +11,7 @@ jest.mock("@/services/statistics-api", () => ({
   sendSiteUsageEvents: (...args: unknown[]) => sendSiteUsageEvents(...args),
 }));
 
-import { controlName, deviceType, isForeignError, recordPageEvent, requestFailureCause, scriptErrorLabel, scrollPercent, trackCompare, trackError, trackFeature, trackWebVital } from "../usage-tracking";
+import { controlName, deviceType, isForeignError, isOtherScript, recordPageEvent, requestFailureCause, scriptErrorLabel, scrollPercent, trackCompare, trackError, trackFeature, trackWebVital } from "../usage-tracking";
 
 const view = (path: string, viewId: string): SiteUsageEvent => ({
   event_type: "page_view", path, sport: "basketball", page: "wins",
@@ -147,6 +147,20 @@ describe("isForeignError", () => {
   it("keeps the site's own errors", () => {
     expect(isForeignError("Uncaught Error: Minified React error #418", "https://www.jthomanalytics.com/_next/static/chunks/a.js")).toBe(false);
     expect(isForeignError("Uncaught TypeError: Cannot read properties of null (reading 'getParsed')")).toBe(false);
+  });
+});
+
+describe("isOtherScript", () => {
+  const origin = "https://www.jthomanalytics.com";
+  it("marks errors whose stack names only other sites' scripts", () => {
+    expect(isOtherScript(origin, undefined, "TypeError: Cannot call a class as a function\n    at a (https://cdn.example.com/inject.js:1:20)")).toBe(true);
+    expect(isOtherScript(origin, "https://cdn.example.com/inject.js")).toBe(true);
+  });
+  it("keeps errors from this site, or with nothing to go on", () => {
+    expect(isOtherScript(origin, undefined, "TypeError: x\n    at a (https://cdn.example.com/x.js:1:2)\n    at b (https://www.jthomanalytics.com/_next/static/chunks/a.js:1:2)")).toBe(false);
+    expect(isOtherScript(origin, `${origin}/basketball/team/Duke`)).toBe(false);
+    expect(isOtherScript(origin, undefined, "TimeoutError: The operation timed out.")).toBe(false);
+    expect(isOtherScript(origin)).toBe(false);
   });
 });
 

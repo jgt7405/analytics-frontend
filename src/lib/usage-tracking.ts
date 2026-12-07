@@ -161,6 +161,21 @@ export function isForeignError(message: string, filename?: string, stack?: strin
   return FOREIGN_MESSAGE.test(message) || EXTENSION_URL.test(filename ?? "") || EXTENSION_URL.test(stack ?? "");
 }
 
+/** Whether an error came from a script outside this site: a stack (or the
+ *  error event's filename) that names script URLs, none of them on this
+ *  site's origin. The Dec 5-7 report's three team-page errors ("TimeoutError:
+ *  operation timed out", "Cannot call a class as a function" and a reason-less
+ *  rejection, one visit within a minute) match nothing this site runs: its
+ *  requests catch their own timeouts and its classes aren't transpiled. An
+ *  in-app browser or injected script is likely, so they are marked rather
+ *  than dropped. Errors with no URLs to go on (a DOMException's stack is
+ *  often empty) count as this site's. */
+export function isOtherScript(origin: string, filename?: string, stack?: string): boolean {
+  const urls: string[] = [...((stack ?? "").match(/\b(?:https?|blob):\/\/[^\s)]+/g) ?? [])];
+  if (filename && /^(?:https?|blob):/.test(filename)) urls.push(filename);
+  return urls.length > 0 && !urls.some((url) => url.startsWith(origin) || url.startsWith(`blob:${origin}`));
+}
+
 /** The label a script error is counted under. Browsers word one error
  *  differently ("Uncaught Error: ..." or "Error: ..."), and React's
  *  production errors are mostly a link to its docs, cut off at 200
@@ -259,14 +274,17 @@ function listen() {
     const message = event.message || "Script error";
     const stack = event.error instanceof Error ? event.error.stack : undefined;
     if (!isForeignError(message, event.filename, stack)) {
-      trackError("js_error", scriptErrorLabel(message, document.documentElement));
+      const other = isOtherScript(window.location.origin, event.filename, stack);
+      trackError("js_error", `${scriptErrorLabel(message, document.documentElement)}${other ? " (other script)" : ""}`);
     }
   });
   window.addEventListener("unhandledrejection", (event) => {
     const reason: unknown = event.reason;
     const message = reason instanceof Error ? reason.message : String(reason ?? "Unhandled rejection");
-    if (!isForeignError(message, undefined, reason instanceof Error ? reason.stack : undefined)) {
-      trackError("js_error", scriptErrorLabel(message, document.documentElement));
+    const stack = reason instanceof Error ? reason.stack : undefined;
+    if (!isForeignError(message, undefined, stack)) {
+      const other = isOtherScript(window.location.origin, undefined, stack);
+      trackError("js_error", `${scriptErrorLabel(message, document.documentElement)}${other ? " (other script)" : ""}`);
     }
   });
   window.addEventListener("appinstalled", () => trackFeature("App installed"));
