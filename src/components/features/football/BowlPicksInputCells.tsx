@@ -5,12 +5,24 @@
 import TeamLogo from "@/components/ui/TeamLogo";
 import { POINT_CHOICES, teamLogoUrl, type BowlPickGame } from "@/config/bowl-picks-input";
 import type { BowlSortKey, BowlSortState } from "@/lib/bowl-picks-sort";
+import { TEAL_COLOR } from "./whatif/data";
 
 /** A team's logo (name on hover), or the "Winner of #n" label until the
  *  person has picked that earlier game. */
 export function TeamCell({ team, fallback }: { team: string | null; fallback: string }) {
   if (!team) return <span className="whitespace-nowrap text-xs text-gray-400">{fallback}</span>;
-  return <TeamLogo logoUrl={teamLogoUrl(team)} teamName={team} size={28} noLink />;
+  // The team's page opens in a new tab so the sheet (and unsaved picks) stays put.
+  return (
+    <a
+      href={`/football/team/${encodeURIComponent(team)}/`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${team} team page (opens in a new tab)`}
+      className="inline-block rounded-full hover:ring-2 hover:ring-gray-300"
+    >
+      <TeamLogo logoUrl={teamLogoUrl(team)} teamName={team} size={28} noLink />
+    </a>
+  );
 }
 
 /** A team's logo followed by a value, e.g. a win % or a line. */
@@ -48,12 +60,11 @@ export function WinnerPicker({
             aria-label={`Pick ${team}`}
             title={team}
             onClick={() => onPick(selected ? "" : team)}
-            className={`rounded-full p-0.5 transition ${
-              selected
-                ? "ring-2 ring-blue-600 ring-offset-1"
-                : winner
-                  ? "opacity-30 grayscale hover:opacity-70 hover:grayscale-0"
-                  : "hover:ring-2 hover:ring-gray-300"
+            // The picked team gets the what-if page's teal ring, thicker
+            // than the gray one around the other team.
+            style={{ border: selected ? `4px solid ${TEAL_COLOR}` : "2px solid #d1d5db", padding: selected ? 0 : 2 }}
+            className={`rounded-full bg-white transition ${
+              selected ? "" : winner ? "opacity-30 grayscale hover:opacity-70 hover:grayscale-0" : "hover:border-gray-400"
             }`}
           >
             <TeamLogo logoUrl={teamLogoUrl(team)} teamName={team} size={28} noLink showTooltip={false} />

@@ -163,11 +163,11 @@ function Sheet({
     return { picked, points, pointsLeft };
   }, [picks]);
 
-  const save = () => {
+  const save = (sheet: BowlPicks = picks, okText = "Picks saved.") => {
     const rows = rowsFromPicks(
       Object.fromEntries(
         BOWL_PICK_GAMES.map((game) => {
-          const pick = picks[game.number];
+          const pick = sheet[game.number];
           return [game.number, { winner: pick?.winner ?? "", points: fixedPoints(game) ?? pick?.points ?? null, notes: pick?.notes ?? "" }];
         }),
       ),
@@ -177,21 +177,27 @@ function Sheet({
       {
         onSuccess: () => {
           setUnsaved(false);
-          writeDraft(person, { picks, unsaved: false });
-          setMessage({ kind: "ok", text: "Picks saved." });
+          writeDraft(person, { picks: sheet, unsaved: false });
+          setMessage({ kind: "ok", text: okText });
         },
         onError: (error) => {
-          const status = (error as { status?: number }).status;
           setMessage({
             kind: "error",
-            text:
-              status === 404
-                ? "Saving isn't set up on the server yet. Your picks are kept in this browser; use Download CSV to send them in."
-                : `Couldn't save (${error.message}). Your picks are kept in this browser.`,
+            text: `Couldn't save (${error.message}). Your picks are kept in this browser; try again, or use Download CSV.`,
           });
         },
       },
     );
+  };
+
+  // Reset: clear every pick, point value and note, here and in the saved
+  // copy, after the person confirms.
+  const reset = () => {
+    if (!window.confirm(`Clear all of ${person}'s picks, points and notes? This also clears the saved copy.`)) return;
+    setPicks({});
+    setUnsaved(true);
+    writeDraft(person, { picks: {}, unsaved: true });
+    save({}, "Sheet cleared.");
   };
 
   // One row per game with its resolved teams and a value per sortable column.
@@ -249,6 +255,14 @@ function Sheet({
           </Link>
           <button
             type="button"
+            onClick={reset}
+            disabled={submit.isPending}
+            className="rounded border border-red-300 bg-white px-3 py-1.5 text-sm text-red-700 hover:bg-red-50 disabled:opacity-60"
+          >
+            Reset
+          </button>
+          <button
+            type="button"
             onClick={download}
             className="rounded border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-800 hover:bg-gray-50"
           >
@@ -256,7 +270,7 @@ function Sheet({
           </button>
           <button
             type="button"
-            onClick={save}
+            onClick={() => save()}
             disabled={submit.isPending}
             className="rounded bg-blue-700 px-4 py-1.5 text-sm font-medium text-white hover:bg-blue-800 disabled:opacity-60"
           >

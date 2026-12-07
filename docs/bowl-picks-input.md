@@ -6,9 +6,11 @@ Ben, Claire, Logan). The people, games, kickoff times, TV and spreads are in
 `src/config/bowl-picks-input.ts`. Edit that file to change a matchup or a
 line, or to add a person.
 
-- **Teams** show as logos; hover for the name. Every column heading sorts
+- **Teams** show as logos; hover for the name. A logo in Team 1 or
+  Team 2 opens that team's page in a new tab. Every column heading sorts
   the table (click again to reverse).
-- **Winner**: click one of the game's two logos (click it again to clear). Later CFP games (games 33
+- **Winner**: click one of the game's two logos (click it again to clear).
+  The pick gets a thick teal ring, the what-if page's color. Later CFP games (games 33
   and 38–40 for the quarterfinals, 45–46 for the semifinals, 47 for the title
   game) list the team that person picked to win the earlier game. Changing an
   earlier pick clears the later picks that depended on it.
@@ -17,23 +19,28 @@ line, or to add a person.
   Fixed at 40 for the quarterfinals, 60 for the semifinals and 80 for the
   national championship.
 - **Notes**: free text per game, up to 500 characters.
-- **JThom Win %**: the favorite's probability from `football/all_future_games`,
-  matched by team name (`src/lib/bowl-picks-probability.ts`). It shows "—"
-  when that list doesn't have the game.
+- **JThom Win %**: the favorite's probability from the teams' postseason
+  schedules (`football/team/<name>` → `postseason_schedule.team_win_prob`,
+  what the team page shows), collected on the server by
+  `getBowlWinProbabilitiesServer` and matched by team name
+  (`src/lib/bowl-picks-probability.ts`). Later CFP rounds show "—" until their
+  opponents are set.
+- **Reset** clears every pick, points value and note, in the browser and in
+  the saved copy, after a confirmation prompt.
 - Picks are kept in the browser (`localStorage`) as they change. **Save
   picks** posts them to the backend. **Download CSV** gives the sheet with
   `<Name> Winner` / `<Name> Points` / `<Name> Notes` columns.
 
-## Backend endpoints this needs (not built yet)
+## Backend endpoints
 
-Until these exist, Save returns 404, and the page tells the person to use
-Download CSV. Both are registered in `src/api/endpoints.ts`. The proxy
-validates the POST body against `src/api/schemas.ts`.
+Built in `jthom_prod_backend` (`app/api/football/bowl_pick_entries.py`).
+Both are registered in `src/api/endpoints.ts`. The proxy validates the
+POST body against `src/api/schemas.ts`. If the backend is unreachable,
+Save says so, and the picks stay in the browser.
 
 ### `GET /api/football/bowl-picks/entry/<person>`
 
-The person's saved picks for the current season. Return 404 when they have
-none.
+The person's saved picks for the current season; 404 when they have none.
 
 ```json
 {
@@ -51,25 +58,25 @@ none.
 
 Body: `{ "season", "person", "picks": [{ "game", "winner", "points", "notes" }] }`.
 `picks` holds one row per game. A game with no pick has an empty `winner`.
-The fixed CFP points are already filled in. The page lets each of 1-40 be
-used once across the other games; the backend should reject a sheet that
-repeats one. Replace that person's rows for
-the season and return `{ "success": true }`.
+The fixed CFP points are already filled in. Replaces that person's rows for
+the season and returns `{ "success": true, "person", "games" }`.
 
-The backend should accept only the eight names above. The site has no logins,
-so anyone who knows the URL can change any sheet. If that matters, add a
-per-person code before the games start.
+The backend accepts only the eight names, the current season, games 1-47,
+points 1-40 each used once (the CFP games are forced to 40/60/80), winners
+up to 80 characters and notes up to 500. Anything else is a 400. The site
+has no logins, so anyone who knows the URL can change any sheet. If that
+matters, add a per-person code before the games start.
 
-Suggested table:
+Table (created on first use):
 
 ```sql
-CREATE TABLE bowl_pick_entries (
-  season      text    NOT NULL,
-  person      text    NOT NULL,
-  game        integer NOT NULL,
-  winner      text    NOT NULL DEFAULT '',
+CREATE TABLE football_bowl_pick_entries (
+  season      text        NOT NULL,
+  person      text        NOT NULL,
+  game        integer     NOT NULL,
+  winner      text        NOT NULL DEFAULT '',
   points      integer,
-  notes       text    NOT NULL DEFAULT '',
+  notes       text        NOT NULL DEFAULT '',
   updated_at  timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (season, person, game)
 );
