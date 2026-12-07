@@ -1,0 +1,36 @@
+import Link from "next/link";
+import { sportPageMetadata } from "@/app/metadata";
+import PageLayoutWrapper from "@/components/layout/PageLayoutWrapper";
+import { BOWL_PICKS_INPUT_SEASON, BOWL_PICKS_PARTICIPANTS, BOWL_PICK_GAMES } from "@/config/bowl-picks-input";
+
+// Not indexed (src/config/sports.ts: indexed: false).
+export const metadata = sportPageMetadata("football", "inputbowlpicks");
+
+export default function InputBowlPicksPage() {
+  return (
+    <PageLayoutWrapper title="Enter Bowl Picks" isLoading={false}>
+      <div className="max-w-xl space-y-4">
+        <p className="text-sm text-gray-700">
+          {BOWL_PICKS_INPUT_SEASON} postseason: {BOWL_PICK_GAMES.length} games. Choose your name to enter your picks.
+        </p>
+        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {BOWL_PICKS_PARTICIPANTS.map((person) => (
+            <li key={person}>
+              <Link
+                href={`/football/inputbowlpicks/${person}/`}
+                className="block rounded-lg border border-gray-200 bg-white px-3 py-2 text-center font-medium text-blue-700 hover:bg-blue-50"
+              >
+                {person}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="text-sm">
+          <Link href="/football/bowlpicks/" className="text-blue-700 hover:underline">
+            See the bowl picks standings
+          </Link>
+        </p>
+      </div>
+    </PageLayoutWrapper>
+  );
+}

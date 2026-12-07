@@ -92,6 +92,20 @@ export const REQUEST_SCHEMAS = {
     order: z.array(z.string().regex(/^[a-z0-9-]{1,60}$/)).min(1).max(40),
     g5_order: z.array(z.string().regex(/^[a-z0-9-]{1,60}$/)).min(1).max(40),
   }),
+  // One person's bowl picks sheet (/football/inputbowlpicks/<person>).
+  "football.bowlPicksSubmit": z.object({
+    season: z.string().regex(/^\d{4}-\d{2}$/),
+    person: z.string().regex(/^[A-Za-z]{1,30}$/),
+    picks: z
+      .array(
+        z.object({
+          game: z.number().int().min(1).max(100),
+          winner: z.string().max(80),
+          points: z.number().int().min(0).max(1000).nullable(),
+        }),
+      )
+      .max(100),
+  }),
   // CFP seeding survey answers: one, or a screen of them (the backend
   // checks the question ids).
   "football.cfpSeedingSurveyVote": z.union([

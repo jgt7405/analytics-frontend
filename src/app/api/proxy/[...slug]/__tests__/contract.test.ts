@@ -27,6 +27,11 @@ const BODIES: Record<string, unknown> = {
     order: ["georgia-w", "utah-w", "notre-dame"],
     g5_order: ["boise-state-w", "liberty-w"],
   },
+  "football.bowlPicksSubmit": {
+    season: "2026-27",
+    person: "Jacob",
+    picks: [{ game: 1, winner: "Tulsa", points: 12 }, { game: 33, winner: "Utah", points: 40 }],
+  },
   "football.cfpSeedingSurveyVote": {
     client_id: "0b6c7f0e-3c1a-4d2e-9f8a-1b2c3d4e5f60",
     answers: [
