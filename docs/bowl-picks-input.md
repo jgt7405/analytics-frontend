@@ -25,6 +25,8 @@ line, or to add a person.
   `getBowlWinProbabilitiesServer` and matched by team name
   (`src/lib/bowl-picks-probability.ts`). Later CFP rounds show "—" until their
   opponents are set.
+- **Reset** clears every pick, points value and note, in the browser and in
+  the saved copy, after a confirmation prompt.
 - Picks are kept in the browser (`localStorage`) as they change. **Save
   picks** posts them to the backend. **Download CSV** gives the sheet with
   `<Name> Winner` / `<Name> Points` / `<Name> Notes` columns.
