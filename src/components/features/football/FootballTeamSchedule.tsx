@@ -16,16 +16,37 @@ interface FootballTeamGame {
   sagarin_rank?: number;
 }
 
+// A bowl or CFP game (the API's postseason_schedule). Listed in its own
+// column so the Away / Neutral / Home records stay regular-season only.
+interface FootballPostseasonGame {
+  date: string;
+  opponent: string;
+  opponent_logo?: string;
+  status: string;
+  game_name?: string;
+  opp_rnk?: number | null;
+}
+
 interface FootballTeamScheduleProps {
   schedule: FootballTeamGame[];
+  postseason?: FootballPostseasonGame[];
   navigateToTeam: (teamName: string) => void;
   className?: string;
+}
+
+interface ScheduleBox {
+  opponent: string;
+  opponent_logo?: string;
+  status: string;
+  rank?: number;
+  label?: string;
 }
 
 type LocationType = "Away" | "Neutral" | "Home";
 
 export default function FootballTeamSchedule({
   schedule,
+  postseason = [],
   className = "",
 }: FootballTeamScheduleProps) {
   const { isMobile } = useResponsive();
@@ -100,73 +121,106 @@ export default function FootballTeamSchedule({
   const boxHeight = isMobile ? 36 : 40;
   const logoSize = isMobile ? 24 : 28;
 
+  const statusText = (status: string) =>
+    status === "W" ? "Win" : status === "L" ? "Loss" : "Scheduled";
+
+  const renderGame = (game: ScheduleBox, key: number) => {
+    const isClickable = !isFCSTeam(game.rank);
+    return (
+      <OptionalTeamLink
+        key={key}
+        teamName={game.opponent}
+        enabled={isClickable}
+        className={`flex items-center justify-between p-2 rounded bg-white dark:bg-slate-900 transition-opacity ${
+          isClickable ? "cursor-pointer hover:opacity-80" : "cursor-default"
+        }`}
+        style={{
+          width: boxWidth,
+          height: boxHeight,
+          border: `2px solid ${getBorderColor(game.status)}`,
+        }}
+        title={`${game.label ? `${game.label}: ` : ""}${game.opponent} (${formatRankingForTitle(game.rank)}) - ${statusText(game.status)}`}
+      >
+        <TeamLogo
+          logoUrl={game.opponent_logo || "/images/team_logos/default.png"}
+          teamName={game.opponent}
+          size={logoSize}
+          noLink
+          className={isClickable ? "cursor-pointer" : ""}
+        />
+        <span className="text-xs text-gray-600 dark:text-gray-300 font-bold">
+          {formatRanking(game.rank)}
+        </span>
+      </OptionalTeamLink>
+    );
+  };
+
+  const renderColumn = (
+    heading: string,
+    games: ScheduleBox[],
+    record: { wins: number; losses: number },
+  ) => (
+    <div key={heading} className="flex-shrink-0">
+      <div className="text-center mb-3">
+        <h3 className="text-sm font-semibold text-gray-600 dark:text-gray-300 -mb-1">
+          {heading}
+        </h3>
+        <div className="text-xs font-semibold text-gray-500 dark:text-gray-300">
+          {record.wins}-{record.losses}
+        </div>
+      </div>
+
+      <div className="space-y-2">
+        {games.length > 0 ? (
+          games.map(renderGame)
+        ) : (
+          <div
+            className="flex items-center justify-center text-xs text-gray-400"
+            style={{
+              width: boxWidth,
+              height: boxHeight,
+              border: "1px dashed var(--border-color)",
+              borderRadius: "4px",
+            }}
+          >
+            None
+          </div>
+        )}
+      </div>
+    </div>
+  );
+
+  const postseasonRecord = {
+    wins: postseason.filter((game) => game.status === "W").length,
+    losses: postseason.filter((game) => game.status === "L").length,
+  };
+
   return (
     <div className={`flex gap-4 overflow-x-auto ${className}`}>
-      {(["Away", "Neutral", "Home"] as const).map((location) => (
-        <div key={location} className="flex-shrink-0">
-          <div className="text-center mb-3">
-            <h3 className="text-sm font-semibold text-gray-600 dark:text-gray-300 -mb-1">
-              {location}
-            </h3>
-            <div className="text-xs font-semibold text-gray-500 dark:text-gray-300">
-              {groupedGames.records[location].wins}-
-              {groupedGames.records[location].losses}
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            {groupedGames.groups[location].length > 0 ? (
-              groupedGames.groups[location].map((game, idx) => {
-                const isClickable = !isFCSTeam(game.sagarin_rank);
-
-                return (
-                  <OptionalTeamLink
-                    key={idx}
-                    teamName={game.opponent}
-                    enabled={isClickable}
-                    className={`flex items-center justify-between p-2 rounded bg-white dark:bg-slate-900 transition-opacity ${
-                      isClickable
-                        ? "cursor-pointer hover:opacity-80"
-                        : "cursor-default"
-                    }`}
-                    style={{
-                      width: boxWidth,
-                      height: boxHeight,
-                      border: `2px solid ${getBorderColor(game.status)}`,
-                    }}
-                    title={`${game.opponent} (${formatRankingForTitle(game.sagarin_rank)}) - ${game.status === "W" ? "Win" : game.status === "L" ? "Loss" : "Scheduled"}`}
-                  >
-                    <TeamLogo
-                      logoUrl={
-                        game.opponent_logo || "/images/team_logos/default.png"
-                      }
-                      teamName={game.opponent}
-                      size={logoSize}
-                      noLink
-                      className={isClickable ? "cursor-pointer" : ""}
-                    />
-                    <span className="text-xs text-gray-600 dark:text-gray-300 font-bold">
-                      {formatRanking(game.sagarin_rank)}
-                    </span>
-                  </OptionalTeamLink>
-                );
-              })
-            ) : (
-              <div
-                className="flex items-center justify-center text-xs text-gray-400"
-                style={{
-                  width: boxWidth,
-                  height: boxHeight,
-                  border: "1px dashed var(--border-color)",
-                  borderRadius: "4px",
-                }}
-              >
-                None
-              </div>
-            )}
-          </div>
-        </div>
-      ))}
+      {(["Away", "Neutral", "Home"] as const).map((location) =>
+        renderColumn(
+          location,
+          groupedGames.groups[location].map((game) => ({
+            opponent: game.opponent,
+            opponent_logo: game.opponent_logo,
+            status: game.status,
+            rank: game.sagarin_rank,
+          })),
+          groupedGames.records[location],
+        ),
+      )}
+      {postseason.length > 0 &&
+        renderColumn(
+          "Postseason",
+          postseason.map((game) => ({
+            opponent: game.opponent,
+            opponent_logo: game.opponent_logo,
+            status: game.status,
+            rank: game.opp_rnk ?? undefined,
+            label: game.game_name || "Postseason",
+          })),
+          postseasonRecord,
+        )}
     </div>
   );
 }
