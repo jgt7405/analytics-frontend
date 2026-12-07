@@ -144,9 +144,18 @@ export function parseSpread(spread: string): { favorite: string; line: string } 
 /** One person's pick for one game. */
 export interface BowlPick {
   winner: string;
-  /** Entered points; ignored for games with fixed points. */
+  /** Entered points, 1..ENTERED_POINTS_MAX, each used once; ignored for
+   *  games with fixed points. */
   points: number | null;
+  /** Free-form notes. */
+  notes?: string;
 }
+
+/** Games without fixed points take entered points: the numbers 1 to the
+ *  count of such games (40), each used on exactly one game. */
+export const ENTERED_POINTS_MAX = BOWL_PICK_GAMES.filter((game) => fixedPoints(game) == null).length;
+
+export const POINT_CHOICES: readonly number[] = Array.from({ length: ENTERED_POINTS_MAX }, (_, i) => i + 1);
 
 export type BowlPicks = Record<number, BowlPick>;
 
@@ -174,11 +183,32 @@ export function teamRefLabel(ref: BowlTeamRef): string {
  */
 export function prunePicks(picks: BowlPicks): BowlPicks {
   const next: BowlPicks = { ...picks };
+  const usedPoints = new Set<number>();
   for (const game of BOWL_PICK_GAMES) {
     const pick = next[game.number];
-    if (!pick?.winner) continue;
-    const teams = [resolveTeam(game.team1, next), resolveTeam(game.team2, next)];
-    if (!teams.includes(pick.winner)) next[game.number] = { ...pick, winner: "" };
+    if (!pick) continue;
+    let { winner, points } = pick;
+    if (winner) {
+      const teams = [resolveTeam(game.team1, next), resolveTeam(game.team2, next)];
+      if (!teams.includes(winner)) winner = "";
+    }
+    // Entered points must be 1..max and unused by an earlier game (a sheet
+    // saved before the one-use rule could repeat a number).
+    if (points != null) {
+      const valid = fixedPoints(game) == null && Number.isInteger(points) && points >= 1 && points <= ENTERED_POINTS_MAX;
+      if (!valid || usedPoints.has(points)) points = null;
+      else usedPoints.add(points);
+    }
+    if (winner !== pick.winner || points !== pick.points) next[game.number] = { ...pick, winner, points };
   }
   return next;
+}
+
+/** Entered point values used by games other than `gameNumber`. */
+export function pointsUsedElsewhere(picks: BowlPicks, gameNumber: number): Set<number> {
+  const used = new Set<number>();
+  for (const [game, pick] of Object.entries(picks)) {
+    if (Number(game) !== gameNumber && pick.points != null) used.add(pick.points);
+  }
+  return used;
 }

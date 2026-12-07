@@ -101,7 +101,8 @@ export const REQUEST_SCHEMAS = {
         z.object({
           game: z.number().int().min(1).max(100),
           winner: z.string().max(80),
-          points: z.number().int().min(0).max(1000).nullable(),
+          points: z.number().int().min(1).max(80).nullable(),
+          notes: z.string().max(500).optional(),
         }),
       )
       .max(100),

@@ -4,6 +4,9 @@ import {
   BOWL_PICK_GAMES,
   BOWL_PICKS_INPUT_SEASON,
   BOWL_PICKS_PARTICIPANTS,
+  ENTERED_POINTS_MAX,
+  POINT_CHOICES,
+  pointsUsedElsewhere,
   fixedPoints,
   isBowlPicksParticipant,
   parseSpread,
@@ -57,6 +60,23 @@ describe("bowl picks entry sheet config", () => {
         expect(line).toMatch(/^-\d+(\.5)?$/);
       }
     }
+  });
+
+  it("offers points 1-40, each number on one game only", () => {
+    expect(ENTERED_POINTS_MAX).toBe(40);
+    expect(POINT_CHOICES[0]).toBe(1);
+    expect(POINT_CHOICES.at(-1)).toBe(40);
+
+    const picks = prunePicks({
+      1: { winner: "", points: 12 },
+      2: { winner: "", points: 12 }, // repeat: dropped
+      3: { winner: "", points: 41 }, // out of range: dropped
+      33: { winner: "", points: 7 }, // fixed-points game: dropped
+      4: { winner: "", points: 40, notes: "hunch" },
+    });
+    expect([picks[1].points, picks[2].points, picks[3].points, picks[33].points, picks[4].points]).toEqual([12, null, null, null, 40]);
+    expect(picks[4].notes).toBe("hunch");
+    expect([...pointsUsedElsewhere(picks, 1)]).toEqual([40]);
   });
 
   it("has a page for each person", () => {

@@ -6,18 +6,23 @@ Ben, Claire, Logan). The people, games, kickoff times, TV and spreads are in
 `src/config/bowl-picks-input.ts`. Edit that file to change a matchup or a
 line, or to add a person.
 
-- **Winner**: a dropdown of the game's two teams. Later CFP games (games 33
+- **Teams** show as logos; hover for the name. Every column heading sorts
+  the table (click again to reverse).
+- **Winner**: click one of the game's two logos (click it again to clear). Later CFP games (games 33
   and 38–40 for the quarterfinals, 45–46 for the semifinals, 47 for the title
   game) list the team that person picked to win the earlier game. Changing an
   earlier pick clears the later picks that depended on it.
-- **Points**: entered for bowls and CFP first-round games. Fixed at 40 for the
-  quarterfinals, 60 for the semifinals and 80 for the national championship.
+- **Points**: the 40 bowls and CFP first-round games each get a different
+  number from 1 to 40; a number in use drops out of the other games' lists.
+  Fixed at 40 for the quarterfinals, 60 for the semifinals and 80 for the
+  national championship.
+- **Notes**: free text per game, up to 500 characters.
 - **JThom Win %**: the favorite's probability from `football/all_future_games`,
   matched by team name (`src/lib/bowl-picks-probability.ts`). It shows "—"
   when that list doesn't have the game.
 - Picks are kept in the browser (`localStorage`) as they change. **Save
   picks** posts them to the backend. **Download CSV** gives the sheet with
-  `<Name> Winner` / `<Name> Points` columns, matching the bowl picks sheet.
+  `<Name> Winner` / `<Name> Points` / `<Name> Notes` columns.
 
 ## Backend endpoints this needs (not built yet)
 
@@ -35,8 +40,8 @@ none.
   "season": "2026-27",
   "person": "Jacob",
   "picks": [
-    { "game": 1, "winner": "Tulsa", "points": 12 },
-    { "game": 33, "winner": "Utah", "points": 40 }
+    { "game": 1, "winner": "Tulsa", "points": 12, "notes": "" },
+    { "game": 33, "winner": "Utah", "points": 40, "notes": "Home crowd" }
   ],
   "updated_at": "2026-12-10T18:22:00Z"
 }
@@ -44,9 +49,11 @@ none.
 
 ### `POST /api/football/bowl-picks/submit`
 
-Body: `{ "season", "person", "picks": [{ "game", "winner", "points" }] }`.
+Body: `{ "season", "person", "picks": [{ "game", "winner", "points", "notes" }] }`.
 `picks` holds one row per game. A game with no pick has an empty `winner`.
-The fixed CFP points are already filled in. Replace that person's rows for
+The fixed CFP points are already filled in. The page lets each of 1-40 be
+used once across the other games; the backend should reject a sheet that
+repeats one. Replace that person's rows for
 the season and return `{ "success": true }`.
 
 The backend should accept only the eight names above. The site has no logins,
@@ -62,6 +69,7 @@ CREATE TABLE bowl_pick_entries (
   game        integer NOT NULL,
   winner      text    NOT NULL DEFAULT '',
   points      integer,
+  notes       text    NOT NULL DEFAULT '',
   updated_at  timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (season, person, game)
 );

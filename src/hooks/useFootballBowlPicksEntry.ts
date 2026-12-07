@@ -15,6 +15,7 @@ export interface BowlPicksEntryRow {
   game: number;
   winner: string;
   points: number | null;
+  notes?: string;
 }
 
 export interface BowlPicksEntry {
@@ -25,11 +26,11 @@ export interface BowlPicksEntry {
 }
 
 export const picksFromRows = (rows: BowlPicksEntryRow[]): BowlPicks =>
-  Object.fromEntries(rows.map((row) => [row.game, { winner: row.winner ?? "", points: row.points ?? null }]));
+  Object.fromEntries(rows.map((row) => [row.game, { winner: row.winner ?? "", points: row.points ?? null, notes: row.notes ?? "" }]));
 
 export const rowsFromPicks = (picks: BowlPicks): BowlPicksEntryRow[] =>
   Object.entries(picks)
-    .map(([game, pick]) => ({ game: Number(game), winner: pick.winner, points: pick.points }))
+    .map(([game, pick]) => ({ game: Number(game), winner: pick.winner, points: pick.points, notes: pick.notes ?? "" }))
     .sort((a, b) => a.game - b.game);
 
 /** The saved sheet, or null when there is none (or the backend doesn't

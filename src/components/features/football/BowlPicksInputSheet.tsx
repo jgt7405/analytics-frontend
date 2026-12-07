@@ -10,11 +10,12 @@ import { useMemo, useState } from "react";
 import {
   BOWL_PICK_GAMES,
   BOWL_PICKS_INPUT_SEASON,
+  ENTERED_POINTS_MAX,
   fixedPoints,
   parseSpread,
+  pointsUsedElsewhere,
   prunePicks,
   resolveTeam,
-  teamLogoUrl,
   teamRefLabel,
   type BowlPickGame,
   type BowlPicks,
@@ -27,7 +28,8 @@ import {
 } from "@/hooks/useFootballBowlPicksEntry";
 import { useFootballFutureGames } from "@/hooks/useFootballFutureGames";
 import { matchupProbability } from "@/lib/bowl-picks-probability";
-import TeamLogo from "@/components/ui/TeamLogo";
+import { kickoffMinutes, nextSort, sortBowlRows, spreadSize, type BowlSortKey, type BowlSortState } from "@/lib/bowl-picks-sort";
+import { LogoValue, PointsPicker, SortHeader, TeamCell, WinnerPicker } from "./BowlPicksInputCells";
 
 interface Draft {
   picks: BowlPicks;
@@ -61,12 +63,27 @@ const formatDate = (iso: string) => {
 
 const pct = (p: number) => `${Math.round(p * 100)}%`;
 
+const COLUMNS: readonly (readonly [BowlSortKey, string])[] = [
+  ["number", "#"],
+  ["bowl", "Bowl Name"],
+  ["team1", "Team 1"],
+  ["team2", "Team 2"],
+  ["date", "Date"],
+  ["time", "Time"],
+  ["tv", "TV"],
+  ["winner", "Winner"],
+  ["points", "Points"],
+  ["jthom", "JThom Win %"],
+  ["spread", "Spread"],
+  ["notes", "Notes"],
+];
+
 function csvFor(person: string, picks: BowlPicks): string {
   const cell = (v: string | number | null) => {
     const s = v == null ? "" : String(v);
     return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
-  const header = ["#", "Bowl Name", "Team 1", "Team 2", "Date", "Time", "TV", `${person} Winner`, `${person} Points`];
+  const header = ["#", "Bowl Name", "Team 1", "Team 2", "Date", "Time", "TV", `${person} Winner`, `${person} Points`, `${person} Notes`];
   const rows = BOWL_PICK_GAMES.map((game) => {
     const pick = picks[game.number];
     return [
@@ -79,57 +96,10 @@ function csvFor(person: string, picks: BowlPicks): string {
       game.tv,
       pick?.winner ?? "",
       fixedPoints(game) ?? pick?.points ?? "",
+      pick?.notes ?? "",
     ];
   });
   return [header, ...rows].map((row) => row.map(cell).join(",")).join("\n");
-}
-
-/** A team's logo (name on hover), or the "Winner of #n" label until the
- *  person has picked that earlier game. */
-function TeamCell({ team, fallback }: { team: string | null; fallback: string }) {
-  if (!team) return <span className="whitespace-nowrap text-xs text-gray-400">{fallback}</span>;
-  return <TeamLogo logoUrl={teamLogoUrl(team)} teamName={team} size={28} noLink />;
-}
-
-/** The two teams' logos; click one to pick it, click it again to clear. */
-function WinnerPicker({
-  game,
-  teams,
-  winner,
-  onPick,
-}: {
-  game: BowlPickGame;
-  teams: [string, string] | null;
-  winner: string;
-  onPick: (team: string) => void;
-}) {
-  if (!teams) return <span className="whitespace-nowrap text-xs text-gray-400">Pick earlier games</span>;
-  return (
-    <div role="group" aria-label={`Winner of game ${game.number}, ${game.bowl}`} className="flex items-center gap-2">
-      {teams.map((team) => {
-        const selected = winner === team;
-        return (
-          <button
-            key={team}
-            type="button"
-            aria-pressed={selected}
-            aria-label={`Pick ${team}`}
-            title={team}
-            onClick={() => onPick(selected ? "" : team)}
-            className={`rounded-full p-0.5 transition ${
-              selected
-                ? "ring-2 ring-blue-600 ring-offset-1"
-                : winner
-                  ? "opacity-30 grayscale hover:opacity-70 hover:grayscale-0"
-                  : "hover:ring-2 hover:ring-gray-300"
-            }`}
-          >
-            <TeamLogo logoUrl={teamLogoUrl(team)} teamName={team} size={28} noLink showTooltip={false} />
-          </button>
-        );
-      })}
-    </div>
-  );
 }
 
 export default function BowlPicksInputSheet({ person }: { person: string }) {
@@ -151,7 +121,8 @@ function Sheet({ person, saved }: { person: string; saved: BowlPicks | null }) {
     if (saved) return { picks: saved, unsaved: false };
     return { picks: draft?.picks ?? {}, unsaved: false };
   });
-  const [picks, setPicks] = useState<BowlPicks>(initial.picks);
+  const [picks, setPicks] = useState<BowlPicks>(() => prunePicks(initial.picks));
+  const [sort, setSort] = useState<BowlSortState>({ key: "number", direction: "asc" });
   const [unsaved, setUnsaved] = useState(initial.unsaved);
   const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
 
@@ -163,12 +134,9 @@ function Sheet({ person, saved }: { person: string; saved: BowlPicks | null }) {
     writeDraft(person, { picks: pruned, unsaved: true });
   };
 
-  const setWinner = (game: BowlPickGame, winner: string) =>
-    update({ ...picks, [game.number]: { winner, points: picks[game.number]?.points ?? null } });
-
-  const setPoints = (game: BowlPickGame, value: string) => {
-    const n = value === "" ? null : Math.max(0, Math.floor(Number(value)));
-    update({ ...picks, [game.number]: { winner: picks[game.number]?.winner ?? "", points: Number.isFinite(n) ? n : null } });
+  const edit = (game: BowlPickGame, change: Partial<BowlPicks[number]>) => {
+    const current = picks[game.number] ?? { winner: "", points: null, notes: "" };
+    update({ ...picks, [game.number]: { ...current, ...change } });
   };
 
   const totals = useMemo(() => {
@@ -179,7 +147,8 @@ function Sheet({ person, saved }: { person: string; saved: BowlPicks | null }) {
       if (pick?.winner) picked += 1;
       points += fixedPoints(game) ?? pick?.points ?? 0;
     }
-    return { picked, points };
+    const pointsLeft = ENTERED_POINTS_MAX - Object.values(picks).filter((pick) => pick.points != null).length;
+    return { picked, points, pointsLeft };
   }, [picks]);
 
   const save = () => {
@@ -187,7 +156,7 @@ function Sheet({ person, saved }: { person: string; saved: BowlPicks | null }) {
       Object.fromEntries(
         BOWL_PICK_GAMES.map((game) => {
           const pick = picks[game.number];
-          return [game.number, { winner: pick?.winner ?? "", points: fixedPoints(game) ?? pick?.points ?? null }];
+          return [game.number, { winner: pick?.winner ?? "", points: fixedPoints(game) ?? pick?.points ?? null, notes: pick?.notes ?? "" }];
         }),
       ),
     );
@@ -213,6 +182,35 @@ function Sheet({ person, saved }: { person: string; saved: BowlPicks | null }) {
     );
   };
 
+  // One row per game with its resolved teams and a value per sortable column.
+  const rows = useMemo(
+    () =>
+      BOWL_PICK_GAMES.map((game) => {
+        const team1 = resolveTeam(game.team1, picks);
+        const team2 = resolveTeam(game.team2, picks);
+        const prob = team1 && team2 ? matchupProbability(team1, team2, futureGames.data?.games) : null;
+        const favorite =
+          team1 && team2 && prob ? (prob.team1 >= prob.team2 ? { team: team1, p: prob.team1 } : { team: team2, p: prob.team2 }) : null;
+        const pick = picks[game.number];
+        const sortValues: Record<BowlSortKey, string | number | null> = {
+          number: game.number,
+          bowl: game.bowl,
+          team1: team1 ?? teamRefLabel(game.team1),
+          team2: team2 ?? teamRefLabel(game.team2),
+          date: `${game.date} ${String(kickoffMinutes(game.time)).padStart(4, "0")}`,
+          time: kickoffMinutes(game.time),
+          tv: game.tv,
+          winner: pick?.winner || null,
+          points: fixedPoints(game) ?? pick?.points ?? null,
+          jthom: favorite?.p ?? null,
+          spread: spreadSize(game.spread),
+          notes: pick?.notes?.trim() || null,
+        };
+        return { ...sortValues, number: game.number, game, team1, team2, favorite };
+      }),
+    [picks, futureGames.data],
+  );
+
   const download = () => {
     const blob = new Blob([csvFor(person, picks)], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
@@ -229,7 +227,8 @@ function Sheet({ person, saved }: { person: string; saved: BowlPicks | null }) {
         <div>
           <h1 className="text-2xl font-semibold text-gray-900">{person}&apos;s Bowl Picks</h1>
           <p className="text-sm text-gray-600">
-            {BOWL_PICKS_INPUT_SEASON} postseason · {totals.picked} of {BOWL_PICK_GAMES.length} picked · {totals.points} total points
+            {BOWL_PICKS_INPUT_SEASON} postseason · {totals.picked} of {BOWL_PICK_GAMES.length} picked · {totals.pointsLeft} of {ENTERED_POINTS_MAX} point values left ·{" "}
+            {totals.points} total points
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -262,38 +261,34 @@ function Sheet({ person, saved }: { person: string; saved: BowlPicks | null }) {
       {!message && unsaved && <p className="text-sm text-amber-700">Unsaved changes (kept in this browser until you save).</p>}
 
       <p className="text-xs text-gray-500">
-        Click a logo to pick the winner (hover to see the team). CFP quarterfinals are worth 40 points, semifinals 60 and the
-        national championship 80. Later CFP games list the teams you picked to advance. Spreads are opening lines and may have moved. Times are Eastern.
+        Click a logo to pick the winner (hover to see the team). Give each of the other {ENTERED_POINTS_MAX} games a
+        different number from 1 to {ENTERED_POINTS_MAX}; a number you&apos;ve used drops out of the other lists. CFP
+        quarterfinals are worth 40 points, semifinals 60 and the national championship 80. Click a column heading to sort. Later CFP games list the teams you picked to advance. Spreads are opening lines and may have moved. Times are Eastern.
       </p>
 
       <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white">
         <table className="min-w-full text-sm">
-          <thead className="bg-gray-50 text-left text-xs font-semibold uppercase tracking-wide text-gray-600">
+          <thead className="bg-gray-50 text-left text-xs font-semibold text-gray-600">
             <tr>
-              <th className="sticky left-0 bg-gray-50 px-2 py-2 text-center">#</th>
-              <th className="px-2 py-2">Bowl Name</th>
-              <th className="px-2 py-2">Team 1</th>
-              <th className="px-2 py-2">Team 2</th>
-              <th className="px-2 py-2">Date</th>
-              <th className="px-2 py-2">Time</th>
-              <th className="px-2 py-2">TV</th>
-              <th className="px-2 py-2">Winner</th>
-              <th className="px-2 py-2">Points</th>
-              <th className="px-2 py-2">JThom Win %</th>
-              <th className="px-2 py-2">Spread</th>
+              {COLUMNS.map(([key, label]) => (
+                <SortHeader
+                  key={key}
+                  label={label}
+                  sortKey={key}
+                  sort={sort}
+                  onSort={(k) => setSort(nextSort(sort, k))}
+                  className={key === "number" ? "sticky left-0 z-10 bg-gray-50 text-center" : ""}
+                />
+              ))}
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
-            {BOWL_PICK_GAMES.map((game) => {
-              const team1 = resolveTeam(game.team1, picks);
-              const team2 = resolveTeam(game.team2, picks);
+            {sortBowlRows(rows, sort).map(({ game, team1, team2, favorite }) => {
               const pick = picks[game.number];
               const fixed = fixedPoints(game);
-              const prob = team1 && team2 ? matchupProbability(team1, team2, futureGames.data?.games) : null;
-              const favorite = prob ? (prob.team1 >= prob.team2 ? { team: team1, p: prob.team1 } : { team: team2, p: prob.team2 }) : null;
-              const isCfp = game.round !== "bowl";
+              const spread = game.spread ? parseSpread(game.spread) : null;
               return (
-                <tr key={game.number} className={isCfp ? "bg-blue-50/40" : undefined}>
+                <tr key={game.number} className={game.round !== "bowl" ? "bg-blue-50/40" : undefined}>
                   <td className="sticky left-0 bg-white px-2 py-1.5 text-center tabular-nums text-gray-500">{game.number}</td>
                   <td className="whitespace-nowrap px-2 py-1.5 font-medium text-gray-900">{game.bowl}</td>
                   <td className="px-2 py-1.5"><TeamCell team={team1} fallback={teamRefLabel(game.team1)} /></td>
@@ -306,44 +301,36 @@ function Sheet({ person, saved }: { person: string; saved: BowlPicks | null }) {
                       game={game}
                       teams={team1 && team2 ? [team1, team2] : null}
                       winner={pick?.winner ?? ""}
-                      onPick={(team) => setWinner(game, team)}
+                      onPick={(winner) => edit(game, { winner })}
                     />
                   </td>
                   <td className="px-2 py-1.5">
                     {fixed != null ? (
                       <span className="inline-block w-16 text-center font-semibold tabular-nums text-gray-800">{fixed}</span>
                     ) : (
-                      <input
-                        type="number"
-                        inputMode="numeric"
-                        min={0}
-                        step={1}
-                        aria-label={`Points for game ${game.number}, ${game.bowl}`}
-                        value={pick?.points ?? ""}
-                        onChange={(e) => setPoints(game, e.target.value)}
-                        className="w-16 rounded border border-gray-300 px-1.5 py-1 text-right tabular-nums"
+                      <PointsPicker
+                        game={game}
+                        value={pick?.points ?? null}
+                        used={pointsUsedElsewhere(picks, game.number)}
+                        onChange={(points) => edit(game, { points })}
                       />
                     )}
                   </td>
                   <td className="whitespace-nowrap px-2 py-1.5 tabular-nums text-gray-700">
-                    {favorite?.team ? (
-                      <span className="inline-flex items-center gap-1.5">
-                        <TeamLogo logoUrl={teamLogoUrl(favorite.team)} teamName={favorite.team} size={20} noLink />
-                        {pct(favorite.p)}
-                      </span>
-                    ) : (
-                      <span className="text-gray-400">—</span>
-                    )}
+                    {favorite ? <LogoValue team={favorite.team} value={pct(favorite.p)} /> : <span className="text-gray-400">—</span>}
                   </td>
                   <td className="whitespace-nowrap px-2 py-1.5 tabular-nums text-gray-700">
-                    {game.spread ? (
-                      <span className="inline-flex items-center gap-1.5">
-                        <TeamLogo logoUrl={teamLogoUrl(parseSpread(game.spread).favorite)} teamName={parseSpread(game.spread).favorite} size={20} noLink />
-                        {parseSpread(game.spread).line}
-                      </span>
-                    ) : (
-                      <span className="text-gray-400">—</span>
-                    )}
+                    {spread ? <LogoValue team={spread.favorite} value={spread.line} /> : <span className="text-gray-400">—</span>}
+                  </td>
+                  <td className="px-2 py-1.5">
+                    <input
+                      type="text"
+                      maxLength={500}
+                      aria-label={`Notes for game ${game.number}, ${game.bowl}`}
+                      value={pick?.notes ?? ""}
+                      onChange={(e) => edit(game, { notes: e.target.value })}
+                      className="w-56 rounded border border-gray-300 px-1.5 py-1 text-sm"
+                    />
                   </td>
                 </tr>
               );
