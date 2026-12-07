@@ -128,6 +128,7 @@ const SECTIONS: TeamSection<FootballTeamData>[] = [
     render: (ctx) => (
       <FootballTeamSchedule
         schedule={ctx.teamData.schedule}
+        postseason={ctx.teamData.postseason_schedule}
         navigateToTeam={ctx.navigateToTeam}
       />
     ),

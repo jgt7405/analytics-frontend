@@ -57,9 +57,28 @@ interface FootballTeamGame {
   team_conf_catg?: string;
 }
 
+// A bowl or CFP game. Kept out of `schedule` (which the schedule chart,
+// schedule difficulty and win values read) so it can't move them.
+export interface FootballPostseasonGame {
+  date: string;
+  opponent: string;
+  opponent_logo?: string;
+  opponent_primary_color?: string;
+  location: string;
+  status: string;
+  game_name?: string;
+  opp_rnk?: number | null;
+  team_points?: number | null;
+  opp_points?: number | null;
+  team_win_prob?: number | null;
+  conf?: string;
+}
+
 export interface FootballTeamData {
   team_info: FootballTeamInfo;
   schedule: FootballTeamGame[];
+  // Bowl / CFP games, current season only; absent from older responses.
+  postseason_schedule?: FootballPostseasonGame[];
   // Optional: omitted from the SSR payload to keep the crawlable HTML light;
   // the client refetches the full dataset (see initialDataUpdatedAt below).
   all_schedule_data?: Array<{
