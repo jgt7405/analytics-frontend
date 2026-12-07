@@ -57,8 +57,9 @@ interface FootballTeamGame {
   team_conf_catg?: string;
 }
 
-// A bowl or CFP game. Kept out of `schedule` (which the schedule chart,
-// schedule difficulty and win values read) so it can't move them.
+// A bowl or CFP game. Kept out of `schedule` (which schedule difficulty and
+// win values read) so it can't move them; the team schedule and schedule
+// chart show it alongside the regular season.
 export interface FootballPostseasonGame {
   date: string;
   opponent: string;
@@ -71,6 +72,7 @@ export interface FootballPostseasonGame {
   team_points?: number | null;
   opp_points?: number | null;
   team_win_prob?: number | null;
+  sag12_win_prob?: number | null;
   conf?: string;
 }
 
