@@ -6,9 +6,11 @@ Ben, Claire, Logan). The people, games, kickoff times, TV and spreads are in
 `src/config/bowl-picks-input.ts`. Edit that file to change a matchup or a
 line, or to add a person.
 
-- **Teams** show as logos; hover for the name. Every column heading sorts
+- **Teams** show as logos; hover for the name. A logo in Team 1 or
+  Team 2 opens that team's page in a new tab. Every column heading sorts
   the table (click again to reverse).
-- **Winner**: click one of the game's two logos (click it again to clear). Later CFP games (games 33
+- **Winner**: click one of the game's two logos (click it again to clear).
+  The pick gets a thick teal ring, the what-if page's color. Later CFP games (games 33
   and 38–40 for the quarterfinals, 45–46 for the semifinals, 47 for the title
   game) list the team that person picked to win the earlier game. Changing an
   earlier pick clears the later picks that depended on it.
@@ -24,11 +26,12 @@ line, or to add a person.
   picks** posts them to the backend. **Download CSV** gives the sheet with
   `<Name> Winner` / `<Name> Points` / `<Name> Notes` columns.
 
-## Backend endpoints this needs (not built yet)
+## Backend endpoints
 
-Until these exist, Save returns 404, and the page tells the person to use
-Download CSV. Both are registered in `src/api/endpoints.ts`. The proxy
-validates the POST body against `src/api/schemas.ts`.
+Built in `jthom_prod_backend` (`app/api/football/bowl_pick_entries.py`).
+Both are registered in `src/api/endpoints.ts`. The proxy validates the
+POST body against `src/api/schemas.ts`. If the backend is unreachable,
+Save says so, and the picks stay in the browser.
 
 ### `GET /api/football/bowl-picks/entry/<person>`
 
