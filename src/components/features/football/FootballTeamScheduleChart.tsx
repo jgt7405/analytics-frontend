@@ -15,12 +15,25 @@ interface FootballTeamGame {
   opp_rnk?: number;
   team_win_prob?: number;
   sag12_win_prob?: number;
-  team_points?: number;
-  opp_points?: number;
+  team_points?: number | null;
+  opp_points?: number | null;
+  /** Bowl or CFP game name, for postseason games. */
+  game_name?: string;
 }
+
+// A bowl or CFP game (the API's postseason_schedule).
+type FootballPostseasonGame = Omit<FootballTeamGame, "opp_rnk" | "team_win_prob" | "sag12_win_prob"> & {
+  opp_rnk?: number | null;
+  team_win_prob?: number | null;
+  sag12_win_prob?: number | null;
+};
+
+const NO_GAMES: FootballPostseasonGame[] = [];
 
 interface FootballTeamScheduleChartProps {
   schedule: FootballTeamGame[];
+  /** Bowl and CFP games, listed after the regular season. */
+  postseason?: FootballPostseasonGame[];
   navigateToTeam: (teamName: string) => void;
   /** Archive seasons' football_team_schedule_archive rows still have
    * team_points/opp_points swapped at the source (frozen snapshot, never
@@ -31,8 +44,19 @@ interface FootballTeamScheduleChartProps {
 
 export default function FootballTeamScheduleChart({
   schedule,
+  postseason = NO_GAMES,
   isArchiveSeason = false,
 }: FootballTeamScheduleChartProps) {
+  const games: FootballTeamGame[] = [
+    ...schedule,
+    ...postseason.map((game) => ({
+      ...game,
+      opp_rnk: game.opp_rnk ?? undefined,
+      team_win_prob: game.team_win_prob ?? undefined,
+      sag12_win_prob: game.sag12_win_prob ?? undefined,
+    })),
+  ];
+
   const formatDate = (dateStr: string) => {
     if (!dateStr) {
       return "TBD";
@@ -87,7 +111,7 @@ export default function FootballTeamScheduleChart({
     return `#${rank}`;
   };
 
-  const formatScore = (teamPts?: number, oppPts?: number, status?: string) => {
+  const formatScore = (teamPts?: number | null, oppPts?: number | null, status?: string) => {
     if (
       status === "Scheduled" ||
       teamPts === null ||
@@ -114,12 +138,13 @@ export default function FootballTeamScheduleChart({
           </tr>
         </thead>
         <tbody>
-          {schedule.map((game, index) => {
+          {games.map((game, index) => {
             const opponentRank = game.opp_rnk || game.sagarin_rank;
             const hasTeamPage = opponentRank !== 999;
             return (
             <tr
               key={index}
+              title={game.game_name || undefined}
               className={`border-b dark:border-slate-700 ${
                 game.status === "W"
                   ? "border-2 border-green-500 bg-green-50 dark:bg-green-950/40"

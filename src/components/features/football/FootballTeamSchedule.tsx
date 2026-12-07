@@ -16,16 +16,19 @@ interface FootballTeamGame {
   sagarin_rank?: number;
 }
 
-// A bowl or CFP game (the API's postseason_schedule). Listed in its own
-// column so the Away / Neutral / Home records stay regular-season only.
+// A bowl or CFP game (the API's postseason_schedule), shown in its
+// location's column like any other game.
 interface FootballPostseasonGame {
   date: string;
   opponent: string;
   opponent_logo?: string;
+  location: string;
   status: string;
   game_name?: string;
   opp_rnk?: number | null;
 }
+
+const NO_GAMES: FootballPostseasonGame[] = [];
 
 interface FootballTeamScheduleProps {
   schedule: FootballTeamGame[];
@@ -46,13 +49,13 @@ type LocationType = "Away" | "Neutral" | "Home";
 
 export default function FootballTeamSchedule({
   schedule,
-  postseason = [],
+  postseason = NO_GAMES,
   className = "",
 }: FootballTeamScheduleProps) {
   const { isMobile } = useResponsive();
 
   const groupedGames = useMemo(() => {
-    const groups: Record<LocationType, FootballTeamGame[]> = {
+    const groups: Record<LocationType, ScheduleBox[]> = {
       Away: [],
       Neutral: [],
       Home: [],
@@ -63,8 +66,26 @@ export default function FootballTeamSchedule({
       Home: { wins: 0, losses: 0 },
     };
 
-    schedule.forEach((game) => {
-      const location = game.location as LocationType;
+    const games: (ScheduleBox & { location: string })[] = [
+      ...schedule.map((game) => ({
+        opponent: game.opponent,
+        opponent_logo: game.opponent_logo,
+        location: game.location,
+        status: game.status,
+        rank: game.sagarin_rank,
+      })),
+      ...postseason.map((game) => ({
+        opponent: game.opponent,
+        opponent_logo: game.opponent_logo,
+        location: game.location,
+        status: game.status,
+        rank: game.opp_rnk ?? undefined,
+        label: game.game_name || "Postseason",
+      })),
+    ];
+
+    games.forEach(({ location: where, ...game }) => {
+      const location = where as LocationType;
       if (location && groups[location]) {
         groups[location].push(game);
 
@@ -80,15 +101,15 @@ export default function FootballTeamSchedule({
     Object.keys(groups).forEach((location) => {
       const loc = location as LocationType;
       groups[loc].sort((a, b) => {
-        if (a.sagarin_rank && b.sagarin_rank) {
-          return a.sagarin_rank - b.sagarin_rank;
+        if (a.rank && b.rank) {
+          return a.rank - b.rank;
         }
         return a.opponent.localeCompare(b.opponent);
       });
     });
 
     return { groups, records };
-  }, [schedule]);
+  }, [schedule, postseason]);
 
   const getBorderColor = (status: string) => {
     switch (status) {
@@ -190,37 +211,15 @@ export default function FootballTeamSchedule({
     </div>
   );
 
-  const postseasonRecord = {
-    wins: postseason.filter((game) => game.status === "W").length,
-    losses: postseason.filter((game) => game.status === "L").length,
-  };
-
   return (
     <div className={`flex gap-4 overflow-x-auto ${className}`}>
       {(["Away", "Neutral", "Home"] as const).map((location) =>
         renderColumn(
           location,
-          groupedGames.groups[location].map((game) => ({
-            opponent: game.opponent,
-            opponent_logo: game.opponent_logo,
-            status: game.status,
-            rank: game.sagarin_rank,
-          })),
+          groupedGames.groups[location],
           groupedGames.records[location],
         ),
       )}
-      {postseason.length > 0 &&
-        renderColumn(
-          "Postseason",
-          postseason.map((game) => ({
-            opponent: game.opponent,
-            opponent_logo: game.opponent_logo,
-            status: game.status,
-            rank: game.opp_rnk ?? undefined,
-            label: game.game_name || "Postseason",
-          })),
-          postseasonRecord,
-        )}
     </div>
   );
 }
