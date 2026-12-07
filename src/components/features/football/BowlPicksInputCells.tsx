@@ -1,0 +1,129 @@
+"use client";
+
+// Cells and headers for the bowl picks entry sheet (BowlPicksInputSheet).
+
+import TeamLogo from "@/components/ui/TeamLogo";
+import { POINT_CHOICES, teamLogoUrl, type BowlPickGame } from "@/config/bowl-picks-input";
+import type { BowlSortKey, BowlSortState } from "@/lib/bowl-picks-sort";
+
+/** A team's logo (name on hover), or the "Winner of #n" label until the
+ *  person has picked that earlier game. */
+export function TeamCell({ team, fallback }: { team: string | null; fallback: string }) {
+  if (!team) return <span className="whitespace-nowrap text-xs text-gray-400">{fallback}</span>;
+  return <TeamLogo logoUrl={teamLogoUrl(team)} teamName={team} size={28} noLink />;
+}
+
+/** A team's logo followed by a value, e.g. a win % or a line. */
+export function LogoValue({ team, value }: { team: string; value: string }) {
+  return (
+    <span className="inline-flex items-center gap-1.5">
+      <TeamLogo logoUrl={teamLogoUrl(team)} teamName={team} size={20} noLink />
+      {value}
+    </span>
+  );
+}
+
+/** The two teams' logos; click one to pick it, click it again to clear. */
+export function WinnerPicker({
+  game,
+  teams,
+  winner,
+  onPick,
+}: {
+  game: BowlPickGame;
+  teams: [string, string] | null;
+  winner: string;
+  onPick: (team: string) => void;
+}) {
+  if (!teams) return <span className="whitespace-nowrap text-xs text-gray-400">Pick earlier games</span>;
+  return (
+    <div role="group" aria-label={`Winner of game ${game.number}, ${game.bowl}`} className="flex items-center gap-2">
+      {teams.map((team) => {
+        const selected = winner === team;
+        return (
+          <button
+            key={team}
+            type="button"
+            aria-pressed={selected}
+            aria-label={`Pick ${team}`}
+            title={team}
+            onClick={() => onPick(selected ? "" : team)}
+            className={`rounded-full p-0.5 transition ${
+              selected
+                ? "ring-2 ring-blue-600 ring-offset-1"
+                : winner
+                  ? "opacity-30 grayscale hover:opacity-70 hover:grayscale-0"
+                  : "hover:ring-2 hover:ring-gray-300"
+            }`}
+          >
+            <TeamLogo logoUrl={teamLogoUrl(team)} teamName={team} size={28} noLink showTooltip={false} />
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Points 1-40: only numbers no other game uses are offered. */
+export function PointsPicker({
+  game,
+  value,
+  used,
+  onChange,
+}: {
+  game: BowlPickGame;
+  value: number | null;
+  used: Set<number>;
+  onChange: (points: number | null) => void;
+}) {
+  return (
+    <select
+      aria-label={`Points for game ${game.number}, ${game.bowl}`}
+      value={value ?? ""}
+      onChange={(e) => onChange(e.target.value === "" ? null : Number(e.target.value))}
+      className={`w-16 rounded border px-1 py-1 text-right tabular-nums ${value == null ? "border-gray-300 text-gray-400" : "border-blue-300 bg-blue-50 font-semibold text-gray-900"}`}
+    >
+      <option value="">—</option>
+      {POINT_CHOICES.filter((n) => n === value || !used.has(n)).map((n) => (
+        <option key={n} value={n}>
+          {n}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+/** A column header that sorts by its column; click again to reverse. */
+export function SortHeader({
+  label,
+  sortKey,
+  sort,
+  onSort,
+  className = "",
+}: {
+  label: string;
+  sortKey: BowlSortKey;
+  sort: BowlSortState;
+  onSort: (key: BowlSortKey) => void;
+  className?: string;
+}) {
+  const active = sort.key === sortKey;
+  return (
+    <th
+      scope="col"
+      aria-sort={active ? (sort.direction === "asc" ? "ascending" : "descending") : "none"}
+      className={`px-2 py-2 ${className}`}
+    >
+      <button
+        type="button"
+        onClick={() => onSort(sortKey)}
+        className={`inline-flex items-center gap-1 whitespace-nowrap border-0 bg-transparent p-0 font-semibold uppercase tracking-wide hover:text-gray-900 ${active ? "text-gray-900" : ""}`}
+      >
+        {label}
+        <span aria-hidden className={active ? "text-blue-700" : "text-gray-300"}>
+          {active ? (sort.direction === "asc" ? "▲" : "▼") : "↕"}
+        </span>
+      </button>
+    </th>
+  );
+}

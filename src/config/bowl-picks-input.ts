@@ -2,6 +2,9 @@
 // this season's postseason games. Edit this file when the schedule, a
 // matchup or a line changes; the pages read nothing else for the game list.
 //
+// Team names are the site's (football team list), so they match the
+// backend's team data; "Miami" is Miami (FL).
+//
 // Sources (checked 2026-12-07): schedule, kickoff times and TV from
 // NCAA.com's 2026-27 bowl schedule (Dec. 6 update), with SI and CBS for the
 // CFP quarterfinal networks. Spreads are the opening lines Yahoo Sports
@@ -83,7 +86,7 @@ export const BOWL_PICK_GAMES: readonly BowlPickGame[] = [
   g(6, "CFP First Round", "Indiana", "BYU", "2026-12-18", "8:00 PM", "ESPN", "BYU -1.5", "cfpFirstRound"),
   g(7, "CFP First Round", "Iowa", "Tennessee", "2026-12-19", "12:00 PM", "ABC/ESPN", "Tennessee -4.5", "cfpFirstRound"),
   g(8, "CFP First Round", "Boise State", "Texas", "2026-12-19", "3:30 PM", "TNT/truTV", "Texas -20.5", "cfpFirstRound"),
-  g(9, "CFP First Round", "Texas Tech", "Miami (FL)", "2026-12-19", "7:30 PM", "TNT/truTV", "Miami (FL) -6.5", "cfpFirstRound"),
+  g(9, "CFP First Round", "Texas Tech", "Miami", "2026-12-19", "7:30 PM", "TNT/truTV", "Miami -6.5", "cfpFirstRound"),
   g(10, "Myrtle Beach Bowl", "Appalachian State", "Middle Tennessee", "2026-12-21", "11:00 AM", "ESPN", "Appalachian State -3.5"),
   g(11, "Famous Idaho Potato Bowl", "Western Michigan", "Texas State", "2026-12-21", "2:30 PM", "ESPN", "Texas State -7.5"),
   g(12, "Puerto Rico Bowl", "Miami (OH)", "Delaware", "2026-12-22", "1:30 PM", "ESPN", "Miami (OH) -2.5"),
@@ -124,12 +127,48 @@ export const BOWL_PICK_GAMES: readonly BowlPickGame[] = [
   g(47, "CFP National Championship", { winnerOf: 45 }, { winnerOf: 46 }, "2027-01-25", "7:30 PM", "ABC", null, "cfpChampionship"),
 ];
 
+// Logo files in public/images/team_logos are the lowercased name with
+// underscores; these teams' files go by another name.
+const LOGO_FILE_OVERRIDES: Record<string, string> = {
+  UConn: "connecticut",
+  Louisiana: "louisiana-lafayette",
+};
+
+export const teamLogoUrl = (team: string): string =>
+  `/images/team_logos/${LOGO_FILE_OVERRIDES[team] ?? team.toLowerCase().replace(/ /g, "_")}.png`;
+
+/** "Tulsa -7.5" -> { favorite: "Tulsa", line: "-7.5" }. */
+export function parseSpread(spread: string): { favorite: string; line: string } {
+  const i = spread.lastIndexOf(" ");
+  return { favorite: spread.slice(0, i), line: spread.slice(i + 1) };
+}
+
+/** One named team per game whose schedule gives that game's JThom win
+ *  probability (CFP games later than the quarterfinals have none). */
+export const probabilitySourceTeams = (): string[] => [
+  ...new Set(
+    BOWL_PICK_GAMES.flatMap((game) => {
+      const named = [game.team1, game.team2].find((ref): ref is string => typeof ref === "string");
+      return named ? [named] : [];
+    }),
+  ),
+];
+
 /** One person's pick for one game. */
 export interface BowlPick {
   winner: string;
-  /** Entered points; ignored for games with fixed points. */
+  /** Entered points, 1..ENTERED_POINTS_MAX, each used once; ignored for
+   *  games with fixed points. */
   points: number | null;
+  /** Free-form notes. */
+  notes?: string;
 }
+
+/** Games without fixed points take entered points: the numbers 1 to the
+ *  count of such games (40), each used on exactly one game. */
+export const ENTERED_POINTS_MAX = BOWL_PICK_GAMES.filter((game) => fixedPoints(game) == null).length;
+
+export const POINT_CHOICES: readonly number[] = Array.from({ length: ENTERED_POINTS_MAX }, (_, i) => i + 1);
 
 export type BowlPicks = Record<number, BowlPick>;
 
@@ -157,11 +196,32 @@ export function teamRefLabel(ref: BowlTeamRef): string {
  */
 export function prunePicks(picks: BowlPicks): BowlPicks {
   const next: BowlPicks = { ...picks };
+  const usedPoints = new Set<number>();
   for (const game of BOWL_PICK_GAMES) {
     const pick = next[game.number];
-    if (!pick?.winner) continue;
-    const teams = [resolveTeam(game.team1, next), resolveTeam(game.team2, next)];
-    if (!teams.includes(pick.winner)) next[game.number] = { ...pick, winner: "" };
+    if (!pick) continue;
+    let { winner, points } = pick;
+    if (winner) {
+      const teams = [resolveTeam(game.team1, next), resolveTeam(game.team2, next)];
+      if (!teams.includes(winner)) winner = "";
+    }
+    // Entered points must be 1..max and unused by an earlier game (a sheet
+    // saved before the one-use rule could repeat a number).
+    if (points != null) {
+      const valid = fixedPoints(game) == null && Number.isInteger(points) && points >= 1 && points <= ENTERED_POINTS_MAX;
+      if (!valid || usedPoints.has(points)) points = null;
+      else usedPoints.add(points);
+    }
+    if (winner !== pick.winner || points !== pick.points) next[game.number] = { ...pick, winner, points };
   }
   return next;
+}
+
+/** Entered point values used by games other than `gameNumber`. */
+export function pointsUsedElsewhere(picks: BowlPicks, gameNumber: number): Set<number> {
+  const used = new Set<number>();
+  for (const [game, pick] of Object.entries(picks)) {
+    if (Number(game) !== gameNumber && pick.points != null) used.add(pick.points);
+  }
+  return used;
 }

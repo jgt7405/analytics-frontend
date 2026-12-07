@@ -7,6 +7,7 @@
 // hooks expect, so the result can be handed to React Query as `initialData`.
 // Each returns `undefined` on failure so the client can still fetch on mount.
 
+import type { BowlWinProbability } from "@/lib/bowl-picks-probability";
 import type { StandingsApiResponse } from "@/types/basketball";
 import type {
   CWVApiResponse,
@@ -166,6 +167,25 @@ export const getFootballScheduleServer = (c: string, season?: string) =>
   fetchEndpoint<FootballScheduleResponse>("football.confSchedule", conf(c), { season });
 export const getFootballTeamServer = (teamName: string) =>
   fetchEndpoint<FootballTeamData>("football.team", { team: teamName });
+
+/**
+ * JThom win probabilities for these teams' bowl and CFP games, from each
+ * team's postseason schedule (/football/inputbowlpicks/<person>/). One team
+ * per game is enough: its entry gives the opponent's chance too. A team
+ * whose data doesn't arrive is left out, and its games show no number.
+ */
+export async function getBowlWinProbabilitiesServer(teams: readonly string[]): Promise<BowlWinProbability[]> {
+  const results = await Promise.all(
+    teams.map((team) => fetchEndpoint<FootballTeamData>("football.team", { team }, {}, BACKGROUND_FETCH_TIMEOUT_MS)),
+  );
+  return results.flatMap((data, i) =>
+    (data?.postseason_schedule ?? []).flatMap((game) =>
+      typeof game.team_win_prob === "number" && game.opponent
+        ? [{ team: teams[i], opponent: game.opponent, probability: game.team_win_prob }]
+        : [],
+    ),
+  );
+}
 
 // --- Basketball tournament projections (no conference param) ----------------
 export const getNCAAProjectionsServer = (season?: string) =>
