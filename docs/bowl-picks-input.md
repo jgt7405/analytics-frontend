@@ -84,6 +84,18 @@ CREATE TABLE football_bowl_pick_entries (
 );
 ```
 
-`/football/bowl-picks`, which feeds the standings page, can then build its
-`<Name> Winner` / `<Name> Points` columns from this table instead of the
-spreadsheet.
+## Results page (`/football/26-27bowlpickresults/`)
+
+`/football/bowlpicks/` keeps last season's results (the spreadsheet in
+`football_bowl_picks`, via `/football/bowl-picks`). This season's results
+page shows the same scoreboard, projection chart and table, built from
+`GET /api/football/bowl-picks/results`: everyone's saved picks
+(`{ person, game, winner, points }`) and each finished postseason game
+(`{ winner, loser }`, from `football_team_postseason_schedule` rows with
+status `W`). `src/lib/bowl-picks-results.ts` lays these out as last
+season's sheet (one row per game, `<Name> Winner` / `<Name> Points` per
+person who saved picks), matching finals to the game list here by team name
+(`teamKey`), and the CFP games' teams from earlier winners. The components
+take `entries` to read it; a full sheet is worth 1,180 points (1,140 last
+season). Nothing else is entered by hand: a game's winner shows once the
+pipeline writes its result.

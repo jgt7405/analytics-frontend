@@ -243,6 +243,9 @@ export const ENDPOINTS = [
   get("bowlScoreboard", "football", ["football/bowl-scoreboard"], "/football/bowl-scoreboard", "live"),
   // /football/inputbowlpicks/<person>: that person's saved picks.
   get("bowlPicksProbabilities", "football", ["football/bowl-picks/probabilities"], "/football/bowl-picks/probabilities", "currentStandings"),
+  // /football/26-27bowlpickresults/: everyone's saved picks and the
+  // finished postseason games.
+  get("bowlPicksResults", "football", ["football/bowl-picks/results"], "/football/bowl-picks/results", "live"),
   get("bowlPicksEntry", "football", ["football/bowl-picks/entry/:person"], "/football/bowl-picks/entry/:person", "uncached", { params: { person: "segment" }, query: [] }),
   // /football/cfpseeding ballot: the entries and title-game odds, and every
   // visitor's latest ballot combined.

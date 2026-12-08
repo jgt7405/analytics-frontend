@@ -458,6 +458,13 @@ export const SPORTS: Record<Sport, SportConfig> = {
         indexed: false,
       },
       {
+        slug: "26-27bowlpickresults",
+        title: "2026-27 Bowl Picks",
+        description: "2026-27 bowl game and College Football Playoff picks and standings.",
+        archive: false,
+        indexed: false,
+      },
+      {
         slug: "inputbowlpicks",
         title: "Enter Bowl Picks",
         description: "Enter bowl game and College Football Playoff picks.",
