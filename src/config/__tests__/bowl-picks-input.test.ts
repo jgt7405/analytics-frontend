@@ -8,6 +8,7 @@ import {
   POINT_CHOICES,
   pointsUsedElsewhere,
   fixedPoints,
+  findBowlPicksParticipant,
   isBowlPicksParticipant,
   parseSpread,
   prunePicks,
@@ -82,6 +83,13 @@ describe("bowl picks entry sheet config", () => {
     expect(BOWL_PICKS_PARTICIPANTS).toEqual(["Jacob", "Newland", "Abe", "Jeff", "Glen", "Ben", "Claire", "Logan"]);
     expect(isBowlPicksParticipant("Jacob")).toBe(true);
     expect(isBowlPicksParticipant("jacob")).toBe(false);
+  });
+
+  it("finds a person named in any letter case", () => {
+    expect(findBowlPicksParticipant("jeff")).toBe("Jeff");
+    expect(findBowlPicksParticipant("JACOB")).toBe("Jacob");
+    expect(findBowlPicksParticipant("Jeff")).toBe("Jeff");
+    expect(findBowlPicksParticipant("dallas")).toBeUndefined();
   });
 
   it("fills later CFP games with the person's own picks and clears them when an earlier pick changes", () => {
