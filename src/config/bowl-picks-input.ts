@@ -143,17 +143,6 @@ export function parseSpread(spread: string): { favorite: string; line: string } 
   return { favorite: spread.slice(0, i), line: spread.slice(i + 1) };
 }
 
-/** One named team per game whose schedule gives that game's JThom win
- *  probability (CFP games later than the quarterfinals have none). */
-export const probabilitySourceTeams = (): string[] => [
-  ...new Set(
-    BOWL_PICK_GAMES.flatMap((game) => {
-      const named = [game.team1, game.team2].find((ref): ref is string => typeof ref === "string");
-      return named ? [named] : [];
-    }),
-  ),
-];
-
 /** One person's pick for one game. */
 export interface BowlPick {
   winner: string;

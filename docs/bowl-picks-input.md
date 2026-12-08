@@ -20,8 +20,8 @@ line, or to add a person.
   national championship.
 - **Notes**: free text per game, up to 500 characters.
 - **JThom Win %**: the favorite's probability from the teams' postseason
-  schedules (`football/team/<name>` → `postseason_schedule.team_win_prob`,
-  what the team page shows), collected on the server by
+  schedules (`team_win_prob`, what the team page shows), read in one backend
+  call, `GET /football/bowl-picks/probabilities`, by
   `getBowlWinProbabilitiesServer` and matched by team name
   (`src/lib/bowl-picks-probability.ts`). Later CFP rounds show "—" until their
   opponents are set.

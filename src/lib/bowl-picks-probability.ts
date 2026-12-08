@@ -1,6 +1,6 @@
-// JThom win probabilities for the bowl picks entry sheet. They come from
-// each team's postseason schedule (football/team/<name>: team_win_prob,
-// the number the team page shows), collected on the server by
+// JThom win probabilities for the bowl picks entry sheet: the postseason
+// schedules' team_win_prob (the number each team page shows), read in one
+// backend call (football/bowl-picks/probabilities) by
 // getBowlWinProbabilitiesServer and matched to games by team name.
 
 /** One team's JThom chance (0-1) of beating one postseason opponent. */

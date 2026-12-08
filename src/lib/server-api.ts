@@ -174,16 +174,17 @@ export const getFootballTeamServer = (teamName: string) =>
  * per game is enough: its entry gives the opponent's chance too. A team
  * whose data doesn't arrive is left out, and its games show no number.
  */
-export async function getBowlWinProbabilitiesServer(teams: readonly string[]): Promise<BowlWinProbability[]> {
-  const results = await Promise.all(
-    teams.map((team) => fetchEndpoint<FootballTeamData>("football.team", { team }, {}, BACKGROUND_FETCH_TIMEOUT_MS)),
+export async function getBowlWinProbabilitiesServer(): Promise<BowlWinProbability[]> {
+  // One small backend query for every postseason game (not ~40 team pages,
+  // which kept the backend busy for seconds whenever these pages rebuilt).
+  const data = await fetchEndpoint<{ probabilities?: BowlWinProbability[] }>(
+    "football.bowlPicksProbabilities",
+    {},
+    {},
+    BACKGROUND_FETCH_TIMEOUT_MS,
   );
-  return results.flatMap((data, i) =>
-    (data?.postseason_schedule ?? []).flatMap((game) =>
-      typeof game.team_win_prob === "number" && game.opponent
-        ? [{ team: teams[i], opponent: game.opponent, probability: game.team_win_prob }]
-        : [],
-    ),
+  return (data?.probabilities ?? []).filter(
+    (p) => typeof p.probability === "number" && Boolean(p.team) && Boolean(p.opponent),
   );
 }
 
