@@ -80,7 +80,7 @@ describe("bowl picks entry sheet config", () => {
   });
 
   it("has a page for each person", () => {
-    expect(BOWL_PICKS_PARTICIPANTS).toEqual(["Jacob", "Newland", "Abe", "Jeff", "Glen", "Ben", "Claire", "Logan"]);
+    expect(BOWL_PICKS_PARTICIPANTS).toEqual(["Jacob", "Newland", "Abe", "Jeff", "Glen", "Ben", "Claire", "Logan", "Dallas"]);
     expect(isBowlPicksParticipant("Jacob")).toBe(true);
     expect(isBowlPicksParticipant("jacob")).toBe(false);
   });
@@ -89,7 +89,8 @@ describe("bowl picks entry sheet config", () => {
     expect(findBowlPicksParticipant("jeff")).toBe("Jeff");
     expect(findBowlPicksParticipant("JACOB")).toBe("Jacob");
     expect(findBowlPicksParticipant("Jeff")).toBe("Jeff");
-    expect(findBowlPicksParticipant("dallas")).toBeUndefined();
+    expect(findBowlPicksParticipant("dallas")).toBe("Dallas");
+    expect(findBowlPicksParticipant("bob")).toBeUndefined();
   });
 
   it("fills later CFP games with the person's own picks and clears them when an earlier pick changes", () => {

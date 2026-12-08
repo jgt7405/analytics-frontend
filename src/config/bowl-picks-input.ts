@@ -23,6 +23,7 @@ export const BOWL_PICKS_PARTICIPANTS = [
   "Ben",
   "Claire",
   "Logan",
+  "Dallas",
 ] as const;
 
 export type BowlPicksParticipant = (typeof BOWL_PICKS_PARTICIPANTS)[number];

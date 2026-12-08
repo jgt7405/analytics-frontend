@@ -2,7 +2,7 @@
 
 `/football/inputbowlpicks/` lists everyone in the pool. Each person enters
 picks at `/football/inputbowlpicks/<Name>/` (Jacob, Newland, Abe, Jeff, Glen,
-Ben, Claire, Logan). The people, games, kickoff times, TV and spreads are in
+Ben, Claire, Logan, Dallas). The people, games, kickoff times, TV and spreads are in
 `src/config/bowl-picks-input.ts`. Edit that file to change a matchup or a
 line, or to add a person.
 
@@ -63,7 +63,7 @@ Body: `{ "season", "person", "picks": [{ "game", "winner", "points", "notes" }] 
 The fixed CFP points are already filled in. Replaces that person's rows for
 the season and returns `{ "success": true, "person", "games" }`.
 
-The backend accepts only the eight names, the current season, games 1-47,
+The backend accepts only the nine names, the current season, games 1-47,
 points 1-40 each used once (the CFP games are forced to 40/60/80), winners
 up to 80 characters and notes up to 500. Anything else is a 400. The site
 has no logins, so anyone who knows the URL can change any sheet. If that
