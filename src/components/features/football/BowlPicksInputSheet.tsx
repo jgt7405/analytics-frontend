@@ -136,6 +136,8 @@ function Sheet({
   const [picks, setPicks] = useState<BowlPicks>(() => prunePicks(initial.picks));
   const [sort, setSort] = useState<BowlSortState>({ key: "number", direction: "asc" });
   const [unsaved, setUnsaved] = useState(initial.unsaved);
+  // The last saved sheet, which Reset goes back to (blank if never saved).
+  const [lastSaved, setLastSaved] = useState<BowlPicks>(() => prunePicks(saved ?? {}));
   const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
 
   const update = (next: BowlPicks) => {
@@ -163,7 +165,8 @@ function Sheet({
     return { picked, points, pointsLeft };
   }, [picks]);
 
-  const save = (sheet: BowlPicks = picks, okText = "Picks saved.") => {
+  const save = () => {
+    const sheet = picks;
     const rows = rowsFromPicks(
       Object.fromEntries(
         BOWL_PICK_GAMES.map((game) => {
@@ -177,8 +180,9 @@ function Sheet({
       {
         onSuccess: () => {
           setUnsaved(false);
+          setLastSaved(sheet);
           writeDraft(person, { picks: sheet, unsaved: false });
-          setMessage({ kind: "ok", text: okText });
+          setMessage({ kind: "ok", text: "Picks saved." });
         },
         onError: (error) => {
           setMessage({
@@ -190,14 +194,14 @@ function Sheet({
     );
   };
 
-  // Reset: clear every pick, point value and note, here and in the saved
-  // copy, after the person confirms.
+  // Reset: throw away unsaved changes and go back to the last saved picks,
+  // after the person confirms. Nothing is sent to the server.
   const reset = () => {
-    if (!window.confirm(`Clear all of ${person}'s picks, points and notes? This also clears the saved copy.`)) return;
-    setPicks({});
-    setUnsaved(true);
-    writeDraft(person, { picks: {}, unsaved: true });
-    save({}, "Sheet cleared.");
+    if (!window.confirm(`Discard ${person}'s unsaved changes and go back to the last saved picks?`)) return;
+    setPicks(lastSaved);
+    setUnsaved(false);
+    writeDraft(person, { picks: lastSaved, unsaved: false });
+    setMessage({ kind: "ok", text: "Back to the last saved picks." });
   };
 
   // One row per game with its resolved teams and a value per sortable column.
@@ -256,7 +260,8 @@ function Sheet({
           <button
             type="button"
             onClick={reset}
-            disabled={submit.isPending}
+            disabled={submit.isPending || !unsaved}
+            title={unsaved ? "Go back to the last saved picks" : "No unsaved changes"}
             className="rounded border border-red-300 bg-white px-3 py-1.5 text-sm text-red-700 hover:bg-red-50 disabled:opacity-60"
           >
             Reset
@@ -270,7 +275,7 @@ function Sheet({
           </button>
           <button
             type="button"
-            onClick={() => save()}
+            onClick={save}
             disabled={submit.isPending}
             className="rounded bg-blue-700 px-4 py-1.5 text-sm font-medium text-white hover:bg-blue-800 disabled:opacity-60"
           >
