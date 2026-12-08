@@ -83,10 +83,11 @@ const g = (
   round: BowlRound = "bowl",
 ): BowlPickGame => ({ number, bowl, round, team1, team2, date, time, tv, spread });
 
-// Semifinal pairings follow the bracket: the 1 and 4 seeds' quarterfinals
-// (Peach, Rose) meet, and the 2 and 3 seeds' (Fiesta, Cotton). Which bowl
-// hosts which semifinal was not announced on the sources above; swap the
-// winnerOf numbers of games 45 and 46 if it turns out the other way.
+// Semifinal pairings follow the bracket: the Peach and Rose winners (1 and
+// 4 seeds) meet in the Orange Bowl, the Fiesta and Cotton winners (2 and 3
+// seeds) in the Sugar Bowl (checked 2026-12-08 against CBS, NBC, Fox and
+// Wikipedia's 2026-27 CFP pages). Matchups, dates and kickoffs were checked
+// the same day against ESPN's schedule.
 export const BOWL_PICK_GAMES: readonly BowlPickGame[] = [
   g(1, "Salute to Veterans Bowl", "Kennesaw State", "Tulsa", "2026-12-15", "5:30 PM", "ESPN", "Tulsa -7"),
   g(2, "Frisco Football Classic", "North Texas", "Buffalo", "2026-12-15", "9:00 PM", "ESPN", "North Texas -11.5"),
