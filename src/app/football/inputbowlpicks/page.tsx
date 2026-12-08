@@ -25,9 +25,12 @@ export default function InputBowlPicksPage() {
             </li>
           ))}
         </ul>
-        <p className="text-sm">
+        <p className="space-x-4 text-sm">
+          <Link href="/football/26-27bowlpickresults/" className="text-blue-700 hover:underline">
+            See the {BOWL_PICKS_INPUT_SEASON} results
+          </Link>
           <Link href="/football/bowlpicks/" className="text-blue-700 hover:underline">
-            See the bowl picks standings
+            Last season&apos;s results
           </Link>
         </p>
       </div>
