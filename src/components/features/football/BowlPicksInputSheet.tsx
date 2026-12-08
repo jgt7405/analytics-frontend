@@ -257,6 +257,9 @@ function Sheet({
           <Link href="/football/inputbowlpicks/" className="text-sm text-blue-700 hover:underline">
             All entry sheets
           </Link>
+          <Link href="/football/26-27bowlpickresults/" className="text-sm text-blue-700 hover:underline">
+            Results
+          </Link>
           <button
             type="button"
             onClick={reset}
