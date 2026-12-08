@@ -1,7 +1,7 @@
 // src/components/features/football/BowlPicksTable.tsx
 "use client";
 
-import { useFootballBowlPicks } from "@/hooks/useFootballBowlPicks";
+import { useBowlPicksSheet } from "@/hooks/useFootballBowlPicks";
 import { useTeamList } from "@/hooks/useTeamList";
 import TeamLogo from "@/components/ui/TeamLogo";
 import { memo, useMemo } from "react";
@@ -263,12 +263,14 @@ const isPredictionCorrectWithCascade = (
   return result;
 };
 
-function BowlPicksTable() {
+/** `entries`: this season's entry sheets (/football/26-27bowlpickresults/)
+ *  instead of last season's spreadsheet (/football/bowlpicks/). */
+function BowlPicksTable({ entries = false }: { entries?: boolean }) {
   const {
     data: bowlData,
     isLoading,
     error,
-  } = useFootballBowlPicks();
+  } = useBowlPicksSheet(entries);
 
   const { data: logoData } = useTeamList("football");
 
@@ -647,7 +649,7 @@ function BowlPicksTable() {
                     </div>
                   ) : (
                     <span style={{ color: "#9ca3af", fontSize: "12px" }}>
-                      â€”
+                      —
                     </span>
                   )}
                 </td>

@@ -2,7 +2,7 @@
 "use client";
 
 import {
-  useFootballBowlPicks,
+  useBowlPicksSheet,
   type BowlGameData,
 } from "@/hooks/useFootballBowlPicks";
 import { memo, useMemo, useState } from "react";
@@ -231,7 +231,9 @@ type SortKey =
   | "percentRight"
   | "pointsLeft";
 
-function BowlScoreboard() {
+/** `entries`: this season's entry sheets (/football/26-27bowlpickresults/)
+ *  instead of last season's spreadsheet (/football/bowlpicks/). */
+function BowlScoreboard({ entries = false }: { entries?: boolean }) {
   const [sortKey, setSortKey] = useState<SortKey>("percentPoints");
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc");
 
@@ -239,7 +241,8 @@ function BowlScoreboard() {
     data: bowlData,
     isLoading,
     error,
-  } = useFootballBowlPicks();
+    totalPointsAtStart,
+  } = useBowlPicksSheet(entries);
 
   // Calculate scores from CSV data
   const scoreboard = useMemo(() => {
@@ -247,9 +250,6 @@ function BowlScoreboard() {
 
     const firstGame = bowlData.games[0];
     if (!firstGame) return [];
-
-    // Calculate total points available at start (sum of all game points) - ONCE
-    const totalPointsAtStart = 1140;
 
     // Extract person names from Winner columns
     const people: string[] = [];
@@ -388,7 +388,7 @@ function BowlScoreboard() {
     });
 
     return sorted;
-  }, [bowlData, sortKey, sortDirection]);
+  }, [bowlData, totalPointsAtStart, sortKey, sortDirection]);
 
   // Calculate ranges for coloring
   const columnRanges = useMemo((): {

@@ -2,7 +2,7 @@
 "use client";
 
 import {
-  useFootballBowlPicks,
+  useBowlPicksSheet,
   type BowlGameData,
 } from "@/hooks/useFootballBowlPicks";
 import { memo, useMemo } from "react";
@@ -232,12 +232,14 @@ const isPredictionCorrectWithCascade = (
   return normalizedActual === normalizedPredicted;
 };
 
-function BowlPicksProjectionChart() {
+/** `entries`: this season's entry sheets (/football/26-27bowlpickresults/)
+ *  instead of last season's spreadsheet (/football/bowlpicks/). */
+function BowlPicksProjectionChart({ entries = false }: { entries?: boolean }) {
   const {
     data: bowlData,
     isLoading,
     error,
-  } = useFootballBowlPicks();
+  } = useBowlPicksSheet(entries);
 
   // Color palette for different people
   const colors = [
