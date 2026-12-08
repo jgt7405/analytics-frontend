@@ -297,7 +297,8 @@ function Sheet({
         quarterfinals are worth 40 points, semifinals 60 and the national championship 80. Click a column heading to sort. Later CFP games list the teams you picked to advance. Spreads are opening lines and may have moved. Times are Eastern.
       </p>
 
-      <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+      {/* The table scrolls in its own box so the header row can stay pinned. */}
+      <div className="max-h-[calc(100vh-8rem)] overflow-auto rounded-lg border border-gray-200 bg-white">
         <table className="min-w-full text-sm">
           <thead className="bg-gray-50 text-left text-xs font-semibold text-gray-600">
             <tr>
@@ -308,7 +309,7 @@ function Sheet({
                   sortKey={key}
                   sort={sort}
                   onSort={(k) => setSort(nextSort(sort, k))}
-                  className={key === "number" ? "sticky left-0 z-10 bg-gray-50 text-center" : ""}
+                  className={`sticky top-0 bg-gray-50 shadow-[inset_0_-1px_0_#e5e7eb] ${key === "number" ? "left-0 z-20 text-center" : "z-10"}`}
                 />
               ))}
             </tr>
