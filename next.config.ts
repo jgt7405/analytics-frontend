@@ -156,6 +156,13 @@ const nextConfig: NextConfig = {
         destination: sportPagePath(sport, slug),
         permanent: false,
       })),
+      // A bowl picks sheet without the sport (/inputbowlpicks/Jacob/, Dec 7
+      // error report). The bare /inputbowlpicks/ is covered just above.
+      {
+        source: "/inputbowlpicks/:person",
+        destination: "/football/inputbowlpicks/:person/",
+        permanent: false,
+      },
       // The current season has no season in its URLs
       // (docs/decisions/url-policy.md): /football/2026-27/wins/ is the same
       // page as /football/wins/. Temporary (307), because at rollover the

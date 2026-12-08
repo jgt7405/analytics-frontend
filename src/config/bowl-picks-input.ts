@@ -23,12 +23,20 @@ export const BOWL_PICKS_PARTICIPANTS = [
   "Ben",
   "Claire",
   "Logan",
+  "Dallas",
 ] as const;
 
 export type BowlPicksParticipant = (typeof BOWL_PICKS_PARTICIPANTS)[number];
 
 export function isBowlPicksParticipant(value: string): value is BowlPicksParticipant {
   return (BOWL_PICKS_PARTICIPANTS as readonly string[]).includes(value);
+}
+
+/** The person a URL names, in any letter case (/inputbowlpicks/jeff/ 404'd
+ *  in the Dec 7 error report), or undefined for a name not on the list. */
+export function findBowlPicksParticipant(value: string): BowlPicksParticipant | undefined {
+  const lower = value.toLowerCase();
+  return BOWL_PICKS_PARTICIPANTS.find((person) => person.toLowerCase() === lower);
 }
 
 /** A team, or the winner of an earlier game in this list (by number), for
