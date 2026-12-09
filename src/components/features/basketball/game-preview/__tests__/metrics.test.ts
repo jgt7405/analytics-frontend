@@ -1,5 +1,5 @@
 import type { TeamGameData, TeamInfo } from "@/types/gamePreview";
-import { cap, computeConfPosition, computeMetrics, getLogoUrl, joinWithAnd, ordinal } from "../metrics";
+import { bestCaseSeed, cap, computeConfPosition, computeMetrics, getLogoUrl, joinWithAnd, ordinal } from "../metrics";
 
 const game = (status: string, location = "Home"): TeamGameData => ({ date: "01/10", opponent: "X", location, status });
 
@@ -43,5 +43,21 @@ describe("game preview metrics", () => {
     expect(getLogoUrl("duke.png")).toBe("/images/team_logos/duke.png");
     expect(getLogoUrl("/x.png")).toBe("/x.png");
     expect(getLogoUrl()).toBeUndefined();
+  });
+});
+
+describe("bestCaseSeed", () => {
+  const e = (Seed: string, Count: number) => ({ Wins: 0, Seed, Count });
+  it("skips best seeds reached in under 5% of simulations", () => {
+    // Utah State, Dec 9: 1 seed 0.1%, 2 seed 1.9%, 3 seed 7.3%
+    const entries = [e("1", 1), e("2", 19), e("3", 73), e("6", 807), e("None", 100)];
+    expect(bestCaseSeed(entries)).toBe(3);
+  });
+  it("counts missed tournaments in the total", () => {
+    expect(bestCaseSeed([e("11", 4), e("Next Four Out", 96)])).toBeNull();
+    expect(bestCaseSeed([e("11", 5), e("Next Four Out", 95)])).toBe(11);
+  });
+  it("is null with no scenarios", () => {
+    expect(bestCaseSeed([])).toBeNull();
   });
 });
