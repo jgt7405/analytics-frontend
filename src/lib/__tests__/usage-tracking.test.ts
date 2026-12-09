@@ -11,7 +11,7 @@ jest.mock("@/services/statistics-api", () => ({
   sendSiteUsageEvents: (...args: unknown[]) => sendSiteUsageEvents(...args),
 }));
 
-import { controlName, deviceType, isForeignError, isOtherScript, recordPageEvent, requestFailureCause, scriptErrorLabel, scrollPercent, trackCompare, trackError, trackFeature, trackWebVital } from "../usage-tracking";
+import { controlName, deviceType, errorParts, isForeignError, recordPageEvent, requestFailureCause, scriptErrorLabel, scriptSource, scrollPercent, trackCompare, trackError, trackFeature, trackWebVital } from "../usage-tracking";
 
 const view = (path: string, viewId: string): SiteUsageEvent => ({
   event_type: "page_view", path, sport: "basketball", page: "wins",
@@ -150,17 +150,32 @@ describe("isForeignError", () => {
   });
 });
 
-describe("isOtherScript", () => {
+describe("scriptSource", () => {
   const origin = "https://www.jthomanalytics.com";
-  it("marks errors whose stack names only other sites' scripts", () => {
-    expect(isOtherScript(origin, undefined, "TypeError: Cannot call a class as a function\n    at a (https://cdn.example.com/inject.js:1:20)")).toBe(true);
-    expect(isOtherScript(origin, "https://cdn.example.com/inject.js")).toBe(true);
+  it("is other when the stack names only other sites' scripts", () => {
+    expect(scriptSource(origin, undefined, "TypeError: Cannot call a class as a function\n    at a (https://cdn.example.com/inject.js:1:20)")).toBe("other");
+    expect(scriptSource(origin, "https://cdn.example.com/inject.js")).toBe("other");
   });
-  it("keeps errors from this site, or with nothing to go on", () => {
-    expect(isOtherScript(origin, undefined, "TypeError: x\n    at a (https://cdn.example.com/x.js:1:2)\n    at b (https://www.jthomanalytics.com/_next/static/chunks/a.js:1:2)")).toBe(false);
-    expect(isOtherScript(origin, `${origin}/basketball/team/Duke`)).toBe(false);
-    expect(isOtherScript(origin, undefined, "TimeoutError: The operation timed out.")).toBe(false);
-    expect(isOtherScript(origin)).toBe(false);
+  it("is site when any script named is this site's", () => {
+    expect(scriptSource(origin, undefined, "TypeError: x\n    at a (https://cdn.example.com/x.js:1:2)\n    at b (https://www.jthomanalytics.com/_next/static/chunks/a.js:1:2)")).toBe("site");
+    expect(scriptSource(origin, `${origin}/basketball/team/Duke`)).toBe("site");
+  });
+  it("is none with no script URL to go on", () => {
+    expect(scriptSource(origin, undefined, "TimeoutError: The operation timed out.")).toBe("none");
+    expect(scriptSource(origin, "")).toBe("none");
+    expect(scriptSource(origin)).toBe("none");
+  });
+});
+
+describe("errorParts", () => {
+  it("reads errors from another realm, which fail instanceof Error", () => {
+    const foreign = { name: "TypeError", message: "Cannot call a class as a function", stack: "TypeError: x\n    at a (https://cdn.example.com/x.js:1:2)" };
+    expect(errorParts(foreign)).toEqual({ message: foreign.message, stack: foreign.stack });
+    expect(errorParts(new Error("x")).message).toBe("x");
+  });
+  it("is empty for values that aren't error-like", () => {
+    expect(errorParts(undefined)).toEqual({});
+    expect(errorParts("oops")).toEqual({});
   });
 });
 

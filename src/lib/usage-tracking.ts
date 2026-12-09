@@ -161,19 +161,38 @@ export function isForeignError(message: string, filename?: string, stack?: strin
   return FOREIGN_MESSAGE.test(message) || EXTENSION_URL.test(filename ?? "") || EXTENSION_URL.test(stack ?? "");
 }
 
-/** Whether an error came from a script outside this site: a stack (or the
- *  error event's filename) that names script URLs, none of them on this
- *  site's origin. The Dec 5-7 report's three team-page errors ("TimeoutError:
- *  operation timed out", "Cannot call a class as a function" and a reason-less
- *  rejection, one visit within a minute) match nothing this site runs: its
- *  requests catch their own timeouts and its classes aren't transpiled. An
- *  in-app browser or injected script is likely, so they are marked rather
- *  than dropped. Errors with no URLs to go on (a DOMException's stack is
- *  often empty) count as this site's. */
-export function isOtherScript(origin: string, filename?: string, stack?: string): boolean {
+/** Where a script error came from, judged by the script URLs its stack (or
+ *  the error event's filename) names: "site" if any is on this site's
+ *  origin, "other" if all are elsewhere, "none" if it names none.
+ *
+ *  The Dec 5-7 report's three team-page errors ("TimeoutError: operation
+ *  timed out", "Cannot call a class as a function" and a reason-less
+ *  rejection, one visit within a minute) match nothing this site runs: the
+ *  built bundle has neither message, its requests catch their own timeouts
+ *  and its classes aren't transpiled. They came back in the Dec 8 report
+ *  unmarked, so they named no URL at all: a script injected by an in-app
+ *  browser runs with no file, and an error from another frame isn't an
+ *  `instanceof Error` here. This site's own errors always name one of its
+ *  chunks, so "none" is reported as "(no source)" rather than as the
+ *  site's. */
+export function scriptSource(origin: string, filename?: string, stack?: string): "site" | "other" | "none" {
   const urls: string[] = [...((stack ?? "").match(/\b(?:https?|blob):\/\/[^\s)]+/g) ?? [])];
   if (filename && /^(?:https?|blob):/.test(filename)) urls.push(filename);
-  return urls.length > 0 && !urls.some((url) => url.startsWith(origin) || url.startsWith(`blob:${origin}`));
+  if (!urls.length) return "none";
+  return urls.some((url) => url.startsWith(origin) || url.startsWith(`blob:${origin}`)) ? "site" : "other";
+}
+
+const SOURCE_SUFFIX = { site: "", other: " (other script)", none: " (no source)" } as const;
+
+/** The message and stack of a thrown value. An error from another frame or
+ *  realm fails `instanceof Error` but still has them. */
+export function errorParts(value: unknown): { message?: string; stack?: string } {
+  if (typeof value !== "object" || value === null) return {};
+  const { message, stack } = value as { message?: unknown; stack?: unknown };
+  return {
+    message: typeof message === "string" ? message : undefined,
+    stack: typeof stack === "string" ? stack : undefined,
+  };
 }
 
 /** The label a script error is counted under. Browsers word one error
@@ -272,19 +291,19 @@ function listen() {
   window.addEventListener("pagehide", flush);
   window.addEventListener("error", (event) => {
     const message = event.message || "Script error";
-    const stack = event.error instanceof Error ? event.error.stack : undefined;
+    const { stack } = errorParts(event.error);
     if (!isForeignError(message, event.filename, stack)) {
-      const other = isOtherScript(window.location.origin, event.filename, stack);
-      trackError("js_error", `${scriptErrorLabel(message, document.documentElement)}${other ? " (other script)" : ""}`);
+      const source = scriptSource(window.location.origin, event.filename, stack);
+      trackError("js_error", `${scriptErrorLabel(message, document.documentElement)}${SOURCE_SUFFIX[source]}`);
     }
   });
   window.addEventListener("unhandledrejection", (event) => {
     const reason: unknown = event.reason;
-    const message = reason instanceof Error ? reason.message : String(reason ?? "Unhandled rejection");
-    const stack = reason instanceof Error ? reason.stack : undefined;
-    if (!isForeignError(message, undefined, stack)) {
-      const other = isOtherScript(window.location.origin, undefined, stack);
-      trackError("js_error", `${scriptErrorLabel(message, document.documentElement)}${other ? " (other script)" : ""}`);
+    const parts = errorParts(reason);
+    const message = parts.message ?? String(reason ?? "Unhandled rejection");
+    if (!isForeignError(message, undefined, parts.stack)) {
+      const source = scriptSource(window.location.origin, undefined, parts.stack);
+      trackError("js_error", `${scriptErrorLabel(message, document.documentElement)}${SOURCE_SUFFIX[source]}`);
     }
   });
   window.addEventListener("appinstalled", () => trackFeature("App installed"));
