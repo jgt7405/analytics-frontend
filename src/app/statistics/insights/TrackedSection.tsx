@@ -66,10 +66,11 @@ export function TrackedSection({ data }: { data: SiteStatisticsInsights }) {
         <BarList rows={devices.display_modes.map((row) => ({ label: row.display_mode === "standalone" ? "Installed app" : "Browser", value: row.views }))} format={(value) => `${num(value)} views`} />
         <p className="border-t border-slate-100 px-3 py-2 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-300">App installs in this period: <strong>{num(devices.installs)}</strong></p>
       </Card>
-      <Card title="Bots and scripted browsers" note={`Crawler user agents and automated browsers (monitoring, tests). ${sinceLabel(bots.since)}`}>
+      <Card title="Bots and scripted browsers" note={`Crawler user agents, automated browsers (monitoring, tests), and disguised bots: visits with a server clock (UTC time zone) that never sent a page-exit event, flagged 30 minutes after they end. ${sinceLabel(bots.since)}`}>
         <div className="flex flex-wrap gap-1 p-2">
           <Tile label="Of page views" value={pct(bots.view_share)} sub={`${num(bots.bot_views ?? 0)} of ${num(bots.checked_views ?? 0)}`} />
           <Tile label="Of visits" value={pct(bots.visit_share)} sub={`${num(bots.bot_visits ?? 0)} of ${num(bots.checked_visits ?? 0)}`} />
+          <Tile label="Disguised bot visits" value={num(bots.disguised_visits ?? 0)} sub={`${num(bots.disguised_views ?? 0)} page views`} />
         </div>
         <DataTable maxHeight="max-h-40" rows={bots.pages} rowKey={(row) => row.path} empty="None" columns={[
           { label: "Pages bots load", render: (row) => pageLabel(row.path), className: "max-w-48 truncate" },

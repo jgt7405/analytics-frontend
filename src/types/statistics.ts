@@ -218,6 +218,7 @@ export interface SiteStatisticsInsights {
   };
   bots: Tracked & {
     bot_views?: number; checked_views?: number; bot_visits?: number; checked_visits?: number;
+    disguised_views?: number; disguised_visits?: number;
     view_share: number | null; visit_share: number | null;
     pages: Array<{ path: string; views: number }>;
   };
