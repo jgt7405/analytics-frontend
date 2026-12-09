@@ -4,5 +4,5 @@ import { sportPagePath } from "@/config/sports";
 
 // Fallback only: next.config.ts redirects / (307) before this page renders.
 export default function HomePage() {
-  redirect(sportPagePath(HOME_SPORT, "wins"));
+  redirect(sportPagePath(HOME_SPORT, "home"));
 }

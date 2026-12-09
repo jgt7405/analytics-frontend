@@ -24,7 +24,7 @@ export const SEASONS: Record<Sport, SportSeasons> = {
 };
 
 /** Sport the site's root URL (/) sends visitors to. */
-export const HOME_SPORT: Sport = "football";
+export const HOME_SPORT: Sport = "basketball";
 
 /** A season as written in URLs and `?season=`: `YYYY-YY`. */
 export const SEASON_FORMAT = /^\d{4}-\d{2}$/;

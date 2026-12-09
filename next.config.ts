@@ -137,7 +137,7 @@ const nextConfig: NextConfig = {
       // a permanent redirect.
       {
         source: "/",
-        destination: sportPagePath(HOME_SPORT, "wins"),
+        destination: sportPagePath(HOME_SPORT, "home"),
         permanent: false,
       },
       // A bare sport URL (/basketball/, /football/) has no page of its own;

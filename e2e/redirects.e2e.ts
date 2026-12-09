@@ -46,10 +46,10 @@ test("seasonless basketball pages are served directly (no rewrite, no redirect)"
   expect(response.status()).toBe(200);
 });
 
-test("/ is a temporary (307) redirect to the home sport", async ({ request }) => {
+test("/ is a temporary (307) redirect to the home sport's home page", async ({ request }) => {
   const response = await request.get("/", { maxRedirects: 0 });
   expect(response.status()).toBe(307);
-  expect(response.headers()["location"]).toBe(`/${HOME_SPORT}/wins/`);
+  expect(response.headers()["location"]).toBe(`/${HOME_SPORT}/home/`);
 });
 
 for (const sport of SPORT_IDS) {
