@@ -187,7 +187,7 @@ export function buildWinsBreakdownNarrative(
       // The best seed in their top 5% of simulations, not the single best
       const bestSeed = bestCaseSeed(wsc);
       if (bestSeed !== null) {
-        parts.push(`Their best-case outcomes (top 5% of simulations) reach about ${aSeed(bestSeed)}.`);
+        parts.push(`Their best realistic case is likely around ${aSeed(bestSeed)}.`);
       }
       // "No more wins" is meaningless before the first win
       if (currentWinEntry && currentWins > 0) {
