@@ -1,5 +1,5 @@
 import type { TeamGameData, TeamInfo } from "@/types/gamePreview";
-import { bestCaseSeed, cap, computeConfPosition, computeMetrics, getLogoUrl, joinWithAnd, ordinal } from "../metrics";
+import { bestCaseSeed, cap, computeConfPosition, computeMetrics, getLogoUrl, joinWithAnd, ordinal, twvRankOf } from "../metrics";
 
 const game = (status: string, location = "Home"): TeamGameData => ({ date: "01/10", opponent: "X", location, status });
 
@@ -59,5 +59,16 @@ describe("bestCaseSeed", () => {
   });
   it("is null with no scenarios", () => {
     expect(bestCaseSeed([])).toBeNull();
+  });
+});
+
+describe("twvRankOf", () => {
+  const rows = [{ team_name: "Houston", rank: 1 }, { team_name: "BYU", rank: 23 }, { team_name: "Utah State", rank: 39 }];
+  it("is the team's rank of all teams", () => {
+    expect(twvRankOf(rows, "BYU")).toEqual({ rank: 23, total: 3 });
+  });
+  it("is null before the table loads or for a team not in it", () => {
+    expect(twvRankOf(undefined, "BYU")).toBeNull();
+    expect(twvRankOf(rows, "Duke")).toBeNull();
   });
 });

@@ -147,6 +147,15 @@ export function locationAdjective(location: string | undefined): string {
   return "road";
 }
 
+/** A team's place in the all-teams TWV table: its rank of how many. */
+export function twvRankOf(
+  rows: { team_name: string; rank: number }[] | undefined,
+  team: string,
+): { rank: number; total: number } | null {
+  const row = rows?.find((r) => r.team_name === team);
+  return row && row.rank > 0 ? { rank: row.rank, total: rows!.length } : null;
+}
+
 /** Share of simulations a best case must cover. */
 export const BEST_CASE_SHARE = 0.05;
 

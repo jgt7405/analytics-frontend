@@ -7,6 +7,7 @@
 import PageLayoutWrapper from "@/components/layout/PageLayoutWrapper";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
+import { useTWV } from "@/hooks/useTWV";
 import { logger } from "@/lib/logger";
 import { api } from "@/services/api";
 import {
@@ -25,7 +26,7 @@ import type {
 import { Download } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useGameInUrl, useIsMobile } from "./hooks";
-import { computeConfPosition, computeMetrics } from "./metrics";
+import { computeConfPosition, computeMetrics, twvRankOf } from "./metrics";
 import { generatePDF } from "./pdf";
 import HeaderPage from "./pages/HeaderPage";
 import ImpactPage from "./pages/ImpactPage";
@@ -91,6 +92,16 @@ export default function GamePreviewPageContent({
     useState<ConfChampData | null>(null);
   const pdfContainerRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
+  // All teams' TWV, for where each team ranks; loaded once a game is picked
+  const { data: allTwv } = useTWV(selectedGame ? "All Teams" : "");
+  const awayTwvRank = useMemo(
+    () => (selectedGame ? twvRankOf(allTwv?.data, selectedGame.away_team) : null),
+    [allTwv, selectedGame],
+  );
+  const homeTwvRank = useMemo(
+    () => (selectedGame ? twvRankOf(allTwv?.data, selectedGame.home_team) : null),
+    [allTwv, selectedGame],
+  );
 
   const twoColGrid: React.CSSProperties = {
     display: "grid",
@@ -529,6 +540,8 @@ export default function GamePreviewPageContent({
                           homeImpactData={homeImpactData}
                           isMobile={isMobile}
                           twoColGrid={twoColGrid}
+                          awayTwvRank={awayTwvRank}
+                          homeTwvRank={homeTwvRank}
                         />
 
                         <SchedulePage
