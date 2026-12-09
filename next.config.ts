@@ -163,6 +163,13 @@ const nextConfig: NextConfig = {
         destination: "/football/inputbowlpicks/:person/",
         permanent: false,
       },
+      // This season's results page by the name of the older bowl picks page
+      // (/football/26-27bowlpicks/, Dec 8 error report).
+      {
+        source: "/football/26-27bowlpicks",
+        destination: "/football/26-27bowlpickresults/",
+        permanent: false,
+      },
       // The current season has no season in its URLs
       // (docs/decisions/url-policy.md): /football/2026-27/wins/ is the same
       // page as /football/wins/. Temporary (307), because at rollover the
