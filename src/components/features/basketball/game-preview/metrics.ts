@@ -1,6 +1,6 @@
 // Record and form metrics, conference position, and small text helpers.
 
-import { type ComputedMetrics, type ConferenceStandingsTeam, type TeamGameData, type TeamInfo } from "@/types/gamePreview";
+import { type ComputedMetrics, type ConferenceStandingsTeam, type TeamGameData, type TeamInfo, type WinSeedCountEntry } from "@/types/gamePreview";
 
 export const TEAL = "#0097b2";
 
@@ -145,6 +145,41 @@ export function locationAdjective(location: string | undefined): string {
   if (location === "Home") return "home";
   if (location === "Neutral") return "neutral-site";
   return "road";
+}
+
+/** A team's place in the all-teams TWV table: its rank of how many. */
+export function twvRankOf(
+  rows: { team_name: string; rank: number }[] | undefined,
+  team: string,
+): { rank: number; total: number } | null {
+  const row = rows?.find((r) => r.team_name === team);
+  return row && row.rank > 0 ? { rank: row.rank, total: rows!.length } : null;
+}
+
+/** Share of simulations a best case must cover. */
+export const BEST_CASE_SHARE = 0.05;
+
+/** The best seed a team reaches in at least `share` of its simulations,
+ *  counting every scenario (missing the tournament included): the seed at
+ *  which "this seed or better" first reaches that share. The single best
+ *  seed in any simulation is noise: Dec 9, Utah State's 1 seed came from
+ *  1 of 1,000 runs, while 3 or better was 9.3%. Null when no seeded
+ *  scenarios reach the share. */
+export function bestCaseSeed(entries: WinSeedCountEntry[], share = BEST_CASE_SHARE): number | null {
+  const total = entries.reduce((sum, e) => sum + (e.Count > 0 ? e.Count : 0), 0);
+  if (total <= 0) return null;
+  const bySeed = new Map<number, number>();
+  for (const e of entries) {
+    const seed = parseInt(String(e.Seed), 10);
+    if (Number.isNaN(seed) || e.Count <= 0) continue;
+    bySeed.set(seed, (bySeed.get(seed) ?? 0) + e.Count);
+  }
+  let covered = 0;
+  for (const seed of [...bySeed.keys()].sort((a, b) => a - b)) {
+    covered += bySeed.get(seed)!;
+    if (covered / total >= share) return seed;
+  }
+  return null;
 }
 
 /** "a 4 seed" / "an 8 seed" / "an 11 seed". */

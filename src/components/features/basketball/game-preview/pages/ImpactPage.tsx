@@ -6,7 +6,7 @@ import TeamWinValues from "@/components/features/basketball/TeamWinValues";
 import TeamLogo from "@/components/ui/TeamLogo";
 import { type NextGameImpactData, type TeamDataResponse, type UpcomingGame } from "@/types/gamePreview";
 import { buildNextGameImpactNarrative } from "../narratives/nextGameImpact";
-import { buildWinValuesNarrative } from "../narratives/winValues";
+import { buildWinValuesNarrative, type TwvRank } from "../narratives/winValues";
 import { NextGameImpactInline } from "../sections/NextGameImpactInline";
 
 interface ImpactPageProps {
@@ -17,6 +17,9 @@ interface ImpactPageProps {
   homeImpactData: NextGameImpactData | null;
   isMobile: boolean;
   twoColGrid: React.CSSProperties;
+  /** Each team's place in the all-teams TWV table, once it has loaded. */
+  awayTwvRank?: TwvRank | null;
+  homeTwvRank?: TwvRank | null;
 }
 
 export default function ImpactPage({
@@ -27,6 +30,8 @@ export default function ImpactPage({
   homeImpactData,
   isMobile,
   twoColGrid,
+  awayTwvRank,
+  homeTwvRank,
 }: ImpactPageProps) {
   return (
     <div
@@ -186,6 +191,8 @@ export default function ImpactPage({
             selectedGame.home_team,
             awayTeamData.schedule,
             homeTeamData.schedule,
+            awayTwvRank,
+            homeTwvRank,
           );
           const [awayNarr, homeNarr] = full.split("\n\n");
           const narrStyle: React.CSSProperties = {

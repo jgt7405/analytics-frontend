@@ -1,17 +1,34 @@
 // Summary of TWV and CWV over the season.
 
 import { type TeamGameData } from "@/types/gamePreview";
-import { isPlayed } from "../metrics";
+import { isPlayed, ordinal } from "../metrics";
 
 const signed = (n: number) => `${n >= 0 ? "+" : ""}${n.toFixed(1)}`;
+
+/** A team's place in the all-teams TWV table. */
+export interface TwvRank {
+  rank: number;
+  total: number;
+}
+
+/** What a TWV means in games: "won 1.5 more games than the 50th-rated team
+ *  would be expected to against their schedule". */
+function twvMeaning(twv: number): string {
+  const games = Math.abs(twv).toFixed(1);
+  if (games === "0.0") return "they've won about as many games as the 50th-rated team would be expected to against their schedule";
+  const noun = games === "1.0" ? "game" : "games";
+  return `they've won ${games} ${twv > 0 ? "more" : "fewer"} ${noun} than the 50th-rated team would be expected to against their schedule`;
+}
 
 export function buildWinValuesNarrative(
   awayTeam: string,
   homeTeam: string,
   awaySchedule: TeamGameData[],
   homeSchedule: TeamGameData[],
+  awayTwvRank?: TwvRank | null,
+  homeTwvRank?: TwvRank | null,
 ): string {
-  const teamParagraph = (team: string, schedule: TeamGameData[]) => {
+  const teamParagraph = (team: string, schedule: TeamGameData[], twvRank?: TwvRank | null) => {
     const played = schedule.filter(isPlayed);
     if (played.length === 0) {
       return (
@@ -27,34 +44,31 @@ export function buildWinValuesNarrative(
     const parts: string[] = [];
 
     if (latestTwv !== null) {
-      const v = signed(latestTwv);
-      let twvDesc: string;
-      if (latestTwv >= 3) twvDesc = `TWV is very strong at ${v}`;
-      else if (latestTwv >= 1.5) twvDesc = `TWV is strong at ${v}`;
-      else if (latestTwv >= 0.5) twvDesc = `TWV is a little ahead of the 50th-rated team's pace at ${v}`;
-      else if (latestTwv > -0.5) twvDesc = `TWV is about even with the 50th-rated team's pace at ${v}`;
-      else if (latestTwv > -1.5) twvDesc = `TWV is a bit behind the 50th-rated team's pace at ${v}`;
-      else twvDesc = `TWV is well behind the 50th-rated team's pace at ${v}`;
+      // The rank says how good it is; the meaning says what it is
+      let twvDesc = `has a TWV of ${signed(latestTwv)}, which means ${twvMeaning(latestTwv)}.`;
+      if (twvRank) twvDesc += ` That's ${ordinal(twvRank.rank)} best of ${twvRank.total} teams.`;
 
       // Trend needs a few games to mean anything
       const twvValues = played
         .filter((g) => g.twv_50 !== undefined && g.twv_50 !== null)
         .map((g) => g.twv_50!);
+      let trend = "";
       if (twvValues.length > 3) {
         const maxTwv = Math.max(...twvValues);
         const minTwv = Math.min(...twvValues);
-        if (Math.abs(latestTwv - maxTwv) < 0.3) twvDesc += ", near its season high";
-        else if (Math.abs(latestTwv - minTwv) < 0.3) twvDesc += ", near its season low";
+        if (Math.abs(latestTwv - maxTwv) < 0.3) trend = "It's near its season high.";
+        else if (Math.abs(latestTwv - minTwv) < 0.3) trend = "It's near its season low.";
         else if (latestTwv > twvValues[Math.floor(twvValues.length / 2)])
-          twvDesc += " and trending up";
-        else twvDesc += `, down from a peak of ${signed(maxTwv)}`;
+          trend = "It's trending up.";
+        else trend = `It's down from a peak of ${signed(maxTwv)}.`;
       }
 
       const lead =
         played.length < 5
-          ? `After ${played.length} game${played.length === 1 ? "" : "s"}, ${team}'s`
-          : `${team}'s`;
-      parts.push(`${lead} ${twvDesc}.`);
+          ? `After ${played.length} game${played.length === 1 ? "" : "s"}, ${team}`
+          : team;
+      parts.push(`${lead} ${twvDesc}`);
+      if (trend) parts.push(trend);
     }
 
     if (latestCwv !== null) {
@@ -79,5 +93,5 @@ export function buildWinValuesNarrative(
     return parts.join(" ");
   };
 
-  return `${teamParagraph(awayTeam, awaySchedule)}\n\n${teamParagraph(homeTeam, homeSchedule)}`;
+  return `${teamParagraph(awayTeam, awaySchedule, awayTwvRank)}\n\n${teamParagraph(homeTeam, homeSchedule, homeTwvRank)}`;
 }

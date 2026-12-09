@@ -1,7 +1,7 @@
 // Summary of projected wins and the seed they point to.
 
 import { type ConfChampData, type TeamGameData, type TeamInfo } from "@/types/gamePreview";
-import { aSeed, findPreviewGame, ordinal } from "../metrics";
+import { aSeed, bestCaseSeed, findPreviewGame, ordinal } from "../metrics";
 
 export function buildWinsBreakdownNarrative(
   awayTeam: string,
@@ -179,21 +179,15 @@ export function buildWinsBreakdownNarrative(
     // Seed range and no-more-wins from win_seed_counts
     if (info && info.win_seed_counts && info.win_seed_counts.length > 0) {
       const wsc = info.win_seed_counts;
-      const withSeeds = wsc.filter(
-        (e) => e.Seed && e.Seed !== "Out" && e.Seed !== "None" && e.Count > 0,
-      );
-      const seeds = withSeeds
-        .map((e) => parseInt(String(e.Seed)))
-        .filter((n) => !isNaN(n));
-
       const currentWinEntry = wsc.find((e) => e.Wins === currentWins);
       const noMoreSeed = currentWinEntry?.Seed;
       const noMoreIsOut =
         !noMoreSeed || noMoreSeed === "Out" || noMoreSeed === "None";
 
-      if (seeds.length > 0) {
-        const bestSeed = Math.min(...seeds);
-        parts.push(`Their best-case outcomes reach about ${aSeed(bestSeed)}.`);
+      // The best seed in their top 5% of simulations, not the single best
+      const bestSeed = bestCaseSeed(wsc);
+      if (bestSeed !== null) {
+        parts.push(`Their best realistic case is likely around ${aSeed(bestSeed)}.`);
       }
       // "No more wins" is meaningless before the first win
       if (currentWinEntry && currentWins > 0) {
