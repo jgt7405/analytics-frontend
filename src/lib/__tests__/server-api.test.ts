@@ -11,7 +11,7 @@ import {
   TEAM_LIST_TIMEOUT_MS,
   getFootballStandingsServer,
   getFootballTeamPageServer,
-  isListedTeam,
+  listedTeamName,
 } from "@/lib/server-api";
 
 const json = (body: unknown, status = 200) =>
@@ -90,23 +90,30 @@ describe("team page data", () => {
   });
 });
 
-describe("isListedTeam", () => {
+describe("listedTeamName", () => {
   it("finds a team in its sport's team list", async () => {
     fetchMock.mockImplementation(() =>
-      json({ data: [{ team_name: "Alabama" }, { team_name: "Texas" }] }),
+      json({ data: [{ team_name: "Alabama" }, { team_name: "Texas A&M" }] }),
     );
-    await expect(isListedTeam("football", "Texas")).resolves.toBe(true);
-    await expect(isListedTeam("football", "Not A Team")).resolves.toBe(false);
+    await expect(listedTeamName("football", "Texas A&M")).resolves.toBe("Texas A&M");
+    await expect(listedTeamName("football", "Not A Team")).resolves.toBeNull();
+  });
+
+  it("ignores capitals and gives the list's spelling", async () => {
+    fetchMock.mockImplementation(() => json({ data: [{ team_name: "Purdue" }, { team_name: "North Carolina" }] }));
+    await expect(listedTeamName("basketball", "purdue")).resolves.toBe("Purdue");
+    await expect(listedTeamName("basketball", "NORTH CAROLINA")).resolves.toBe("North Carolina");
   });
 
   it("is undefined when the list doesn't load, or not quickly", async () => {
     fetchMock.mockReturnValue(json({ error: "boom" }, 500));
-    await expect(isListedTeam("basketball", "Duke")).resolves.toBeUndefined();
+    await expect(listedTeamName("basketball", "Duke")).resolves.toBeUndefined();
 
     jest.useFakeTimers();
     fetchMock.mockReturnValue(new Promise(() => {}));
-    const result = isListedTeam("basketball", "Duke");
+    const result = listedTeamName("basketball", "Duke");
     await jest.advanceTimersByTimeAsync(TEAM_LIST_TIMEOUT_MS);
     await expect(result).resolves.toBeUndefined();
   });
 });
+

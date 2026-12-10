@@ -4,7 +4,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { teamPageMetadata } from "@/app/metadata";
 import PageLoading from "@/components/ui/PageLoading";
 import { teamPagePath } from "@/lib/display-names";
-import { getFootballTeamPageServer, isListedTeam } from "@/lib/server-api";
+import { getFootballTeamPageServer, listedTeamName } from "@/lib/server-api";
 import TeamSeasonSummary from "@/components/seo/TeamSeasonSummary";
 import FootballTeamContent from "./FootballTeamContent";
 
@@ -27,17 +27,20 @@ export default async function FootballTeamPage({
   const { teamname } = await params;
   const teamName = decodeURIComponent(teamname);
   // One 301 to the canonical URL: legacy underscore slugs (e.g.
-  // /team/Sam_Houston; the backend expects spaces) and stored names that
-  // have a display name (/team/New%20Orleans/ -> /team/LSU%20New%20Orleans/,
-  // src/config/display-names.ts) both go there.
-  const canonicalPath = teamPagePath("football", teamName.replace(/_/g, " "));
+  // /team/Sam_Houston; the backend expects spaces), other capitalizations
+  // (/team/purdue/), and stored names that have a display name
+  // (/team/New%20Orleans/ -> /team/LSU%20New%20Orleans/,
+  // src/config/display-names.ts) all go there.
+  const lookupName = teamName.replace(/_/g, " ");
+  const listed = await listedTeamName("football", lookupName);
+  const canonicalPath = teamPagePath("football", listed || lookupName);
   if (canonicalPath !== `/football/team/${encodeURIComponent(teamName)}/`) {
     permanentRedirect(canonicalPath);
   }
   // A team page streams: a click shows the skeleton at once and the data
   // follows. Only a name the (cached) team list doesn't have waits for the
   // backend, so an unknown team still gets a real 404.
-  if ((await isListedTeam("football", teamName)) !== false) {
+  if (listed !== null) {
     return (
       <Suspense fallback={<PageLoading />}>
         <FootballTeam teamname={teamname} teamName={teamName} />

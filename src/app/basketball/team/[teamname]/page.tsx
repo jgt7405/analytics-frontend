@@ -4,7 +4,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { teamPageMetadata } from "@/app/metadata";
 import PageLoading from "@/components/ui/PageLoading";
 import { teamPagePath } from "@/lib/display-names";
-import { getBasketballTeamPageServer, isListedTeam } from "@/lib/server-api";
+import { getBasketballTeamPageServer, listedTeamName } from "@/lib/server-api";
 import TeamSeasonSummary from "@/components/seo/TeamSeasonSummary";
 import BasketballTeamContent from "./BasketballTeamContent";
 
@@ -27,10 +27,13 @@ export default async function BasketballTeamPage({
   const { teamname } = await params;
   const teamName = decodeURIComponent(teamname);
   // One 301 to the canonical URL: legacy underscore slugs (e.g.
-  // /team/Sam_Houston; the backend expects spaces) and stored names that
-  // have a display name (/team/New%20Orleans/ -> /team/LSU%20New%20Orleans/,
-  // src/config/display-names.ts) both go there.
-  const canonicalPath = teamPagePath("basketball", teamName.replace(/_/g, " "));
+  // /team/Sam_Houston; the backend expects spaces), other capitalizations
+  // (/team/purdue/), and stored names that have a display name
+  // (/team/New%20Orleans/ -> /team/LSU%20New%20Orleans/,
+  // src/config/display-names.ts) all go there.
+  const lookupName = teamName.replace(/_/g, " ");
+  const listed = await listedTeamName("basketball", lookupName);
+  const canonicalPath = teamPagePath("basketball", listed || lookupName);
   if (canonicalPath !== `/basketball/team/${encodeURIComponent(teamName)}/`) {
     permanentRedirect(canonicalPath);
   }
@@ -38,7 +41,7 @@ export default async function BasketballTeamPage({
   // follows. Only a name the (cached) team list doesn't have waits for the
   // backend, so an unknown team still gets a real 404 instead of a 200
   // soft-404.
-  if ((await isListedTeam("basketball", teamName)) !== false) {
+  if (listed !== null) {
     return (
       <Suspense fallback={<PageLoading />}>
         <BasketballTeam teamname={teamname} teamName={teamName} />

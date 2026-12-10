@@ -45,7 +45,7 @@ import {
   type EndpointParams,
   type EndpointQuery,
 } from "@/api/urls";
-import { labelResponse, storedParams, storedQueryValue } from "@/lib/display-names";
+import { labelResponse, storedParams, storedQueryValue, teamLabel } from "@/lib/display-names";
 import { logger } from "@/lib/logger";
 import { stripNonD1ConfData } from "@/lib/nonD1";
 
@@ -278,14 +278,17 @@ export const getBasketballTeamPageServer = (teamName: string) =>
 export const getFootballTeamPageServer = (teamName: string) =>
   teamPageData<FootballTeamData>("football.team", teamName);
 
-// Whether a team is in its sport's team list: one response, cached for a
-// day, covers every team, so this rarely waits on the backend; when it does,
-// it waits at most TEAM_LIST_TIMEOUT_MS. Undefined when the list didn't load.
+// A team's name as its sport's team list spells it: one response, cached for
+// a day, covers every team, so this rarely waits on the backend; when it
+// does, it waits at most TEAM_LIST_TIMEOUT_MS. Capitals are ignored, so a
+// typed /basketball/team/purdue/ finds "Purdue" (the team page redirects to
+// it; it was a 404, 2026-12-09). Null when no team matches, undefined when
+// the list didn't load.
 export const TEAM_LIST_TIMEOUT_MS = 500;
-export async function isListedTeam(
+export async function listedTeamName(
   sport: "basketball" | "football",
   teamName: string,
-): Promise<boolean | undefined> {
+): Promise<string | null | undefined> {
   const list = await requestEndpoint<TeamListResponse>(
     sport === "basketball" ? "basketball.teams" : "football.teams",
     {},
@@ -293,5 +296,13 @@ export async function isListedTeam(
     TEAM_LIST_TIMEOUT_MS,
   );
   if (!list.ok) return undefined;
-  return list.data.data?.some((team) => team.team_name === teamName) ?? false;
+  const names = (list.data.data ?? []).map((team) => team.team_name);
+  if (names.includes(teamName)) return teamName;
+  const wanted = teamName.toLowerCase();
+  return (
+    names.find(
+      (name) =>
+        name.toLowerCase() === wanted || teamLabel(sport, name).toLowerCase() === wanted,
+    ) ?? null
+  );
 }
