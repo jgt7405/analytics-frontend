@@ -104,7 +104,9 @@ function GameSummary({ game }: { game: UpcomingGame }) {
           {game.home_team} basketball
         </Link>
         .{" "}
-        <Link href={GAME_PREVIEW_PATH} className={linkClass}>
+        {/* scroll={false}: the preview content scrolls to the top itself when
+            the game changes (GamePreviewPageContent). */}
+        <Link href={GAME_PREVIEW_PATH} scroll={false} className={linkClass}>
           All upcoming game previews
         </Link>
       </p>
@@ -141,7 +143,11 @@ function UpcomingGameList({ games }: { games: UpcomingGame[] }) {
               const favorite = gameFavorite(game);
               return (
                 <li key={game.game_id}>
-                  <Link href={gamePreviewPath(game.game_id)} className={linkClass}>
+                  {/* Same page, new ?game=: Next would scroll to this
+                      page's streamed prediction text at the bottom (seen on
+                      desktop 2026-12-10), so the content scrolls to the top
+                      instead. */}
+                  <Link href={gamePreviewPath(game.game_id)} scroll={false} className={linkClass}>
                     {matchupName(game)}
                   </Link>
                   {favorite && (

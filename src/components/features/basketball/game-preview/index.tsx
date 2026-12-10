@@ -131,6 +131,26 @@ export default function GamePreviewPageContent({
 
   useGameInUrl(upcomingGames, selectedGame, setSelectedGame);
 
+  // Opening another game (or going back to the list) starts at the top of
+  // the page. Links within this page pass scroll={false}: Next's own scroll
+  // landed on the streamed prediction text at the bottom. Not on the first
+  // selection (the ?game= the page opened with, restored once the games
+  // load), so a reload or Back keeps the browser's scroll position.
+  const shownGame = useRef<string | null | undefined>(undefined);
+  const openedWith = useRef<string | null>(null);
+  useEffect(() => {
+    const id = selectedGame?.game_id ?? null;
+    if (shownGame.current === undefined) {
+      openedWith.current = new URLSearchParams(window.location.search).get("game");
+    } else if (openedWith.current !== null && id === openedWith.current) {
+      openedWith.current = null;
+    } else if (shownGame.current !== id) {
+      openedWith.current = null;
+      window.scrollTo({ top: 0 });
+    }
+    shownGame.current = id;
+  }, [selectedGame]);
+
   // Which game was opened, for /basketball/gamepreviewanalysis/: once per
   // game per page view, with stored team names (the backend looks up their
   // conferences). Loaded on demand like useCompareTracking.
