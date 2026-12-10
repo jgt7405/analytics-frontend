@@ -69,8 +69,12 @@ export default function FootballTeamScheduleDifficulty({
   );
   const router = useRouter();
   const pathname = usePathname();
-  const navigateToOpponent = (opponent: string) => {
-    const path = teamPagePathFromRoute(pathname, opponent);
+  // FCS opponents (sagarin_rank 999) have no team page: clicking one used
+  // to push a URL that 404s (seen 2026-12-09, Arizona State -> Morgan State).
+  const hasTeamPage = (game: FootballTeamGame) => game.sagarin_rank !== 999;
+  const navigateToOpponent = (game: FootballTeamGame) => {
+    if (!hasTeamPage(game)) return;
+    const path = teamPagePathFromRoute(pathname, game.opponent);
     if (path) router.push(path);
   };
 
@@ -153,7 +157,7 @@ export default function FootballTeamScheduleDifficulty({
           percentiles={percentiles}
           positionedGames={positionedGames}
           markHandlers={(game) =>
-            markHandlers(game, () => navigateToOpponent(game.opponent))
+            markHandlers(game, () => navigateToOpponent(game))
           }
         />
 
@@ -165,7 +169,11 @@ export default function FootballTeamScheduleDifficulty({
             filterDescription={description}
             pinned={tooltipPinned}
             onClose={closeTooltip}
-            onOpenTeam={() => navigateToOpponent(hoveredGame.opponent)}
+            onOpenTeam={
+              hasTeamPage(hoveredGame)
+                ? () => navigateToOpponent(hoveredGame)
+                : undefined
+            }
           />
         )}
       </div>

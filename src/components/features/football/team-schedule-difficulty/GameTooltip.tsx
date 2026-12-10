@@ -15,7 +15,8 @@ interface GameTooltipProps {
   /** Opened by a tap: stays open and takes taps (× and the team link). */
   pinned: boolean;
   onClose: () => void;
-  onOpenTeam: () => void;
+  /** Omitted for opponents without a team page (FCS): no button. */
+  onOpenTeam?: () => void;
 }
 
 export default function GameTooltip({
@@ -157,7 +158,7 @@ export default function GameTooltip({
           percentile)
         </div>
 
-        {pinned && (
+        {pinned && onOpenTeam && (
           <button
             type="button"
             onClick={(e) => {
