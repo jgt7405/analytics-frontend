@@ -1,6 +1,10 @@
 "use client";
 
 // One game: pick the winner by tapping a team tile.
+//
+// Non-conference games can be against a non-Division I opponent, which the
+// backend sends as "Unknown" with team id -1. That side can't be picked: the
+// proxy turns away negative ids (400), which a visitor hit on 2026-12-09.
 
 import { type WhatIfGame } from "@/hooks/useBasketballWhatIf";
 import { TEAL_COLOR } from "./helpers";
@@ -14,6 +18,7 @@ function TeamTile({
   isSelected,
   onClick,
   isDark,
+  disabled = false,
 }: {
   logoUrl?: string;
   teamName: string;
@@ -21,18 +26,21 @@ function TeamTile({
   isSelected: boolean;
   onClick: () => void;
   isDark: boolean;
+  disabled?: boolean;
 }) {
   return (
     <button
-      onClick={onClick}
-      className="relative flex flex-col items-center justify-center w-10 h-10 rounded transition-all"
+      type="button"
+      onClick={disabled ? undefined : onClick}
+      disabled={disabled}
+      className={`relative flex flex-col items-center justify-center w-10 h-10 rounded transition-all${disabled ? " cursor-default" : ""}`}
       style={{
         border: isSelected
           ? `2px solid ${TEAL_COLOR}`
           : "1px solid transparent",
         backgroundColor: isSelected ? "rgba(0,151,178,0.08)" : "white",
       }}
-      title={teamName}
+      title={disabled ? "Non-Division I opponent (can't be picked)" : teamName}
     >
       <div
         style={{
@@ -57,7 +65,7 @@ function TeamTile({
           />
         ) : (
           <span className="text-[8px] font-bold text-gray-500 dark:text-gray-300">
-            {teamName.substring(0, 3)}
+            {disabled ? "Non-D1" : teamName.substring(0, 3)}
           </span>
         )}
       </div>
@@ -104,6 +112,7 @@ export function GameCard({
         isSelected={selectedWinner === game.away_team_id}
         onClick={() => onSelect(game.game_id, game.away_team_id)}
         isDark={isDark}
+        disabled={game.away_team_id < 0}
       />
       <span className="text-[8px] text-gray-500">
         {game.neutral_site ? "vs" : "@"}
@@ -115,6 +124,7 @@ export function GameCard({
         isSelected={selectedWinner === game.home_team_id}
         onClick={() => onSelect(game.game_id, game.home_team_id)}
         isDark={isDark}
+        disabled={game.home_team_id < 0}
       />
     </div>
   );
