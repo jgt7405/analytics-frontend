@@ -20,6 +20,7 @@ import { BaseApiClient } from "./shared-request";
 import { logger } from "@/lib/logger";
 import { apiPath } from "@/api/urls";
 import type { CompareAnalysisResponse } from "@/types/compare-analysis";
+import type { GamePreviewAnalysisResponse } from "@/types/game-preview-analysis";
 
 // Basketball-specific response interfaces
 export interface TWVApiResponse {
@@ -102,6 +103,18 @@ export class BasketballApiClient extends BaseApiClient {
       (data) => ({
         success: true,
         data: data as CompareAnalysisResponse,
+        error: null,
+      }),
+    );
+  }
+
+  /** Which games and teams visitors open on the game preview page. */
+  async getGamePreviewAnalysis(days: string): Promise<GamePreviewAnalysisResponse> {
+    return this.request(
+      apiPath("basketball.gamePreviewAnalysis", {}, { days }),
+      (data) => ({
+        success: true,
+        data: data as GamePreviewAnalysisResponse,
         error: null,
       }),
     );

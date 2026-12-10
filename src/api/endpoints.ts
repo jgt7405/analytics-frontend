@@ -203,6 +203,7 @@ export const ENDPOINTS = [
   get("statisticsInsights", "basketball", ["statistics/insights"], "/statistics/insights", "uncached", { query: ["days", "sport", "scope", "dimension", "value", "dimension2", "value2"] }),
   get("whatIfAnalysis", "basketball", ["basketball/whatif/analysis"], "/basketball/whatif/analysis", "live", { query: ["days"] }),
   get("compareAnalysis", "basketball", ["basketball/compare/analysis"], "/basketball/compare/analysis", "live", { query: ["days"] }),
+  get("gamePreviewAnalysis", "basketball", ["basketball/game_preview/analysis"], "/basketball/game_preview/analysis", "live", { query: ["days"] }),
   // Chart page's "Download Team Schedule": the whole schedule table as a file.
   get("teamScheduleCsv", "basketball", ["basketball/team_schedule/csv"], "/basketball/team_schedule/csv", "currentStandings", { query: [], response: "csv" }),
 

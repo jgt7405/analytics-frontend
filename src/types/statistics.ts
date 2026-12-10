@@ -76,7 +76,7 @@ export interface StatisticsBucket {
   unique_visitors: number;
 }
 
-export type SiteUsageEventType = "page_view" | "filter_change" | "page_exit" | "feature" | "web_vital" | "error" | "outbound" | "compare";
+export type SiteUsageEventType = "page_view" | "filter_change" | "page_exit" | "feature" | "web_vital" | "error" | "outbound" | "compare" | "game_preview";
 
 export interface SiteUsageEvent {
   event_type: SiteUsageEventType;

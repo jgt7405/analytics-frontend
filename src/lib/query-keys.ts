@@ -65,6 +65,8 @@ export const queryKeys = {
       ["basketball", "what-if-analysis", days] as const,
     compareAnalysis: (days: string) =>
       ["basketball", "compare-analysis", days] as const,
+    gamePreviewAnalysis: (days: string) =>
+      ["basketball", "game-preview-analysis", days] as const,
   },
   football: {
     all: ["football"] as const,

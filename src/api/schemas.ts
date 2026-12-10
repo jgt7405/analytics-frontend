@@ -33,7 +33,7 @@ const conferenceAndSelections = z.object({ conference, selections });
 
 // One anonymous usage event (PageTracker, src/lib/usage-tracking.ts).
 const siteUsageEvent = z.object({
-  event_type: z.enum(["page_view", "filter_change", "page_exit", "feature", "web_vital", "error", "outbound", "compare"]),
+  event_type: z.enum(["page_view", "filter_change", "page_exit", "feature", "web_vital", "error", "outbound", "compare", "game_preview"]),
   path: z.string().startsWith("/").max(240),
   sport: z.enum(["basketball", "football"]).nullable().optional(),
   page: z.string().max(80).nullable().optional(),
@@ -64,6 +64,7 @@ const siteUsageEvent = z.object({
   // compare: the teams on a Compare Schedules page (src/hooks/useCompareTracking.ts).
   // Football allows 12 teams (basketball 10). Keep in step with the backend's
   // MAX_COMPARE_TEAMS: one oversized list rejects its whole batch.
+  // game_preview: away and home team of the opened game (2 names; detail = game id).
   teams: z.array(z.string().min(1).max(60)).min(1).max(12).optional(),
 });
 

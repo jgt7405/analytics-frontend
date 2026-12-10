@@ -200,6 +200,13 @@ export const SPORTS: Record<Sport, SportConfig> = {
         indexed: false,
       },
       {
+        slug: "gamepreviewanalysis",
+        title: "Basketball Game Preview Analytics",
+        description: "Which college basketball games and teams visitors open on the Game Preview page.",
+        archive: false,
+        indexed: false,
+      },
+      {
         slug: "season-info",
         title: "College Basketball Biggest Upsets, Best Wins & Worst Losses",
         description:

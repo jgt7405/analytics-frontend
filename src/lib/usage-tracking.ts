@@ -115,6 +115,15 @@ export function trackCompare(sport: "basketball" | "football", teams: string[], 
   if (teams.length) enqueue({ event_type: "compare", sport, detail: method, teams });
 }
 
+/** A game was opened on the basketball game preview page (for
+ *  /basketball/gamepreviewanalysis/). `game` is its ?game= id; the teams are
+ *  stored names, away first. */
+export function trackGamePreview(game: string, away: string, home: string) {
+  if (game && away && home && away !== home) {
+    enqueue({ event_type: "game_preview", sport: "basketball", detail: game, teams: [away, home] });
+  }
+}
+
 export function trackError(kind: "js_error" | "api_error" | "not_found", message?: string) {
   if (errorsThisView >= MAX_ERRORS_PER_VIEW) return;
   errorsThisView += 1;

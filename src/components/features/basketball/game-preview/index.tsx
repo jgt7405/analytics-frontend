@@ -8,6 +8,7 @@ import PageLayoutWrapper from "@/components/layout/PageLayoutWrapper";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import { useTWV } from "@/hooks/useTWV";
+import { storedTeamName } from "@/lib/display-names";
 import { logger } from "@/lib/logger";
 import { api } from "@/services/api";
 import {
@@ -129,6 +130,25 @@ export default function GamePreviewPageContent({
   }, [initialData]);
 
   useGameInUrl(upcomingGames, selectedGame, setSelectedGame);
+
+  // Which game was opened, for /basketball/gamepreviewanalysis/: once per
+  // game per page view, with stored team names (the backend looks up their
+  // conferences). Loaded on demand like useCompareTracking.
+  const trackedGame = useRef<string | null>(null);
+  useEffect(() => {
+    if (!selectedGame || trackedGame.current === selectedGame.game_id) return;
+    trackedGame.current = selectedGame.game_id;
+    const { game_id, away_team, home_team } = selectedGame;
+    void import("@/lib/usage-tracking")
+      .then(({ trackGamePreview }) =>
+        trackGamePreview(
+          game_id,
+          storedTeamName("basketball", away_team),
+          storedTeamName("basketball", home_team),
+        ),
+      )
+      .catch(() => undefined);
+  }, [selectedGame]);
 
   useEffect(() => {
     if (!selectedGame) {
