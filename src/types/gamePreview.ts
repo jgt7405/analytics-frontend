@@ -74,6 +74,9 @@ export interface UpcomingGame {
   away_win_prob: number | null;
   /** @deprecated Home-side compatibility alias; use the explicit fields. */
   win_prob: number | null;
+  /** Home team's projected margin in points (negative: away team favored);
+   *  null for an unrated (non-D1) team. Optional: older backends omit it. */
+  home_projected_margin?: number | null;
   label: string;
   is_next_game_for_both: boolean;
   game_id: string;

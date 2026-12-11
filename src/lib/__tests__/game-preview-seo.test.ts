@@ -6,6 +6,7 @@ import {
   sitemapPreviewGames,
   gameDate,
   gameFavorite,
+  favoriteMargin,
   gamePreviewDescription,
   gamePreviewPath,
   gamePreviewTitle,
@@ -64,13 +65,41 @@ describe("game preview search wording", () => {
   });
 
   it("words the title and description the way the game is searched", () => {
-    expect(gamePreviewTitle(game())).toBe("Nevada vs Dayton Prediction & Preview (Nov 28)");
+    expect(gamePreviewTitle(game())).toBe("Nevada vs Dayton Prediction: Dayton 64% to Win (Nov 28)");
+    expect(gamePreviewTitle(game({ home_win_prob: null }))).toBe(
+      "Nevada vs Dayton Prediction & Preview (Nov 28)",
+    );
     expect(gamePreviewDescription(game())).toMatch(
       /^Nevada vs Dayton prediction for Saturday, November 28, 2026: Dayton has a 64% chance to win\. /,
     );
     expect(gamePreviewDescription(game({ home_win_prob: null }))).toMatch(
       /^Nevada vs Dayton prediction for Saturday, November 28, 2026: Win probabilities/,
     );
+  });
+
+  it("puts the projected margin and chance to win in the title and description", () => {
+    const withMargin = game({ home_projected_margin: 5.8 });
+    expect(gamePreviewTitle(withMargin)).toBe(
+      "Nevada vs Dayton Prediction: Dayton by 6, 64% to Win (Nov 28)",
+    );
+    expect(gamePreviewDescription(withMargin)).toMatch(
+      /: Dayton is projected to win by 6 and has a 64% chance to win\. /,
+    );
+    // Away favorite: a negative home margin
+    expect(
+      gamePreviewTitle(game({ home_win_prob: 0.2, away_win_prob: 0.8, home_projected_margin: -10.4 })),
+    ).toBe("Nevada vs Dayton Prediction: Nevada by 10, 80% to Win (Nov 28)");
+    expect(
+      gamePreviewTitle(game({ home_win_prob: 0.9999, away_win_prob: 0.0001, home_projected_margin: 31.2 })),
+    ).toBe("Nevada vs Dayton Prediction: Dayton by 31, >99% to Win (Nov 28)");
+  });
+
+  it("drops a margin that is missing, rounds to zero or picks the other team", () => {
+    expect(favoriteMargin(game())).toBeNull();
+    expect(favoriteMargin(game({ home_projected_margin: null }))).toBeNull();
+    expect(favoriteMargin(game({ home_projected_margin: 0.3 }))).toBe(1);
+    expect(favoriteMargin(game({ home_projected_margin: -0.4 }))).toBeNull();
+    expect(favoriteMargin(game({ home_win_prob: null, home_projected_margin: 4 }))).toBeNull();
   });
 
   it("says where the game is played", () => {

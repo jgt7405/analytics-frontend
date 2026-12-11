@@ -128,23 +128,45 @@ export function gameFavorite(
     : { team: game.away_team, opponent: game.home_team, pct: awayPct, opponentPct: homePct };
 }
 
+/** The favorite's projected margin in whole points (at least 1), or null:
+ *  no margin from the backend, or a margin that disagrees with the win
+ *  probabilities' favorite (a near toss-up the two round differently). */
+export function favoriteMargin(game: UpcomingGame): number | null {
+  const favorite = gameFavorite(game);
+  const margin = game.home_projected_margin;
+  if (!favorite || margin == null || margin === 0) return null;
+  const favoriteIsHome = favorite.team === game.home_team;
+  if (favoriteIsHome !== margin > 0) return null;
+  return Math.max(1, Math.round(Math.abs(margin)));
+}
+
 /** "at Dayton" or "on a neutral court". */
 export function gameSite(game: UpcomingGame): string {
   return game.location === "Neutral" ? "on a neutral court" : `at ${game.home_team}`;
 }
 
-/** Page title (the site name is appended by the root template). */
+/** Page title (the site name is appended by the root template), with the
+ *  pick the way search results show it: "Nevada vs Dayton Prediction:
+ *  Dayton by 6, 64% to Win (Nov 28)". A toss-up keeps "& Preview". */
 export function gamePreviewTitle(game: UpcomingGame): string {
   const date = gameDate(game.date_sort);
-  return `${matchupName(game)} Prediction & Preview${date ? ` (${date.short})` : ""}`;
+  const favorite = gameFavorite(game);
+  const margin = favoriteMargin(game);
+  const pick = favorite
+    ? `: ${favorite.team}${margin ? ` by ${margin},` : ""} ${chanceLabel(favorite.pct)} to Win`
+    : " & Preview";
+  return `${matchupName(game)} Prediction${pick}${date ? ` (${date.short})` : ""}`;
 }
 
 export function gamePreviewDescription(game: UpcomingGame): string {
   const date = gameDate(game.date_sort);
   const favorite = gameFavorite(game);
   const when = date ? ` for ${date.long}` : "";
+  const margin = favoriteMargin(game);
   const pick = favorite
-    ? ` ${favorite.team} has a ${chanceLabel(favorite.pct)} chance to win.`
+    ? margin
+      ? ` ${favorite.team} is projected to win by ${margin} and has a ${chanceLabel(favorite.pct)} chance to win.`
+      : ` ${favorite.team} has a ${chanceLabel(favorite.pct)} chance to win.`
     : "";
   return `${matchupName(game)} prediction${when}:${pick} Win probabilities, a head-to-head comparison of ratings and records, what a win or loss does to each team's NCAA tournament odds, and both schedules.`;
 }

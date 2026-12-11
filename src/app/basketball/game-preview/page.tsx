@@ -12,6 +12,7 @@ import {
   indexablePreviewGames,
   gameDate,
   gameFavorite,
+  favoriteMargin,
   gamePreviewDescription,
   gamePreviewPath,
   gamePreviewTitle,
@@ -67,6 +68,7 @@ const linkClass = "underline";
 function GameSummary({ game }: { game: UpcomingGame }) {
   const date = gameDate(game.date_sort);
   const favorite = gameFavorite(game);
+  const margin = favoriteMargin(game);
   return (
     <>
       <h2 className="mb-2 text-base font-bold text-slate-700 dark:text-slate-300">
@@ -75,8 +77,9 @@ function GameSummary({ game }: { game: UpcomingGame }) {
       <p className="mb-2">
         {favorite ? (
           <>
-            {favorite.team} is favored, with a {chanceLabel(favorite.pct)} chance
-            to beat {favorite.opponent} ({chanceLabel(favorite.opponentPct)})
+            {favorite.team} is favored{margin ? ` by ${margin} points` : ""}, with
+            a {chanceLabel(favorite.pct)} chance to beat {favorite.opponent} (
+            {chanceLabel(favorite.opponentPct)})
           </>
         ) : (
           <>
@@ -86,7 +89,8 @@ function GameSummary({ game }: { game: UpcomingGame }) {
         {" "}{gameSite(game)}
         {date && <> on {date.long}</>}
         {game.is_conference_game ? ", in a conference game" : ""}. Win
-        probabilities come from a composite of college basketball ratings.
+        probabilities{margin ? " and the projected margin" : ""} come from a
+        composite of college basketball ratings.
       </p>
       <p className="mb-2">
         The preview above compares the two teams&apos; ratings, records and
