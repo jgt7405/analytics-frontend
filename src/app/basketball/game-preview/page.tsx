@@ -3,8 +3,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { sportPageMetadata } from "@/app/metadata";
 import GamePreviewPageContent from "@/components/features/basketball/game-preview";
+import GameSummary, { SUMMARY_SECTION_CLASS } from "@/components/features/basketball/game-preview/GameSummary";
 import JsonLd, { ORGANIZATION, SITE_URL } from "@/components/seo/JsonLd";
-import { teamPagePath } from "@/lib/display-names";
 import {
   GAME_PREVIEW_PATH,
   chanceLabel,
@@ -12,11 +12,9 @@ import {
   indexablePreviewGames,
   gameDate,
   gameFavorite,
-  favoriteMargin,
   gamePreviewDescription,
   gamePreviewPath,
   gamePreviewTitle,
-  gameSite,
   matchupName,
 } from "@/lib/game-preview-seo";
 import { getBasketballUpcomingGamesServer } from "@/lib/server-api";
@@ -63,60 +61,6 @@ export async function generateMetadata({
 }
 
 const linkClass = "underline";
-
-// The written prediction for one game, under the interactive preview.
-function GameSummary({ game }: { game: UpcomingGame }) {
-  const date = gameDate(game.date_sort);
-  const favorite = gameFavorite(game);
-  const margin = favoriteMargin(game);
-  return (
-    <>
-      <h2 className="mb-2 text-base font-bold text-slate-700 dark:text-slate-300">
-        {matchupName(game)} prediction
-      </h2>
-      <p className="mb-2">
-        {favorite ? (
-          <>
-            {favorite.team} is favored{margin ? ` by ${margin} points` : ""}, with
-            a {chanceLabel(favorite.pct)} chance to beat {favorite.opponent} (
-            {chanceLabel(favorite.opponentPct)})
-          </>
-        ) : (
-          <>
-            {matchupName(game)} is rated a toss-up
-          </>
-        )}
-        {" "}{gameSite(game)}
-        {date && <> on {date.long}</>}
-        {game.is_conference_game ? ", in a conference game" : ""}. Win
-        probabilities{margin ? " and the projected margin" : ""} come from a
-        composite of college basketball ratings.
-      </p>
-      <p className="mb-2">
-        The preview above compares the two teams&apos; ratings, records and
-        projected conference finish, shows how a win or a loss moves each
-        team&apos;s conference and NCAA tournament chances, and lays out both
-        schedules.
-      </p>
-      <p>
-        Team pages:{" "}
-        <Link href={teamPagePath("basketball", game.away_team)} className={linkClass}>
-          {game.away_team} basketball
-        </Link>{" "}
-        and{" "}
-        <Link href={teamPagePath("basketball", game.home_team)} className={linkClass}>
-          {game.home_team} basketball
-        </Link>
-        .{" "}
-        {/* scroll={false}: the preview content scrolls to the top itself when
-            the game changes (GamePreviewPageContent). */}
-        <Link href={GAME_PREVIEW_PATH} scroll={false} className={linkClass}>
-          All upcoming game previews
-        </Link>
-      </p>
-    </>
-  );
-}
 
 // Every upcoming game as a link to its preview: the way search engines (and
 // visitors without the dropdown) reach each game's page.
@@ -224,7 +168,7 @@ export default async function GamePreviewPage({
       <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
         <GamePreviewPageContent initialData={upcoming} initialGame={game}>
           {(game || games.length > 0) && (
-            <section className="mt-8 max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+            <section className={SUMMARY_SECTION_CLASS}>
               {game ? <GameSummary game={game} /> : <UpcomingGameList games={games} />}
             </section>
           )}

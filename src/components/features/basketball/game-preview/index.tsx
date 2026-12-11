@@ -26,6 +26,7 @@ import type {
 } from "@/types/gamePreview";
 import { Download } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import GameSummary, { SUMMARY_SECTION_CLASS, summaryToShow } from "./GameSummary";
 import { useGameInUrl, useIsMobile } from "./hooks";
 import { computeConfPosition, computeMetrics, twvRankOf } from "./metrics";
 import { generatePDF } from "./pdf";
@@ -328,10 +329,10 @@ export default function GamePreviewPageContent({
   const heading = headingGame
     ? `${headingGame.away_team} vs ${headingGame.home_team} Prediction & Preview`
     : "College Basketball Game Previews";
-  // The server's summary describes initialGame; hide it once another game is
-  // picked so it never sits under a different game's preview.
-  const showSummary =
-    !initialGame || !selectedGame || selectedGame.game_id === initialGame.game_id;
+  // The server's text describes initialGame (or lists the upcoming games);
+  // a game picked from the dropdown gets its own written prediction, so the
+  // text always matches the game shown.
+  const summary = summaryToShow(selectedGame, initialGame);
 
   return (
     <PageLayoutWrapper title={heading} isLoading={isLoading}>
@@ -605,7 +606,12 @@ export default function GamePreviewPageContent({
               )}
             </>
           )}
-          {showSummary && children}
+          {summary === "server" && children}
+          {summary === "picked" && selectedGame && (
+            <section className={SUMMARY_SECTION_CLASS}>
+              <GameSummary game={selectedGame} />
+            </section>
+          )}
         </div>
       </ErrorBoundary>
     </PageLayoutWrapper>
