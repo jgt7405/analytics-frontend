@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { queryKeys } from "@/lib/query-keys";
 import { apiUrl } from "@/api/urls";
 import { queryCachePolicy } from "@/lib/cache-policy";
+import { whatIfFetch } from "@/lib/whatif-request";
 
 export interface NextGameMetrics {
   first_seed_pct: number;
@@ -49,15 +50,31 @@ const fetchNextGameImpact = async (
   teamId: number,
   signal: AbortSignal,
 ): Promise<NextGameImpactData> => {
-  const res = await fetch(apiUrl("basketball.nextGameImpact"), {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ conference, team_id: teamId }),
-    signal,
-  });
-  if (!res.ok) throw new Error(`Impact fetch failed: ${res.status}`);
+  const startedAt = Date.now();
+  const res = await whatIfFetch(
+    apiUrl("basketball.nextGameImpact"),
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ conference, team_id: teamId }),
+      signal,
+    },
+    startedAt,
+  );
+  // The status goes on the error so the failed-request statistics show it;
+  // without one, a server error was counted as "network" or "tab hidden".
+  if (!res.ok) throw Object.assign(new Error(`Impact fetch failed: ${res.status}`), { status: res.status });
   return res.json();
 };
+
+/** One more try for a request that got no answer at all. Dec 11: a visitor
+ *  who switched away mid-request (mobile browsers drop the connection) came
+ *  back to an error. React Query holds the retry until the tab is visible
+ *  and the device online again, and the answer is usually precomputed. A
+ *  server error isn't retried: it runs simulations. */
+export function retryNextGameImpact(failureCount: number, error: Error | null): boolean {
+  return failureCount < 1 && (error as (Error & { network?: boolean }) | null)?.network === true;
+}
 
 /** How a team's seed odds move if it wins or loses its next game. A POST
  *  (it runs simulations), but a pure read, so it is queried and cached per
@@ -70,6 +87,6 @@ export const useBasketballNextGameImpact = (
     queryKey: queryKeys.basketball.nextGameImpact(conference ?? "", teamId ?? 0),
     queryFn: ({ signal }) => fetchNextGameImpact(conference!, teamId!, signal),
     enabled: !!conference && !!teamId,
-    retry: false,
+    retry: retryNextGameImpact,
     ...queryCachePolicy("scenario"),
   });
