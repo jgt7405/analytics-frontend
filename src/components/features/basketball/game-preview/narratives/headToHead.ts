@@ -1,5 +1,6 @@
 // Summary sentence for the head-to-head comparison.
 
+import { chanceWithArticle } from "@/lib/game-preview-seo";
 import { type ComputedMetrics, type TeamInfo } from "@/types/gamePreview";
 
 // ─── Dynamic Section Narratives ──────────────────────────────────────────────
@@ -15,6 +16,8 @@ export function buildHeadToHeadNarrative(
   homeWinProb: number | null,
   isConferenceGame: boolean,
   neutralSite: boolean,
+  /** The favorite's projected margin in whole points (favoriteMargin). */
+  margin: number | null = null,
 ): string {
   const parts: string[] = [];
 
@@ -23,13 +26,15 @@ export function buildHeadToHeadNarrative(
     const awayWinPct = awayWinProb > 1 ? awayWinProb : awayWinProb * 100;
     const favorite = homeWinPct > awayWinPct ? homeTeam : awayTeam;
     const favPct = Math.round(Math.max(homeWinPct, awayWinPct));
+    const by = margin ? ` by ${margin} ${margin === 1 ? "point" : "points"}` : "";
+    const chance = chanceWithArticle(favPct);
     if (favPct >= 75) {
-      parts.push(`${favorite} is a heavy favorite with a ${favPct}% chance to win.`);
+      parts.push(`${favorite} is a heavy favorite${by}, with ${chance} chance to win.`);
     } else if (favPct >= 60) {
-      parts.push(`${favorite} is favored with a ${favPct}% chance to win.`);
+      parts.push(`${favorite} is favored${by}, with ${chance} chance to win.`);
     } else if (favPct > 50) {
       parts.push(
-        `This projects as close to a toss-up, with ${favorite} a slight favorite at ${favPct}%.`,
+        `This projects as close to a toss-up, with ${favorite} a slight favorite${by} at ${favPct}%.`,
       );
     } else {
       parts.push(`This projects as a true toss-up.`);

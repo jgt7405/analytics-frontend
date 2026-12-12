@@ -4,6 +4,7 @@
 // team's narrative and schedule strip.
 
 import TeamLogo from "@/components/ui/TeamLogo";
+import { favoriteMargin } from "@/lib/game-preview-seo";
 import { type ComputedMetrics, type TeamDataResponse, type UpcomingGame } from "@/types/gamePreview";
 import { buildHeadToHeadNarrative } from "../narratives/headToHead";
 import { buildTeamNarrative } from "../narratives/team";
@@ -89,6 +90,7 @@ export default function HeaderPage({
           selectedGame.home_win_prob,
           selectedGame.is_conference_game,
           selectedGame.location === "Neutral",
+          favoriteMargin(selectedGame),
         )}
       </p>
       <HeadToHeadComparison

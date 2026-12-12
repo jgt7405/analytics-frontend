@@ -83,6 +83,12 @@ export function chanceLabel(pct: number): string {
   return `${pct}%`;
 }
 
+/** "a 72%" or "an 88%": the article a chance reads with aloud. */
+export function chanceWithArticle(pct: number): string {
+  const label = chanceLabel(pct);
+  return /^(8|11%|18%)/.test(label) ? `an ${label}` : `a ${label}`;
+}
+
 /** The game a ?game= value names, or null. */
 export function findPreviewGame(
   games: UpcomingGame[] | undefined,

@@ -48,7 +48,7 @@ describe("game preview written summary", () => {
     const { container } = render(<GameSummary game={game()} />);
     const text = container.textContent?.replace(/\s+/g, " ") ?? "";
     expect(text).toContain("Butler vs Providence prediction");
-    expect(text).toContain("Providence is favored by 6 points, with a 72% chance to beat Butler (28%) at Providence");
+    expect(text).toContain("Providence is favored by 6 points, with a 72% chance to beat Butler at Providence");
     expect(text).toContain("Win probabilities and the projected margin come from");
   });
 });

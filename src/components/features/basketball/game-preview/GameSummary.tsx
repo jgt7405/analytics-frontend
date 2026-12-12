@@ -6,7 +6,7 @@ import Link from "next/link";
 import { teamPagePath } from "@/lib/display-names";
 import {
   GAME_PREVIEW_PATH,
-  chanceLabel,
+  chanceWithArticle,
   favoriteMargin,
   gameDate,
   gameFavorite,
@@ -49,9 +49,8 @@ export default function GameSummary({ game }: { game: UpcomingGame }) {
       <p className="mb-2">
         {favorite ? (
           <>
-            {favorite.team} is favored{margin ? ` by ${margin} points` : ""}, with
-            a {chanceLabel(favorite.pct)} chance to beat {favorite.opponent} (
-            {chanceLabel(favorite.opponentPct)})
+            {favorite.team} is favored{margin ? ` by ${margin} ${margin === 1 ? "point" : "points"}` : ""}, with{" "}
+            {chanceWithArticle(favorite.pct)} chance to beat {favorite.opponent}
           </>
         ) : (
           <>

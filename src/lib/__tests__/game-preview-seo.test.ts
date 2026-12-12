@@ -1,5 +1,6 @@
 import {
   chanceLabel,
+  chanceWithArticle,
   easternToday,
   findPreviewGame,
   indexablePreviewGames,
@@ -181,5 +182,14 @@ describe("teamPreviewGame", () => {
     expect(teamPreviewGame([game({ away_team_conference: "" })], "Dayton", today)).toBeNull();
     expect(teamPreviewGame([game({ away_team: "Maui Invitational - TBD" })], "Dayton", today)).toBeNull();
     expect(teamPreviewGame(undefined, "Dayton", today)).toBeNull();
+  });
+
+  it("reads 'an 88%' and 'a 72%'", () => {
+    expect(chanceWithArticle(88)).toBe("an 88%");
+    expect(chanceWithArticle(8)).toBe("an 8%");
+    expect(chanceWithArticle(11)).toBe("an 11%");
+    expect(chanceWithArticle(18)).toBe("an 18%");
+    expect(chanceWithArticle(72)).toBe("a 72%");
+    expect(chanceWithArticle(100)).toBe("a >99%");
   });
 });
