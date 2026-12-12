@@ -26,13 +26,17 @@ export interface GamePreviewAnalysisResponse {
   games: {
     /** The preview's ?game= id, e.g. 2026-12-09-byu-utah-state. */
     game: string;
+    /** For a neutral-site game, the two teams in alphabetical order. */
     away: string;
     home: string;
+    /** A neutral-site game: "away vs home" rather than "away at home".
+     *  Missing from a backend older than Dec 12, 2026. */
+    neutral?: boolean;
     /** The game's date (YYYY-MM-DD), from the id. */
     date: string | null;
     views: number;
     visitors: number;
     latest: string | null;
   }[];
-  recent: { occurred_at: string; game: string; away: string; home: string; date: string | null }[];
+  recent: { occurred_at: string; game: string; away: string; home: string; neutral?: boolean; date: string | null }[];
 }

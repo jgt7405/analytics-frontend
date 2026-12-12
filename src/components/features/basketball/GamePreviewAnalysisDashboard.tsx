@@ -49,8 +49,13 @@ function TeamLink({ name }: { name: string }) {
   return <Link href={teamPagePath("basketball", name)} prefetch={false} className={link}>{teamLabel("basketball", name)}</Link>;
 }
 
-function Matchup({ away, home }: { away: string; home: string }) {
-  return <><TeamLink name={away} /> <span className="text-slate-400">at</span> <TeamLink name={home} /></>;
+/** "at" between away and home; "vs" for a neutral-site game. */
+function siteWord(neutral: boolean | undefined) {
+  return neutral ? "vs" : "at";
+}
+
+function Matchup({ away, home, neutral }: { away: string; home: string; neutral?: boolean }) {
+  return <><TeamLink name={away} /> <span className="text-slate-400">{siteWord(neutral)}</span> <TeamLink name={home} /></>;
 }
 
 function Bar({ value, max }: { value: number; max: number }) {
@@ -127,10 +132,10 @@ function Dashboard({ data }: { data: GamePreviewAnalysisResponse }) {
         <h2 className={heading}>Most-viewed games</h2>
         <p className={note}>Opens per game; &ldquo;Preview&rdquo; goes to the game&apos;s page.</p>
         <div className="mt-5 max-h-[28rem] space-y-3 overflow-y-auto pr-2">
-          {data.games.map((row, index) => <div key={row.game} title={`${row.away} at ${row.home} (${gameDate(row.date)}): ${row.views} views by ${row.visitors} visitors; last ${localDateTime(row.latest)}`} className="grid grid-cols-[1.5rem_minmax(9rem,16rem)_1fr_auto] items-center gap-3 text-sm">
+          {data.games.map((row, index) => <div key={row.game} title={`${row.away} ${siteWord(row.neutral)} ${row.home} (${gameDate(row.date)}): ${row.views} views by ${row.visitors} visitors; last ${localDateTime(row.latest)}`} className="grid grid-cols-[1.5rem_minmax(9rem,16rem)_1fr_auto] items-center gap-3 text-sm">
             <span className="text-right text-xs text-slate-400">{index + 1}</span>
             <div className="min-w-0">
-              <p className="truncate"><Matchup away={row.away} home={row.home} /></p>
+              <p className="truncate"><Matchup away={row.away} home={row.home} neutral={row.neutral} /></p>
               <p className="truncate text-xs text-slate-500 dark:text-slate-400">{gameDate(row.date)} · <Link href={previewPath(row.game)} prefetch={false} className={link}>Preview</Link></p>
             </div>
             <Bar value={row.views} max={maxima.games} />
@@ -158,7 +163,7 @@ function Dashboard({ data }: { data: GamePreviewAnalysisResponse }) {
       <div className="overflow-x-auto"><table className="w-full min-w-[560px] text-left text-sm">
         <thead className="border-y border-slate-200 bg-slate-50 text-xs uppercase text-slate-500 dark:border-slate-700 dark:bg-slate-800/70"><tr><th className="px-5 py-3">When</th><th className="px-5 py-3">Game</th><th className="px-5 py-3">Game date</th><th className="px-5 py-3">Preview</th></tr></thead>
         <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-          {data.recent.map((row, index) => <tr key={`${row.occurred_at}-${row.game}-${index}`}><td className="whitespace-nowrap px-5 py-3">{localDateTime(row.occurred_at)}</td><td className="px-5 py-3"><Matchup away={row.away} home={row.home} /></td><td className="whitespace-nowrap px-5 py-3">{gameDate(row.date)}</td><td className="px-5 py-3"><Link href={previewPath(row.game)} prefetch={false} className={link}>Open</Link></td></tr>)}
+          {data.recent.map((row, index) => <tr key={`${row.occurred_at}-${row.game}-${index}`}><td className="whitespace-nowrap px-5 py-3">{localDateTime(row.occurred_at)}</td><td className="px-5 py-3"><Matchup away={row.away} home={row.home} neutral={row.neutral} /></td><td className="whitespace-nowrap px-5 py-3">{gameDate(row.date)}</td><td className="px-5 py-3"><Link href={previewPath(row.game)} prefetch={false} className={link}>Open</Link></td></tr>)}
           {!data.recent.length && <tr><td colSpan={4} className="px-5 py-4 text-slate-500">No games opened in this period.</td></tr>}
         </tbody>
       </table></div>

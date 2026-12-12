@@ -14,7 +14,10 @@ const data: GamePreviewAnalysisResponse = {
     { team: "BYU", views: 2, visitors: 2, games: 1, conference: "Big 12" },
     { team: "Utah State", views: 2, visitors: 2, games: 1, conference: "Pac-12" },
   ],
-  games: [{ game: "2026-12-09-byu-utah-state", away: "Utah State", home: "BYU", date: "2026-12-09", views: 2, visitors: 2, latest: null }],
+  games: [
+    { game: "2026-12-09-byu-utah-state", away: "Utah State", home: "BYU", date: "2026-12-09", views: 2, visitors: 2, latest: null },
+    { game: "2026-12-12-minnesota-smu", away: "Minnesota", home: "SMU", neutral: true, date: "2026-12-12", views: 1, visitors: 1, latest: null },
+  ],
   recent: [{ occurred_at: "2026-12-10T10:00:00+00", game: "2026-12-09-byu-utah-state", away: "Utah State", home: "BYU", date: "2026-12-09" }],
 };
 
@@ -35,5 +38,12 @@ describe("GamePreviewAnalysisDashboard", () => {
     expect(hrefs).toContain("/basketball/team/Utah%20State");
     expect(hrefs).toContain("/basketball/game-preview?game=2026-12-09-byu-utah-state");
     expect(screen.getAllByText("Dec 9").length).toBeGreaterThan(0);
+  });
+
+  it("says 'vs' for a neutral-site game and 'at' otherwise", () => {
+    const { container } = render(<GamePreviewAnalysisDashboard />);
+    const text = container.textContent?.replace(/\s+/g, " ") ?? "";
+    expect(text).toContain("Minnesota vs SMU");
+    expect(text).toContain("Utah State at BYU");
   });
 });
