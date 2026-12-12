@@ -284,9 +284,12 @@ export default function FootballBoxWhiskerChart({
             ))}
           </div>
 
-          {/* Chart content area */}
+          {/* Chart content area. data-screenshot-fit-content: image exports
+              end at the last team, not at the card's page-wide edge (a
+              9-team conference left half the image blank). */}
           <div
             className="absolute"
+            data-screenshot-fit-content="true"
             style={{
               left: padding.left,
               top: padding.top,

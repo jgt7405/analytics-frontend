@@ -63,6 +63,7 @@ const CURATED_BREAKS: Record<string, string> = {
   Milwaukee: "Mil-waukee",
   Marquette: "Mar-quette",
   Creighton: "Creigh-ton",
+  Southern: "South-ern",
 };
 
 // Splits a long, unlisted word roughly 55% of the way through (never fewer

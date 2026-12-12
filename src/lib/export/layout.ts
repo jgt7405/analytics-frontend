@@ -110,6 +110,8 @@ export function expandExportClone(
     }
   });
 
+  resolveSoftHyphens(source, clone);
+
   clone.dataset.screenshotCapture = "true";
 
   clone
@@ -122,6 +124,51 @@ export function expandExportClone(
       label.style.setProperty("overflow", "visible", "important");
       label.style.setProperty("text-overflow", "clip", "important");
     });
+}
+
+const SOFT_HYPHEN = "\u00AD";
+
+/** True when the page wrapped the text at `source.data[index]`: the span
+ *  from the character before it to the one after lies on two lines. (A
+ *  single character just after a soft break can report the previous line's
+ *  position, so the span is measured as a whole.) */
+function wrapsAt(source: Text, index: number): boolean {
+  if (index === 0 || index >= source.length - 1) return false;
+  const range = document.createRange();
+  range.setStart(source, index - 1);
+  range.setEnd(source, index + 2);
+  const tops = Array.from(range.getClientRects(), (rect) => rect.top);
+  return tops.length > 1 && Math.max(...tops) - Math.min(...tops) > 1;
+}
+
+/**
+ * html2canvas mishandles soft hyphens (formatTeamName puts them in long
+ * team names): it drops the visible "-" and splits the word one letter
+ * late, so "Charles-ton Southern" exported as "Charlest / on Southern".
+ * On the clone, each soft hyphen the page wrapped at becomes a real hyphen
+ * (the clone is laid out at the same width, so it wraps there again), and
+ * every other one is removed. Call before anything adds or removes nodes.
+ */
+export function resolveSoftHyphens(source: HTMLElement, clone: HTMLElement): void {
+  const texts = (root: Node) => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes: Text[] = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) nodes.push(node as Text);
+    return nodes;
+  };
+  const sourceTexts = texts(source);
+  const cloneTexts = texts(clone);
+  sourceTexts.forEach((sourceText, i) => {
+    const cloneText = cloneTexts[i];
+    if (!cloneText || !sourceText.data.includes(SOFT_HYPHEN) || cloneText.data !== sourceText.data) return;
+    let resolved = "";
+    for (let index = 0; index < sourceText.length; index++) {
+      const char = sourceText.data[index];
+      if (char !== SOFT_HYPHEN) resolved += char;
+      else if (wrapsAt(sourceText, index)) resolved += "-";
+    }
+    cloneText.data = resolved;
+  });
 }
 
 // Elements that can't hold the overlay child a ring is redrawn with.
