@@ -144,6 +144,11 @@ describe("isForeignError", () => {
     expect(isForeignError("TypeError: x is null", undefined, "at f (webkit-masked-url://hidden/:1:2)")).toBe(true);
   });
 
+  it("drops Firefox for iOS's own injected scripts (Dec 12 report)", () => {
+    expect(isForeignError("TypeError: undefined is not an object (evaluating 'window.__firefox__.reader')")).toBe(true);
+    expect(isForeignError("ReferenceError: Can't find variable: __firefox__")).toBe(true);
+  });
+
   it("keeps the site's own errors", () => {
     expect(isForeignError("Uncaught Error: Minified React error #418", "https://www.jthomanalytics.com/_next/static/chunks/a.js")).toBe(false);
     expect(isForeignError("Uncaught TypeError: Cannot read properties of null (reading 'getParsed')")).toBe(false);

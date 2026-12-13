@@ -162,8 +162,10 @@ export function requestFailureCause(error: unknown, startedAt: number = Date.now
  *  chunks are same-origin and always report a real message), a crypto
  *  wallet's injected `window.ethereum` code and an extension's
  *  `runtime.sendMessage()`. Safari shows extension scripts as
- *  webkit-masked-url://hidden/. */
-const FOREIGN_MESSAGE = /^Script error\.?$|window\.ethereum|runtime\.sendMessage|Extension context invalidated/;
+ *  webkit-masked-url://hidden/. Firefox for iOS injects its own scripts
+ *  (reader mode and others) under `window.__firefox__`; two of them failed
+ *  on a team page in the Dec 12 report. */
+const FOREIGN_MESSAGE = /^Script error\.?$|window\.ethereum|runtime\.sendMessage|Extension context invalidated|__firefox__/;
 const EXTENSION_URL = /(chrome|moz|safari|safari-web|ms-browser)-extension:\/\/|webkit-masked-url:\/\//;
 
 export function isForeignError(message: string, filename?: string, stack?: string): boolean {
