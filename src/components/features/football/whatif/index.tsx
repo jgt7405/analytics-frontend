@@ -88,7 +88,7 @@ export default function FootballWhatIfContent({
   // Lazy-load these heavy queries: only fetch when their feature is actually used.
   // "All Teams" CFP is only needed when the "show all teams" toggle is on; the full
   // FBS future-games list is only needed for the "all games" filter or team search.
-  const { data: allCFPResponse } = useFootballCFP(
+  const { data: allCFPResponse, isLoading: isLoadingAllCFP } = useFootballCFP(
     "All Teams",
     undefined,
     undefined,
@@ -96,7 +96,11 @@ export default function FootballWhatIfContent({
   );
   const { data: allFutureGamesData, isLoading: isLoadingAllGames } =
     useFootballFutureGames(gameFilter === "all" || teamSearchActivated);
-  const [isLoadingData, setIsLoadingData] = useState(false);
+  // Loading from the first render when a conference is selected (always, on
+  // arrival): starting false drew an empty results card for one frame, then
+  // the skeleton, then the tables, pushing the text below down twice
+  // (Search Console CLS 0.20 on desktop, Dec 2026).
+  const [isLoadingData, setIsLoadingData] = useState(() => Boolean(selectedConference));
   const [isScreenshotModalOpen, setIsScreenshotModalOpen] = useState(false);
   const [isScreenshotMode, setIsScreenshotMode] = useState(false);
   const [isDark, setIsDark] = useState(false);
@@ -467,6 +471,10 @@ export default function FootballWhatIfContent({
             resultsContainerRef={resultsContainerRef}
             isScreenshotMode={isScreenshotMode}
             isLoadingData={isLoadingData}
+            // All Conferences takes its CFP rows from the all-teams list,
+            // which can arrive after the rest; until then that section
+            // keeps its skeleton rather than disappearing and coming back.
+            isLoadingCFP={isLoadingData || (showAllCFP && isLoadingAllCFP)}
             currentTableData={currentTableData}
             whatIfTableData={whatIfTableData}
             hasWhatIf={hasWhatIf}

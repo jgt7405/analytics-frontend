@@ -35,6 +35,9 @@ interface ResultsCardProps {
   resultsContainerRef: RefObject<HTMLDivElement | null>;
   isScreenshotMode: boolean;
   isLoadingData: boolean;
+  /** The CFP table's rows are still loading (isLoadingData, or the
+   *  all-teams CFP list it is built from). Defaults to isLoadingData. */
+  isLoadingCFP?: boolean;
   currentTableData: ReturnType<typeof confChampRows>;
   whatIfTableData: ReturnType<typeof confChampRows> | undefined;
   hasWhatIf: boolean;
@@ -55,6 +58,7 @@ export default function ResultsCard({
   resultsContainerRef,
   isScreenshotMode,
   isLoadingData,
+  isLoadingCFP = isLoadingData,
   currentTableData,
   whatIfTableData,
   hasWhatIf,
@@ -72,13 +76,19 @@ export default function ResultsCard({
     const allConferences = selectedConference === ALL_CONFERENCES;
     // Teams seeded only under the picks would be blank rows in the current table.
     const currentSeedRows = seedRows.filter((r) => r.seeds_current.some((p) => p > 0));
-    const section = (title: string, body: ReactNode, right?: ReactNode) => (
+    const section = (
+      title: string,
+      body: ReactNode,
+      right?: ReactNode,
+      skeletonRows = 8,
+      loading = isLoadingData,
+    ) => (
       <div className="mt-6 first:mt-0">
         <div className="flex items-center justify-between mb-4 gap-3">
           <h2 className={SECTION_TITLE}>{title}</h2>
           {right}
         </div>
-        {isLoadingData ? <WhatIfTableSkeleton rows={8} /> : body}
+        {loading ? <WhatIfTableSkeleton rows={skeletonRows} /> : body}
       </div>
     );
     return (
@@ -89,7 +99,10 @@ export default function ResultsCard({
           data-component="whatif-results"
           data-screenshot={isScreenshotMode ? "true" : "false"}
         >
-          {currentCFPTableData.length > 0 &&
+          {/* While loading, each section shows its heading and a skeleton
+              before its rows exist, so the card has about its final height
+              from the first render instead of growing twice (layout shift). */}
+          {(currentCFPTableData.length > 0 || isLoadingCFP) &&
             section(
               "What If Results to Make CFP",
               <div data-component="whatif-cfp-chart">
@@ -109,9 +122,12 @@ export default function ResultsCard({
                   {showAllCFPTeams ? "Show Conference Teams Only" : "Show All Teams"}
                 </button>
               ),
+              // About the 12-team table's height (skeleton rows are taller).
+              10,
+              isLoadingCFP,
             )}
 
-          {seedRows.length > 0 &&
+          {(seedRows.length > 0 || isLoadingData) &&
             section(
               "What If Results - CFP Seeding",
               <div data-component="whatif-seeding-chart">
