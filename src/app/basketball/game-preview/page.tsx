@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { sportPageMetadata } from "@/app/metadata";
 import GamePreviewPageContent from "@/components/features/basketball/game-preview";
 import GameSummary, { SUMMARY_SECTION_CLASS } from "@/components/features/basketball/game-preview/GameSummary";
+import GameOutlook from "@/components/seo/GameOutlook";
 import JsonLd, { ORGANIZATION, SITE_URL } from "@/components/seo/JsonLd";
 import {
   GAME_PREVIEW_PATH,
@@ -169,7 +170,20 @@ export default async function GamePreviewPage({
         <GamePreviewPageContent initialData={upcoming} initialGame={game}>
           {(game || games.length > 0) && (
             <section className={SUMMARY_SECTION_CLASS}>
-              {game ? <GameSummary game={game} /> : <UpcomingGameList games={games} />}
+              {game ? (
+                <GameSummary
+                  game={game}
+                  outlook={
+                    // Streams in on its own: two team pages and two saved
+                    // impacts shouldn't hold up the rest of the page.
+                    <Suspense fallback={null}>
+                      <GameOutlook game={game} />
+                    </Suspense>
+                  }
+                />
+              ) : (
+                <UpcomingGameList games={games} />
+              )}
             </section>
           )}
         </GamePreviewPageContent>

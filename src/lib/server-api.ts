@@ -36,7 +36,7 @@ import type { NCAAProjectionsResponse } from "@/hooks/useNCAAProjections";
 import type { CombinedBasketballConfResponse } from "@/hooks/useBasketballConfData";
 import type { PlayoffRankingsResponse } from "@/types/football";
 import type { TeamListResponse } from "@/hooks/useTeamList";
-import type { UpcomingGame } from "@/types/gamePreview";
+import type { NextGameImpactData, UpcomingGame } from "@/types/gamePreview";
 import { BACKEND_API_URL } from "@/config/env";
 import { CACHE_POLICIES, cacheClassFor, sportCacheTag } from "@/lib/cache-policy";
 import type { EndpointKey } from "@/api/endpoints";
@@ -152,6 +152,17 @@ export const getScheduleServer = (c: string, season?: string) =>
   fetchEndpoint<ScheduleApiResponse>("basketball.confSchedule", conf(c), { season });
 export const getTeamDataServer = (teamName: string) =>
   fetchEndpoint<TeamData>("basketball.team", { team: teamName });
+
+// A team's saved win/loss impact for its game on `date` (YYYY-MM-DD), or
+// undefined (not saved yet, or slow): the game preview's written outlook.
+export const GAME_IMPACT_TIMEOUT_MS = 3000;
+export const getGamePreviewImpactServer = (teamName: string, date: string) =>
+  fetchEndpoint<NextGameImpactData>(
+    "basketball.gamePreviewImpact",
+    { team: teamName },
+    { date },
+    GAME_IMPACT_TIMEOUT_MS,
+  );
 
 // --- Football ---------------------------------------------------------------
 export const getFootballStandingsServer = (c: string, season?: string) =>

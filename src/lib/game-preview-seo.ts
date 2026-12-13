@@ -84,6 +84,12 @@ export function teamPreviewGame(
   );
 }
 
+/** The game's date as the win/loss impact asks for it (YYYY-MM-DD), or
+ *  undefined for an undated game (the impact then uses the next game). */
+export function gamePreviewImpactDate(game: UpcomingGame): string | undefined {
+  return /^\d{4}-\d{2}-\d{2}/.test(game.date_sort) ? game.date_sort.slice(0, 10) : undefined;
+}
+
 /** A chance to win as shown: whole percents, but never "100%" or "0%". */
 export function chanceLabel(pct: number): string {
   if (pct >= 100) return ">99%";

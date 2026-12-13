@@ -204,6 +204,10 @@ export const ENDPOINTS = [
   get("statisticsInsights", "basketball", ["statistics/insights"], "/statistics/insights", "uncached", { query: ["days", "sport", "scope", "dimension", "value", "dimension2", "value2"] }),
   get("whatIfAnalysis", "basketball", ["basketball/whatif/analysis"], "/basketball/whatif/analysis", "live", { query: ["days"] }),
   get("compareAnalysis", "basketball", ["basketball/compare/analysis"], "/basketball/compare/analysis", "live", { query: ["days"] }),
+  // One team's saved win/loss impact for its game on ?date= (never
+  // calculated here; 404 until the nightly precompute saved it): the game
+  // preview's server-rendered text.
+  get("gamePreviewImpact", "basketball", ["basketball/game_preview/impact/:team"], "/basketball/game_preview/impact/:team", "live", { params: team, query: ["date"] }),
   get("gamePreviewAnalysis", "basketball", ["basketball/game_preview/analysis"], "/basketball/game_preview/analysis", "live", { query: ["days"] }),
   // Chart page's "Download Team Schedule": the whole schedule table as a file.
   get("teamScheduleCsv", "basketball", ["basketball/team_schedule/csv"], "/basketball/team_schedule/csv", "currentStandings", { query: [], response: "csv" }),

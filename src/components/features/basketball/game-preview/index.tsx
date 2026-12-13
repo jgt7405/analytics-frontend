@@ -10,6 +10,7 @@ import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import { useTWV } from "@/hooks/useTWV";
 import { storedTeamName } from "@/lib/display-names";
 import { logger } from "@/lib/logger";
+import { gamePreviewImpactDate } from "@/lib/game-preview-seo";
 import { api } from "@/services/api";
 import {
   fetchConfChampDataForTeam,
@@ -213,9 +214,7 @@ export default function GamePreviewPageContent({
           .team_id;
 
         // This game's impact, by date: it may not be the team's next game.
-        const gameDateIso = /^\d{4}-\d{2}-\d{2}/.test(selectedGame.date_sort)
-          ? selectedGame.date_sort.slice(0, 10)
-          : undefined;
+        const gameDateIso = gamePreviewImpactDate(selectedGame);
 
         // Fire all background fetches in parallel
         const [

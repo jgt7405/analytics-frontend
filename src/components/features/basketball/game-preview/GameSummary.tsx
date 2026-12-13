@@ -3,6 +3,7 @@
 // renders it in the browser for a game picked from the dropdown).
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { teamPagePath } from "@/lib/display-names";
 import {
   GAME_PREVIEW_PATH,
@@ -37,7 +38,15 @@ export function summaryToShow(
 }
 
 /** The written prediction for one game, under the interactive preview. */
-export default function GameSummary({ game }: { game: UpcomingGame }) {
+export default function GameSummary({
+  game,
+  outlook,
+}: {
+  game: UpcomingGame;
+  /** Each team's numbers (src/components/seo/GameOutlook.tsx), on the
+   *  server's text only; it goes before the links. */
+  outlook?: ReactNode;
+}) {
   const date = gameDate(game.date_sort);
   const favorite = gameFavorite(game);
   const margin = favoriteMargin(game);
@@ -69,6 +78,7 @@ export default function GameSummary({ game }: { game: UpcomingGame }) {
         team&apos;s conference and NCAA tournament chances, and lays out both
         schedules.
       </p>
+      {outlook}
       <p>
         Team pages:{" "}
         <Link href={teamPagePath("basketball", game.away_team)} className={linkClass}>
