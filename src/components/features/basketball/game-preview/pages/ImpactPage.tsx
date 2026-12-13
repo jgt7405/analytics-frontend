@@ -1,6 +1,6 @@
 "use client";
 
-// Page 2: next game win/loss impact and win values over time, for each team.
+// Page 2: this game's win/loss impact and win values over time, for each team.
 
 import TeamWinValues from "@/components/features/basketball/TeamWinValues";
 import TeamLogo from "@/components/ui/TeamLogo";
@@ -42,7 +42,7 @@ export default function ImpactPage({
         marginTop: 20,
       }}
     >
-      {/* 3. Next Game Win/Loss Impact */}
+      {/* 3. This game's win/loss impact (not always the team's next game) */}
       <div>
         <h3
           style={{
@@ -54,7 +54,7 @@ export default function ImpactPage({
             borderBottom: "1px solid #e5e7eb",
           }}
         >
-          Next Game Win/Loss Impact
+          Win/Loss Impact
         </h3>
         {(() => {
           const full = buildNextGameImpactNarrative(

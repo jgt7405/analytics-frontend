@@ -131,6 +131,11 @@ export interface NextGameImpactData {
     away_probability: number | null;
     neutral_site?: boolean;
   } | null;
+  /** False when the team plays another game first (a preview up to a week
+   *  ahead); absent from answers saved before 2026-12-13. */
+  is_next_game?: boolean;
+  /** The team's unplayed games before this one, oldest first. */
+  earlier_games?: { date: string; opponent: string }[];
   current: Record<number, NextGameMetrics>;
   with_win: Record<number, NextGameMetrics>;
   with_loss: Record<number, NextGameMetrics>;

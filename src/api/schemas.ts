@@ -76,7 +76,12 @@ const surveyAnswer = z.object({
 export const REQUEST_SCHEMAS = {
   "basketball.whatIf": conferenceAndSelections.extend({ lite: z.boolean().optional() }),
   "basketball.whatIfBaseline": z.object({ conference }),
-  "basketball.nextGameImpact": z.object({ conference, team_id: id }),
+  // game_date: the game preview's own game (it may come after another one).
+  "basketball.nextGameImpact": z.object({
+    conference,
+    team_id: id,
+    game_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  }),
   "basketball.whatIfValidationCsv": conferenceAndSelections,
   "football.whatIf": conferenceAndSelections,
   "football.gameImpacts": z.object({

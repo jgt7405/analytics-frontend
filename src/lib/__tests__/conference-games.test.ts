@@ -44,7 +44,9 @@ describe("conferenceGameLists", () => {
   it("lists the next games in date order with the favorite's chance", () => {
     const lists = conferenceGameLists(
       [
-        game("2027-01-05", "Kansas", "Houston", 0.62),
+        // Jan 9 is past the 7-day preview window (Jan 2 to Jan 8).
+        game("2027-01-09", "Kansas", "Houston", 0.62),
+        game("2027-01-08", "Iowa State", "Cincinnati", 0.7, { is_conference_game: true }),
         game("2027-01-02", "West Virginia", "Kansas", 0.812),
         game("2027-01-01", "Utah", "BYU", 0.7), // already played
         game("2027-01-03", "TCU", "Baylor", null), // no probability
@@ -52,7 +54,7 @@ describe("conferenceGameLists", () => {
       ],
       today,
     );
-    expect(lists.remaining).toBe(3);
+    expect(lists.remaining).toBe(4);
     expect(lists.next).toEqual([
       {
         gameId: "2027-01-02-west virginia-kansas",
@@ -64,6 +66,7 @@ describe("conferenceGameLists", () => {
         favoritePct: 81,
         hasPreview: true,
       },
+      expect.objectContaining({ away: "Iowa State", favorite: "Cincinnati", hasPreview: true }),
       expect.objectContaining({ away: "Kansas", favorite: "Houston", favoritePct: 62, hasPreview: false }),
     ]);
     expect(lists.tossUps).toEqual([]);

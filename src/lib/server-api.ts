@@ -7,6 +7,7 @@
 // hooks expect, so the result can be handed to React Query as `initialData`.
 // Each returns `undefined` on failure so the client can still fetch on mount.
 
+import { PREVIEW_DAYS } from "@/lib/game-preview-seo";
 import type { BowlWinProbability } from "@/lib/bowl-picks-probability";
 import type { StandingsApiResponse } from "@/types/basketball";
 import type {
@@ -197,7 +198,8 @@ export const getBasketballUpcomingGamesServer = (timeoutMs = SERVER_FETCH_TIMEOU
   fetchEndpoint<{ games?: UpcomingGame[]; conferences?: string[] }>(
     "basketball.upcomingGames",
     {},
-    { next_only: "1" },
+    // Same query as the browser's (services/game-preview.ts): one cache entry.
+    { next_only: "1", days: String(PREVIEW_DAYS) },
     timeoutMs,
   );
 

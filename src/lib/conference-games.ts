@@ -18,8 +18,9 @@ export interface ConferenceGameLine {
   favorite: string;
   /** The favorite's win chance, 50-100. */
   favoritePct: number;
-  /** Played today or tomorrow, so its preview page is listed for search
-   *  (src/lib/game-preview-seo.ts); further-out previews aren't linked. */
+  /** Played in the next PREVIEW_DAYS days, so its preview page exists and
+   *  is listed for search (src/lib/game-preview-seo.ts); further-out games
+   *  have no page yet and aren't linked. */
   hasPreview: boolean;
 }
 

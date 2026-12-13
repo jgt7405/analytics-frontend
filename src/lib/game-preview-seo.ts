@@ -7,6 +7,11 @@ import type { UpcomingGame } from "@/types/gamePreview";
 
 export const GAME_PREVIEW_PATH = "/basketball/game-preview/";
 
+/** Every game in this many days gets a preview page, even one with another
+ *  game before it (backend ?days=, and the precompute's BBALL_PREVIEW_DAYS):
+ *  Google gets a week to find each page instead of a day (2026-12-13). */
+export const PREVIEW_DAYS = 7;
+
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December",
@@ -47,23 +52,26 @@ export function indexablePreviewGames(
   );
 }
 
-/** The indexable previews worth listing in the sitemap: today's and
- *  tomorrow's games only. A game further out is usually crawled after it is
- *  played (and noindexed), so listing it only filled Search Console's
- *  "Discovered - currently not indexed" (+150 URLs from 2026-11-27). */
+/** The indexable previews listed in the sitemap: the next PREVIEW_DAYS
+ *  days' games (today through today + 6). It listed only today and tomorrow
+ *  from 2026-11-27, when a later game's page could change to another game
+ *  before Google crawled it; since 2026-12-13 each game in the week has its
+ *  own page from the start, so Google gets the week to find it. A page
+ *  crawled after the game is noindexed, which costs nothing. */
 export function sitemapPreviewGames(
   games: UpcomingGame[] | undefined,
   today: string = easternToday(),
 ): UpcomingGame[] {
   const [year, month, day] = today.split("-").map(Number);
-  const tomorrow = new Date(Date.UTC(year, month - 1, day + 1)).toISOString().slice(0, 10);
-  return indexablePreviewGames(games, today).filter((g) => g.date_sort <= tomorrow);
+  const end = new Date(Date.UTC(year, month - 1, day + PREVIEW_DAYS)).toISOString().slice(0, 10);
+  return indexablePreviewGames(games, today).filter((g) => g.date_sort.slice(0, 10) < end);
 }
 
 /** A team's next game with a preview page of its own (indexable), or null:
  *  the team page links to it, so previews are found through the team pages,
  *  not only the sitemap (Search Console, Dec 2026: 45 previews "unknown to
- *  Google"). `games` is the next-game list (next_only). */
+ *  Google"). `games` is the preview's game list (next games plus the
+ *  coming week's); the earliest is the team's next game. */
 export function teamPreviewGame(
   games: UpcomingGame[] | undefined,
   team: string,

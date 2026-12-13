@@ -212,6 +212,11 @@ export default function GamePreviewPageContent({
         const homeTeamId = (homeResp as unknown as TeamDataResponse).team_info
           .team_id;
 
+        // This game's impact, by date: it may not be the team's next game.
+        const gameDateIso = /^\d{4}-\d{2}-\d{2}/.test(selectedGame.date_sort)
+          ? selectedGame.date_sort.slice(0, 10)
+          : undefined;
+
         // Fire all background fetches in parallel
         const [
           awayStandings,
@@ -223,8 +228,8 @@ export default function GamePreviewPageContent({
         ] = await Promise.all([
           fetchConferenceStandings(awayConf),
           fetchConferenceStandings(homeConf),
-          fetchNextGameImpact(awayConf, awayTeamId),
-          fetchNextGameImpact(homeConf, homeTeamId),
+          fetchNextGameImpact(awayConf, awayTeamId, gameDateIso),
+          fetchNextGameImpact(homeConf, homeTeamId, gameDateIso),
           fetchConfChampDataForTeam(
             awayConf,
             (awayResp as unknown as TeamDataResponse).team_info.team_name,
@@ -250,8 +255,9 @@ export default function GamePreviewPageContent({
   }, [selectedGame]);
 
   const filteredGames = useMemo(() => {
-    // Only show games that are the next game for BOTH participating teams
-    let games = upcomingGames.filter((g) => g.is_next_game_for_both);
+    // Each team's next game plus every game in the coming week (the
+    // backend's ?days= window); a later game's impact is for that game alone.
+    let games = upcomingGames;
     if (conferenceFilter !== "All")
       games = games.filter(
         (g) =>

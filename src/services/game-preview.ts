@@ -2,11 +2,15 @@
 // upcoming games, conference standings, conference-tournament analysis and
 // next-game impact.
 import { apiUrl } from "@/api/urls";
+import { PREVIEW_DAYS } from "@/lib/game-preview-seo";
 import type { ConfChampData, ConferenceStandingsTeam, NextGameImpactData, UpcomingGame } from "@/types/gamePreview";
 
-/** Upcoming games and their conferences; throws when the request fails. */
+/** Upcoming games and their conferences; throws when the request fails.
+ *  Each team's next game plus every game in the next PREVIEW_DAYS days. */
 export async function fetchUpcomingGames(): Promise<{ games?: UpcomingGame[]; conferences?: string[] }> {
-  const response = await fetch(apiUrl("basketball.upcomingGames", {}, { next_only: "1" }));
+  const response = await fetch(
+    apiUrl("basketball.upcomingGames", {}, { next_only: "1", days: String(PREVIEW_DAYS) }),
+  );
   if (!response.ok) throw new Error("Failed to fetch upcoming games");
   return response.json();
 }
@@ -58,8 +62,13 @@ export async function fetchConfChampDataForTeam(
 }
 
 
-/** What a win or loss in the team's next game changes; null on failure. */
-export async function fetchNextGameImpact(conf: string, teamId: string): Promise<NextGameImpactData | null> {
+/** What a win or loss in the team's game on `gameDate` (YYYY-MM-DD; its
+ *  next game when omitted) changes; null on failure. */
+export async function fetchNextGameImpact(
+  conf: string,
+  teamId: string,
+  gameDate?: string,
+): Promise<NextGameImpactData | null> {
   try {
     const resp = await fetch(apiUrl("basketball.nextGameImpact"), {
       method: "POST",
@@ -67,6 +76,7 @@ export async function fetchNextGameImpact(conf: string, teamId: string): Promise
       body: JSON.stringify({
         conference: conf,
         team_id: parseInt(teamId),
+        ...(gameDate ? { game_date: gameDate } : {}),
       }),
     });
     if (!resp.ok) return null;

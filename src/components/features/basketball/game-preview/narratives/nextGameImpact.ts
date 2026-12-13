@@ -1,5 +1,6 @@
 // What a win or a loss in this game does to the team's chances.
 
+import { gameDate } from "@/lib/game-preview-seo";
 import { type NextGameImpactData, type NextGameMetrics, type TeamInfo } from "@/types/gamePreview";
 import { aSeed } from "../metrics";
 
@@ -94,6 +95,27 @@ function ncaaSentences(win: NextGameMetrics, loss: NextGameMetrics): string[] {
   return parts;
 }
 
+/** For a game with another one before it: which games come first, and that
+ *  the numbers are this game's alone (the earlier ones still to be played).
+ *  "" when this is the team's next game. */
+export function earlierGamesSentence(
+  earlier: NextGameImpactData["earlier_games"],
+): string {
+  if (!earlier || earlier.length === 0) return "";
+  const named = earlier.map((g) => {
+    const date = gameDate(g.date)?.short;
+    const opponent = g.opponent && g.opponent !== "Unknown" ? g.opponent : "a non-Division I opponent";
+    return date ? `${opponent} (${date})` : opponent;
+  });
+  const list =
+    named.length === 1
+      ? named[0]
+      : `${named.slice(0, -1).join(", ")} and ${named[named.length - 1]}`;
+  return `They play ${list} first; these numbers are for this game alone, with ${
+    named.length === 1 ? "that game" : "those games"
+  } still to be played.`;
+}
+
 export function buildNextGameImpactNarrative(
   awayTeam: string,
   homeTeam: string,
@@ -123,6 +145,8 @@ export function buildNextGameImpactNarrative(
     const loss = pick("with_loss");
 
     if (win && loss && current) {
+      const before = earlierGamesSentence(impact?.earlier_games);
+      if (before) parts.push(before);
       if (isConferenceGame) parts.push(...conferenceSentences(win, loss));
       parts.push(...ncaaSentences(win, loss));
     } else {
