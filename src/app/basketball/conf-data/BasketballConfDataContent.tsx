@@ -135,9 +135,13 @@ export default function BasketballConfDataContent({ initialData }: { initialData
   const {
     data: confResponse,
     isLoading: confLoading,
-    error: confError,
+    error: confQueryError,
     refetch,
   } = useBasketballConfData(undefined, initialData);
+  // A failed background refresh keeps what is already shown: only a fetch
+  // with nothing to show is an error (a full-page error over server-rendered
+  // data made Google file pages as soft 404s, 2026-12-13).
+  const confError = confResponse ? null : confQueryError;
 
   const {
     data: historyData,

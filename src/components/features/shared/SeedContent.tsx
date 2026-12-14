@@ -142,7 +142,7 @@ export default function SeedContent<TTeam>({
   const {
     data: seedResponse,
     isLoading: seedLoading,
-    error: seedError,
+    error: seedQueryError,
     refetch,
   } = useSeedData(
     selectedConference,
@@ -152,6 +152,11 @@ export default function SeedContent<TTeam>({
     // passed).
     selectedConference === initialConference ? initialData : undefined,
   );
+  // A failed background refresh keeps what is already shown (the
+  // server-rendered data): only a fetch with nothing to show is an
+  // error. Replacing the page with an error made Google file it as
+  // a soft 404 (its renderer drops some requests), 2026-12-13.
+  const seedError = seedResponse ? null : seedQueryError;
 
   useEffect(() => {
     if (seedResponse?.conferences) {

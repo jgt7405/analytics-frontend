@@ -106,13 +106,18 @@ export default function ScheduleContent<TGame, TSummary>({
   const {
     data: scheduleResponse,
     isLoading: scheduleLoading,
-    error: scheduleError,
+    error: scheduleQueryError,
     refetch,
   } = useScheduleData(
     selectedConference,
     season,
     selectedConference === "Big 12" && !season ? initialData : undefined,
   );
+  // A failed background refresh keeps what is already shown (the
+  // server-rendered data): only a fetch with nothing to show is an
+  // error. Replacing the page with an error made Google file it as
+  // a soft 404 (its renderer drops some requests), 2026-12-13.
+  const scheduleError = scheduleResponse ? null : scheduleQueryError;
 
   // Update available conferences when data loads, and correct an invalid
   // URL-supplied selection (the schedule endpoint 404s on unknown confs).

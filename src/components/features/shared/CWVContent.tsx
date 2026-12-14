@@ -97,7 +97,7 @@ export default function CWVContent<TData extends { teams?: unknown[] }>({
   const {
     data: cwvResponse,
     isLoading: cwvLoading,
-    error: cwvError,
+    error: cwvQueryError,
     refetch,
   } = useCWVData(
     selectedConference,
@@ -107,6 +107,11 @@ export default function CWVContent<TData extends { teams?: unknown[] }>({
     // passed).
     selectedConference === "Big 12" ? initialData : undefined,
   );
+  // A failed background refresh keeps what is already shown (the
+  // server-rendered data): only a fetch with nothing to show is an
+  // error. Replacing the page with an error made Google file it as
+  // a soft 404 (its renderer drops some requests), 2026-12-13.
+  const cwvError = cwvResponse ? null : cwvQueryError;
 
   useEffect(() => {
     if (cwvResponse?.conferences) {

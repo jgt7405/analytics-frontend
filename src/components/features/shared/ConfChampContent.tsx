@@ -152,13 +152,18 @@ export default function ConfChampContent<TData, THistory>({
   const {
     data: champResponse,
     isLoading: champLoading,
-    error: champError,
+    error: champQueryError,
     refetch,
   } = useChampData(
     selectedConference,
     season,
     selectedConference === initialConference && !season ? initialData : undefined,
   );
+  // A failed background refresh keeps what is already shown (the
+  // server-rendered data): only a fetch with nothing to show is an
+  // error. Replacing the page with an error made Google file it as
+  // a soft 404 (its renderer drops some requests), 2026-12-13.
+  const champError = champResponse ? null : champQueryError;
 
   const useHistoryData = config.useHistoryData;
   const { data: historyData } = useHistoryData(selectedConference, season);

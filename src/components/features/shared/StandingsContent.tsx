@@ -195,7 +195,7 @@ export default function StandingsContent<
   const {
     data: standingsResponse,
     isLoading: standingsLoading,
-    error: standingsError,
+    error: standingsQueryError,
     refetch,
   } = useStandingsData(
     selectedConference,
@@ -205,6 +205,11 @@ export default function StandingsContent<
     // passed).
     selectedConference === initialConference ? initialData : undefined,
   );
+  // A failed background refresh keeps what is already shown (the
+  // server-rendered data): only a fetch with nothing to show is an
+  // error. Replacing the page with an error made Google file it as
+  // a soft 404 (its renderer drops some requests), 2026-12-13.
+  const standingsError = standingsResponse ? null : standingsQueryError;
 
   const useHistoryData = config.useHistoryData;
   const { data: historyData } = useHistoryData(selectedConference, season);

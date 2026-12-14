@@ -39,7 +39,11 @@ const legend = (locked: boolean) => (
 );
 
 export default function FootballCfpSeedingContent() {
-  const { data: ballot, isLoading, error } = useCfpSeedingBallot();
+  const { data: ballot, isLoading, error: queryError } = useCfpSeedingBallot();
+  // A failed background refresh keeps what is already shown: only a fetch
+  // with nothing to show is an error (a full-page error over server-rendered
+  // data made Google file pages as soft 404s, 2026-12-13).
+  const error = ballot ? null : queryError;
 
   // The visitor's orders; null = the starting order.
   const [orderState, setOrder] = useState<string[] | null>(null);

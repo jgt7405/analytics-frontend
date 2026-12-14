@@ -111,7 +111,10 @@ export default function TeamsContent({
     isLoading: loading,
     error: queryError,
   } = useTeamList(config.sport, season, initialData);
-  const error = queryError ? "Failed to load teams data" : null;
+  // A failed background refresh keeps what is already shown: only a fetch
+  // with nothing to show is an error (a full-page error over server-rendered
+  // data made Google file pages as soft 404s, 2026-12-13).
+  const error = queryError && !teamList ? "Failed to load teams data" : null;
   const rows = teamList?.data;
 
   const availableConferences = useMemo(() => {

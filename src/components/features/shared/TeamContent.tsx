@@ -159,9 +159,14 @@ export default function TeamContent<TData, THistory>({
   const {
     data: teamData,
     isLoading,
-    error,
+    error: queryError,
     refetch,
   } = useTeamData(teamname, season, initialData);
+  // A failed background refresh keeps what is already shown (the
+  // server-rendered data): only a fetch with nothing to show is an
+  // error. Replacing the page with an error made Google file it as
+  // a soft 404 (its renderer drops some requests), 2026-12-13.
+  const error = teamData ? null : queryError;
 
   const useHistoryData = config.useHistoryData;
   const { data: historyData } = useHistoryData(teamname, season);
