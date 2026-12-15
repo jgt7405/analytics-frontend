@@ -194,7 +194,8 @@ export const ENDPOINTS = [
   get("ncaaProjections", "basketball", ["basketball/ncaa-projections"], "/basketball/ncaa-projections", "currentStandings", { query: ["season", "mode"] }),
   // ?next_only=1: only games that are both teams' next game, all the site
   // uses (the full season list is ~4 MB, over the proxy's 2 MB cache limit);
-  // &days=7 adds every game in the coming week (the game preview's pages).
+  // &days=14 adds every game in the next 14 days (the game preview's pages,
+  // PREVIEW_DAYS in src/lib/game-preview-seo.ts).
   get("upcomingGames", "basketball", ["basketball/upcoming_games"], "/basketball/upcoming_games", "live", { query: ["season", "next_only", "conference", "days"] }),
   get("compositeRatings", "basketball", ["basketball/composite_ratings"], "/basketball/composite_ratings", "currentStandings"),
   get("compositeRatingsTimeline", "basketball", ["basketball/composite_ratings/timeline"], "/basketball/composite_ratings/timeline", "history", { query: ["teams"] }),

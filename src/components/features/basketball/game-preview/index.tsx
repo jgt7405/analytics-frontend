@@ -254,7 +254,7 @@ export default function GamePreviewPageContent({
   }, [selectedGame]);
 
   const filteredGames = useMemo(() => {
-    // Each team's next game plus every game in the coming week (the
+    // Each team's next game plus every game in the next PREVIEW_DAYS days (the
     // backend's ?days= window); a later game's impact is for that game alone.
     let games = upcomingGames;
     if (conferenceFilter !== "All")

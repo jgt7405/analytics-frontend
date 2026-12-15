@@ -11,7 +11,7 @@ import {
   conferencePagePath,
   conferencePageSlugs,
 } from "@/lib/conference-pages";
-import { gamePreviewPath, sitemapPreviewGames } from "@/lib/game-preview-seo";
+import { easternToday, gamePreviewPath, sitemapPreviewGames } from "@/lib/game-preview-seo";
 import { BACKGROUND_FETCH_TIMEOUT_MS, getBasketballUpcomingGamesServer } from "@/lib/server-api";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -107,16 +107,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     logger.warn('Could not fetch football teams for sitemap:', error);
   }
 
-  // Each upcoming basketball game's preview is its own page for the few days
-  // until it is played (src/app/basketball/game-preview/page.tsx). The sitemap
-  // lists only today's and tomorrow's (~40 of ~150): later ones were mostly
-  // crawled after tip-off, when they are noindexed. The rest stay linked from
-  // the base preview page. ~50 KB fetch, given the background timeout: with
-  // the pages' 6 s limit a cold backend left every preview out.
+  // Each upcoming basketball game's preview is its own page until it is
+  // played (src/app/basketball/game-preview/page.tsx). The sitemap lists the
+  // games in the next PREVIEW_DAYS days (src/lib/game-preview-seo.ts), each
+  // with today's date (Eastern) as its lastmod: the page's records, odds and
+  // NCAA chances come from the nightly data, so it changes every day, and a
+  // date tells Google which entries are new or changed since its last read
+  // (there was none before 2026-12-15). ~50 KB fetch, given the background
+  // timeout: with the pages' 6 s limit a cold backend left every preview out.
+  const today = easternToday();
   const gamePreviewPages: MetadataRoute.Sitemap = sitemapPreviewGames(
     (await getBasketballUpcomingGamesServer(BACKGROUND_FETCH_TIMEOUT_MS))?.games,
+    today,
   ).map((game) => ({
     url: `${baseUrl}${gamePreviewPath(game.game_id)}`,
+    lastModified: today,
     changeFrequency: "daily" as const,
     priority: 0.6,
   }));

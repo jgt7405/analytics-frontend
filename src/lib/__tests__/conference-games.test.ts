@@ -44,9 +44,9 @@ describe("conferenceGameLists", () => {
   it("lists the next games in date order with the favorite's chance", () => {
     const lists = conferenceGameLists(
       [
-        // Jan 9 is past the 7-day preview window (Jan 2 to Jan 8).
-        game("2027-01-09", "Kansas", "Houston", 0.62),
-        game("2027-01-08", "Iowa State", "Cincinnati", 0.7, { is_conference_game: true }),
+        // Jan 16 is past the 14-day preview window (Jan 2 to Jan 15).
+        game("2027-01-16", "Kansas", "Houston", 0.62),
+        game("2027-01-15", "Iowa State", "Cincinnati", 0.7, { is_conference_game: true }),
         game("2027-01-02", "West Virginia", "Kansas", 0.812),
         game("2027-01-01", "Utah", "BYU", 0.7), // already played
         game("2027-01-03", "TCU", "Baylor", null), // no probability

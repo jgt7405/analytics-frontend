@@ -1,7 +1,7 @@
 // Server component (no "use client"): a basketball conference's upcoming
 // conference games in plain text on its what-if page, below the standings
 // projections (ConferenceOutlook). Teams link to their pages; games in the
-// next 7 days also link to their preview (src/lib/conference-games.ts).
+// next PREVIEW_DAYS (14) days also link to their preview (src/lib/conference-games.ts).
 import Link from "next/link";
 import { conferenceGameLists, type ConferenceGameLine } from "@/lib/conference-games";
 import { teamPagePath } from "@/lib/display-names";

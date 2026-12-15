@@ -8,9 +8,10 @@ import type { UpcomingGame } from "@/types/gamePreview";
 export const GAME_PREVIEW_PATH = "/basketball/game-preview/";
 
 /** Every game in this many days gets a preview page, even one with another
- *  game before it (backend ?days=, and the precompute's BBALL_PREVIEW_DAYS):
- *  Google gets a week to find each page instead of a day (2026-12-13). */
-export const PREVIEW_DAYS = 7;
+ *  game before it (backend ?days=, at most 14, and the precompute's
+ *  BBALL_PREVIEW_DAYS): Google gets two weeks to find and index each page
+ *  before the game (7 days from 2026-12-13, 14 since 2026-12-15). */
+export const PREVIEW_DAYS = 14;
 
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
@@ -53,10 +54,10 @@ export function indexablePreviewGames(
 }
 
 /** The indexable previews listed in the sitemap: the next PREVIEW_DAYS
- *  days' games (today through today + 6). It listed only today and tomorrow
+ *  days' games (today through today + PREVIEW_DAYS - 1). It listed only today and tomorrow
  *  from 2026-11-27, when a later game's page could change to another game
  *  before Google crawled it; since 2026-12-13 each game in the week has its
- *  own page from the start, so Google gets the week to find it. A page
+ *  own page from the start, so Google gets the window to find it. A page
  *  crawled after the game is noindexed, which costs nothing. */
 export function sitemapPreviewGames(
   games: UpcomingGame[] | undefined,
