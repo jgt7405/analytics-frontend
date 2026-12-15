@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { FIXTURE_PORT } from "./fixture-server";
+import { PREVIEW_DAYS } from "../src/lib/game-preview-seo";
 
 // Pages against the curated backend fixtures (fixtures/backend): real data
 // renders, and the edge-case scenarios (empty conference, missing fields,
@@ -83,8 +84,10 @@ test("a basketball team page doesn't refetch history with its season label", asy
 });
 
 // The full upcoming-games list is over the proxy's 2 MB cache limit; team
-// pages only need each pair's next game.
-test("a basketball team page asks only for next games", async ({ page }) => {
+// pages only need the games with a preview page: each pair's next game and
+// every game in the preview window (~300 KB for 14 days), the same URL the
+// game preview loads.
+test("a basketball team page asks only for the preview window's games", async ({ page }) => {
   const upcoming: string[] = [];
   page.on("request", (request) => {
     const url = new URL(request.url());
@@ -94,7 +97,7 @@ test("a basketball team page asks only for next games", async ({ page }) => {
   await expect(page.getByText("Duke").first()).toBeVisible();
   await settle(page);
   expect(upcoming.length).toBeGreaterThan(0);
-  expect(upcoming.every((search) => search === "?next_only=1")).toBe(true);
+  expect(upcoming.every((search) => search === `?next_only=1&days=${PREVIEW_DAYS}`)).toBe(true);
 });
 
 // Game details on the Wins to Seed Map: hover with a mouse, tap on a phone

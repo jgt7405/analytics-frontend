@@ -90,7 +90,9 @@ const QUERY_PATTERNS: Record<QueryParam, RegExp> = {
   mode: /^(season|current)$/,
   date: /^\d{4}-\d{2}-\d{2}$/,
   teams: /^[^<>{}\[\]\\/]{1,500}$/,
-  days: /^(hour|24h|yesterday|7|30|90|365|all)$/,
+  // Analysis periods, and the game preview's upcoming-games window
+  // (PREVIEW_DAYS in src/lib/game-preview-seo.ts: 14 since 2026-12-15).
+  days: /^(hour|24h|yesterday|7|14|30|90|365|all)$/,
   next_only: /^1$/,
   metric: /^(cfp|twv12)$/,
   sport: /^(all|basketball|football|other)$/,
