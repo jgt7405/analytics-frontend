@@ -25,7 +25,6 @@ interface BasketballTeamGame {
 
 interface UpcomingGameInfo {
   game_id: string;
-  is_next_game_for_both: boolean;
   home_team: string;
   away_team: string;
   date_sort: string;
@@ -50,25 +49,33 @@ export default function BasketballTeamScheduleChart({
     [upcomingData],
   );
 
-  // Find the next unplayed game for this team
-  const nextGameIndex = useMemo(() => {
-    return schedule.findIndex((g) => g.status !== "W" && g.status !== "L");
-  }, [schedule]);
-
-  // Build a lookup for which game_id to use for the next game preview link
-  const nextGamePreview = useMemo(() => {
-    if (nextGameIndex < 0 || !teamName || upcomingGames.length === 0)
-      return null;
-    const nextGame = schedule[nextGameIndex];
-    // Find matching upcoming game where this team is involved and it's next for both
-    const match = upcomingGames.find(
-      (ug) =>
-        ug.is_next_game_for_both &&
-        ((ug.home_team === teamName && ug.away_team === nextGame.opponent) ||
-          (ug.away_team === teamName && ug.home_team === nextGame.opponent)),
-    );
-    return match || null;
-  }, [nextGameIndex, schedule, teamName, upcomingGames]);
+  // Preview page per unplayed game, keyed by schedule row: every game the
+  // upcoming list holds has one (each team's next game, and every game in the
+  // next PREVIEW_DAYS days, not just this team's next). Matched on opponent
+  // and month/day: the row's "12/19" against the game_id's "2026-12-19".
+  const previewIdByRow = useMemo(() => {
+    const ids = new Map<number, string>();
+    if (!teamName || upcomingGames.length === 0) return ids;
+    const byGame = new Map<string, string>();
+    for (const ug of upcomingGames) {
+      const opponent =
+        ug.home_team === teamName
+          ? ug.away_team
+          : ug.away_team === teamName
+            ? ug.home_team
+            : null;
+      if (opponent === null) continue;
+      const [, month, day] = ug.game_id.slice(0, 10).split("-").map(Number);
+      byGame.set(`${opponent}|${month}/${day}`, ug.game_id);
+    }
+    schedule.forEach((game, index) => {
+      if (game.status === "W" || game.status === "L" || !game.date) return;
+      const [month, day] = game.date.split("/").map(Number);
+      const id = byGame.get(`${game.opponent}|${month}/${day}`);
+      if (id) ids.set(index, id);
+    });
+    return ids;
+  }, [schedule, teamName, upcomingGames]);
 
   const formatDate = (dateStr: string) => {
     if (!dateStr) return "TBD";
@@ -143,7 +150,7 @@ export default function BasketballTeamScheduleChart({
         </thead>
         <tbody>
           {schedule.map((game, index) => {
-            const isNextGame = index === nextGameIndex;
+            const previewId = previewIdByRow.get(index);
             const opponentIsTbd = isTbdOpponent(game.opponent);
             const opponentRank = game.opp_kp_rank || game.kenpom_rank;
             const hasTeamPage = !opponentIsTbd
@@ -215,9 +222,9 @@ export default function BasketballTeamScheduleChart({
                   {formatProbability(game.rk50_win_prob)}
                 </td>
                 <td className="text-center p-2">
-                  {isNextGame && !scoreContent && nextGamePreview ? (
+                  {previewId && !scoreContent ? (
                     <Link
-                      href={`/basketball/game-preview?game=${encodeURIComponent(nextGamePreview.game_id)}`}
+                      href={`/basketball/game-preview?game=${encodeURIComponent(previewId)}`}
                       className="text-[#0097b2] hover:text-[#007a91] font-medium underline"
                       style={{ fontSize: 11 }}
                     >
