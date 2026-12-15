@@ -21,7 +21,7 @@ import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ReactNode, useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { ensureContrast } from "@/lib/color-utils";
+import { ensureContrast, teamAccentColor } from "@/lib/color-utils";
 import { conferenceLogoPath } from "@/lib/display-names";
 import { useIsDark } from "./history-chart/useIsDark";
 
@@ -419,10 +419,11 @@ export default function TeamContent<TData, THistory>({
           className={`${mobile ? "text-xl" : "text-2xl"} font-semibold leading-tight -mb-1`}
           style={{
             // Dark team colors vanish on the dark page; lift them to 4.5:1.
+            // Too-light ones (Army's gold) darken on the light page.
             color: teamInfo.primary_color
               ? isDark
                 ? ensureContrast(teamInfo.primary_color, "#0f172a")
-                : teamInfo.primary_color
+                : teamAccentColor(teamInfo.primary_color, false)
               : undefined,
           }}
         >

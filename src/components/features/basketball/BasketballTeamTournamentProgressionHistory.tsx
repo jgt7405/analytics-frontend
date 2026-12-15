@@ -21,7 +21,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Line } from "react-chartjs-2";
 import { chartLabel } from "@/lib/a11y/chart-label";
-import { ensureContrast, teamAccentColor } from "@/lib/color-utils";
+import { teamAccentColor } from "@/lib/color-utils";
 
 interface TournamentProgressionDataPoint {
   date: string;
@@ -76,8 +76,9 @@ export default function BasketballTeamTournamentProgressionHistory({
   const [data, setData] = useState<TournamentProgressionDataPoint[]>([]);
   const [isDark, setIsDark] = useState(false);
   // Dark brand colors (navy, black, maroon) vanish on the dark card; lift
-  // them to 4.5:1 so the line and its value labels read (see ensureContrast).
-  const primaryColor = isDark ? ensureContrast(rawPrimaryColor) : rawPrimaryColor;
+  // them to 4.5:1 so the line and its value labels read; too-light ones (Army's
+  // gold) darken on the light card (see teamAccentColor).
+  const primaryColor = teamAccentColor(rawPrimaryColor, isDark);
 
   const {
     data: allHistoryData,
