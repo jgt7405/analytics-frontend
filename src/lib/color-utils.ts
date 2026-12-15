@@ -71,6 +71,38 @@ export function ensureContrast(
   return "#ffffff";
 }
 
+/** The light card's background. */
+export const LIGHT_CARD_BG = "#ffffff";
+
+/** Below this contrast against the light card a color all but disappears
+ *  (white, Indiana's cream #EEEDEB, Oregon's yellow #FEE123). */
+const TOO_LIGHT_RATIO = 1.5;
+
+/**
+ * A team color drawn as a chart line or marker on the team pages, readable
+ * on the card in either theme. Dark mode: lifted to 4.5:1 (ensureContrast;
+ * white passes unchanged). Light mode: a color too light to see on white
+ * (under 1.5:1) becomes black when it is a white or near-white with little
+ * hue, as pure white always did, and otherwise a darker shade of itself at
+ * 3:1, so a gold still reads as gold; other colors are unchanged. Colors that
+ * can't be parsed come back unchanged.
+ */
+export function teamAccentColor(color: string, isDark: boolean): string {
+  if (isDark) return ensureContrast(color);
+  const named = color.trim().toLowerCase() === "white" ? "#ffffff" : color;
+  const fg = parseColor(named);
+  if (!fg) return color;
+  const whiteLum = luminance(255, 255, 255);
+  if (ratio(luminance(...fg), whiteLum) >= TOO_LIGHT_RATIO) return color;
+  if (Math.max(...fg) - Math.min(...fg) < 48) return "#000000";
+  for (let t = 0.05; t < 1; t += 0.05) {
+    const mixed = fg.map((c) => Math.round(c * (1 - t))) as [number, number, number];
+    if (ratio(luminance(...mixed), whiteLum) >= 3)
+      return `#${mixed.map((c) => c.toString(16).padStart(2, "0")).join("")}`;
+  }
+  return "#000000";
+}
+
 export function getCellColor(
   value: number,
   scheme: ColorScheme = "blue"
