@@ -6,7 +6,9 @@ import type { NCAAProjectionsResponse, NCAATeam } from "@/hooks/useNCAAProjectio
 // for "bracketology" and "NCAA tournament projections" land on this page; the
 // dated heading, seed lines and bubble lists put the projection in the HTML
 // as text (the table is built for the eye), and every team name links to its
-// team page. Football home has the same block for the CFP field.
+// team page. Football home has the same block for the CFP field. With
+// `snapshot` it describes the Current Snapshot instead (the field picked from
+// results and ratings to date), shown in the browser when that view is on.
 
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
@@ -44,9 +46,16 @@ function TeamLinks({ teams }: { teams: NCAATeam[] }) {
   );
 }
 
-export default function ProjectedFieldSummary({ data }: { data: NCAAProjectionsResponse }) {
+export default function ProjectedFieldSummary({
+  data,
+  snapshot = false,
+}: {
+  data: NCAAProjectionsResponse;
+  snapshot?: boolean;
+}) {
   const field = data.tournament_teams ?? [];
   if (field.length === 0) return null;
+  if (snapshot && data.current_available === false) return null;
   const updated = projectionDate(data.last_updated);
 
   const seedLines = new Map<number, NCAATeam[]>();
@@ -69,7 +78,7 @@ export default function ProjectedFieldSummary({ data }: { data: NCAAProjectionsR
     <section className="pb-8">
       <div className="max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-gray-300">
         <h2 className="mb-2 text-base font-bold text-slate-700 dark:text-slate-300">
-          Projected NCAA Tournament field
+          {snapshot ? "NCAA Tournament field: current snapshot" : "Projected NCAA Tournament field"}
           {updated && (
             <>
               {" "}
@@ -78,13 +87,24 @@ export default function ProjectedFieldSummary({ data }: { data: NCAAProjectionsR
           )}
         </h2>
         <p className="mb-2">
-          The {field.length}-team NCAA tournament field projected from 1,000
-          simulated seasons: {data.total_auto_bids} automatic bids for
-          conference tournament champions and {data.total_at_large_bids}{" "}
-          at-large bids.
+          {snapshot ? (
+            <>
+              The {field.length}-team NCAA tournament field as it stands today,
+              from teams&apos; results and ratings so far:{" "}
+              {data.total_auto_bids} automatic bids for the projected
+              conference champions and {data.total_at_large_bids} at-large bids.
+            </>
+          ) : (
+            <>
+              The {field.length}-team NCAA tournament field projected from 1,000
+              simulated seasons: {data.total_auto_bids} automatic bids for
+              conference tournament champions and {data.total_at_large_bids}{" "}
+              at-large bids.
+            </>
+          )}
         </p>
         <h3 className="mb-1 mt-3 font-bold text-slate-700 dark:text-slate-300">
-          Projected seed lines
+          {snapshot ? "Seed lines" : "Projected seed lines"}
         </h3>
         <ul className="mb-2">
           {[...seedLines.entries()]
@@ -118,12 +138,13 @@ export default function ProjectedFieldSummary({ data }: { data: NCAAProjectionsR
         {multiBid.length > 0 && (
           <>
             <h3 className="mb-1 mt-3 font-bold text-slate-700 dark:text-slate-300">
-              Projected bids by conference
+              {snapshot ? "Bids by conference" : "Projected bids by conference"}
             </h3>
             <p className="mb-2">
-              {multiBid.map(([conf, n]) => `${conf} ${n}`).join(", ")}; every
-              other conference is projected to send one team, its tournament
-              champion.
+              {multiBid.map(([conf, n]) => `${conf} ${n}`).join(", ")};{" "}
+              {snapshot
+                ? "every other conference sends one team, its projected champion."
+                : "every other conference is projected to send one team, its tournament champion."}
             </p>
           </>
         )}

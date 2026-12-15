@@ -12,6 +12,7 @@ import { useResponsive } from "@/hooks/useResponsive";
 import dynamic from "next/dynamic";
 import { type ReactNode, useMemo, useRef, useState } from "react";
 import { logger } from "@/lib/logger";
+import ProjectedFieldSummary from "./ProjectedFieldSummary";
 
 const NCAABracketTable = dynamic(
   () => import("@/components/features/basketball/NCAABracketTable"),
@@ -47,6 +48,9 @@ export default function BasketballHomeContent({
   // The season projection drives the header date; the tables fetch the
   // selected mode themselves.
   const { data, loading } = useNCAAProjections(undefined, initialData);
+  // The selected mode's data, for the summary below the tables: the same
+  // query the bracket table runs, so no extra request.
+  const { data: modeData } = useNCAAProjections(undefined, initialData, mode);
   const isCurrent = mode === "current";
 
   // Format the last updated timestamp
@@ -269,7 +273,11 @@ export default function BasketballHomeContent({
             </div>
           </ErrorBoundary>
         </div>
-        {children}
+        {/* The server-rendered summary is the season projection; the Current
+            Snapshot gets the same summary built from its own field. */}
+        {isCurrent
+          ? modeData?.mode === "current" && <ProjectedFieldSummary data={modeData} snapshot />
+          : children}
       </PageLayoutWrapper>
     </ErrorBoundary>
   );
