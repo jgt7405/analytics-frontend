@@ -2,6 +2,7 @@
 
 import { ENDPOINTS, matchEndpoint, type EndpointKey, type ParamRule } from "../endpoints";
 import { apiPath, apiUrl, backendRequest } from "../urls";
+import { PREVIEW_DAYS } from "@/lib/game-preview-seo";
 
 const SAMPLE: Record<ParamRule, string> = {
   segment: "Big_12",
@@ -57,6 +58,17 @@ describe("apiUrl", () => {
     expect(apiUrl("football.standings", { conference: "SEC" }, { season: "2025-26" })).toBe(
       "/api/proxy/football/standings/SEC/?season=2025-26",
     );
+  });
+
+  // The game preview, team schedules and sitemap all ask for this window; a
+  // value the query check rejects left them with no games (2026-12-15).
+  it("accepts the game preview's upcoming-games window", () => {
+    expect(
+      apiUrl("basketball.upcomingGames", {}, { next_only: "1", days: String(PREVIEW_DAYS) }),
+    ).toBe(`/api/proxy/basketball/upcoming_games/?next_only=1&days=${PREVIEW_DAYS}`);
+    expect(
+      backendRequest("basketball.upcomingGames", {}, { next_only: "1", days: String(PREVIEW_DAYS) }).path,
+    ).toContain(`days=${PREVIEW_DAYS}`);
   });
 });
 
