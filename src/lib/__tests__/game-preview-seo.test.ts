@@ -5,6 +5,7 @@ import {
   findPreviewGame,
   indexablePreviewGames,
   sitemapPreviewGames,
+  PREVIEW_DAYS,
   gameDate,
   gameFavorite,
   favoriteMargin,
@@ -135,19 +136,22 @@ describe("game preview search wording", () => {
     expect(indexablePreviewGames(undefined, today)).toEqual([]);
   });
 
-  it("lists the next seven days' games in the sitemap", () => {
+  it("lists the next fourteen days' games in the sitemap", () => {
     const games = [
       game({ game_id: "yesterday", date_sort: "2026-11-29" }),
       game({ game_id: "today", date_sort: "2026-11-30" }),
       game({ game_id: "tomorrow", date_sort: "2026-12-01" }),
-      game({ game_id: "day7", date_sort: "2026-12-06" }),
       game({ game_id: "day8", date_sort: "2026-12-07" }),
+      game({ game_id: "day14", date_sort: "2026-12-13" }),
+      game({ game_id: "day15", date_sort: "2026-12-14" }),
     ];
-    // Month boundary: Nov 30 + 7 days = Dec 7, left out.
+    // Month boundary: Nov 30 + 14 days = Dec 14, left out.
+    expect(PREVIEW_DAYS).toBe(14);
     expect(sitemapPreviewGames(games, "2026-11-30").map((g) => g.game_id)).toEqual([
       "today",
       "tomorrow",
-      "day7",
+      "day8",
+      "day14",
     ]);
     expect(sitemapPreviewGames(undefined, "2026-11-30")).toEqual([]);
   });
