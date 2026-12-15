@@ -4,7 +4,7 @@
 // were compared.
 
 import type { TeamStats } from "./types";
-import { ensureContrast } from "@/lib/color-utils";
+import { teamAccentColor } from "@/lib/color-utils";
 import { useIsDark } from "@/components/features/shared/history-chart/useIsDark";
 
 interface StatsSummaryProps {
@@ -20,9 +20,10 @@ export default function StatsSummary({
   chartedGames,
   comparisonGames,
 }: StatsSummaryProps) {
-  // Dark team colors vanish on the dark card; lift them to 4.5:1.
+  // Dark team colors vanish on the dark card, too-light ones on the light
+  // card (Army's gold); teamAccentColor fixes both.
   const isDark = useIsDark();
-  const valueColor = isDark ? ensureContrast(teamColor) : teamColor;
+  const valueColor = teamColor ? teamAccentColor(teamColor, isDark) : teamColor;
   return (
     <div className="mt-2 text-xs text-gray-600 dark:text-gray-300">
       {/* Team Stats Summary - MOVED TO TOP */}

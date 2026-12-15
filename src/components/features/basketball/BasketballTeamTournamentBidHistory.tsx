@@ -26,7 +26,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Line } from "react-chartjs-2";
 import { chartLabel } from "@/lib/a11y/chart-label";
-import { ensureContrast, teamAccentColor } from "@/lib/color-utils";
+import { teamAccentColor } from "@/lib/color-utils";
 
 // One point of the bid or average-seed series from the history endpoint.
 interface BidHistoryPoint {
@@ -73,8 +73,9 @@ export default function BasketballTeamTournamentBidHistory({
   const [data, setData] = useState<TournamentHistoricalDataPoint[]>([]);
   const [isDark, setIsDark] = useState(false);
   // Dark brand colors (navy, black, maroon) vanish on the dark card; lift
-  // them to 4.5:1 so the line and its value labels read (see ensureContrast).
-  const primaryColor = isDark ? ensureContrast(rawPrimaryColor) : rawPrimaryColor;
+  // them to 4.5:1 so the line and its value labels read; too-light ones (Army's
+  // gold) darken on the light card (see teamAccentColor).
+  const primaryColor = teamAccentColor(rawPrimaryColor, isDark);
 
   const {
     data: allHistoryData,
