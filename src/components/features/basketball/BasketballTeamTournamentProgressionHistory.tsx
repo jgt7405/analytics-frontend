@@ -21,7 +21,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Line } from "react-chartjs-2";
 import { chartLabel } from "@/lib/a11y/chart-label";
-import { ensureContrast } from "@/lib/color-utils";
+import { ensureContrast, teamAccentColor } from "@/lib/color-utils";
 
 interface TournamentProgressionDataPoint {
   date: string;
@@ -169,17 +169,10 @@ export default function BasketballTeamTournamentProgressionHistory({
     setData(finalData);
   }, [allHistoryData, teamName, season, displaySeason]);
 
-  // White reads on the dark card but not the light one; dark secondaries
-  // get the same dark-mode lift as the primary color.
+  // White and other too-light colors (Indiana's cream) turn black or darker
+  // on the light card; dark ones get the dark-mode lift (teamAccentColor).
   const finalSecondaryColor = secondaryColor
-    ? secondaryColor.toLowerCase() === "#ffffff" ||
-      secondaryColor.toLowerCase() === "white"
-      ? isDark
-        ? "#ffffff"
-        : "#000000"
-      : isDark
-        ? ensureContrast(secondaryColor)
-        : secondaryColor
+    ? teamAccentColor(secondaryColor, isDark)
     : rawPrimaryColor === "#3b82f6"
       ? "#ef4444"
       : "#10b981";
