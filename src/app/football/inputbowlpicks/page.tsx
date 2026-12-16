@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { sportPageMetadata } from "@/app/metadata";
 import PageLayoutWrapper from "@/components/layout/PageLayoutWrapper";
-import { BOWL_PICKS_INPUT_SEASON, BOWL_PICKS_PARTICIPANTS, BOWL_PICK_GAMES } from "@/config/bowl-picks-input";
+import {
+  BOWL_PICKS_INPUT_SEASON,
+  BOWL_PICKS_LOCKED,
+  BOWL_PICKS_PARTICIPANTS,
+  BOWL_PICK_GAMES,
+} from "@/config/bowl-picks-input";
 
 // Not indexed (src/config/sports.ts: indexed: false).
 export const metadata = sportPageMetadata("football", "inputbowlpicks");
@@ -11,7 +16,10 @@ export default function InputBowlPicksPage() {
     <PageLayoutWrapper title="Enter Bowl Picks" isLoading={false}>
       <div className="max-w-xl space-y-4">
         <p className="text-sm text-gray-700">
-          {BOWL_PICKS_INPUT_SEASON} postseason: {BOWL_PICK_GAMES.length} games. Choose your name to enter your picks.
+          {BOWL_PICKS_INPUT_SEASON} postseason: {BOWL_PICK_GAMES.length} games.{" "}
+          {BOWL_PICKS_LOCKED
+            ? "Picks are locked and can no longer be changed. Choose a name to see that person's picks."
+            : "Choose your name to enter your picks."}
         </p>
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {BOWL_PICKS_PARTICIPANTS.map((person) => (

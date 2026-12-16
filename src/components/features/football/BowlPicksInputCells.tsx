@@ -41,13 +41,16 @@ export function WinnerPicker({
   teams,
   winner,
   onPick,
+  disabled = false,
 }: {
   game: BowlPickGame;
   teams: [string, string] | null;
   winner: string;
   onPick: (team: string) => void;
+  /** Locked picks: the logos show the pick but can't be clicked. */
+  disabled?: boolean;
 }) {
-  if (!teams) return <span className="whitespace-nowrap text-xs text-gray-400">Pick earlier games</span>;
+  if (!teams) return <span className="whitespace-nowrap text-xs text-gray-400">{disabled ? "—" : "Pick earlier games"}</span>;
   return (
     <div role="group" aria-label={`Winner of game ${game.number}, ${game.bowl}`} className="flex items-center gap-2">
       {teams.map((team) => {
@@ -59,12 +62,19 @@ export function WinnerPicker({
             aria-pressed={selected}
             aria-label={`Pick ${team}`}
             title={team}
+            disabled={disabled}
             onClick={() => onPick(selected ? "" : team)}
             // The picked team gets the what-if page's teal ring, thicker
             // than the gray one around the other team.
             style={{ border: selected ? `4px solid ${TEAL_COLOR}` : "2px solid #d1d5db", padding: selected ? 0 : 2 }}
-            className={`rounded-full bg-white transition ${
-              selected ? "" : winner ? "opacity-30 grayscale hover:opacity-70 hover:grayscale-0" : "hover:border-gray-400"
+            className={`rounded-full bg-white transition ${disabled ? "cursor-default" : ""} ${
+              selected
+                ? ""
+                : winner
+                  ? `opacity-30 grayscale ${disabled ? "" : "hover:opacity-70 hover:grayscale-0"}`
+                  : disabled
+                    ? "opacity-60"
+                    : "hover:border-gray-400"
             }`}
           >
             <TeamLogo logoUrl={teamLogoUrl(team)} teamName={team} size={28} noLink showTooltip={false} />
@@ -81,12 +91,22 @@ export function PointsPicker({
   value,
   used,
   onChange,
+  disabled = false,
 }: {
   game: BowlPickGame;
   value: number | null;
   used: Set<number>;
   onChange: (points: number | null) => void;
+  /** Locked picks: the number as plain text. */
+  disabled?: boolean;
 }) {
+  if (disabled) {
+    return (
+      <span className={`inline-block w-16 text-center tabular-nums ${value == null ? "text-gray-400" : "font-semibold text-gray-900"}`}>
+        {value ?? "—"}
+      </span>
+    );
+  }
   return (
     <select
       aria-label={`Points for game ${game.number}, ${game.bowl}`}

@@ -3,13 +3,16 @@
 // One person's bowl picks entry sheet (/football/inputbowlpicks/<person>/).
 // Games and lines come from src/config/bowl-picks-input.ts, JThom win
 // probabilities from the teams' postseason schedules (fetched by the page). Picks save to the backend; a
-// copy is kept in this browser so nothing is lost if the save fails.
+// copy is kept in this browser so nothing is lost if the save fails. Once the
+// picks are locked (BOWL_PICKS_LOCKED, or the backend's "locked" flag) the
+// sheet shows the saved picks read-only, with no Save or Reset.
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   BOWL_PICK_GAMES,
   BOWL_PICKS_INPUT_SEASON,
+  BOWL_PICKS_LOCKED,
   ENTERED_POINTS_MAX,
   fixedPoints,
   parseSpread,
@@ -111,23 +114,35 @@ export default function BowlPicksInputSheet({
   const entry = useBowlPicksEntry(person);
   // Wait for the saved sheet (or its absence) so the form starts from it.
   if (entry.isLoading) return <p className="text-sm text-gray-600">Loading {person}&apos;s picks…</p>;
-  return <Sheet person={person} probabilities={probabilities} saved={entry.data ? picksFromRows(entry.data.picks) : null} />;
+  return (
+    <Sheet
+      person={person}
+      probabilities={probabilities}
+      saved={entry.data ? picksFromRows(entry.data.picks) : null}
+      locked={BOWL_PICKS_LOCKED || entry.data?.locked === true}
+    />
+  );
 }
 
 function Sheet({
   person,
   probabilities,
   saved,
+  locked,
 }: {
   person: string;
   probabilities: readonly BowlWinProbability[];
   saved: BowlPicks | null;
+  /** Picks are final: show the saved sheet, no editing. */
+  locked: boolean;
 }) {
   const submit = useSubmitBowlPicks();
 
-  // A local draft with unsaved changes wins over the saved sheet;
-  // otherwise the saved sheet, then any local copy.
+  // Locked: only the saved sheet counts. Otherwise a local draft with
+  // unsaved changes wins over the saved sheet; then the saved sheet, then
+  // any local copy.
   const [initial] = useState<Draft>(() => {
+    if (locked) return { picks: saved ?? {}, unsaved: false };
     const draft = readDraft(person);
     if (draft?.unsaved) return draft;
     if (saved) return { picks: saved, unsaved: false };
@@ -141,6 +156,7 @@ function Sheet({
   const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
 
   const update = (next: BowlPicks) => {
+    if (locked) return;
     const pruned = prunePicks(next);
     setPicks(pruned);
     setUnsaved(true);
@@ -260,15 +276,17 @@ function Sheet({
           <Link href="/football/26-27bowlpickresults/" className="text-sm text-blue-700 hover:underline">
             Results
           </Link>
-          <button
-            type="button"
-            onClick={reset}
-            disabled={submit.isPending || !unsaved}
-            title={unsaved ? "Go back to the last saved picks" : "No unsaved changes"}
-            className="rounded border border-red-300 bg-white px-3 py-1.5 text-sm text-red-700 hover:bg-red-50 disabled:opacity-60"
-          >
-            Reset
-          </button>
+          {!locked && (
+            <button
+              type="button"
+              onClick={reset}
+              disabled={submit.isPending || !unsaved}
+              title={unsaved ? "Go back to the last saved picks" : "No unsaved changes"}
+              className="rounded border border-red-300 bg-white px-3 py-1.5 text-sm text-red-700 hover:bg-red-50 disabled:opacity-60"
+            >
+              Reset
+            </button>
+          )}
           <button
             type="button"
             onClick={download}
@@ -276,14 +294,16 @@ function Sheet({
           >
             Download CSV
           </button>
-          <button
-            type="button"
-            onClick={save}
-            disabled={submit.isPending}
-            className="rounded bg-blue-700 px-4 py-1.5 text-sm font-medium text-white hover:bg-blue-800 disabled:opacity-60"
-          >
-            {submit.isPending ? "Saving…" : "Save picks"}
-          </button>
+          {!locked && (
+            <button
+              type="button"
+              onClick={save}
+              disabled={submit.isPending}
+              className="rounded bg-blue-700 px-4 py-1.5 text-sm font-medium text-white hover:bg-blue-800 disabled:opacity-60"
+            >
+              {submit.isPending ? "Saving…" : "Save picks"}
+            </button>
+          )}
         </div>
       </div>
 
@@ -292,13 +312,25 @@ function Sheet({
           {message.text}
         </p>
       )}
-      {!message && unsaved && <p className="text-sm text-amber-700">Unsaved changes (kept in this browser until you save).</p>}
+      {locked && (
+        <p role="status" className="rounded border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+          🔒 Picks are locked and can no longer be changed.{!saved && ` ${person} didn't save any picks.`}
+        </p>
+      )}
+      {!locked && !message && unsaved && <p className="text-sm text-amber-700">Unsaved changes (kept in this browser until you save).</p>}
 
-      <p className="text-xs text-gray-500">
-        Click a logo to pick the winner (hover to see the team). Give each of the other {ENTERED_POINTS_MAX} games a
-        different number from 1 to {ENTERED_POINTS_MAX}; a number you&apos;ve used drops out of the other lists. CFP
-        quarterfinals are worth 40 points, semifinals 60 and the national championship 80. Click a column heading to sort. Later CFP games list the teams you picked to advance. Spreads are opening lines and may have moved. Times are Eastern.
-      </p>
+      {locked ? (
+        <p className="text-xs text-gray-500">
+          The ringed logo is {person}&apos;s pick. CFP quarterfinals are worth 40 points, semifinals 60 and the
+          national championship 80. Click a column heading to sort. Times are Eastern.
+        </p>
+      ) : (
+        <p className="text-xs text-gray-500">
+          Click a logo to pick the winner (hover to see the team). Give each of the other {ENTERED_POINTS_MAX} games a
+          different number from 1 to {ENTERED_POINTS_MAX}; a number you&apos;ve used drops out of the other lists. CFP
+          quarterfinals are worth 40 points, semifinals 60 and the national championship 80. Click a column heading to sort. Later CFP games list the teams you picked to advance. Spreads are opening lines and may have moved. Times are Eastern.
+        </p>
+      )}
 
       {/* The table scrolls in its own box so the header row can stay pinned. */}
       <div className="max-h-[calc(100vh-8rem)] overflow-auto rounded-lg border border-gray-200 bg-white">
@@ -337,6 +369,7 @@ function Sheet({
                       teams={team1 && team2 ? [team1, team2] : null}
                       winner={pick?.winner ?? ""}
                       onPick={(winner) => edit(game, { winner })}
+                      disabled={locked}
                     />
                   </td>
                   <td className="px-2 py-1.5">
@@ -348,6 +381,7 @@ function Sheet({
                         value={pick?.points ?? null}
                         used={pointsUsedElsewhere(picks, game.number)}
                         onChange={(points) => edit(game, { points })}
+                        disabled={locked}
                       />
                     )}
                   </td>
@@ -358,14 +392,18 @@ function Sheet({
                     {spread ? <LogoValue team={spread.favorite} value={spread.line} /> : <span className="text-gray-400">—</span>}
                   </td>
                   <td className="px-2 py-1.5">
-                    <input
-                      type="text"
-                      maxLength={500}
-                      aria-label={`Notes for game ${game.number}, ${game.bowl}`}
-                      value={pick?.notes ?? ""}
-                      onChange={(e) => edit(game, { notes: e.target.value })}
-                      className="w-56 rounded border border-gray-300 px-1.5 py-1 text-sm"
-                    />
+                    {locked ? (
+                      <span className="block w-56 whitespace-pre-wrap break-words text-gray-700">{pick?.notes ?? ""}</span>
+                    ) : (
+                      <input
+                        type="text"
+                        maxLength={500}
+                        aria-label={`Notes for game ${game.number}, ${game.bowl}`}
+                        value={pick?.notes ?? ""}
+                        onChange={(e) => edit(game, { notes: e.target.value })}
+                        className="w-56 rounded border border-gray-300 px-1.5 py-1 text-sm"
+                      />
+                    )}
                   </td>
                 </tr>
               );

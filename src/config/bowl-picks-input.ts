@@ -15,6 +15,13 @@
 /** Season these games belong to (checked against src/config/seasons.ts). */
 export const BOWL_PICKS_INPUT_SEASON = "2026-27";
 
+/** Picks are final: the entry sheets show read-only and Save is gone.
+ *  The backend refuses saves on its own (PICKS_LOCKED in
+ *  app/api/football/bowl_pick_entries.py, answered with 423 and with
+ *  "locked": true on each saved sheet); keep the two in step. Set false
+ *  to reopen entry. */
+export const BOWL_PICKS_LOCKED = true;
+
 /** Each person has a page at /football/inputbowlpicks/<name>/. */
 export const BOWL_PICKS_PARTICIPANTS = [
   "Jacob",

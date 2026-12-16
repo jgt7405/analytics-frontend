@@ -9,7 +9,8 @@ import type { BowlPicks } from "@/config/bowl-picks-input";
 //   GET  /football/bowl-picks/entry/<person> -> { season, person, picks: [...], updated_at }
 //        404 when nothing is saved yet.
 //   POST /football/bowl-picks/submit  { season, person, picks: [...] }
-//        replaces that person's picks for the season.
+//        replaces that person's picks for the season; 423 once the picks
+//        are locked (the entry then says "locked": true).
 
 export interface BowlPicksEntryRow {
   game: number;
@@ -23,6 +24,8 @@ export interface BowlPicksEntry {
   person: string;
   picks: BowlPicksEntryRow[];
   updated_at?: string | null;
+  /** True once the backend refuses changes to the sheets. */
+  locked?: boolean;
 }
 
 export const picksFromRows = (rows: BowlPicksEntryRow[]): BowlPicks =>

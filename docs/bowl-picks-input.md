@@ -29,6 +29,13 @@ line, or to add a person.
   saved picks (a blank sheet if nothing was saved), after a confirmation
   prompt. It sends nothing to the server and is disabled when there are no
   unsaved changes.
+- **Locked**: once the games start the picks are final. With
+  `BOWL_PICKS_LOCKED` true (in `src/config/bowl-picks-input.ts`), or the
+  backend's `"locked": true` on the saved sheet, each person's page shows
+  their saved picks read-only: no pickers, Save or Reset, and browser drafts
+  are ignored. The backend refuses saves with 423 on its own
+  (`PICKS_LOCKED` in `bowl_pick_entries.py`). To reopen entry, set both to
+  false.
 - Picks are kept in the browser (`localStorage`) as they change. **Save
   picks** posts them to the backend. **Download CSV** gives the sheet with
   `<Name> Winner` / `<Name> Points` / `<Name> Notes` columns.
@@ -61,13 +68,16 @@ The person's saved picks for the current season; 404 when they have none.
 Body: `{ "season", "person", "picks": [{ "game", "winner", "points", "notes" }] }`.
 `picks` holds one row per game. A game with no pick has an empty `winner`.
 The fixed CFP points are already filled in. Replaces that person's rows for
-the season and returns `{ "success": true, "person", "games" }`.
+the season and returns `{ "success": true, "person", "games" }`. Once the
+picks are locked it changes nothing and answers 423
+`{ "error": "Bowl picks are locked and can no longer be changed" }`; the
+GET above then includes `"locked": true`.
 
 The backend accepts only the nine names, the current season, games 1-47,
 points 1-40 each used once (the CFP games are forced to 40/60/80), winners
 up to 80 characters and notes up to 500. Anything else is a 400. The site
-has no logins, so anyone who knows the URL can change any sheet. If that
-matters, add a per-person code before the games start.
+has no logins, so until the picks are locked anyone who knows the URL can
+change any sheet.
 
 Table (created on first use):
 
