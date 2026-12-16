@@ -25,7 +25,7 @@ function sheet(finals: { winner: string; loser: string }[] = []) {
       { person: "Newland", game: 33, winner: "Utah", points: 40 },
     ],
     finals,
-  });
+  }, {}); // no hand-entered winners: only the finals given here count
 }
 
 describe("pickChance", () => {

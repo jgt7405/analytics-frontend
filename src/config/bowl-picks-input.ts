@@ -22,6 +22,14 @@ export const BOWL_PICKS_INPUT_SEASON = "2026-27";
  *  to reopen entry. */
 export const BOWL_PICKS_LOCKED = true;
 
+/** Winners entered by hand, by game number, in this list's spelling. The
+ *  results page uses one when the pipeline hasn't written that game's
+ *  result yet (a result from the pipeline wins). A name that isn't one of
+ *  the game's two teams is ignored. */
+export const BOWL_PICK_MANUAL_WINNERS: Readonly<Record<number, string>> = {
+  1: "Tulsa", // Salute to Veterans Bowl, Dec 15
+};
+
 /** Each person has a page at /football/inputbowlpicks/<name>/. */
 export const BOWL_PICKS_PARTICIPANTS = [
   "Jacob",

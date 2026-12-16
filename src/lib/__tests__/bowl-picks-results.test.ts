@@ -13,8 +13,19 @@ const results = (overrides: Partial<BowlPicksResults> = {}): BowlPicksResults =>
 });
 
 describe("buildBowlPicksSheet", () => {
+  it("uses a winner entered by hand until the pipeline has the result, and ignores one that isn't in the game", () => {
+    expect(buildBowlPicksSheet(results(), { 1: "Tulsa" })[0].Winner).toBe("Tulsa");
+    expect(buildBowlPicksSheet(results(), { 1: "Alabama" })[0].Winner).toBe("");
+    const fromPipeline = buildBowlPicksSheet(results({ finals: [{ winner: "Kennesaw State", loser: "Tulsa" }] }), { 1: "Tulsa" });
+    expect(fromPipeline[0].Winner).toBe("Kennesaw State");
+  });
+
+  it("marks Tulsa the winner of game 1 by default", () => {
+    expect(buildBowlPicksSheet(results())[0].Winner).toBe("Tulsa");
+  });
+
   it("lays out every game with a Winner/Points pair for each person who saved picks, in the list's order", () => {
-    const sheet = buildBowlPicksSheet(results());
+    const sheet = buildBowlPicksSheet(results(), {});
     expect(sheet).toHaveLength(47);
     expect(sheet[0]).toEqual({
       "#": "1",

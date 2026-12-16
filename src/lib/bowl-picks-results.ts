@@ -6,6 +6,7 @@
 // table show it unchanged.
 import {
   BOWL_PICK_GAMES,
+  BOWL_PICK_MANUAL_WINNERS,
   BOWL_PICKS_PARTICIPANTS,
   ENTERED_POINTS_MAX,
   fixedPoints,
@@ -39,7 +40,10 @@ export function sheetDate(isoDate: string): string {
 
 const refLabel = (ref: BowlTeamRef): string => (typeof ref === "string" ? ref : `Game ${ref.winnerOf} Winner`);
 
-export function buildBowlPicksSheet(results: BowlPicksResults): BowlGameData[] {
+export function buildBowlPicksSheet(
+  results: BowlPicksResults,
+  manualWinners: Readonly<Record<number, string>> = BOWL_PICK_MANUAL_WINNERS,
+): BowlGameData[] {
   const finals = new Set(results.finals.map((game) => `${teamKey(game.winner)}|${teamKey(game.loser)}`));
   const beat = (team: string, opponent: string) => finals.has(`${teamKey(team)}|${teamKey(opponent)}`);
 
@@ -64,6 +68,10 @@ export function buildBowlPicksSheet(results: BowlPicksResults): BowlGameData[] {
     if (team1 && team2) {
       if (beat(team1, team2)) winner = team1;
       else if (beat(team2, team1)) winner = team2;
+      // No result from the pipeline yet: a winner entered by hand.
+      else if (manualWinners[game.number] === team1 || manualWinners[game.number] === team2) {
+        winner = manualWinners[game.number];
+      }
     }
     if (winner) winners.set(game.number, winner);
 
