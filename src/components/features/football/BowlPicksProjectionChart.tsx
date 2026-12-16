@@ -2,7 +2,6 @@
 "use client";
 
 import {
-  useBowlLiveWinChances,
   useBowlPicksSheet,
   type BowlGameData,
 } from "@/hooks/useFootballBowlPicks";
@@ -243,7 +242,6 @@ function BowlPicksProjectionChart({ entries = false }: { entries?: boolean }) {
     isLoading,
     error,
   } = useBowlPicksSheet(entries);
-  const liveChances = useBowlLiveWinChances(entries);
 
   // Color palette for different people
   const colors = [
@@ -274,10 +272,10 @@ function BowlPicksProjectionChart({ entries = false }: { entries?: boolean }) {
       }
     });
 
-    // This season (entry sheets): projections from JThom win probabilities.
-    // Game -1 is before any game (the Dec 15 probabilities), Game 0 is now
-    // (today's probabilities and every result), and Game N counts the points
-    // won through game N with the rest projected from the Dec 15 numbers.
+    // This season (entry sheets): projections from the JThom win
+    // probabilities as they stood before the first game (Dec 15), which
+    // never change. Game 0 is before any game; Game N counts the points won
+    // through game N and projects the rest from the same Dec 15 numbers.
     if (entries) {
       const point = (gameNumber: number, totals: Record<string, number>): ChartDataPoint => {
         const p: ChartDataPoint = { gameNumber };
@@ -287,8 +285,7 @@ function BowlPicksProjectionChart({ entries = false }: { entries?: boolean }) {
         return p;
       };
       const rows = bowlData.games;
-      const entryData = [point(-1, projectedTotals(rows, people, BOWL_PICKS_PREGAME_CHANCES, 0))];
-      if (liveChances) entryData.push(point(0, projectedTotals(rows, people, liveChances, rows.length)));
+      const entryData = [point(0, projectedTotals(rows, people, BOWL_PICKS_PREGAME_CHANCES, 0))];
       rows.forEach((game, index) => {
         if (game.Winner?.trim()) {
           entryData.push(point(index + 1, projectedTotals(rows, people, BOWL_PICKS_PREGAME_CHANCES, index + 1)));
@@ -437,7 +434,7 @@ function BowlPicksProjectionChart({ entries = false }: { entries?: boolean }) {
     });
 
     return data;
-  }, [bowlData, entries, liveChances]);
+  }, [bowlData, entries]);
 
   // Extract people names - memoized to avoid dependency issues
   const people = useMemo(() => {
@@ -638,7 +635,7 @@ function BowlPicksProjectionChart({ entries = false }: { entries?: boolean }) {
         </h2>
         <p style={{ fontSize: "12px", color: "#6b7280", margin: 0 }}>
           {entries
-            ? "Each pick earns its points times the JThom chance its team wins. Game -1: before any game (Dec 15 probabilities). Game 0: now (today's probabilities and results). Game N: points won through game N, the rest projected from the Dec 15 probabilities."
+            ? "Each unplayed pick earns its points times the JThom chance (as of Dec 15, before any game) that its team wins. Game 0: before any game. Game N: actual points through game N plus projections for the rest."
             : "Cumulative points with consensus allocation for incomplete games"}
         </p>
       </div>

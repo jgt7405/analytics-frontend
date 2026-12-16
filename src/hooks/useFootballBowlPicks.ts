@@ -3,10 +3,6 @@ import { queryKeys } from "@/lib/query-keys";
 import { apiUrl } from "@/api/urls";
 import { queryCachePolicy } from "@/lib/cache-policy";
 import { BOWL_PICKS_TOTAL_POINTS, buildBowlPicksSheet, type BowlPicksResults } from "@/lib/bowl-picks-results";
-import type { BowlWinProbability } from "@/lib/bowl-picks-probability";
-import { liveWinChances, type BowlWinChances } from "@/lib/bowl-picks-projection";
-import type { FootballCFPApiResponse } from "@/types/football";
-import { useMemo } from "react";
 
 // One row of the bowl picks sheet: fixed game columns plus one
 // "<Person> Winner" / "<Person> Points" pair per participant.
@@ -74,39 +70,4 @@ export function useBowlPicksSheet(entries = false) {
     error: query.error,
     totalPointsAtStart: entries ? BOWL_PICKS_TOTAL_POINTS : 1140,
   };
-}
-
-const fetchBowlWinProbabilities = async (): Promise<BowlWinProbability[]> => {
-  const response = await fetch(apiUrl("football.bowlPicksProbabilities"));
-  if (!response.ok) throw new Error(`Failed to fetch bowl win probabilities: ${response.status}`);
-  const data = (await response.json()) as { probabilities?: BowlWinProbability[] };
-  return (data.probabilities ?? []).filter((p) => typeof p.probability === "number" && Boolean(p.team) && Boolean(p.opponent));
-};
-
-/** Today's JThom win chances for every bowl pick: each set matchup's
- *  probability and the CFP page's round-by-round odds. Undefined until both
- *  have loaded (or when either fails). */
-export function useBowlLiveWinChances(enabled = true): BowlWinChances | undefined {
-  const probabilities = useQuery({
-    queryKey: queryKeys.football.bowlPicksProbabilities(),
-    queryFn: fetchBowlWinProbabilities,
-    enabled,
-    ...queryCachePolicy("currentStandings"),
-  });
-  // Fetched here rather than through useFootballCFP, whose API client
-  // added ~10 kB to the bowl picks pages; same key, same response.
-  const cfp = useQuery({
-    queryKey: queryKeys.football.cfp("All Teams", undefined),
-    queryFn: async (): Promise<FootballCFPApiResponse> => {
-      const response = await fetch(apiUrl("football.cfp", { conference: "All_Teams" }));
-      if (!response.ok) throw new Error(`Failed to fetch CFP odds: ${response.status}`);
-      return response.json();
-    },
-    enabled,
-    ...queryCachePolicy("currentStandings"),
-  });
-  return useMemo(
-    () => (probabilities.data && cfp.data?.data ? liveWinChances(probabilities.data, cfp.data.data) : undefined),
-    [probabilities.data, cfp.data],
-  );
 }
