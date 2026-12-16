@@ -35,11 +35,11 @@ export default function BowlPickResultsPage() {
     <PageLayoutWrapper title={`${BOWL_PICKS_INPUT_SEASON} Bowl Picks`} isLoading={false}>
       <ErrorBoundary>
         <div className="animate-fadeIn mb-8">
-          <BowlScoreboard entries />
+          <BowlTrashTalkBoard />
         </div>
 
         <div className="animate-fadeIn mb-8">
-          <BowlTrashTalkBoard />
+          <BowlScoreboard entries />
         </div>
 
         <div className="animate-fadeIn mb-8">
