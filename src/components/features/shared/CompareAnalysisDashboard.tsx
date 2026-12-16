@@ -5,6 +5,7 @@ import Link from "next/link";
 import PageLayoutWrapper from "@/components/layout/PageLayoutWrapper";
 import { TableSkeleton } from "@/components/ui/LoadingSkeleton";
 import { useCompareAnalysis } from "@/hooks/useCompareAnalysis";
+import { ANALYSIS_PERIODS, activityHeading, activityLabel } from "@/lib/analysis-periods";
 import type { CompareAnalysisResponse } from "@/types/compare-analysis";
 
 // Usage of the Compare Schedules page: which teams visitors add, which teams
@@ -13,10 +14,6 @@ import type { CompareAnalysisResponse } from "@/types/compare-analysis";
 
 type Sport = "basketball" | "football";
 
-const PERIODS = [
-  ["7", "7 days"], ["30", "30 days"], ["90", "90 days"],
-  ["365", "1 year"], ["all", "All time"],
-] as const;
 const number = new Intl.NumberFormat("en-US");
 const percent = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 0 });
 const panel = "rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900";
@@ -169,10 +166,10 @@ function Dashboard({ data, sport }: { data: CompareAnalysisResponse; sport: Spor
       </section>
 
       <section className={panel}>
-        <h2 className={heading}>Teams added by day</h2>
+        <h2 className={heading}>{activityHeading("Teams added", data.daily_bucket)}</h2>
         <div className="mt-5 max-h-80 space-y-3 overflow-y-auto pr-2">
           {data.daily.slice(-30).reverse().map((row) => <div key={row.date} title={`${row.date}: ${row.adds} teams added in ${row.comparisons} comparisons`} className="grid grid-cols-[4rem_1fr_auto] items-center gap-3 text-sm">
-            <span>{row.date.slice(5)}</span>
+            <span>{activityLabel(row.date, data.daily_bucket)}</span>
             <Bar value={row.adds} max={maxima.daily} />
             <span className="whitespace-nowrap text-right text-xs text-slate-500 dark:text-slate-400"><span className="text-sm font-semibold text-slate-800 dark:text-slate-100">{row.adds}</span> · {row.comparisons} comp.</span>
           </div>)}
@@ -220,7 +217,7 @@ export default function CompareAnalysisDashboard({ sport }: { sport: Sport }) {
         </div>
         <label className="flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300">Date range
           <select value={period} onChange={(event) => setPeriod(event.target.value)} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-800 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
-            {PERIODS.map(([value, text]) => <option key={value} value={value}>{text}</option>)}
+            {ANALYSIS_PERIODS.map(([value, text]) => <option key={value} value={value}>{text}</option>)}
           </select>
         </label>
       </div>

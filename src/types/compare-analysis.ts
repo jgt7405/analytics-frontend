@@ -11,6 +11,9 @@ export interface CompareAnalysisResponse {
   sport: "basketball" | "football";
   period: string;
   timezone: string;
+  /** "hour" for the past-hour and past-24-hours periods: `daily` rows are
+   *  hours ("YYYY-MM-DD HH:00", Central). Absent from older backends. */
+  daily_bucket?: "day" | "hour";
   /** When the first compare event was recorded; null before tracking began. */
   tracking_since: string | null;
   summary: {
