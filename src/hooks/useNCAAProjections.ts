@@ -22,8 +22,9 @@ export interface NCAATeam {
   twv_50?: number | null;
   twv_200?: number | null;
   rating?: number | null;
-  // Baseline rank whose TWV seeded the team (30 = seeds 1-4 tier, 50 = 5-11,
-  // 200 = 12-16); 50 for teams outside the field, null when unavailable.
+  // Baseline rank whose TWV seeded the team (30 = seeds 1-4 tier, 50 = from
+  // there down to the last at-large team, 200 = the auto bids below it); 50
+  // for teams outside the field, null when unavailable.
   seed_twv_rank?: 30 | 50 | 200 | null;
   // Blend under each tier's formula, 65% TWV N + 35% rating, scaled 0-100
   // over the teams shown. Null for seasons that predate TWV 30/200.

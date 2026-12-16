@@ -143,10 +143,13 @@ export default function BasketballHomeContent({
                         <strong>How the field is set:</strong> The 44 at-large
                         teams with the highest TWV 50 make the field, joining
                         the 32 automatic bids. Teams are then seeded by a blend
-                        of 65% TWV and 35% rating. Seeds 1–4 use TWV 30, seeds
-                        5–11 use TWV 50, and seeds 12–16 use TWV 200. This
-                        provided the closest match to the actual field and
-                        seeds over the past 2 seasons.
+                        of 65% TWV and 35% rating. Seeds 1–4 use TWV 30. From
+                        there, every team down to the last at-large team uses
+                        TWV 50, and the remaining automatic bids use TWV 200.
+                        This method provided the closest match to the actual
+                        field and seeds over the past 2 seasons, with the TWV 50
+                        group widened to take in every at-large team in the
+                        76-team field.
                       </div>
                       <div style={{ marginTop: "6px" }}>
                         {isCurrent
