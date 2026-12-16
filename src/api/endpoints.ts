@@ -255,6 +255,9 @@ export const ENDPOINTS = [
   // /football/26-27bowlpickresults/: everyone's saved picks and the
   // finished postseason games.
   get("bowlPicksResults", "football", ["football/bowl-picks/results"], "/football/bowl-picks/results", "live"),
+  // The results page's Trash Talk Board, newest first (uncached: a post
+  // must show at once).
+  get("bowlPicksTrashTalk", "football", ["football/bowl-picks/trash-talk"], "/football/bowl-picks/trash-talk", "uncached"),
   get("bowlPicksEntry", "football", ["football/bowl-picks/entry/:person"], "/football/bowl-picks/entry/:person", "uncached", { params: { person: "segment" }, query: [] }),
   // /football/cfpseeding ballot: the entries and title-game odds, and every
   // visitor's latest ballot combined.
@@ -271,6 +274,7 @@ export const ENDPOINTS = [
   post("gameImpacts", "football", "football/whatif/game-impacts", 240 * S),
   post("cfpSeedingSubmit", "football", "football/cfp_seeding/submit", 30 * S),
   post("bowlPicksSubmit", "football", "football/bowl-picks/submit", 30 * S),
+  post("bowlPicksTrashTalkPost", "football", "football/bowl-picks/trash-talk/post", 15 * S),
   post("cfpSeedingSurveyVote", "football", "football/cfp_seeding/survey/vote", 15 * S),
 ] as const satisfies readonly Endpoint[];
 

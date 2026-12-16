@@ -6,6 +6,7 @@
 // and this season's finished postseason games.
 import BowlPicksTable from "@/components/features/football/BowlPicksTable";
 import BowlScoreboard from "@/components/features/football/BowlScoreboard";
+import BowlTrashTalkBoard from "@/components/features/football/BowlTrashTalkBoard";
 import PageLayoutWrapper from "@/components/layout/PageLayoutWrapper";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
@@ -35,6 +36,10 @@ export default function BowlPickResultsPage() {
       <ErrorBoundary>
         <div className="animate-fadeIn mb-8">
           <BowlScoreboard entries />
+        </div>
+
+        <div className="animate-fadeIn mb-8">
+          <BowlTrashTalkBoard />
         </div>
 
         <div className="animate-fadeIn mb-8">

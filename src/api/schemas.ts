@@ -115,6 +115,11 @@ export const REQUEST_SCHEMAS = {
   }),
   // CFP seeding survey answers: one, or a screen of them (the backend
   // checks the question ids).
+  // One Trash Talk Board message (/football/26-27bowlpickresults/).
+  "football.bowlPicksTrashTalkPost": z.object({
+    name: z.string().min(1).max(30),
+    message: z.string().min(1).max(300),
+  }),
   "football.cfpSeedingSurveyVote": z.union([
     z.object({ client_id: z.string().uuid(), ...surveyAnswer.shape }),
     z.object({ client_id: z.string().uuid(), answers: z.array(surveyAnswer).min(1).max(60) }),

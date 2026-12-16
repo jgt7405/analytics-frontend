@@ -74,6 +74,7 @@ export const queryKeys = {
     bowlPicks: () => ["football", "bowl-picks"] as const,
     bowlPicksResults: () => ["football", "bowl-picks-results"] as const,
     bowlPicksProbabilities: () => ["football", "bowl-picks-probabilities"] as const,
+    bowlPicksTrashTalk: () => ["football", "bowl-picks-trash-talk"] as const,
     bowlPicksEntry: (person: string) => ["football", "bowl-picks-entry", person] as const,
     cfpSeeding: () => ["football", "cfp-seeding"] as const,
     cfpSeedingCrowd: () => ["football", "cfp-seeding-crowd"] as const,

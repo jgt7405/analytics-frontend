@@ -5,6 +5,8 @@ import {
   useBowlPicksSheet,
   type BowlGameData,
 } from "@/hooks/useFootballBowlPicks";
+import { BOWL_PICKS_PREGAME_CHANCES } from "@/config/bowl-picks-pregame";
+import { projectedTotals } from "@/lib/bowl-picks-projection";
 import { memo, useMemo, useState } from "react";
 
 interface ScoreboardUser {
@@ -16,6 +18,10 @@ interface ScoreboardUser {
   remainingPoints: number;
   totalPossiblePoints: number;
   totalPointsAtStart: number;
+  /** Points won so far plus each unplayed pick's points times its Dec 15
+   *  JThom win chance (the projection chart's latest point). Entry sheets
+   *  only; null for last season's spreadsheet. */
+  projectedPoints: number | null;
 }
 
 interface ColumnRange {
@@ -35,7 +41,7 @@ const GAME_DEPENDENCIES: { [key: number]: number[] } = {
  */
 const resolveTeamReference = (
   reference: string,
-  allGames: BowlGameData[]
+  allGames: BowlGameData[],
 ): string | null => {
   // Check if it's a game reference like "Game 32 Winner"
   const match = reference.match(/Game (\d+) Winner/i);
@@ -64,7 +70,7 @@ const resolveTeamReference = (
 const isTeamAdvanced = (
   predictedTeam: string,
   gameNumber: number,
-  allGames: BowlGameData[]
+  allGames: BowlGameData[],
 ): boolean | null => {
   if (!GAME_DEPENDENCIES[gameNumber]) {
     return true; // No dependencies, team is "advanced" for direct games
@@ -101,7 +107,7 @@ const isTeamAdvanced = (
           const couldAdvanceThroughDep = isTeamAdvanced(
             predictedTeam,
             depGameNum,
-            allGames
+            allGames,
           );
           if (couldAdvanceThroughDep === false) {
             // Team can't advance through this dependency path
@@ -116,7 +122,7 @@ const isTeamAdvanced = (
         const couldAdvanceThroughDep = isTeamAdvanced(
           predictedTeam,
           depGameNum,
-          allGames
+          allGames,
         );
         if (couldAdvanceThroughDep === false) {
           // Team eliminated in dependency chain
@@ -150,7 +156,7 @@ const isTeamAdvanced = (
         const couldAdvanceThroughDep = isTeamAdvanced(
           predictedTeam,
           depGameNum,
-          allGames
+          allGames,
         );
         if (couldAdvanceThroughDep === false) {
           // Team can't advance through this dependency path
@@ -175,7 +181,7 @@ const isPredictionCorrectWithCascade = (
   gameNumber: number,
   predictedWinner: string,
   actualWinner: string,
-  allGames: BowlGameData[]
+  allGames: BowlGameData[],
 ): boolean | null => {
   const game = allGames[gameNumber - 1];
   if (!game) return null;
@@ -224,6 +230,7 @@ const isPredictionCorrectWithCascade = (
 
 type SortKey =
   | "name"
+  | "projected"
   | "totalPoints"
   | "percentPoints"
   | "totalPossible"
@@ -234,7 +241,9 @@ type SortKey =
 /** `entries`: this season's entry sheets (/football/26-27bowlpickresults/)
  *  instead of last season's spreadsheet (/football/bowlpicks/). */
 function BowlScoreboard({ entries = false }: { entries?: boolean }) {
-  const [sortKey, setSortKey] = useState<SortKey>("percentPoints");
+  const [sortKey, setSortKey] = useState<SortKey>(
+    entries ? "projected" : "percentPoints",
+  );
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc");
 
   const {
@@ -260,6 +269,15 @@ function BowlScoreboard({ entries = false }: { entries?: boolean }) {
       }
     });
 
+    const projected = entries
+      ? projectedTotals(
+          bowlData.games,
+          people,
+          BOWL_PICKS_PREGAME_CHANCES,
+          bowlData.games.length,
+        )
+      : null;
+
     // Calculate scores for each person
     const scores: ScoreboardUser[] = people.map((person) => {
       let correctPicks = 0;
@@ -284,7 +302,7 @@ function BowlScoreboard({ entries = false }: { entries?: boolean }) {
             gameNumber,
             predictedWinner,
             actualWinner,
-            bowlData.games
+            bowlData.games,
           );
 
           if (isCorrect === true) {
@@ -298,7 +316,7 @@ function BowlScoreboard({ entries = false }: { entries?: boolean }) {
             gameNumber,
             predictedWinner,
             "", // No winner yet
-            bowlData.games
+            bowlData.games,
           );
 
           // Only count in remaining points if not cascade eliminated
@@ -317,6 +335,9 @@ function BowlScoreboard({ entries = false }: { entries?: boolean }) {
         remainingPoints,
         totalPossiblePoints: actualPoints + remainingPoints,
         totalPointsAtStart,
+        projectedPoints: projected
+          ? Math.round(projected[person] * 10) / 10
+          : null,
       };
     });
 
@@ -329,6 +350,10 @@ function BowlScoreboard({ entries = false }: { entries?: boolean }) {
         case "name":
           aValue = a.name;
           bValue = b.name;
+          break;
+        case "projected":
+          aValue = a.projectedPoints ?? 0;
+          bValue = b.projectedPoints ?? 0;
           break;
         case "totalPoints":
           aValue = a.actualPoints;
@@ -388,7 +413,7 @@ function BowlScoreboard({ entries = false }: { entries?: boolean }) {
     });
 
     return sorted;
-  }, [bowlData, totalPointsAtStart, sortKey, sortDirection]);
+  }, [bowlData, entries, totalPointsAtStart, sortKey, sortDirection]);
 
   // Calculate ranges for coloring
   const columnRanges = useMemo((): {
@@ -396,6 +421,7 @@ function BowlScoreboard({ entries = false }: { entries?: boolean }) {
   } => {
     if (scoreboard.length === 0) {
       return {
+        projected: { min: 0, max: 100 },
         totalPoints: { min: 0, max: 100 },
         percentPoints: { min: 0, max: 100 },
         totalPossible: { min: 0, max: 100 },
@@ -406,6 +432,10 @@ function BowlScoreboard({ entries = false }: { entries?: boolean }) {
     }
 
     return {
+      projected: {
+        min: Math.min(...scoreboard.map((s) => s.projectedPoints ?? 0)),
+        max: Math.max(...scoreboard.map((s) => s.projectedPoints ?? 0)),
+      },
       totalPoints: {
         min: Math.min(...scoreboard.map((s) => s.actualPoints)),
         max: Math.max(...scoreboard.map((s) => s.actualPoints)),
@@ -415,15 +445,15 @@ function BowlScoreboard({ entries = false }: { entries?: boolean }) {
           ...scoreboard.map((s) =>
             s.completedPoints > 0
               ? (s.actualPoints / s.completedPoints) * 100
-              : 0
-          )
+              : 0,
+          ),
         ),
         max: Math.max(
           ...scoreboard.map((s) =>
             s.completedPoints > 0
               ? (s.actualPoints / s.completedPoints) * 100
-              : 0
-          )
+              : 0,
+          ),
         ),
       },
       totalPossible: {
@@ -435,27 +465,31 @@ function BowlScoreboard({ entries = false }: { entries?: boolean }) {
           ...scoreboard.map((s) =>
             s.totalPointsAtStart > 0
               ? (s.totalPossiblePoints / s.totalPointsAtStart) * 100
-              : 0
-          )
+              : 0,
+          ),
         ),
         max: Math.max(
           ...scoreboard.map((s) =>
             s.totalPointsAtStart > 0
               ? (s.totalPossiblePoints / s.totalPointsAtStart) * 100
-              : 0
-          )
+              : 0,
+          ),
         ),
       },
       percentRight: {
         min: Math.min(
           ...scoreboard.map((s) =>
-            s.completedGames > 0 ? (s.correctPicks / s.completedGames) * 100 : 0
-          )
+            s.completedGames > 0
+              ? (s.correctPicks / s.completedGames) * 100
+              : 0,
+          ),
         ),
         max: Math.max(
           ...scoreboard.map((s) =>
-            s.completedGames > 0 ? (s.correctPicks / s.completedGames) * 100 : 0
-          )
+            s.completedGames > 0
+              ? (s.correctPicks / s.completedGames) * 100
+              : 0,
+          ),
         ),
       },
       pointsLeft: {
@@ -603,6 +637,23 @@ function BowlScoreboard({ entries = false }: { entries?: boolean }) {
               >
                 Name{getSortIndicator("name")}
               </th>
+              {entries && (
+                <th
+                  onClick={() => handleHeaderClick("projected")}
+                  title="Points won so far plus each unplayed pick's points times its team's JThom win chance (Dec 15)"
+                  style={{
+                    border: "1px solid var(--border-color)",
+                    padding: "4px 6px",
+                    textAlign: "center",
+                    fontWeight: "600",
+                    fontSize: "11px",
+                    cursor: "pointer",
+                    userSelect: "none",
+                  }}
+                >
+                  Projected Points{getSortIndicator("projected")}
+                </th>
+              )}
               <th
                 onClick={() => handleHeaderClick("totalPoints")}
                 style={{
@@ -728,6 +779,23 @@ function BowlScoreboard({ entries = false }: { entries?: boolean }) {
                   >
                     {user.name}
                   </td>
+                  {entries && (
+                    <td
+                      style={{
+                        border: "1px solid var(--border-color)",
+                        padding: "4px 6px",
+                        textAlign: "center",
+                        fontSize: "12px",
+                        fontWeight: "600",
+                        ...getCellColor(
+                          user.projectedPoints ?? 0,
+                          columnRanges.projected,
+                        ),
+                      }}
+                    >
+                      {(user.projectedPoints ?? 0).toFixed(1)}
+                    </td>
+                  )}
                   <td
                     style={{
                       border: "1px solid var(--border-color)",
@@ -737,7 +805,7 @@ function BowlScoreboard({ entries = false }: { entries?: boolean }) {
                       fontWeight: "500",
                       ...getCellColor(
                         user.actualPoints,
-                        columnRanges.totalPoints
+                        columnRanges.totalPoints,
                       ),
                     }}
                   >
@@ -752,7 +820,7 @@ function BowlScoreboard({ entries = false }: { entries?: boolean }) {
                       fontWeight: "500",
                       ...getCellColor(
                         percentPoints,
-                        columnRanges.percentPoints
+                        columnRanges.percentPoints,
                       ),
                     }}
                   >
@@ -767,7 +835,7 @@ function BowlScoreboard({ entries = false }: { entries?: boolean }) {
                       fontWeight: "500",
                       ...getCellColor(
                         user.totalPossiblePoints,
-                        columnRanges.totalPossible
+                        columnRanges.totalPossible,
                       ),
                     }}
                   >
@@ -782,7 +850,7 @@ function BowlScoreboard({ entries = false }: { entries?: boolean }) {
                       fontWeight: "500",
                       ...getCellColor(
                         percentPossible,
-                        columnRanges.percentPossible
+                        columnRanges.percentPossible,
                       ),
                     }}
                   >
@@ -809,7 +877,7 @@ function BowlScoreboard({ entries = false }: { entries?: boolean }) {
                       fontWeight: "500",
                       ...getCellColor(
                         user.remainingPoints,
-                        columnRanges.pointsLeft
+                        columnRanges.pointsLeft,
                       ),
                     }}
                   >
