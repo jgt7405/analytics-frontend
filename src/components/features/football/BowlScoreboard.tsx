@@ -242,7 +242,8 @@ type SortKey =
  *  instead of last season's spreadsheet (/football/bowlpicks/). */
 function BowlScoreboard({ entries = false }: { entries?: boolean }) {
   const [sortKey, setSortKey] = useState<SortKey>(
-    entries ? "projected" : "percentPoints",
+    // This season: % of Possible first, ties by Projected Points (below).
+    entries ? "percentPossible" : "percentPoints",
   );
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc");
 
@@ -408,8 +409,11 @@ function BowlScoreboard({ entries = false }: { entries?: boolean }) {
       } else if (aValue > bValue) {
         comparison = 1;
       }
-
-      return sortDirection === "asc" ? comparison : -comparison;
+      if (comparison !== 0) {
+        return sortDirection === "asc" ? comparison : -comparison;
+      }
+      // Ties on any column: higher Projected Points first.
+      return (b.projectedPoints ?? 0) - (a.projectedPoints ?? 0);
     });
 
     return sorted;
