@@ -424,14 +424,10 @@ function BowlPicksTable({ entries = false }: { entries?: boolean }) {
           }}
         >
           <thead>
-            <tr
-              style={{
-                backgroundColor: "#f3f4f6",
-                position: "sticky",
-                top: 0,
-                zIndex: 40,
-              }}
-            >
+            {/* Every header cell sticks to the top of the scroll box: sticky
+                on the <tr> itself isn't reliable in Safari. The Teams header's
+                own higher z-index keeps it above both directions. */}
+            <tr className="bg-gray-100 [&>th]:sticky [&>th]:top-0 [&>th]:z-40 [&>th]:bg-gray-100">
               {/* Teams - First column */}
               <th
                 style={{
@@ -441,10 +437,13 @@ function BowlPicksTable({ entries = false }: { entries?: boolean }) {
                   fontWeight: "600",
                   fontSize: "12px",
                   position: "sticky",
-                  left: 0,
+                  // -1: covers the collapsed border, or WebKit shows a
+                  // sliver of the cells scrolling under it (§6).
+                  left: -1,
+                  top: 0,
                   backgroundColor: "#f3f4f6",
                   zIndex: 41,
-                  minWidth: "90px",
+                  minWidth: "70px",
                   boxShadow: "8px 0 8px -4px rgba(0, 0, 0, 0.1)",
                 }}
               >
@@ -570,27 +569,31 @@ function BowlPicksTable({ entries = false }: { entries?: boolean }) {
                     padding: "4px 6px",
                     textAlign: "center",
                     fontSize: "12px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: "4px",
                     position: "sticky",
-                    left: 0,
+                    left: -1,
                     backgroundColor: "white",
                     zIndex: 30,
-                    minWidth: "90px",
+                    minWidth: "70px",
                     boxShadow: "8px 0 8px -4px rgba(0, 0, 0, 0.1)",
                   }}
                 >
-                  <div style={{ background: "transparent" }}>
+                  {/* The cell stays a table cell and the logos sit in a flex
+                      row inside it: a display:flex td isn't kept sticky on
+                      iPhone Safari (§6). */}
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: "4px",
+                    }}
+                  >
                     <TeamLogo
                       logoUrl={getLogoUrl(game["Team 1"])}
                       teamName={game["Team 1"]}
                       size={24}
                       showTooltip={true}
                     />
-                  </div>
-                  <div style={{ background: "transparent" }}>
                     <TeamLogo
                       logoUrl={getLogoUrl(game["Team 2"])}
                       teamName={game["Team 2"]}

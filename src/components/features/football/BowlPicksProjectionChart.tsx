@@ -6,6 +6,7 @@ import {
   type BowlGameData,
 } from "@/hooks/useFootballBowlPicks";
 import { BOWL_PICKS_PREGAME_CHANCES } from "@/config/bowl-picks-pregame";
+import { useResponsive } from "@/hooks/useResponsive";
 import { projectedTotals } from "@/lib/bowl-picks-projection";
 import { memo, useMemo } from "react";
 import { Line } from "react-chartjs-2";
@@ -242,6 +243,7 @@ function BowlPicksProjectionChart({ entries = false }: { entries?: boolean }) {
     isLoading,
     error,
   } = useBowlPicksSheet(entries);
+  const { isMobile } = useResponsive();
 
   // Color palette for different people
   const colors = [
@@ -519,14 +521,18 @@ function BowlPicksProjectionChart({ entries = false }: { entries?: boolean }) {
   const optionsPointsProjection = useMemo(() => {
     return {
       responsive: true,
-      maintainAspectRatio: true,
+      // Fill the fixed-height box. Keeping the aspect ratio drew a 2:1 chart
+      // on a phone (about 150 px tall for the legend and plot together) and
+      // left the rest of the box blank.
+      maintainAspectRatio: false,
       plugins: {
+        // The card's own heading names the chart (§3).
+        title: { display: false },
         legend: {
           position: "top" as const,
-        },
-        title: {
-          display: true,
-          text: "Points Projection",
+          labels: isMobile
+            ? { boxWidth: 12, boxHeight: 12, padding: 8, font: { size: 11 } }
+            : {},
         },
       },
       scales: {
@@ -546,7 +552,7 @@ function BowlPicksProjectionChart({ entries = false }: { entries?: boolean }) {
         },
       },
     };
-  }, [yAxisDomain]);
+  }, [yAxisDomain, isMobile]);
 
   // Chart.js datasets for above/below average
   const datasetsAboveAverage = useMemo(() => {
@@ -571,14 +577,18 @@ function BowlPicksProjectionChart({ entries = false }: { entries?: boolean }) {
   const optionsAboveAverage = useMemo(() => {
     return {
       responsive: true,
-      maintainAspectRatio: true,
+      // Fill the fixed-height box. Keeping the aspect ratio drew a 2:1 chart
+      // on a phone (about 150 px tall for the legend and plot together) and
+      // left the rest of the box blank.
+      maintainAspectRatio: false,
       plugins: {
+        // The card's own heading names the chart (§3).
+        title: { display: false },
         legend: {
           position: "top" as const,
-        },
-        title: {
-          display: true,
-          text: "Above/Below Average",
+          labels: isMobile
+            ? { boxWidth: 12, boxHeight: 12, padding: 8, font: { size: 11 } }
+            : {},
         },
       },
       scales: {
@@ -596,7 +606,7 @@ function BowlPicksProjectionChart({ entries = false }: { entries?: boolean }) {
         },
       },
     };
-  }, []);
+  }, [isMobile]);
 
   if (isLoading) {
     return (
@@ -641,7 +651,7 @@ function BowlPicksProjectionChart({ entries = false }: { entries?: boolean }) {
       </div>
 
       {/* Chart */}
-      <div style={{ height: "400px", position: "relative" }}>
+      <div style={{ height: isMobile ? "300px" : "400px", position: "relative" }}>
         <Line data={dataPointsProjection} options={optionsPointsProjection} />
       </div>
 
@@ -652,7 +662,7 @@ function BowlPicksProjectionChart({ entries = false }: { entries?: boolean }) {
         >
           Above/Below Average
         </h3>
-        <div style={{ height: "400px", position: "relative" }}>
+        <div style={{ height: isMobile ? "300px" : "400px", position: "relative" }}>
           <Line data={dataAboveAverage} options={optionsAboveAverage} />
         </div>
       </div>

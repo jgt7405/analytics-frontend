@@ -579,13 +579,11 @@ function BowlScoreboard({ entries = false }: { entries?: boolean }) {
     <div
       style={{
         padding: "0 0 16px 0",
-        marginLeft: "-16px",
-        width: "calc(100% + 16px)",
         marginBottom: "24px",
       }}
     >
       {/* Header */}
-      <div style={{ paddingLeft: "16px", marginBottom: "12px" }}>
+      <div style={{ marginBottom: "12px" }}>
         <h2
           style={{ fontSize: "18px", fontWeight: "bold", margin: "0 0 4px 0" }}
         >
@@ -598,8 +596,6 @@ function BowlScoreboard({ entries = false }: { entries?: boolean }) {
         style={{
           overflowX: "auto",
           overflowY: "auto",
-          paddingLeft: "16px",
-          borderLeft: "16px solid white",
         }}
       >
         <table
@@ -628,7 +624,7 @@ function BowlScoreboard({ entries = false }: { entries?: boolean }) {
                   fontSize: "12px",
                   minWidth: "100px",
                   position: "sticky",
-                  left: "-16px",
+                  left: 0,
                   backgroundColor: "#f3f4f6",
                   zIndex: 42,
                   cursor: "pointer",
@@ -772,7 +768,7 @@ function BowlScoreboard({ entries = false }: { entries?: boolean }) {
                       fontWeight: "500",
                       color: "#1f2937",
                       position: "sticky",
-                      left: "-16px",
+                      left: 0,
                       backgroundColor: index % 2 === 0 ? "#ffffff" : "#f9fafb",
                       zIndex: 40,
                     }}

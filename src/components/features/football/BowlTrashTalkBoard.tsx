@@ -9,6 +9,7 @@ import {
   useBowlTrashTalk,
   usePostTrashTalk,
 } from "@/hooks/useBowlTrashTalk";
+import { useResponsive } from "@/hooks/useResponsive";
 import { memo, useEffect, useState, type FormEvent } from "react";
 
 const NAME_STORAGE_KEY = "bowl-trash-talk-name";
@@ -32,6 +33,9 @@ const inputStyle = {
 function BowlTrashTalkBoard() {
   const { data: messages, isLoading, error } = useBowlTrashTalk();
   const post = usePostTrashTalk();
+  const { isMobile } = useResponsive();
+  // iPhone Safari zooms the page into any text box under 16 px on focus.
+  const fieldStyle = isMobile ? { ...inputStyle, fontSize: "16px" } : inputStyle;
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
 
@@ -87,7 +91,7 @@ function BowlTrashTalkBoard() {
           value={name}
           maxLength={TRASH_TALK_MAX_NAME}
           onChange={(e) => setName(e.target.value)}
-          style={{ ...inputStyle, maxWidth: "220px" }}
+          style={{ ...fieldStyle, maxWidth: "220px" }}
         />
         <textarea
           aria-label="Your message"
@@ -96,7 +100,7 @@ function BowlTrashTalkBoard() {
           maxLength={TRASH_TALK_MAX_MESSAGE}
           rows={2}
           onChange={(e) => setMessage(e.target.value)}
-          style={{ ...inputStyle, resize: "vertical", fontFamily: "inherit" }}
+          style={{ ...fieldStyle, resize: "vertical", fontFamily: "inherit" }}
         />
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
           <button
