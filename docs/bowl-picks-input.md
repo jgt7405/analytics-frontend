@@ -107,5 +107,7 @@ season's sheet (one row per game, `<Name> Winner` / `<Name> Points` per
 person who saved picks), matching finals to the game list here by team name
 (`teamKey`), and the CFP games' teams from earlier winners. The components
 take `entries` to read it; a full sheet is worth 1,180 points (1,140 last
-season). Nothing else is entered by hand: a game's winner shows once the
-pipeline writes its result.
+season). A game's winner shows once the pipeline writes its result. Until
+then a winner can be entered by hand in `BOWL_PICK_MANUAL_WINNERS`
+(`src/config/bowl-picks-input.ts`, by game number, in that file's team
+spelling); the pipeline's result takes over once it arrives.
