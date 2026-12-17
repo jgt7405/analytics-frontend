@@ -45,16 +45,18 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (!name || typeof name !== "string" || name.length > 100) {
+    // Name, email and phone are optional (the form says so); each is checked
+    // only when filled in.
+    if (name && (typeof name !== "string" || name.length > 100)) {
       return NextResponse.json(
-        { error: "Valid name is required (max 100 characters)" },
+        { error: "Name must be less than 100 characters" },
         { status: 400 },
       );
     }
 
-    if (!email || !isValidEmail(email) || email.length > 254) {
+    if (email && (typeof email !== "string" || !isValidEmail(email) || email.length > 254)) {
       return NextResponse.json(
-        { error: "Valid email address is required" },
+        { error: "Please enter a valid email address or leave it blank" },
         { status: 400 },
       );
     }
@@ -91,15 +93,17 @@ export async function POST(request: NextRequest) {
     });
 
     // Escape all user inputs to prevent HTML injection
-    const escapedName = escapeHtml(name);
-    const escapedEmail = escapeHtml(email);
+    const escapedName = name ? escapeHtml(name) : "Not provided";
+    const escapedEmail = email ? escapeHtml(email) : "Not provided";
     const escapedPhone = phone ? escapeHtml(phone) : "Not provided";
     const escapedMessage = escapeHtml(message).replace(/\n/g, "<br>");
 
     await transporter.sendMail({
       from: process.env.EMAIL_FROM || process.env.EMAIL_USER,
       to: "jacob@jthomanalytics.com",
-      subject: `New Contact Form Submission from ${escapedName}`,
+      subject: name
+        ? `New Contact Form Submission from ${escapedName}`
+        : "New Contact Form Submission",
       html: `
         <h2>New Contact Form Submission</h2>
         <p><strong>Name:</strong> ${escapedName}</p>
@@ -108,7 +112,7 @@ export async function POST(request: NextRequest) {
         <p><strong>Message:</strong></p>
         <p>${escapedMessage}</p>
       `,
-      replyTo: email.replace(/[\r\n]/g, ""),
+      ...(email ? { replyTo: email.replace(/[\r\n]/g, "") } : {}),
     });
 
     return NextResponse.json(
