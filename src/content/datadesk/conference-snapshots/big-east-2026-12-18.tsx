@@ -351,11 +351,11 @@ const bigEast20261218: ConferenceSnapshot = {
           </p>
           <p>
             <strong>Seton Hall</strong> (4-1 vs. power teams),{" "}
-            <strong>St. John&apos;s</strong> (4-2) and <strong>UConn</strong>{" "}
-            (3-3 against a brutal slate) carried the league.{" "}
-            <strong>Butler</strong> (0-3), <strong>Providence</strong> (1-3) and{" "}
-            <strong>Marquette</strong> (2-4) are the teams that brought down the
-            average.
+            <strong>St. John&apos;s</strong> (4-2), <strong>Creighton</strong>{" "}
+            (3-3) and <strong>UConn</strong> (3-3 against a brutal slate)
+            carried the league. <strong>Butler</strong> (0-3),{" "}
+            <strong>Providence</strong> (1-3) and <strong>Marquette</strong>{" "}
+            (2-4) are the teams that brought down the average.
           </p>
         </>
       ),
