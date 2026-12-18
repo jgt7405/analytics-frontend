@@ -1,7 +1,6 @@
 // State of the Big East, December 18, 2026. Numbers and images are as of
 // that morning's projections (1,000 simulated seasons); they are not updated.
 
-import TierLabel from "@/components/features/datadesk/TierLabel";
 import { conferencePagePath } from "@/lib/conference-pages";
 import type { ConferenceSnapshot, SnapshotFigure } from "../types";
 
@@ -83,9 +82,8 @@ const bigEast20261218: ConferenceSnapshot = {
           <p>
             <strong>Creighton</strong> sits a step below: clearly stronger than
             the rest of the league, but a level down from the top three. Then
-            comes the <TierLabel tone="darkTeal">Bubble Battle</TierLabel>, five
-            teams within 1.2 projected wins of each other, fighting over roughly
-            two NCAA bids. Expect carnage.
+            comes the Bubble Battle, five teams within 1.2 projected wins of
+            each other, fighting over roughly two NCAA bids. Expect carnage.
           </p>
         </>
       ),
