@@ -103,8 +103,9 @@ export default function ConferenceSnapshotArticle({
 
   return (
     <article className="mx-auto w-full max-w-[1100px] px-4 pb-20 pt-6 text-slate-800 md:px-8 md:pt-10 dark:text-slate-200">
-      {/* Masthead */}
-      <header className="relative overflow-hidden rounded-3xl ring-1 ring-inset ring-slate-200 bg-gradient-to-br from-white via-white to-[#F2F8FA] px-5 py-8 shadow-[0_22px_55px_-36px_rgb(15_23_42/0.4)] md:px-12 md:py-14 dark:ring-slate-700 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800">
+      {/* Masthead: title on the left; on wide screens the contents sit to
+          its right, so the header stays short. */}
+      <header className="relative overflow-hidden rounded-3xl ring-1 ring-inset ring-slate-200 bg-gradient-to-br from-white via-white to-[#F2F8FA] px-5 py-6 shadow-[0_22px_55px_-36px_rgb(15_23_42/0.4)] md:px-8 md:py-8 dark:ring-slate-700 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800">
         <div
           aria-hidden="true"
           className="absolute inset-x-0 top-0 h-1.5"
@@ -117,46 +118,76 @@ export default function ConferenceSnapshotArticle({
           className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-[0.07] blur-2xl"
           style={{ background: BRAND.teal }}
         />
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
-          DataDesk <span className="mx-1.5 text-slate-300">/</span> {sportLabel}{" "}
-          <span className="mx-1.5 text-slate-300">/</span> Conference Snapshot
-        </p>
-        <div className="mt-5 flex items-center gap-4">
-          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ring-1 ring-inset ring-slate-200 bg-white p-2 shadow-sm md:h-16 md:w-16">
-            <Image
-              src={conferenceLogoPath(snapshot.conference)}
-              alt={`${snapshot.conference} logo`}
-              width={48}
-              height={48}
-              className="h-auto w-full object-contain"
-              priority
-            />
-          </span>
-          <h1 className="text-[2.1rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-[#071D43] md:text-6xl dark:text-white">
-            {snapshot.title}
-          </h1>
-        </div>
-        <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-slate-600 md:text-xl dark:text-slate-300">
-          {snapshot.dek}
-        </p>
-        <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500 dark:text-slate-400">
-          <time
-            dateTime={snapshot.date}
-            className="font-semibold text-slate-700 dark:text-slate-200"
+        <div className="relative grid gap-8 lg:grid-cols-[minmax(0,1fr)_250px] lg:items-center">
+          <div>
+            <p className="m-0 text-xs font-bold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+              DataDesk <span className="mx-1.5 text-slate-300">/</span>{" "}
+              {sportLabel} <span className="mx-1.5 text-slate-300">/</span>{" "}
+              Conference Snapshot
+            </p>
+            <div className="mt-4 flex items-center gap-4">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ring-1 ring-inset ring-slate-200 bg-white p-2 shadow-sm md:h-14 md:w-14">
+                <Image
+                  src={conferenceLogoPath(snapshot.conference)}
+                  alt={`${snapshot.conference} logo`}
+                  width={48}
+                  height={48}
+                  className="h-auto w-full object-contain"
+                  priority
+                />
+              </span>
+              <h1 className="m-0 text-[2rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-[#071D43] md:text-5xl dark:text-white">
+                {snapshot.title}
+              </h1>
+            </div>
+            <p className="mb-0 mt-4 max-w-[58ch] text-lg leading-snug text-slate-600 md:text-xl dark:text-slate-300">
+              {snapshot.dek}
+            </p>
+            <p className="mb-0 mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500 dark:text-slate-400">
+              <time
+                dateTime={snapshot.date}
+                className="font-semibold text-slate-700 dark:text-slate-200"
+              >
+                As of {dateLabel}
+              </time>
+              <span aria-hidden="true">·</span>
+              <span>JThom Analytics</span>
+              <span aria-hidden="true">·</span>
+              <span>Based on 1,000 simulated seasons</span>
+            </p>
+          </div>
+          <nav
+            aria-label="In this snapshot"
+            className="hidden rounded-2xl bg-white/70 px-4 py-3 ring-1 ring-inset ring-slate-200/70 lg:block dark:bg-slate-800/60 dark:ring-slate-700"
           >
-            As of {dateLabel}
-          </time>
-          <span aria-hidden="true">·</span>
-          <span>JThom Analytics</span>
-          <span aria-hidden="true">·</span>
-          <span>Based on 1,000 simulated seasons</span>
-        </p>
+            <p className="m-0 text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
+              In this snapshot
+            </p>
+            <ol className="mb-0 mt-2 list-none space-y-0.5 p-0 text-[0.8125rem]">
+              {snapshot.sections.map((section, i) => (
+                <li key={section.id}>
+                  <a
+                    href={`#${section.id}`}
+                    className="group flex gap-2.5 leading-5 text-slate-700 no-underline hover:text-[#007F98] dark:text-slate-300 dark:hover:text-white"
+                  >
+                    <span className="w-4 shrink-0 font-mono text-[0.6875rem] leading-5 text-slate-400">
+                      {pad(i + 1)}
+                    </span>
+                    <span className="group-hover:underline group-hover:underline-offset-4">
+                      {section.kicker}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </div>
       </header>
 
       {/* Key numbers */}
       <section
         aria-label="Key numbers"
-        className="mt-6 grid grid-cols-2 gap-3 md:mt-8 md:grid-cols-4 md:gap-4"
+        className="mt-4 grid grid-cols-2 gap-3 md:mt-5 md:grid-cols-4 md:gap-4"
       >
         {snapshot.stats.map((stat) => (
           <div
@@ -179,44 +210,18 @@ export default function ConferenceSnapshotArticle({
         ))}
       </section>
 
-      {/* Intro and contents */}
-      <div className="mt-10 grid gap-10 md:mt-14 md:grid-cols-[minmax(0,1fr)_280px]">
-        <div className="space-y-5 text-[1.0625rem] leading-[1.75] md:text-lg [&_strong]:font-semibold [&_strong]:text-[#071D43] dark:[&_strong]:text-white">
+      {snapshot.intro && (
+        <div className="mt-10 max-w-[70ch] space-y-5 text-[1.0625rem] leading-[1.75] md:text-lg [&_strong]:font-semibold [&_strong]:text-[#071D43] dark:[&_strong]:text-white">
           {snapshot.intro}
         </div>
-        <nav
-          aria-label="In this snapshot"
-          className="rounded-2xl bg-[#F2F8FA] p-5 dark:bg-slate-800/60"
-        >
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
-            In this snapshot
-          </p>
-          <ol className="mt-3 list-none space-y-1.5 p-0 text-sm">
-            {snapshot.sections.map((section, i) => (
-              <li key={section.id}>
-                <a
-                  href={`#${section.id}`}
-                  className="group flex gap-3 text-slate-700 no-underline hover:text-[#007F98] dark:text-slate-300 dark:hover:text-white"
-                >
-                  <span className="w-5 shrink-0 font-mono text-xs leading-5 text-slate-400 no-underline">
-                    {pad(i + 1)}
-                  </span>
-                  <span className="group-hover:underline group-hover:underline-offset-4">
-                    {section.kicker}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-      </div>
+      )}
 
       {/* Sections */}
       {snapshot.sections.map((section, i) => (
         <section
           key={section.id}
           id={section.id}
-          className="mt-16 scroll-mt-24 md:mt-24"
+          className={`${i === 0 ? "mt-10 md:mt-12" : "mt-14 md:mt-20"} scroll-mt-24`}
         >
           <div className="max-w-[70ch]">
             <div className="flex items-center gap-3">
@@ -238,17 +243,18 @@ export default function ConferenceSnapshotArticle({
             <h2 className="mt-3 text-[1.7rem] font-extrabold leading-tight tracking-[-0.025em] text-[#071D43] md:text-[2.25rem] dark:text-white">
               {section.heading}
             </h2>
-            <div className="mt-4 space-y-4 text-[1.0625rem] leading-[1.75] md:text-lg [&_strong]:font-semibold [&_strong]:text-[#071D43] dark:[&_strong]:text-white">
-              {section.body}
-            </div>
           </div>
-          <div className="mt-8 space-y-10">
+          {/* The chart leads; the commentary reads below it. */}
+          <div className="mt-6 space-y-10">
             {section.figures.map((figure) => (
               <Figure key={figure.src} figure={figure} />
             ))}
           </div>
+          <div className="mt-6 max-w-[70ch] space-y-4 text-[1.0625rem] leading-[1.75] md:text-lg [&_strong]:font-semibold [&_strong]:text-[#071D43] dark:[&_strong]:text-white">
+            {section.body}
+          </div>
           {section.after && (
-            <div className="mt-8 max-w-[70ch] space-y-4 text-[1.0625rem] leading-[1.75] md:text-lg [&_strong]:font-semibold [&_strong]:text-[#071D43] dark:[&_strong]:text-white">
+            <div className="mt-4 max-w-[70ch] space-y-4 text-[1.0625rem] leading-[1.75] md:text-lg [&_strong]:font-semibold [&_strong]:text-[#071D43] dark:[&_strong]:text-white">
               {section.after}
             </div>
           )}

@@ -32,13 +32,16 @@ const fig = (
   },
 });
 
+const TIERS_ALT =
+  "Title or Bust (St. John's, UConn), The Spoiler (Marquette), Handle With Care (Creighton), Bubble Battle (Providence, Xavier, Villanova, Seton Hall, DePaul) and Playing for Pride (Georgetown, Butler)";
+
 const bigEast20261218: ConferenceSnapshot = {
   sport: "basketball",
   conference: "Big East",
   conferenceSlug: "big-east",
   date: "2026-12-18",
   title: "State of the Big East",
-  dek: "Two heavyweights, one coin flip at the top, and a crowded middle where five teams are fighting over the same few NCAA tournament spots.",
+  dek: "Two heavyweights, a crowded middle and a strong low end shape the Big East this year.",
   description:
     "Where every Big East basketball team stands on December 18, 2026, and where 1,000 simulated seasons say they're headed: projected wins, standings, title odds, NCAA seeds, TWV and the season's best wins and worst losses.",
   stats: [
@@ -53,30 +56,16 @@ const bigEast20261218: ConferenceSnapshot = {
       note: "for first place, ties included",
     },
     {
-      value: "11-1",
-      label: "Seton Hall's record",
-      note: "bid odds up from 10% to 61%",
+      value: "67%",
+      label: "St. John's or UConn wins the Big East tournament",
+      note: "Marquette (16%) and Creighton (7%) are next",
     },
     {
-      value: "93% → 40%",
-      label: "Villanova's bid odds",
-      note: "since the season opened",
+      value: "74%",
+      label: "Non-conference win rate",
+      note: "46% vs. power conferences, 96% vs. the rest",
     },
   ],
-  intro: (
-    <>
-      <p>
-        Conference play has barely started. Providence is 1-0, Butler is 0-1,
-        and everyone else is still unbeaten in league games. But the
-        non-conference season has said a lot, and the model has listened.
-      </p>
-      <p>
-        Here&apos;s the Big East as our projections see it on December 18: who
-        has played their way up, who has slipped, and what the next three months
-        are likely to look like.
-      </p>
-    </>
-  ),
   sections: [
     {
       id: "wins",
@@ -85,41 +74,18 @@ const bigEast20261218: ConferenceSnapshot = {
       body: (
         <>
           <p>
-            Group the projections and the league sorts itself into five tiers.
+            Two heavyweights sit on top. <strong>St. John&apos;s</strong> and{" "}
+            <strong>UConn</strong> each project to win about 15 of 20 league
+            games, and their ranges barely overlap with anyone else&apos;s. If
+            someone challenges them, it&apos;s most likely{" "}
+            <strong>Marquette</strong>.
           </p>
           <p>
-            <TierLabel tone="navy">Title or Bust</TierLabel>
-            <strong>St. John&apos;s</strong> (15.0 projected conference wins)
-            and <strong>UConn</strong> (14.9) are a level above everyone else.
-            Their boxes barely overlap with anyone else&apos;s, and both project
-            to win 23 to 25 games overall. For these two, anything short of a
-            Big East title is a letdown.
-          </p>
-          <p>
-            <TierLabel tone="darkTeal">The Spoiler</TierLabel>
-            <strong>Marquette</strong> (13.2) is the clear third, and the only
-            other team with a real shot at first place: about one in six,
-            counting ties.
-          </p>
-          <p>
-            <TierLabel tone="teal">Handle With Care</TierLabel>
-            <strong>Creighton</strong> (10.9) projects fourth, but it has the
-            league&apos;s best TWV and four of its ten best wins. Nobody above
-            it wants this matchup in March.
-          </p>
-          <p>
-            <TierLabel tone="darkTeal">Bubble Battle</TierLabel>
-            <strong>Providence</strong>, <strong>Xavier</strong>,{" "}
-            <strong>Villanova</strong>, <strong>Seton Hall</strong> and{" "}
-            <strong>DePaul</strong> are separated by just 1.2 projected wins,
-            and their ranges overlap almost completely. Add up their NCAA
-            chances and it comes to about two bids for five teams. One good week
-            can move any of them three spots.
-          </p>
-          <p>
-            <TierLabel tone="gray">Playing for Pride</TierLabel>
-            <strong>Georgetown</strong> (6.1) and <strong>Butler</strong> (5.7)
-            bring up the rear, with NCAA chances of 5% and under 1%.
+            <strong>Creighton</strong> sits a step below: clearly stronger than
+            the rest of the league, but a level down from the top three. Then
+            comes the <TierLabel tone="darkTeal">Bubble Battle</TierLabel>, five
+            teams within 1.2 projected wins of each other, fighting over roughly
+            two NCAA bids. Expect carnage.
           </p>
         </>
       ),
@@ -128,7 +94,7 @@ const bigEast20261218: ConferenceSnapshot = {
           "01-wins-tiers.webp",
           2040,
           1298,
-          "Box-and-whisker chart of projected Big East conference wins, with teams boxed into five tiers: Title or Bust (St. John's, UConn), The Spoiler (Marquette), Handle With Care (Creighton), Bubble Battle (Providence, Xavier, Villanova, Seton Hall, DePaul) and Playing for Pride (Georgetown, Butler)",
+          `Box-and-whisker chart of projected Big East conference wins, with teams boxed into five tiers: ${TIERS_ALT}`,
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles. Tier labels are ours.",
           live("wins"),
           { wide: true },
@@ -137,49 +103,39 @@ const bigEast20261218: ConferenceSnapshot = {
     },
     {
       id: "rankings-history",
-      kicker: "How we got here",
-      heading: "Villanova's slide and Marquette's climb",
+      kicker: "Projected finish over time",
+      heading: "The tiers have held all season",
       body: (
-        <>
-          <p>
-            The lines tell the story of the first seven weeks. On opening day,{" "}
-            <strong>Villanova</strong> projected to finish 3.8th on average.
-            Today it&apos;s 6.7th, the biggest fall in the league.{" "}
-            <strong>Marquette</strong> went the other way, from 4.0 to 2.8, and
-            has pulled clear of the pack.
-          </p>
-          <p>
-            Lower down, <strong>Seton Hall</strong> (8.5 to 6.9) and{" "}
-            <strong>DePaul</strong> (8.0 to 7.0) have climbed out of the bottom
-            third, while <strong>Georgetown</strong> has drifted from 8.1 to
-            9.1. At the top, St. John&apos;s dipped as low as 3.2 in early
-            November before surging past UConn.
-          </p>
-        </>
+        <p>
+          This reinforces the picture above. Follow the lines to the right edge
+          and you can see the separation between the groups: two at the top,
+          Marquette alone in third, Creighton a step down, the five-team pack
+          bunched together, and two teams at the bottom.
+        </p>
       ),
       figures: [
         fig(
-          "02-rankings-history.webp",
+          "02-rankings-tiers.webp",
           2040,
           1562,
-          "Line chart of each Big East team's projected average finish from late October to December 18",
-          "Projected average finish over time. Lower is better.",
+          `Line chart of each Big East team's projected average finish from late October to December 18, with the same five tiers labeled at the right: ${TIERS_ALT}`,
+          "Projected average finish over time. Lower is better. Tier labels are ours.",
           live("standings"),
-          { mobile: ["02-rankings-history-mobile.webp", 1278, 2271] },
+          { wide: true },
         ),
       ],
     },
     {
       id: "standings-progression",
       kicker: "Projected standings",
-      heading: "The order, then and now",
+      heading: "A flip at the top, a fall in the middle",
       body: (
         <p>
-          The same shifts, as a ranking. UConn held the top spot on November 1
-          and November 15; St. John&apos;s has led every snapshot since December
-          1. Villanova went from 3rd to 5th to 7th. Seton Hall moved up from
-          10th to 8th. And Butler hasn&apos;t moved at all: 11th in every
-          column.
+          St. John&apos;s and UConn have traded places at the top: UConn led on
+          November 1 and 15, and St. John&apos;s has led every snapshot since
+          December 1. The biggest faller is <strong>Villanova</strong>, from 3rd
+          to 7th. The biggest risers are <strong>Providence</strong> (7th to
+          5th) and <strong>Seton Hall</strong> (10th to 8th), each up two spots.
         </p>
       ),
       figures: [
@@ -197,21 +153,16 @@ const bigEast20261218: ConferenceSnapshot = {
     {
       id: "schedule",
       kicker: "Schedule difficulty",
-      heading: "The schedule won't decide this one",
+      heading: "Balanced schedule, so this mirrors team strength",
       body: (
-        <>
-          <p>
-            How many games would an average Big East team win against each
-            team&apos;s conference schedule? The spread is less than one win:
-            10.5 for the easiest schedules and 9.6 for the hardest.
-          </p>
-          <p>
-            The two easiest belong to UConn and St. John&apos;s, for the
-            simplest reason: neither has to play itself. Butler (9.6) and
-            Georgetown (9.7) draw the toughest slates. In a league this
-            balanced, how teams play will matter far more than who they play.
-          </p>
-        </>
+        <p>
+          This view matters more in conferences with unbalanced league
+          schedules. In the Big East, everyone plays everyone twice, so it
+          mostly reflects how strong each team is. UConn and St. John&apos;s
+          don&apos;t have to play themselves, so an average Big East team would
+          win 10.5 games against their 20-game schedules. At the low end, that
+          drops to about 9.6.
+        </p>
       ),
       figures: [
         fig(
@@ -228,23 +179,19 @@ const bigEast20261218: ConferenceSnapshot = {
     {
       id: "twv",
       kicker: "True Win Value",
-      heading: "Who has earned it so far",
+      heading: "Creighton has the best résumé",
       body: (
         <>
           <p>
-            TWV compares a team&apos;s actual record with what the 50th-best
-            team in the country would be expected to do against the same
-            schedule. By that measure, <strong>Creighton</strong> and{" "}
-            <strong>St. John&apos;s</strong> (+2.0 each) have the league&apos;s
-            best résumés, both in the national top 20. Creighton&apos;s 9-3 came
-            against a schedule where a typical bubble team goes 7-5.
+            Creighton projects below some Big East teams on ratings, but its
+            résumé so far is the strongest in the league. At 9-3, it has two
+            more wins than the 50th-rated team would be expected to have against
+            the same schedule, with wins over Gonzaga (twice), TCU and Michigan.
           </p>
           <p>
-            <strong>Seton Hall</strong> (+1.7, 11-1) and <strong>UConn</strong>{" "}
-            (+1.6) aren&apos;t far behind. The surprise is{" "}
-            <strong>Marquette</strong>: third in the projections, but -0.7 in
-            TWV (76th nationally). The model rates the Golden Eagles highly;
-            their results haven&apos;t caught up yet.
+            Still, Creighton ranks only 18th nationally in TWV, so the top of
+            the Big East trails the best teams in other conferences on this
+            measure.
           </p>
         </>
       ),
@@ -309,9 +256,10 @@ const bigEast20261218: ConferenceSnapshot = {
           <p>
             After that, it&apos;s the bubble. <strong>Seton Hall</strong> (61%),{" "}
             <strong>Xavier</strong> (44%), <strong>Villanova</strong> (40%) and{" "}
-            <strong>Providence</strong> (39%) all hover around a coin flip, and
-            DePaul (21%) has a real path. Expect the league&apos;s middle to
-            settle a lot of Selection Sunday arguments.
+            <strong>Providence</strong> (39%) all hover around a coin flip.{" "}
+            <strong>DePaul</strong> (21%) is lower, but if it strings together
+            some wins it could be in the bubble discussion by the end of the
+            year.
           </p>
         </>
       ),
@@ -336,7 +284,7 @@ const bigEast20261218: ConferenceSnapshot = {
           <p>
             How often would each team beat the 100th-rated team in the country
             on a neutral floor? Here&apos;s every Big East team next to the
-            other top conferences (muted).
+            other top conferences.
           </p>
           <p>
             The Big East&apos;s lane is tight and high. Even its 11th-best team
@@ -353,8 +301,8 @@ const bigEast20261218: ConferenceSnapshot = {
           "08-winprob-lanes.webp",
           2200,
           1403,
-          "Chart of each team's chance to beat the 100th-rated team, Big East first, other top conferences muted",
-          "Each logo is one team. The dashed line is the conference median. Big East highlighted; the other top 10 conferences muted.",
+          "Chart of each team's chance to beat the 100th-rated team, Big East first, next to the other top conferences",
+          "Each logo is one team. The dashed line is the conference median. Big East highlighted, next to the other top 10 conferences.",
           "/basketball/conf-data/",
           { wide: true },
         ),
@@ -408,8 +356,8 @@ const bigEast20261218: ConferenceSnapshot = {
             <strong>St. John&apos;s</strong> (4-2) and <strong>UConn</strong>{" "}
             (3-3 against a brutal slate) carried the league.{" "}
             <strong>Butler</strong> (0-3), <strong>Providence</strong> (1-3) and{" "}
-            <strong>Marquette</strong> (2-4) are the teams that could have used
-            one more big win.
+            <strong>Marquette</strong> (2-4) are the teams that brought down the
+            average.
           </p>
         </>
       ),

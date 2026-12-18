@@ -53,7 +53,7 @@ export interface ConferenceSnapshot {
   /** Search and social description. */
   description: string;
   stats: SnapshotStat[];
-  intro: ReactNode;
+  intro?: ReactNode;
   sections: SnapshotSection[];
   /** "What to watch" list at the end. */
   watch: { date: string; text: ReactNode }[];
