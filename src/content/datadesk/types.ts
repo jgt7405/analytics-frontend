@@ -12,6 +12,10 @@ export interface SnapshotFigure {
   width: number;
   height: number;
   alt: string;
+  /** Display width for tightly cropped figures. */
+  displayWidth?: number;
+  /** Analysis that belongs directly below this figure. */
+  commentary?: ReactNode;
   caption: ReactNode;
   /** Live page the figure was taken from (shown as "See it live"). */
   livePath: string;
@@ -27,7 +31,7 @@ export interface SnapshotSection {
   /** Short label above the heading, e.g. "Projected wins". */
   kicker: string;
   heading: string;
-  body: ReactNode;
+  body?: ReactNode;
   figures: SnapshotFigure[];
   /** Optional closing paragraph after the figures. */
   after?: ReactNode;
@@ -56,6 +60,14 @@ export interface ConferenceSnapshot {
   intro?: ReactNode;
   sections: SnapshotSection[];
   /** "What to watch" list at the end. */
-  watch: { date: string; text: ReactNode }[];
+  watch: {
+    date: string;
+    matchups: {
+      away: { name: string; logo: string };
+      home: { name: string; logo: string };
+      href: string;
+    }[];
+    text: ReactNode;
+  }[];
   outro: ReactNode;
 }

@@ -8,6 +8,26 @@ const IMG = "/datadesk/basketball/conference-snapshot/big-east/2026-12-18";
 const live = (slug: string) =>
   conferencePagePath("basketball", slug, "Big East");
 
+const watchLogos: Record<string, string> = {
+  Creighton: "creighton.png",
+  Villanova: "villanova.png",
+  Marquette: "marquette.png",
+  Xavier: "xavier.png",
+  "St. John's": "st._john's.png",
+  UConn: "connecticut.png",
+};
+
+const watchTeam = (name: string) => ({
+  name,
+  logo: `/images/team_logos/${watchLogos[name]}`,
+});
+
+const matchup = (away: string, home: string) => ({
+  away: watchTeam(away),
+  home: watchTeam(home),
+  href: live("schedule"),
+});
+
 const fig = (
   file: string,
   width: number,
@@ -15,7 +35,12 @@ const fig = (
   alt: string,
   caption: SnapshotFigure["caption"],
   livePath: string,
-  opts: { wide?: boolean; mobile?: [string, number, number] } = {},
+  opts: {
+    wide?: boolean;
+    mobile?: [string, number, number];
+    displayWidth?: number;
+    commentary?: SnapshotFigure["commentary"];
+  } = {},
 ): SnapshotFigure => ({
   src: `${IMG}/${file}`,
   width,
@@ -24,6 +49,8 @@ const fig = (
   caption,
   livePath,
   wide: opts.wide,
+  displayWidth: opts.displayWidth,
+  commentary: opts.commentary,
   mobile: opts.mobile && {
     src: `${IMG}/${opts.mobile[0]}`,
     width: opts.mobile[1],
@@ -60,9 +87,9 @@ const bigEast20261218: ConferenceSnapshot = {
       note: "Marquette (16%) and Creighton (7%) are next",
     },
     {
-      value: "74%",
-      label: "Non-conference win rate",
-      note: "46% vs. power conferences, 96% vs. the rest",
+      value: "59%",
+      label: "Win probability for the Big East's lowest-rated team",
+      note: "Against the No. 100 team on a neutral floor",
     },
   ],
   sections: [
@@ -90,12 +117,12 @@ const bigEast20261218: ConferenceSnapshot = {
       figures: [
         fig(
           "01-wins-tiers.webp",
-          2040,
-          1298,
+          1581,
+          1244,
           `Box-and-whisker chart of projected Big East conference wins, with teams boxed into five tiers: ${TIERS_ALT}`,
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles. Tier labels are ours.",
           live("wins"),
-          { wide: true },
+          { wide: true, displayWidth: 1020 },
         ),
       ],
     },
@@ -115,7 +142,7 @@ const bigEast20261218: ConferenceSnapshot = {
         fig(
           "02-rankings-tiers.webp",
           2040,
-          1562,
+          1236,
           `Line chart of each Big East team's projected average finish from late October to December 18, with the same five tiers labeled at the right: ${TIERS_ALT}`,
           "Projected average finish over time. Lower is better. Tier labels are ours.",
           live("standings"),
@@ -139,12 +166,12 @@ const bigEast20261218: ConferenceSnapshot = {
       figures: [
         fig(
           "03-standings-progression.webp",
-          2040,
-          1594,
+          1112,
+          1187,
           "Grid of team logos showing the projected Big East order on five dates from November 1 to December 18",
           "Projected order of finish on each date, best (1) to worst (11).",
           live("standings"),
-          { wide: true },
+          { wide: true, displayWidth: 720 },
         ),
       ],
     },
@@ -165,12 +192,12 @@ const bigEast20261218: ConferenceSnapshot = {
       figures: [
         fig(
           "04-schedule-difficulty.webp",
-          2040,
-          1088,
+          1275,
+          1065,
           "Table of Big East schedule difficulty: expected wins for an average conference team and games by win-probability bucket",
           "Expected wins for an average Big East team playing each schedule, and how many games fall in each win-probability range.",
           live("schedule"),
-          { wide: true },
+          { wide: true, displayWidth: 825 },
         ),
       ],
     },
@@ -196,12 +223,12 @@ const bigEast20261218: ConferenceSnapshot = {
       figures: [
         fig(
           "05-twv.webp",
-          2040,
-          1110,
+          1132,
+          1079,
           "Table of Big East teams ranked by True Win Value with actual and expected records",
           "TWV: wins above (or below) what the 50th-rated team would be expected to have against the same schedule.",
           live("twv"),
-          { wide: true },
+          { wide: true, displayWidth: 740 },
         ),
       ],
     },
@@ -230,11 +257,15 @@ const bigEast20261218: ConferenceSnapshot = {
         fig(
           "06-conf-tourney-history.webp",
           2040,
-          1632,
+          1310,
           "Line chart of each Big East team's chance to win the conference tournament over time",
-          "Chance to win the Big East tournament, from late October to today.",
+          <>
+            Chance to win the Big East tournament, from late October to today.
+            Other teams as of December 18: Providence 2.6%, Villanova 1.8%,
+            Xavier 1.8%, Seton Hall 1.6%, DePaul 1.3%, Georgetown 0.4% and Butler 0.0%.
+          </>,
           live("conf-tourney"),
-          { mobile: ["06-conf-tourney-history-mobile.webp", 1278, 2376] },
+          { mobile: ["06-conf-tourney-history-mobile.webp", 1278, 1699] },
         ),
       ],
     },
@@ -297,12 +328,12 @@ const bigEast20261218: ConferenceSnapshot = {
       figures: [
         fig(
           "08-winprob-lanes.webp",
-          2200,
+          1782,
           1403,
           "Chart of each team's chance to beat the 100th-rated team, Big East first, next to the other top conferences",
           "Each logo is one team. The dashed line is the conference median. Big East highlighted, next to the other top 10 conferences.",
           "/basketball/conf-data/",
-          { wide: true },
+          { wide: true, displayWidth: 1020 },
         ),
       ],
     },
@@ -329,11 +360,16 @@ const bigEast20261218: ConferenceSnapshot = {
         fig(
           "09-bid-trends.webp",
           2200,
-          1226,
+          979,
           "Line chart of projected NCAA tournament bids by conference over time, with the Big East highlighted",
-          "Projected NCAA bids by conference since late October, Big East highlighted.",
+          <>
+            Projected NCAA bids by conference since late October, Big East highlighted.
+            Other conferences on December 18: SEC 11.2, Big 12 10.7, Big Ten 8.8,
+            ACC 8.5, Pac-12 3.3, Mountain West 1.5, American 1.4, Atlantic 10 1.3,
+            WCC 1.1, Missouri Valley 1.0 and Southland 1.0.
+          </>,
           "/basketball/conf-data/",
-          { mobile: ["09-bid-trends-mobile.webp", 1278, 2112] },
+          { mobile: ["09-bid-trends-mobile.webp", 1278, 1457] },
         ),
       ],
     },
@@ -362,8 +398,8 @@ const bigEast20261218: ConferenceSnapshot = {
       figures: [
         fig(
           "10-nonconf.webp",
-          2200,
-          2053,
+          2147,
+          1958,
           "Table of non-conference results by conference, expanded to show each Big East team",
           "Non-conference results against power and non-power opponents, Big East expanded by team. Games against other Big East teams excluded.",
           "/basketball/conf-data/",
@@ -375,22 +411,6 @@ const bigEast20261218: ConferenceSnapshot = {
       id: "season-info",
       kicker: "Best wins, upsets and worst losses",
       heading: "The games that built the résumés",
-      body: (
-        <>
-          <p>
-            <strong>UConn&apos;s</strong> 84-77 win over Kansas on December 12
-            is the league&apos;s best win: a bubble-level team would win that
-            game just 20% of the time. St. John&apos;s owns the next two, over
-            Iowa State and Arizona.
-          </p>
-          <p>
-            <strong>Creighton</strong> is all over these lists. The Bluejays
-            have four of the league&apos;s ten best wins, including Gonzaga
-            twice and a 99-73 rout of Michigan, and four of its ten biggest
-            upsets.
-          </p>
-        </>
-      ),
       figures: [
         fig(
           "11a-best-wins.webp",
@@ -399,7 +419,18 @@ const bigEast20261218: ConferenceSnapshot = {
           "Table of the Big East's ten best wins this season",
           "Wins where the 50th-rated team would have had the lowest chance of winning.",
           "/basketball/season-info/",
-          { wide: true },
+          {
+            wide: true,
+            displayWidth: 820,
+            commentary: (
+              <p>
+                <strong>UConn&apos;s</strong> 84-77 win over Kansas on December 12
+                is the league&apos;s best win: a bubble-level team would win that
+                game just 20% of the time. St. John&apos;s owns the next two, over
+                Iowa State and Arizona.
+              </p>
+            ),
+          },
         ),
         fig(
           "11b-upsets.webp",
@@ -408,7 +439,18 @@ const bigEast20261218: ConferenceSnapshot = {
           "Table of the Big East's ten biggest upsets this season",
           "Wins where the team itself had the lowest chance of winning.",
           "/basketball/season-info/",
-          { wide: true },
+          {
+            wide: true,
+            displayWidth: 820,
+            commentary: (
+              <p>
+                <strong>Creighton</strong> is all over these lists. The Bluejays
+                have four of the league&apos;s ten best wins, including Gonzaga
+                twice and a 99-73 rout of Michigan, and four of its ten biggest
+                upsets.
+              </p>
+            ),
+          },
         ),
         fig(
           "11c-worst-losses.webp",
@@ -417,46 +459,41 @@ const bigEast20261218: ConferenceSnapshot = {
           "Table of the Big East's ten worst losses this season",
           "Losses where the 50th-rated team would have had the best chance of winning.",
           "/basketball/season-info/",
-          { wide: true },
+          {
+            wide: true,
+            displayWidth: 820,
+            commentary: (
+              <p>
+                The worst loss belongs to <strong>Providence</strong>: 75-71 at Rhode
+                Island, a game a bubble team wins 74% of the time. With bid odds at
+                39%, that&apos;s one the Friars may want back in March.
+              </p>
+            ),
+          },
         ),
       ],
-      after: (
-        <p>
-          The worst loss belongs to <strong>Providence</strong>: 75-71 at Rhode
-          Island, a game a bubble team wins 74% of the time. With bid odds at
-          39%, that&apos;s one the Friars may want back in March.
-        </p>
-      ),
     },
   ],
   watch: [
     {
       date: "Dec 19",
-      text: (
-        <>
-          Creighton at Villanova and Marquette at Xavier: two bubble-shaping
-          games on the first full night of league play.
-        </>
-      ),
+      matchups: [matchup("Creighton", "Villanova"), matchup("Marquette", "Xavier")],
+      text: "Two bubble-shaping games on the first full night of league play.",
     },
     {
       date: "Dec 31",
-      text: <>Creighton at Marquette: the 3-vs-4 game in the projections.</>,
+      matchups: [matchup("Creighton", "Marquette")],
+      text: "The 3-vs-4 game in the projections.",
     },
     {
       date: "Jan 29",
-      text: (
-        <>St. John&apos;s at UConn: the first meeting of the co-favorites.</>
-      ),
+      matchups: [matchup("St. John's", "UConn")],
+      text: "The first meeting of the co-favorites.",
     },
     {
       date: "Mar 2",
-      text: (
-        <>
-          UConn at St. John&apos;s: the regular-season finale, and quite
-          possibly the title game.
-        </>
-      ),
+      matchups: [matchup("UConn", "St. John's")],
+      text: "The regular-season finale, and quite possibly the title game.",
     },
   ],
   outro: (
