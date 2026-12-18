@@ -307,7 +307,7 @@ const bigEast20261218: ConferenceSnapshot = {
     {
       id: "seed-ceiling-floor",
       kicker: "Tournament seeding ceiling/floor",
-      heading: "Only two teams have a floor inside the field",
+      heading: "Only one team’s ceiling is outside the NCAA Tourney",
       figures: [
         fig(
           "07b-ceiling-floor.webp",
