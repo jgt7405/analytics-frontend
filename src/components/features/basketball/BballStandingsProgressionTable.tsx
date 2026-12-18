@@ -342,6 +342,9 @@ export default function BballStandingsProgressionTable({
                   }
                   teamName={team.team_name}
                   size={isMobile ? 18 : 22}
+                  // The chip filters; without noLink the logo's own click
+                  // handler opens the team page and stops the filter click.
+                  noLink
                 />
               </button>
             );
