@@ -1,6 +1,7 @@
 // State of the Big East, December 18, 2026. Numbers and images are as of
 // that morning's projections (1,000 simulated seasons); they are not updated.
 
+import TierLabel from "@/components/features/datadesk/TierLabel";
 import { conferencePagePath } from "@/lib/conference-pages";
 import type { ConferenceSnapshot, SnapshotFigure } from "../types";
 
@@ -80,35 +81,55 @@ const bigEast20261218: ConferenceSnapshot = {
     {
       id: "wins",
       kicker: "Projected conference wins",
-      heading: "A two-team race, then everybody else",
+      heading: "Two favorites, a spoiler and a five-team brawl",
       body: (
         <>
           <p>
-            <strong>St. John&apos;s</strong> (15.0 projected conference wins)
-            and <strong>UConn</strong> (14.9) sit in a tier of their own. Their
-            boxes barely overlap with anyone else&apos;s, and both project to
-            win 23 to 25 games overall. <strong>Marquette</strong> (13.2) is the
-            clear third, and <strong>Creighton</strong> (10.9) is alone in
-            fourth.
+            Group the projections and the league sorts itself into five tiers.
           </p>
           <p>
-            Then comes the logjam. <strong>Providence</strong>,{" "}
-            <strong>Xavier</strong>, <strong>Villanova</strong>,{" "}
-            <strong>Seton Hall</strong> and <strong>DePaul</strong> are
-            separated by just 1.2 projected wins, and their ranges overlap
-            almost completely. One good week can move any of them three spots.{" "}
+            <TierLabel tone="navy">Title or Bust</TierLabel>
+            <strong>St. John&apos;s</strong> (15.0 projected conference wins)
+            and <strong>UConn</strong> (14.9) are a level above everyone else.
+            Their boxes barely overlap with anyone else&apos;s, and both project
+            to win 23 to 25 games overall. For these two, anything short of a
+            Big East title is a letdown.
+          </p>
+          <p>
+            <TierLabel tone="darkTeal">The Spoiler</TierLabel>
+            <strong>Marquette</strong> (13.2) is the clear third, and the only
+            other team with a real shot at first place: about one in six,
+            counting ties.
+          </p>
+          <p>
+            <TierLabel tone="teal">Handle With Care</TierLabel>
+            <strong>Creighton</strong> (10.9) projects fourth, but it has the
+            league&apos;s best TWV and four of its ten best wins. Nobody above
+            it wants this matchup in March.
+          </p>
+          <p>
+            <TierLabel tone="darkTeal">Bubble Battle</TierLabel>
+            <strong>Providence</strong>, <strong>Xavier</strong>,{" "}
+            <strong>Villanova</strong>, <strong>Seton Hall</strong> and{" "}
+            <strong>DePaul</strong> are separated by just 1.2 projected wins,
+            and their ranges overlap almost completely. Add up their NCAA
+            chances and it comes to about two bids for five teams. One good week
+            can move any of them three spots.
+          </p>
+          <p>
+            <TierLabel tone="gray">Playing for Pride</TierLabel>
             <strong>Georgetown</strong> (6.1) and <strong>Butler</strong> (5.7)
-            bring up the rear.
+            bring up the rear, with NCAA chances of 5% and under 1%.
           </p>
         </>
       ),
       figures: [
         fig(
-          "01-wins-box.webp",
+          "01-wins-tiers.webp",
           2040,
-          1222,
-          "Box-and-whisker chart of projected Big East conference wins for each team",
-          "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
+          1298,
+          "Box-and-whisker chart of projected Big East conference wins, with teams boxed into five tiers: Title or Bust (St. John's, UConn), The Spoiler (Marquette), Handle With Care (Creighton), Bubble Battle (Providence, Xavier, Villanova, Seton Hall, DePaul) and Playing for Pride (Georgetown, Butler)",
+          "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles. Tier labels are ours.",
           live("wins"),
           { wide: true },
         ),
