@@ -102,7 +102,7 @@ const bigEast20261218: ConferenceSnapshot = {
     {
       id: "rankings-history",
       kicker: "Projected finish over time",
-      heading: "The tiers have held all season",
+      heading: "The tiers in conference standings form",
       body: (
         <p>
           This reinforces the picture above. Follow the lines to the right edge
