@@ -40,8 +40,6 @@ const bigEast20261218: ConferenceSnapshot = {
   dek: "Two heavyweights, one coin flip at the top, and a crowded middle where five teams are fighting over the same few NCAA tournament spots.",
   description:
     "Where every Big East basketball team stands on December 18, 2026, and where 1,000 simulated seasons say they're headed: projected wins, standings, title odds, NCAA seeds, TWV and the season's best wins and worst losses.",
-  accent: "#ED1A39",
-  accentDark: "#003E7E",
   stats: [
     {
       value: "6.0",

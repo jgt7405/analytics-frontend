@@ -1,5 +1,8 @@
 // Layout for a DataDesk conference snapshot (src/content/datadesk). Server
 // component: the page is static HTML plus saved images, no data requests.
+// Colors come from ./brand (brand standards, "DataDesk articles"). Outlines
+// use ring-*, not border-*: Tailwind preflight is off here, so border-* sets
+// no border style and draws nothing.
 
 import Image from "next/image";
 import Link from "next/link";
@@ -9,6 +12,7 @@ import type {
 } from "@/content/datadesk/types";
 import { conferenceLogoPath } from "@/lib/display-names";
 import { conferencePagePath } from "@/lib/conference-pages";
+import { BRAND } from "./brand";
 import { formatSnapshotDate } from "./format";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -70,7 +74,7 @@ function Figure({ figure }: { figure: SnapshotFigure }) {
         <span>{figure.caption}</span>
         <Link
           href={figure.livePath}
-          className="shrink-0 font-semibold text-slate-700 underline decoration-slate-300 underline-offset-4 hover:decoration-current dark:text-slate-200"
+          className="shrink-0 font-semibold text-[#007F98] underline decoration-[#007F98]/30 underline-offset-4 hover:decoration-current dark:text-[#41B8D5]"
         >
           See it live →
         </Link>
@@ -84,7 +88,6 @@ export default function ConferenceSnapshotArticle({
 }: {
   snapshot: ConferenceSnapshot;
 }) {
-  const { accent, accentDark } = snapshot;
   const dateLabel = formatSnapshotDate(snapshot.date);
   const sportLabel =
     snapshot.sport === "basketball" ? "Basketball" : "Football";
@@ -101,18 +104,18 @@ export default function ConferenceSnapshotArticle({
   return (
     <article className="mx-auto w-full max-w-[1100px] px-4 pb-20 pt-6 text-slate-800 md:px-8 md:pt-10 dark:text-slate-200">
       {/* Masthead */}
-      <header className="relative overflow-hidden rounded-3xl ring-1 ring-inset ring-slate-200 bg-gradient-to-br from-white via-white to-slate-50 px-5 py-8 shadow-[0_22px_55px_-36px_rgb(15_23_42/0.4)] md:px-12 md:py-14 dark:ring-slate-700 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800">
+      <header className="relative overflow-hidden rounded-3xl ring-1 ring-inset ring-slate-200 bg-gradient-to-br from-white via-white to-[#F2F8FA] px-5 py-8 shadow-[0_22px_55px_-36px_rgb(15_23_42/0.4)] md:px-12 md:py-14 dark:ring-slate-700 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800">
         <div
           aria-hidden="true"
           className="absolute inset-x-0 top-0 h-1.5"
           style={{
-            background: `linear-gradient(90deg, ${accent}, ${accentDark})`,
+            background: `linear-gradient(90deg, ${BRAND.teal}, ${BRAND.cyan})`,
           }}
         />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-[0.07] blur-2xl"
-          style={{ background: accent }}
+          style={{ background: BRAND.teal }}
         />
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
           DataDesk <span className="mx-1.5 text-slate-300">/</span> {sportLabel}{" "}
@@ -129,7 +132,7 @@ export default function ConferenceSnapshotArticle({
               priority
             />
           </span>
-          <h1 className="text-[2.1rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900 md:text-6xl dark:text-white">
+          <h1 className="text-[2.1rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-[#071D43] md:text-6xl dark:text-white">
             {snapshot.title}
           </h1>
         </div>
@@ -162,7 +165,7 @@ export default function ConferenceSnapshotArticle({
           >
             <div
               className="text-2xl font-extrabold tracking-tight md:text-3xl"
-              style={{ color: accent }}
+              style={{ color: BRAND.darkTeal }}
             >
               {stat.value}
             </div>
@@ -178,12 +181,12 @@ export default function ConferenceSnapshotArticle({
 
       {/* Intro and contents */}
       <div className="mt-10 grid gap-10 md:mt-14 md:grid-cols-[minmax(0,1fr)_280px]">
-        <div className="space-y-5 text-[1.0625rem] leading-[1.75] md:text-lg [&_strong]:font-semibold [&_strong]:text-slate-900 dark:[&_strong]:text-white">
+        <div className="space-y-5 text-[1.0625rem] leading-[1.75] md:text-lg [&_strong]:font-semibold [&_strong]:text-[#071D43] dark:[&_strong]:text-white">
           {snapshot.intro}
         </div>
         <nav
           aria-label="In this snapshot"
-          className="rounded-2xl bg-slate-50 p-5 dark:bg-slate-800/60"
+          className="rounded-2xl bg-[#F2F8FA] p-5 dark:bg-slate-800/60"
         >
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
             In this snapshot
@@ -193,7 +196,7 @@ export default function ConferenceSnapshotArticle({
               <li key={section.id}>
                 <a
                   href={`#${section.id}`}
-                  className="group flex gap-3 text-slate-700 no-underline hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
+                  className="group flex gap-3 text-slate-700 no-underline hover:text-[#007F98] dark:text-slate-300 dark:hover:text-white"
                 >
                   <span className="w-5 shrink-0 font-mono text-xs leading-5 text-slate-400 no-underline">
                     {pad(i + 1)}
@@ -220,22 +223,22 @@ export default function ConferenceSnapshotArticle({
               <span
                 className="inline-flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white"
                 style={{
-                  background: `linear-gradient(135deg, ${accent}, ${accentDark})`,
+                  background: BRAND.darkTeal,
                 }}
               >
                 {pad(i + 1)}
               </span>
               <span
                 className="text-xs font-bold uppercase tracking-[0.16em]"
-                style={{ color: accent }}
+                style={{ color: BRAND.darkTeal }}
               >
                 {section.kicker}
               </span>
             </div>
-            <h2 className="mt-3 text-[1.7rem] font-extrabold leading-tight tracking-[-0.025em] text-slate-900 md:text-[2.25rem] dark:text-white">
+            <h2 className="mt-3 text-[1.7rem] font-extrabold leading-tight tracking-[-0.025em] text-[#071D43] md:text-[2.25rem] dark:text-white">
               {section.heading}
             </h2>
-            <div className="mt-4 space-y-4 text-[1.0625rem] leading-[1.75] md:text-lg [&_strong]:font-semibold [&_strong]:text-slate-900 dark:[&_strong]:text-white">
+            <div className="mt-4 space-y-4 text-[1.0625rem] leading-[1.75] md:text-lg [&_strong]:font-semibold [&_strong]:text-[#071D43] dark:[&_strong]:text-white">
               {section.body}
             </div>
           </div>
@@ -245,7 +248,7 @@ export default function ConferenceSnapshotArticle({
             ))}
           </div>
           {section.after && (
-            <div className="mt-8 max-w-[70ch] space-y-4 text-[1.0625rem] leading-[1.75] md:text-lg [&_strong]:font-semibold [&_strong]:text-slate-900 dark:[&_strong]:text-white">
+            <div className="mt-8 max-w-[70ch] space-y-4 text-[1.0625rem] leading-[1.75] md:text-lg [&_strong]:font-semibold [&_strong]:text-[#071D43] dark:[&_strong]:text-white">
               {section.after}
             </div>
           )}
@@ -257,13 +260,13 @@ export default function ConferenceSnapshotArticle({
         aria-labelledby="watch"
         className="mt-20 rounded-3xl p-[1.5px] md:mt-28"
         style={{
-          background: `linear-gradient(135deg, ${accent}, ${accentDark})`,
+          background: `linear-gradient(135deg, ${BRAND.teal}, ${BRAND.cyan})`,
         }}
       >
         <div className="rounded-[calc(1.5rem-1.5px)] bg-white px-5 py-8 md:px-10 md:py-10 dark:bg-slate-900">
           <h2
             id="watch"
-            className="text-2xl font-extrabold tracking-tight text-slate-900 md:text-3xl dark:text-white"
+            className="text-2xl font-extrabold tracking-tight text-[#071D43] md:text-3xl dark:text-white"
           >
             What to watch
           </h2>
@@ -272,7 +275,7 @@ export default function ConferenceSnapshotArticle({
               <li key={item.date} className="flex gap-4">
                 <span
                   className="mt-0.5 inline-flex h-7 min-w-[4.25rem] shrink-0 items-center justify-center rounded-full px-2 text-xs font-bold text-white"
-                  style={{ background: accentDark }}
+                  style={{ background: BRAND.darkTeal }}
                 >
                   {item.date}
                 </span>
@@ -303,7 +306,7 @@ export default function ConferenceSnapshotArticle({
                   slug,
                   snapshot.conference,
                 )}
-                className="rounded-full bg-white px-3.5 no-underline ring-1 ring-inset ring-slate-200 py-1.5 text-sm font-semibold text-slate-700 transition-colors hover:ring-slate-400 hover:text-slate-950 dark:ring-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                className="rounded-full bg-white px-3.5 no-underline ring-1 ring-inset ring-slate-200 py-1.5 text-sm font-semibold text-slate-700 transition-colors hover:ring-[#007F98] hover:text-[#007F98] dark:ring-slate-700 dark:bg-slate-900 dark:text-slate-200"
               >
                 {label}
               </Link>

@@ -52,9 +52,6 @@ export interface ConferenceSnapshot {
   dek: string;
   /** Search and social description. */
   description: string;
-  /** Conference colors for accents. */
-  accent: string;
-  accentDark: string;
   stats: SnapshotStat[];
   intro: ReactNode;
   sections: SnapshotSection[];
