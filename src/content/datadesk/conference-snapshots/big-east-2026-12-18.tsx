@@ -69,7 +69,7 @@ const bigEast20261218: ConferenceSnapshot = {
   title: "State of the Big East",
   dek: "Two heavyweights, a crowded middle and a strong low end shape the Big East this year.",
   description:
-    "Where every Big East basketball team stands on December 18, 2026, and where 1,000 simulated seasons say they're headed: projected wins, standings, title odds, NCAA seeds, TWV and the season's best wins and worst losses.",
+    "Where every Big East basketball team stands on December 18, 2026, and where 1,000 simulated seasons say they're headed: projected wins, standings, title odds, NCAA seeds, seeding ceilings and floors, TWV and the season's best wins and worst losses.",
   stats: [
     {
       value: "6.0",
@@ -303,6 +303,43 @@ const bigEast20261218: ConferenceSnapshot = {
           { wide: true },
         ),
       ],
+    },
+    {
+      id: "seed-ceiling-floor",
+      kicker: "Tournament seeding ceiling/floor",
+      heading: "Only two teams have a floor inside the field",
+      figures: [
+        fig(
+          "07b-ceiling-floor.webp",
+          1030,
+          1914,
+          "Big East NCAA seeding ceilings and floors. UConn has a 1-seed ceiling and St. John's a 2-seed ceiling, both with a 7-seed floor. Marquette has a 4-seed ceiling and Next Four Out floor; Creighton has a 5-seed ceiling and First Four Out floor. Seton Hall and Providence have 8-seed ceilings, Xavier and Villanova 9, DePaul 10, Georgetown 13, and Butler is outside the field. All seven have floors outside the tournament.",
+          "The ceiling is the best seed or tournament status a team achieves or betters in at least 5% of simulations. The floor uses the same definition at 95%. F4O means First Four Out. N4O means Next Four Out.",
+          live("seed"),
+          { displayWidth: 580 },
+        ),
+      ],
+      body: (
+        <>
+          <p>
+            <strong>UConn</strong> and <strong>St. John&apos;s</strong> stand
+            apart again. UConn&apos;s 5th-percentile ceiling is a 1-seed and
+            St. John&apos;s is a 2-seed. The Red Storm&apos;s No. 1 seed
+            probability rounds to 5% in the table above, just below the chart&apos;s
+            exact 5% cutoff. Both teams have a 7-seed floor and are the only
+            Big East teams to earn a tournament bid in at least 95% of simulations.
+          </p>
+          <p>
+            <strong>Marquette</strong> has a slightly higher ceiling than{" "}
+            <strong>Creighton</strong> (a 4-seed versus a 5-seed), but its
+            floor is Next Four Out, compared with Creighton&apos;s First Four
+            Out. Seton Hall and Providence can reach an 8-seed, Xavier and
+            Villanova a 9-seed, and DePaul a 10-seed at the same 5% threshold.
+            Each also has a floor outside the field, leaving plenty of room
+            for the bubble picture to change during conference play.
+          </p>
+        </>
+      ),
     },
     {
       id: "vs-100",
