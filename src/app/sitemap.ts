@@ -11,6 +11,7 @@ import {
   conferencePagePath,
   conferencePageSlugs,
 } from "@/lib/conference-pages";
+import { CONFERENCE_SNAPSHOTS, conferenceSnapshotPath } from "@/content/datadesk/conference-snapshots";
 import { easternToday, gamePreviewPath, sitemapPreviewGames } from "@/lib/game-preview-seo";
 import { BACKGROUND_FETCH_TIMEOUT_MS, getBasketballUpcomingGamesServer } from "@/lib/server-api";
 
@@ -50,6 +51,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       })),
     ),
   );
+
+  // DataDesk snapshots are dated and never change once published.
+  const datadeskPages: MetadataRoute.Sitemap = CONFERENCE_SNAPSHOTS.map((snapshot) => ({
+    url: `${baseUrl}${conferenceSnapshotPath(snapshot)}`,
+    lastModified: snapshot.date,
+    changeFrequency: "yearly" as const,
+    priority: 0.6,
+  }));
 
   // Fetch team pages from backend
   const teamPages: MetadataRoute.Sitemap = [];
@@ -130,6 +139,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticPages,
     ...whatIfConferencePages,
     ...conferencePages,
+    ...datadeskPages,
     ...teamPages,
     ...gamePreviewPages,
   ];
