@@ -100,6 +100,7 @@ export default function ConferenceSnapshotArticle({
   const livePages: [string, string][] = [
     ["Wins", "wins"],
     ["Standings", "standings"],
+    ["CWV", "cwv"],
     ["Schedule", "schedule"],
     ["TWV", "twv"],
     ["Conf Tourney", "conf-tourney"],

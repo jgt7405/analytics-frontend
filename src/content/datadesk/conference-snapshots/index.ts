@@ -6,9 +6,11 @@
 
 import type { ConferenceSnapshot } from "../types";
 import bigEast20261218 from "./big-east-2026-12-18";
+import bigTen20261221 from "./big-ten-2026-12-21";
 
 export const CONFERENCE_SNAPSHOTS: readonly ConferenceSnapshot[] = [
   bigEast20261218,
+  bigTen20261221,
 ];
 
 export function conferenceSnapshotPath(
