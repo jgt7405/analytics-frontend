@@ -52,12 +52,35 @@ function parseSeasonStartYear(season: string): number {
   return parseInt(parts[0], 10);
 }
 
-function getLatestDataYear(
-  data?: Array<{ date: string }>
-): number | null {
-  if (!data || data.length === 0) return null;
-  const maxDate = data.reduce((max, d) => (d.date > max ? d.date : max), data[0].date);
-  return parseInt(maxDate.split("-")[0], 10);
+/**
+ * The one football season-boundary rule: a season starts in August and its
+ * playoff runs into January, so Aug-Dec data belongs to that year's season
+ * and Jan-Jul data to the season that started the previous August.
+ */
+export function getFootballSeasonStartYear(latest?: string | Date | null): number {
+  let year: number;
+  let month: number;
+
+  if (typeof latest === "string" && latest.length >= 7) {
+    const [y, m] = latest.split("-").map(Number);
+    year = y;
+    month = m;
+  } else if (latest instanceof Date && !isNaN(latest.getTime())) {
+    year = latest.getFullYear();
+    month = latest.getMonth() + 1;
+  } else {
+    const today = new Date();
+    year = today.getFullYear();
+    month = today.getMonth() + 1;
+  }
+
+  return month >= 8 ? year : year - 1;
+}
+
+/** Football season label ("2026-27") for a date - see getFootballSeasonStartYear. */
+export function getFootballSeasonLabel(latest?: string | Date | null): string {
+  const startYear = getFootballSeasonStartYear(latest);
+  return `${startYear}-${(startYear + 1).toString().slice(-2)}`;
 }
 
 export function getFootballDateRange(
@@ -65,16 +88,12 @@ export function getFootballDateRange(
   data?: Array<{ date: string }>,
   { clipToData = true }: { clipToData?: boolean } = {}
 ): ChartDateRange {
-  let year: number;
+  const year = season
+    ? parseSeasonStartYear(season)
+    : getFootballSeasonStartYear(getLatestDataDate(data));
 
-  if (season) {
-    year = parseSeasonStartYear(season);
-  } else {
-    const dataYear = getLatestDataYear(data);
-    year = dataYear ?? new Date().getFullYear();
-  }
-
-  const seasonEnd = new Date(year, 11, 15, 12, 0, 0); // 12/15
+  // Window runs through the CFP: 1/31 of the following year.
+  const seasonEnd = new Date(year + 1, 0, 31, 12, 0, 0); // 1/31
   const start = new Date(year, 7, 27, 12, 0, 0); // 8/27
   const today = new Date();
   let end = today < seasonEnd ? today : seasonEnd;

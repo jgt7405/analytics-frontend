@@ -43,7 +43,7 @@ interface FootballTeamStandingsHistoryProps {
   logoUrl?: string;
   /** Raw archive season (undefined on the current page) - sent to the backend history query. */
   season?: string;
-  /** Season used for the chart's client-side 8/15-12/15 display window. */
+  /** Season used for the chart's client-side 8/27-1/31 display window. */
   displaySeason?: string;
 }
 
