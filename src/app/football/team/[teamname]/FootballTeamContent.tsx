@@ -15,6 +15,10 @@ import FootballTeamWinValues from "@/components/features/football/FootballTeamWi
 import { useFootballTeam, FootballTeamData } from "@/hooks/useFootballTeam";
 import { useFootballTeamAllHistory } from "@/hooks/useFootballTeamAllHistory";
 import dynamic from "next/dynamic";
+import {
+  getFootballSeasonLabel,
+  getLatestDataDate,
+} from "@/lib/chartDateRange";
 
 const ChartSkeleton = () => (
   <div className="h-64 bg-gray-100 dark:bg-slate-700 animate-pulse rounded-lg" />
@@ -48,28 +52,11 @@ const FootballTeamCFPProgressionHistory = dynamic(
 
 type History = ReturnType<typeof useFootballTeamAllHistory>["data"];
 
-// Football season label from latest history date; data past 12/15 belongs
-// to the next season.
-const computeSeason = (historyData: History | null | undefined): string => {
-  if (historyData?.confWins?.data && historyData.confWins.data.length > 0) {
-    const maxDate = historyData.confWins.data.reduce(
-      (max: string, item: { date: string }) =>
-        item.date > max ? item.date : max,
-      historyData.confWins.data[0].date,
-    );
-    const [dataYear, dataMonth, dataDay] = maxDate.split("-").map(Number);
-    if (dataMonth > 12 || (dataMonth === 12 && dataDay > 15)) {
-      return `${dataYear + 1}-${(dataYear + 2).toString().slice(-2)}`;
-    }
-    if (dataMonth >= 8 || dataMonth <= 3) {
-      return `${dataYear}-${(dataYear + 1).toString().slice(-2)}`;
-    }
-  }
-  const today = new Date();
-  const month = today.getMonth() + 1;
-  const year = today.getFullYear();
-  return month < 3 ? `${year - 1}-${year}` : `${year}-${year + 1}`;
-};
+// Football season label from latest history date. A season runs Aug-Jan
+// (the CFP ends in January), so Aug-Dec data is that year's season and
+// Jan-Jul data is the previous year's (getFootballSeasonLabel).
+const computeSeason = (historyData: History | null | undefined): string =>
+  getFootballSeasonLabel(getLatestDataDate(historyData?.confWins?.data));
 
 interface ApiRecordSeedCount {
   Record: string;
@@ -101,7 +88,7 @@ const transformRecordSeedCounts = (apiData: ApiRecordSeedCount[]) => {
 // so sending the computed `displaySeason` there silently returns no rows
 // (see CFP Bid History, which never sends season to its backend query and
 // therefore isn't affected). `displaySeason` is still what charts use to
-// pick their client-side 8/15-12/15 display window.
+// pick their client-side 8/27-1/31 display window.
 const historySectionProps = (ctx: {
   teamInfo: {
     team_name: string;

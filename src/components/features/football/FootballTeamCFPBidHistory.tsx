@@ -61,7 +61,7 @@ interface FootballTeamCFPBidHistoryProps {
   /** Raw archive season (undefined on the current page); unused here since
    * this component's backend fetch is never season-filtered. */
   season?: string;
-  /** Season used for the chart's client-side 8/15-12/15 display window. */
+  /** Season used for the chart's client-side 8/27-1/31 display window. */
   displaySeason?: string;
 }
 

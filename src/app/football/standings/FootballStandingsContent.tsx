@@ -22,7 +22,7 @@ const SIM_BLURB =
   "1,000 season simulations using composite of multiple college football rating models.";
 
 // Football seasons live within one calendar year: label "2025-2026",
-// window 8/15–12/15. Prefer the is_current row's timestamp when present.
+// window 8/27–1/31. Prefer the is_current row's timestamp when present.
 const computeCurrentSeason = (
   standingsData: FootballStanding[] | undefined,
   historyMaxDate: string | undefined,
@@ -53,9 +53,9 @@ const computeCurrentSeason = (
 
   if (historyMaxDate) {
     const [dataYear, dataMonth] = historyMaxDate.split("-").map(Number);
-    if (dataMonth >= 8 || dataMonth <= 3) {
-      return `${dataYear}-${dataYear + 1}`;
-    }
+    // Aug-Dec is that year's season; Jan (CFP) belongs to the prior one.
+    if (dataMonth >= 8) return `${dataYear}-${dataYear + 1}`;
+    if (dataMonth <= 3) return `${dataYear - 1}-${dataYear}`;
   }
 
   return month < 3 ? `${year - 1}-${year}` : `${year}-${year + 1}`;
