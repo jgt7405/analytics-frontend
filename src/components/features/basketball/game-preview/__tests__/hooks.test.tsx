@@ -1,11 +1,15 @@
 import { act, renderHook } from "@testing-library/react";
 import { useState } from "react";
-import { useGameInUrl } from "../hooks";
+import { MAX_URL_WRITES, useGameInUrl } from "../hooks";
 
 // useSearchParams follows the address bar, as Next's does after
 // history.replaceState.
 jest.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(window.location.search),
+}));
+
+jest.mock("@/lib/logger", () => ({
+  logger: { debug: jest.fn(), info: jest.fn(), warn: jest.fn(), error: jest.fn() },
 }));
 
 interface Game {
@@ -121,5 +125,27 @@ describe("useGameInUrl", () => {
     act(() => result.current.setSelectedGame({ game_id: "g2" }));
 
     expect(window.location.search).toBe("?conf=ACC&game=g2");
+  });
+
+  it("stops writing the URL after a burst of writes", () => {
+    const { result } = renderHook(() => useHarness(GAMES));
+    replaceState.mockClear();
+
+    for (let i = 0; i < MAX_URL_WRITES + 10; i += 1) {
+      act(() => result.current.setSelectedGame(GAMES[i % 2]));
+    }
+
+    expect(replaceState).toHaveBeenCalledTimes(MAX_URL_WRITES);
+  });
+
+  it("keeps the page when the browser refuses the write", () => {
+    const { result } = renderHook(() => useHarness(GAMES));
+    replaceState.mockImplementation(() => {
+      throw new DOMException("Attempt to use history.replaceState() more than 100 times per 10 seconds", "SecurityError");
+    });
+
+    act(() => result.current.setSelectedGame({ game_id: "g1" }));
+
+    expect(result.current.selectedGame).toEqual({ game_id: "g1" });
   });
 });
