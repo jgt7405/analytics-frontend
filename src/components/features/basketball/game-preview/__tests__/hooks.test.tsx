@@ -128,11 +128,14 @@ describe("useGameInUrl", () => {
   });
 
   it("stops writing the URL after a burst of writes", () => {
-    const { result } = renderHook(() => useHarness(GAMES));
+    const { result, rerender } = renderHook(() => useHarness(GAMES));
     replaceState.mockClear();
 
     for (let i = 0; i < MAX_URL_WRITES + 10; i += 1) {
       act(() => result.current.setSelectedGame(GAMES[i % 2]));
+      // Next's router catches up with the write before the next pick; until
+      // then the hook would read the previous ?game= as a link to it.
+      rerender();
     }
 
     expect(replaceState).toHaveBeenCalledTimes(MAX_URL_WRITES);
