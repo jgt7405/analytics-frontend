@@ -93,3 +93,16 @@ export const top8Prob = (t: WhatIfTeamResult) => {
   for (let i = 1; i <= 8; i++) sum += getStandingProb(t, i);
   return sum;
 };
+
+/** What the visitor reads when Calculate fails. A request turned away as
+ *  invalid (4xx other than 429) carries a technical reason, such as the
+ *  proxy's "Invalid request body: selections.0.game_id ...", so it gets
+ *  plain advice instead; busy, too-fast and network messages are already
+ *  written for visitors (src/lib/whatif-request.ts). */
+export function calculateErrorMessage(error: Error & { status?: number }): string {
+  const { status } = error;
+  if (status !== undefined && status >= 400 && status < 500 && status !== 429) {
+    return "These picks couldn't be calculated. Press Reset, pick the games again, then Calculate.";
+  }
+  return error.message || "The calculation failed. Please try again.";
+}

@@ -23,7 +23,7 @@ import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import styles from "./BasketballWhatIfScenarios.module.css";
 import { GameCard } from "./GameCard";
-import { TEAL_COLOR, ncaaAllTeamResult } from "./helpers";
+import { TEAL_COLOR, calculateErrorMessage, ncaaAllTeamResult } from "./helpers";
 import { ResultsPanel } from "./ResultsPanel";
 import { TeamFilterDropdown } from "./TeamFilterDropdown";
 
@@ -79,8 +79,12 @@ export default function BasketballWhatIfScenarios({
       .sort();
   }, [confData]);
 
-  const { mutate: fetchWhatIf, isPending: isCalculating } =
-    useBasketballWhatIf();
+  const {
+    mutate: fetchWhatIf,
+    isPending: isCalculating,
+    error: calculateError,
+    reset: clearCalculateError,
+  } = useBasketballWhatIf();
 
   // Lightweight baseline fetch – no simulations, just pre-computed data + games
   const [isLoadingBaseline, setIsLoadingBaseline] = useState(false);
@@ -124,9 +128,10 @@ export default function BasketballWhatIfScenarios({
       setShowAllNcaaTeams(false);
       setWhatIfData(null);
       setHasCalculated(false);
+      clearCalculateError();
       fetchBaseline(c);
     },
-    [fetchBaseline],
+    [fetchBaseline, clearCalculateError],
   );
 
   const handleConferenceChange = useCallback(
@@ -189,7 +194,8 @@ export default function BasketballWhatIfScenarios({
       return next;
     });
     setHasCalculated(false);
-  }, []);
+    clearCalculateError();
+  }, [clearCalculateError]);
 
   const handleCalculate = useCallback(() => {
     if (!selectedConference) return;
@@ -217,10 +223,11 @@ export default function BasketballWhatIfScenarios({
   const handleReset = useCallback(() => {
     setGameSelections(new Map());
     setHasCalculated(false);
+    clearCalculateError();
     if (selectedConference) {
       fetchBaseline(selectedConference);
     }
-  }, [selectedConference, fetchBaseline]);
+  }, [selectedConference, fetchBaseline, clearCalculateError]);
 
   const [isDownloadingCSV, setIsDownloadingCSV] = useState(false);
 
@@ -439,6 +446,16 @@ export default function BasketballWhatIfScenarios({
                 </button>
               )}
             </div>
+            {/* A failed Calculate used to show nothing, so visitors kept
+                pressing it (one visit on Dec 19 sent ten rejected requests). */}
+            {calculateError && (
+              <p
+                role="alert"
+                className="mt-2 text-sm text-red-700 dark:text-red-300"
+              >
+                {calculateErrorMessage(calculateError)}
+              </p>
+            )}
           </div>
 
           {/* Team Detail: Next Game Impact + What If Summary - desktop only */}

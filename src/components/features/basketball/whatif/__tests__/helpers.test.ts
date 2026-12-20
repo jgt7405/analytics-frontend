@@ -1,5 +1,5 @@
 import type { NcaaAllTeam, WhatIfTeamResult } from "@/hooks/useBasketballWhatIf";
-import { firstPlaceProb, getDeltaColor, getStandingProb, ncaaAllTeamResult, top4Prob, top8Prob } from "../helpers";
+import { calculateErrorMessage, firstPlaceProb, getDeltaColor, getStandingProb, ncaaAllTeamResult, top4Prob, top8Prob } from "../helpers";
 
 const team = (probs: Record<number, number>): WhatIfTeamResult =>
   ({
@@ -43,5 +43,24 @@ describe("what-if helpers", () => {
       average_seed: 2,
     });
     expect(ncaaAllTeamResult(row, "whatif").ncaa_at_large_pct).toBe(0);
+  });
+});
+
+describe("calculateErrorMessage", () => {
+  const failure = (message: string, status?: number) => Object.assign(new Error(message), { status });
+
+  it("gives plain advice for a request turned away as invalid", () => {
+    expect(calculateErrorMessage(failure("Invalid request body: selections.0.game_id Invalid input", 400))).toMatch(/Reset/);
+    expect(calculateErrorMessage(failure("Unknown conference: X", 400))).not.toMatch(/Unknown conference/);
+  });
+
+  it("keeps messages already written for visitors", () => {
+    expect(calculateErrorMessage(failure("Slow down", 429))).toBe("Slow down");
+    expect(calculateErrorMessage(failure("The calculator is busy", 503))).toBe("The calculator is busy");
+    expect(calculateErrorMessage(failure("No connection"))).toBe("No connection");
+  });
+
+  it("falls back when there is no message", () => {
+    expect(calculateErrorMessage(failure("", 500))).toMatch(/try again/);
   });
 });
