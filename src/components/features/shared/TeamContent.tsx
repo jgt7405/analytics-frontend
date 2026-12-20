@@ -122,6 +122,12 @@ export interface TeamContentConfig<TData, THistory> {
   getTeamInfo: (data: TData) => TeamInfoLike;
   /** Rank shown after the team name in the h1 ("" to hide). */
   getRankLabel: (info: TeamInfoLike) => string;
+  /**
+   * Record including postseason games, or null when there is none to show
+   * (archive seasons, sports without one). When given, the record box shows
+   * "Regular" in place of "Overall" and adds it as a third stat, "Full".
+   */
+  getFullRecord?: (data: TData, season?: string) => string | null;
   /** Third header stat (bid percentage). */
   bidLabel: string;
   getBidDisplay: (info: TeamInfoLike) => string;
@@ -361,20 +367,18 @@ export default function TeamContent<TData, THistory>({
     </div>
   );
 
-  const statPair = (
-    a: { value: string; label: string },
-    b: { value: string; label: string },
-    mobile: boolean,
-  ) => (
+  type Stat = { value: string; label: string; title?: string };
+  const statGroup = (stats: Stat[], mobile: boolean, grow = "flex-1") => (
     <div
-      className={`${config.modernCards ? MODERN_NESTED_CARD_CLASS : LEGACY_CARD_CLASS} ${mobile ? "p-3 flex-1" : "p-4"}`}
+      className={`${config.modernCards ? MODERN_NESTED_CARD_CLASS : LEGACY_CARD_CLASS} ${mobile ? `p-3 ${grow}` : "p-4"}`}
       style={config.modernCards ? undefined : LEGACY_CARD_STYLE}
     >
-      <div className={mobile ? "flex gap-3" : "flex gap-4"}>
-        {[a, b].map((stat) => (
+      <div className={mobile ? (stats.length > 2 ? "flex gap-2" : "flex gap-3") : "flex gap-4"}>
+        {stats.map((stat) => (
           <div
             key={stat.label}
             className={mobile ? "text-center flex-1" : "text-center"}
+            title={stat.title}
           >
             <div
               className={`${mobile ? "text-base" : "text-lg"} font-semibold text-gray-700 dark:text-gray-200`}
@@ -392,18 +396,33 @@ export default function TeamContent<TData, THistory>({
     </div>
   );
 
-  const recordStats = statPair(
-    { value: teamInfo.overall_record, label: "Overall" },
-    { value: teamInfo.conference_record, label: "Conference" },
+  // With a full-season record the box holds three stats; on a phone it
+  // takes 3/5 of the row (the bid box keeps two) and says "Conf".
+  const fullRecord = config.getFullRecord?.(teamData, season) ?? null;
+  const recordStats = statGroup(
+    fullRecord
+      ? [
+          { value: teamInfo.overall_record, label: "Regular", title: "Regular season, including any conference championship game" },
+          { value: teamInfo.conference_record, label: isMobile ? "Conf" : "Conference" },
+          { value: fullRecord, label: "Full", title: "Including bowl and College Football Playoff games" },
+        ]
+      : [
+          { value: teamInfo.overall_record, label: "Overall" },
+          { value: teamInfo.conference_record, label: "Conference" },
+        ],
     isMobile,
+    fullRecord ? "flex-[3]" : "flex-1",
   );
-  const bidStats = statPair(
-    { value: config.getBidDisplay(teamInfo), label: config.bidLabel },
-    {
-      value: teamInfo.average_seed ? teamInfo.average_seed.toFixed(1) : "-",
-      label: "Avg Seed",
-    },
+  const bidStats = statGroup(
+    [
+      { value: config.getBidDisplay(teamInfo), label: config.bidLabel },
+      {
+        value: teamInfo.average_seed ? teamInfo.average_seed.toFixed(1) : "-",
+        label: "Avg Seed",
+      },
+    ],
     isMobile,
+    fullRecord ? "flex-[2]" : "flex-1",
   );
 
   const teamTitle = (mobile: boolean) => (

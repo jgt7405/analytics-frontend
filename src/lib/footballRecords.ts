@@ -38,3 +38,21 @@ export function regConfRecord(team: FootballStanding): {
     winPct: team.actual_conference_win_pct ?? undefined,
   };
 }
+
+/**
+ * The team page's full-season record: its overall record (regular season
+ * plus any conference championship game, from football_schedule) with the
+ * bowl and CFP games added. The pipeline keeps those in their own table
+ * (postseason_schedule), so they are never already counted. A game counts
+ * once it has a W or L. Null when the overall record isn't "W-L".
+ */
+export function fullSeasonRecord(
+  overallRecord: string,
+  postseason: readonly { status: string }[],
+): string | null {
+  const match = /^(\d+)-(\d+)$/.exec(overallRecord.trim());
+  if (!match) return null;
+  const wins = Number(match[1]) + postseason.filter((g) => g.status === "W").length;
+  const losses = Number(match[2]) + postseason.filter((g) => g.status === "L").length;
+  return `${wins}-${losses}`;
+}

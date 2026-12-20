@@ -14,6 +14,7 @@ import FootballTeamSeedProjections from "@/components/features/football/Football
 import FootballTeamWinValues from "@/components/features/football/FootballTeamWinValues";
 import { useFootballTeam, FootballTeamData } from "@/hooks/useFootballTeam";
 import { useFootballTeamAllHistory } from "@/hooks/useFootballTeamAllHistory";
+import { fullSeasonRecord } from "@/lib/footballRecords";
 import dynamic from "next/dynamic";
 import {
   getFootballSeasonLabel,
@@ -247,6 +248,10 @@ const FOOTBALL_TEAM: TeamContentConfig<FootballTeamData, History> = {
     const rank = (info as { sagarin_rank?: number }).sagarin_rank;
     return rank && rank !== 999 ? `#${rank}` : "";
   },
+  // Bowl and CFP games come only with the current season, so an archive
+  // season keeps the single Overall record.
+  getFullRecord: (data, season) =>
+    season ? null : fullSeasonRecord(data.team_info.overall_record, data.postseason_schedule ?? []),
   bidLabel: "CFP Bid",
   getBidDisplay: (info) => {
     const pct = (info as { cfp_bid_pct?: number }).cfp_bid_pct;
