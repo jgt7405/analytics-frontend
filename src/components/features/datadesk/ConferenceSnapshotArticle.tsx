@@ -24,6 +24,11 @@ function Figure({ figure }: { figure: SnapshotFigure }) {
   const { mobile, wide } = figure;
   return (
     <div className="mx-auto w-full" style={{ maxWidth: displayWidth }}>
+      {figure.title && (
+        <h3 className="mb-4 mt-0 text-xl font-bold leading-snug tracking-[-0.015em] text-[#071D43] md:text-2xl dark:text-white">
+          {figure.title}
+        </h3>
+      )}
       <figure className="m-0 w-full">
         <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200/70 dark:ring-slate-700">
           {mobile && (
@@ -158,6 +163,11 @@ export default function ConferenceSnapshotArticle({
                 DataDesk <span className="mx-1.5 text-slate-300">/</span>{" "}
                 {sportLabel} <span className="mx-1.5 text-slate-300">/</span>{" "}
                 Conference Snapshot
+                {snapshot.draft && (
+                  <span className="ml-3 rounded-full bg-[#E1F5F8] px-2.5 py-1 tracking-[0.1em] text-[#071D43]">
+                    Draft
+                  </span>
+                )}
               </p>
               <div className="mt-3 flex items-center gap-4">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ring-1 ring-inset ring-slate-200 bg-white p-2 shadow-sm md:h-14 md:w-14">

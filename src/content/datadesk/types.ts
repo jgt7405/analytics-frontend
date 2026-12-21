@@ -12,6 +12,8 @@ export interface SnapshotFigure {
   width: number;
   height: number;
   alt: string;
+  /** Takeaway shown above the figure, for sections with more than one. */
+  title?: string;
   /** Display width for tightly cropped figures. */
   displayWidth?: number;
   /** Analysis that belongs directly below this figure. */
@@ -44,6 +46,8 @@ export interface SnapshotStat {
 }
 
 export interface ConferenceSnapshot {
+  /** Reachable by its URL, but labeled a draft, noindex and not in the sitemap. */
+  draft?: boolean;
   sport: "basketball" | "football";
   /** Conference display name, e.g. "Big East". */
   conference: string;

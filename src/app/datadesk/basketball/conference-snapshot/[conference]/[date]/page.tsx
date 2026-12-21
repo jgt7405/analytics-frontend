@@ -41,6 +41,7 @@ export async function generateMetadata({
     title,
     description: snapshot.description,
     alternates: { canonical: path },
+    ...(snapshot.draft ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       type: "article",
       title,

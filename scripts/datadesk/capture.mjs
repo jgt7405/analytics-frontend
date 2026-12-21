@@ -1,0 +1,228 @@
+#!/usr/bin/env node
+// Captures every figure of a DataDesk conference snapshot from the live pages
+// and prints the size of each, ready to paste into the snapshot file.
+//
+//   npm run build && npx next start -p 3100 &
+//   node scripts/datadesk/capture.mjs scripts/datadesk/big-12-2026-12-21.mjs [figure ...]
+//
+// The config names the conference, the image folder and the editorial choices
+// (tiers, teams to emphasize). It stops if the newest projections aren't from
+// the config's dataDate, so one article can't mix two days of numbers.
+
+import { existsSync, mkdirSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import { chromium } from "@playwright/test";
+import sharp from "sharp";
+
+const [configPath, ...only] = process.argv.slice(2);
+if (!configPath) throw new Error("Usage: capture.mjs <config.mjs> [figure ...]");
+const config = (await import(pathToFileURL(resolve(configPath)).href)).default;
+const base = process.env.DATADESK_BASE ?? "http://localhost:3100";
+const outDir = join("public/datadesk/basketball/conference-snapshot", config.conferenceSlug, config.date);
+const confQuery = `?conf=${encodeURIComponent(config.conference)}`;
+
+const history = await fetch(`${base}/api/proxy/standings/${encodeURIComponent(config.conference)}/history/`).then((r) => r.json());
+const newest = history.first_place_data.reduce((max, row) => (row.date > max ? row.date : max), "");
+if (newest !== config.dataDate) {
+  throw new Error(`Newest projections are from ${newest}, but this snapshot is written from ${config.dataDate}.`);
+}
+
+const PREINSTALLED = "/opt/pw-browsers/chromium";
+const browser = await chromium.launch({
+  executablePath: existsSync(PREINSTALLED) ? PREINSTALLED : undefined,
+});
+
+async function openPage(path, { mobile = false } = {}) {
+  const page = await browser.newPage({
+    viewport: mobile ? { width: 430, height: 2000 } : { width: 1440, height: 2000 },
+    deviceScaleFactor: mobile ? 3 : 2,
+    reducedMotion: "reduce",
+  });
+  for (const { url, edit } of config.patches ?? []) {
+    await page.route(url, async (route) => {
+      const response = await route.fetch();
+      const json = await response.json();
+      edit(json);
+      await route.fulfill({ response, json });
+    });
+  }
+  await page.goto(`${base}${path}`, { waitUntil: "load" });
+  await page.waitForLoadState("networkidle").catch(() => {});
+  await page.evaluate(() => document.fonts.ready);
+  await page.addStyleTag({
+    content: "header.main-header, nextjs-portal, .conference-selector-inline, select { visibility: hidden !important }",
+  });
+  return page;
+}
+
+/**
+ * Saves the area from the top of `from` to the bottom of `to`, blank edges
+ * trimmed. Not a full-page screenshot: that resizes the page, which restarts
+ * the charts' line animation and cuts the lines short.
+ */
+async function save(page, name, from, to, pad = 12) {
+  await from.evaluate((el) => window.scrollBy(0, el.getBoundingClientRect().top - 60));
+  // Logos load lazily; a capture taken early leaves gaps.
+  await from.evaluate(async () => {
+    const images = [...document.images].filter((img) => {
+      const { top, bottom } = img.getBoundingClientRect();
+      return bottom > 0 && top < innerHeight;
+    });
+    images.forEach((img) => (img.loading = "eager"));
+    await Promise.all(images.map((img) => img.decode().catch(() => {})));
+  });
+  const [a, b] = [await from.boundingBox(), await to.boundingBox()];
+  const left = Math.min(a.x, b.x);
+  const right = b.x + b.width;
+  const bottom = b.y + b.height;
+  if (bottom > page.viewportSize().height) throw new Error(`${name} is taller than the viewport`);
+  const png = await page.screenshot({ clip: { x: left, y: a.y, width: right - left, height: bottom - a.y } });
+  const scale = page.viewportSize().width < 600 ? 3 : 2;
+  const trimmed = await sharp(png).flatten({ background: "#fff" }).trim({ background: "#fff", threshold: 12 }).toBuffer();
+  const edge = { top: pad * scale, bottom: pad * scale, left: pad * scale, right: pad * scale };
+  const info = await sharp(trimmed).extend({ ...edge, background: "#fff" }).webp({ quality: 88 }).toFile(join(outDir, `${name}.webp`));
+  console.log(`"${name}.webp", ${info.width}, ${info.height},`);
+}
+
+const heading = (page, text) => page.locator("h1, h2, h3").filter({ hasText: text }).first();
+
+/** The smallest block around a heading that also holds `inner`. */
+const blockWith = (page, text, inner) =>
+  page.locator("div, section").filter({ has: heading(page, text) }).filter({ has: page.locator(inner) }).last();
+
+/** Waits until a chart stops redrawing: lines animate in, and an early capture cuts them short. */
+async function settled(canvas) {
+  let previous = "";
+  let same = 0;
+  for (let i = 0; i < 60 && same < 4; i++) {
+    await canvas.page().waitForTimeout(400);
+    const now = await canvas.evaluate((el) => el.toDataURL());
+    same = now === previous ? same + 1 : 0;
+    previous = now;
+  }
+  if (same < 4) throw new Error("chart never finished drawing");
+}
+
+async function historyChart(name, path, title, emphasize, mobile) {
+  const page = await openPage(path, { mobile });
+  const card = blockWith(page, title, "canvas");
+    for (const chip of emphasize) {
+    // The comma keeps "Kansas" from matching Kansas State.
+    await card.locator(`button[aria-label^="${chip},"]`).click();
+  }
+  await page.mouse.move(0, 0);
+  await settled(card.locator("canvas").first());
+  await save(page, mobile ? `${name}-mobile` : name, heading(page, title), card.locator("canvas").first().locator("xpath=.."));
+  await page.close();
+}
+
+async function tableFigure(name, path, title, inner = "table") {
+  const page = await openPage(path);
+  const block = blockWith(page, title, inner);
+  await save(page, name, heading(page, title), block.locator(inner).first());
+  await page.close();
+}
+
+async function winsTiers() {
+  const page = await openPage(`/basketball/wins/${confQuery}`);
+  const plot = page.locator("section.box-whisker-container [data-screenshot-fit-content]");
+  await plot.waitFor();
+  await plot.evaluate((el, tiers) => {
+    const origin = el.getBoundingClientRect();
+    const logos = [...el.querySelectorAll("img")];
+    let start = 0;
+    for (const { label, count, color } of tiers) {
+      const first = logos[start].getBoundingClientRect();
+      const last = logos[start + count - 1].getBoundingClientRect();
+      start += count;
+      const box = document.createElement("div");
+      const x = Math.max(first.left + first.width / 2 - origin.left - 30, 1);
+      const width = last.left + last.width / 2 - origin.left + 30 - x;
+      box.style.cssText = `position:absolute;left:${x}px;width:${width}px;top:-34px;bottom:-8px;border:2px solid ${color};border-radius:14px;background:${color}0d;z-index:0`;
+      const tag = document.createElement("div");
+      tag.textContent = label;
+      tag.style.cssText = `position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:${color};color:#fff;font:700 12px/1 "Roboto Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;padding:6px 10px;border-radius:99px`;
+      box.append(tag);
+      el.prepend(box);
+    }
+  }, config.tiers);
+  // The card is page-wide; end it at the last team.
+  const card = page.locator("section.box-whisker-container");
+  await card.evaluate((el, plotRight) => {
+    el.style.width = `${plotRight - el.getBoundingClientRect().left + 8}px`;
+    el.style.border = "0";
+    el.style.boxShadow = "none";
+  }, await plot.evaluate((el) => el.getBoundingClientRect().right - 16));
+  await page.addStyleTag({ content: ".box-whisker-container, .box-whisker-container * { overflow: visible !important } .box-whisker-container [data-screenshot-hide] { visibility: hidden }" });
+  await save(page, "01-wins-tiers", card, card);
+  await page.close();
+}
+
+async function lanes() {
+  const page = await openPage("/basketball/conf-data/");
+  const plot = page.locator(".team-winprob-lanes-container [data-screenshot-fit-content]");
+  await plot.waitFor();
+  await plot.evaluate((el, logo) => {
+    for (const lane of el.lastElementChild.children) {
+      const images = [...lane.querySelectorAll("img")].map((img) => decodeURIComponent(img.src));
+      if (images.length && !images.some((src) => src.includes(logo))) lane.style.opacity = "0.3";
+    }
+  }, config.conferenceLogo);
+  await save(page, "08-winprob-lanes", heading(page, "Team Win Probability vs #100"), plot.locator("xpath=../.."));
+  await page.close();
+}
+
+async function nonConference() {
+  const page = await openPage("/basketball/conf-data/");
+  const table = page.locator(".nonconf-analysis-table table").first();
+  await table.waitFor();
+  await table.locator("tr").filter({ hasText: config.conference }).first().locator("td").first().click();
+  await page.waitForTimeout(800);
+  // The table scrolls inside its card; let the whole of it show.
+  await table.evaluate((el) => Object.assign(el.parentElement.style, { maxHeight: "none", overflow: "visible" }));
+  await save(page, "10-nonconf", table, table);
+  await page.close();
+}
+
+async function seasonInfo() {
+  const page = await openPage("/basketball/season-info/");
+  await page.locator("#bball-season-info-conference").selectOption(config.conference, { force: true });
+  await page.waitForTimeout(1000);
+  const tables = { "11a-best-wins": "Best Wins", "11b-upsets": "Biggest Upsets", "11c-worst-losses": "Worst Losses" };
+  for (const [name, title] of Object.entries(tables)) {
+    if (config.skip?.includes(name)) continue;
+    const block = blockWith(page, title, "table");
+    await block.getByRole("button", { name: "10", exact: true }).click();
+    await page.waitForTimeout(300);
+    await save(page, name, heading(page, title), block.locator("table"));
+  }
+  await page.close();
+}
+
+const standings = `/basketball/standings/${confQuery}`;
+const FIGURES = {
+  wins: winsTiers,
+  first: () => Promise.all([false, true].map((m) => historyChart("02-first-place-history", standings, "First Place Probability", config.contenders, m))),
+  progression: () => tableFigure("03-standings-progression", standings, "Projected Conference Standings Progression", ".standings-progression-table [class*=_grid]"),
+  schedule: () => tableFigure("04-schedule-difficulty", `/basketball/schedule/${confQuery}`, "Schedule Difficulty Summary"),
+  twv: () => tableFigure("05-twv", `/basketball/twv/${confQuery}`, "True Win Value"),
+  tourney: () => Promise.all([false, true].map((m) => historyChart("06-conf-tourney-history", `/basketball/conf-tourney/${confQuery}`, "Conference Champion Probability", config.contenders, m))),
+  seed: () => tableFigure("07-seed", `/basketball/seed/${confQuery}`, "NCAA Tournament Seed Projections"),
+  ceiling: () => tableFigure("07b-ceiling-floor", `/basketball/seed/${confQuery}`, "Tournament Seeding Ceiling/Floor", ".bball-ceiling-chart"),
+  lanes,
+  bids: () => Promise.all([false, true].map((m) => historyChart("09-bid-trends", "/basketball/conf-data/", "Conference Tournament Bid Trends", config.bidConferences, m))),
+  nonconf: nonConference,
+  games: seasonInfo,
+};
+
+mkdirSync(outDir, { recursive: true });
+const wanted = only.length ? only : (config.figures ?? Object.keys(FIGURES));
+const results = await Promise.allSettled(wanted.map((key) => FIGURES[key]()));
+await browser.close();
+results.forEach((result, i) => {
+  if (result.status === "rejected") {
+    console.error(`${wanted[i]}: ${result.reason.message}`);
+    process.exitCode = 1;
+  }
+});

@@ -53,7 +53,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   );
 
   // DataDesk snapshots are dated and never change once published.
-  const datadeskPages: MetadataRoute.Sitemap = CONFERENCE_SNAPSHOTS.map((snapshot) => ({
+  const datadeskPages: MetadataRoute.Sitemap = CONFERENCE_SNAPSHOTS.filter((s) => !s.draft).map((snapshot) => ({
     url: `${baseUrl}${conferenceSnapshotPath(snapshot)}`,
     lastModified: snapshot.date,
     changeFrequency: "yearly" as const,
