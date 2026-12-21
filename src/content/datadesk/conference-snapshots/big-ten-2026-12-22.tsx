@@ -80,7 +80,7 @@ const bigTen20261222: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "01-wins-tiers.webp", 2200, 1108,
+          "01-wins-tiers.webp", 2200, 1141,
           `Box-and-whisker chart of projected Big Ten conference wins, with teams boxed into five tiers: ${TIERS_ALT}`,
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles. Tier labels are ours.",
           live("wins"),
