@@ -3,6 +3,7 @@
 import FootballCompareSchedulesChart from "@/components/features/football/compare-schedules";
 import RankQuickSelect from "@/components/features/football/compare-schedules/RankQuickSelect";
 import { buildRankedLists } from "@/components/features/football/compare-schedules/rank-select";
+import type { TeamSchedule } from "@/components/features/football/compare-schedules/types";
 import { useFootballCompositeRatings } from "@/hooks/useFootballCompositeRatings";
 import { useFootballTWV } from "@/hooks/useFootballTWV";
 import PageLayoutWrapper from "@/components/layout/PageLayoutWrapper";
@@ -42,7 +43,7 @@ interface FootballTeamGame {
   opponent_primary_color?: string;
   location: string;
   status: string;
-  sag12_win_prob?: number;
+  sag12_win_prob?: number | null;
   team_conf?: string;
   team_conf_catg?: string;
 }
@@ -68,32 +69,9 @@ interface TeamData {
   };
   schedule: FootballTeamGame[];
   all_schedule_data: AllScheduleGame[];
-}
-
-interface SelectedTeam {
-  teamName: string;
-  teamLogo: string;
-  teamColor: string;
-  teamConference: string;
-  teamConfCategory?: string;
-  games: {
-    date: string;
-    opponent: string;
-    opponentLogo?: string;
-    opponentColor: string;
-    winProb: number;
-    status: string;
-    location: string;
-  }[];
-  allScheduleData: {
-    team: string;
-    opponent: string;
-    opponentColor: string;
-    winProb: number;
-    teamConference: string;
-    teamConfCategory?: string;
-    status: string;
-  }[];
+  // Bowl and CFP games: the team's own, and every team's.
+  postseason_schedule?: FootballTeamGame[];
+  all_postseason_data?: AllScheduleGame[];
 }
 
 const MAX_SELECTED_TEAMS = 12;
@@ -109,30 +87,41 @@ const PRIORITY_CONFERENCES = [
   "Southeastern",
 ];
 
-function toSelectedTeam(teamData: TeamData): SelectedTeam {
+function toGame(game: FootballTeamGame): TeamSchedule["games"][number] {
+  return {
+    date: game.date,
+    opponent: game.opponent,
+    opponentLogo: game.opponent_logo,
+    opponentColor: game.opponent_primary_color || "#9ca3af",
+    winProb: game.sag12_win_prob || 0.5,
+    status: game.status,
+    location: game.location,
+  };
+}
+
+function toLeagueGame(game: AllScheduleGame): TeamSchedule["allScheduleData"][number] {
+  return {
+    team: game.team,
+    opponent: game.opponent,
+    opponentColor: game.opponent_primary_color || "#9ca3af",
+    winProb: game.sag12_win_prob,
+    teamConference: game.team_conf,
+    teamConfCategory: game.team_conf_catg,
+    status: game.status,
+  };
+}
+
+function toSelectedTeam(teamData: TeamData): TeamSchedule {
   return {
     teamName: teamData.team_info.team_name,
     teamLogo: teamData.team_info.logo_url,
     teamColor: teamData.team_info.primary_color || "#000000",
     teamConference: teamData.team_info.conference,
-    games: teamData.schedule.map((game) => ({
-      date: game.date,
-      opponent: game.opponent,
-      opponentLogo: game.opponent_logo,
-      opponentColor: game.opponent_primary_color || "#9ca3af",
-      winProb: game.sag12_win_prob || 0.5,
-      status: game.status,
-      location: game.location,
-    })),
-    allScheduleData: teamData.all_schedule_data.map((game) => ({
-      team: game.team,
-      opponent: game.opponent,
-      opponentColor: game.opponent_primary_color || "#9ca3af",
-      winProb: game.sag12_win_prob,
-      teamConference: game.team_conf,
-      teamConfCategory: game.team_conf_catg,
-      status: game.status,
-    })),
+    games: teamData.schedule.map(toGame),
+    allScheduleData: teamData.all_schedule_data.map(toLeagueGame),
+    // A postseason game without a rating has no difficulty to place it by.
+    postseasonGames: teamData.postseason_schedule?.filter((g) => g.sag12_win_prob).map(toGame),
+    allPostseasonData: teamData.all_postseason_data?.map(toLeagueGame),
   };
 }
 
@@ -141,7 +130,7 @@ export default function FootballCompareContent() {
     []
   );
   const [allTeams, setAllTeams] = useState<Team[]>([]);
-  const [selectedTeams, setSelectedTeams] = useState<SelectedTeam[]>([]);
+  const [selectedTeams, setSelectedTeams] = useState<TeamSchedule[]>([]);
   const markRankAdd = useCompareTracking("football", selectedTeams.map((t) => t.teamName));
   const [isLoadingInitial, setIsLoadingInitial] = useState(true);
   const [teamDataCache, setTeamDataCache] = useState<{

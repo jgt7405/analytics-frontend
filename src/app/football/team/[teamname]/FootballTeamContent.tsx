@@ -143,6 +143,8 @@ const SECTIONS: TeamSection<FootballTeamData>[] = [
       <FootballTeamScheduleDifficulty
         schedule={ctx.teamData.schedule}
         allScheduleData={ctx.teamData.all_schedule_data || []}
+        postseason={ctx.teamData.postseason_schedule}
+        allPostseasonData={ctx.teamData.all_postseason_data}
         teamConference={ctx.teamInfo.conference}
         logoUrl={ctx.teamInfo.logo_url}
         teamColor={ctx.teamInfo.primary_color}

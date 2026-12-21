@@ -9,6 +9,7 @@
 import { teamPagePathFromRoute } from "@/components/ui/TeamLogo";
 import { useHoverOrTapTooltip } from "@/hooks/useHoverOrTapTooltip";
 import { useResponsive } from "@/hooks/useResponsive";
+import type { FootballPostseasonGame } from "@/hooks/useFootballTeam";
 import { usePathname, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import {
@@ -16,6 +17,7 @@ import {
   CHART_WIDTH_MOBILE,
   COMPARISON_OPTIONS,
   GAME_OPTIONS,
+  POSTSEASON_OPTIONS,
   CHART_HEIGHT,
 } from "./constants";
 import {
@@ -27,6 +29,7 @@ import {
   gameRank,
   layoutGames,
   positionGames,
+  withPostseason,
 } from "./data";
 import { resizedLogoSrc } from "@/lib/logo-src";
 import DifficultyChart from "./DifficultyChart";
@@ -39,25 +42,36 @@ import type {
   FootballTeamGame,
   GameFilter,
   PositionedGame,
+  PostseasonFilter,
 } from "./types";
 
 interface FootballTeamScheduleDifficultyProps {
   schedule: FootballTeamGame[];
   allScheduleData: AllScheduleGame[];
+  /** The team's bowl and CFP games. */
+  postseason?: FootballPostseasonGame[];
+  /** Every team's bowl and CFP games, for the comparison group. */
+  allPostseasonData?: AllScheduleGame[];
   teamConference?: string;
   logoUrl?: string;
   teamColor?: string;
 }
 
+const NO_POSTSEASON: FootballPostseasonGame[] = [];
+const NO_LEAGUE_POSTSEASON: AllScheduleGame[] = [];
+
 export default function FootballTeamScheduleDifficulty({
-  schedule,
-  allScheduleData,
+  schedule: regularSchedule,
+  allScheduleData: allRegularData,
+  postseason = NO_POSTSEASON,
+  allPostseasonData = NO_LEAGUE_POSTSEASON,
   teamConference,
   logoUrl: _logoUrl,
   teamColor,
 }: FootballTeamScheduleDifficultyProps) {
   const [comparisonFilter, setComparisonFilter] = useState<ComparisonFilter>("all_fbs");
   const [gameFilter, setGameFilter] = useState<GameFilter>("all");
+  const [postseasonFilter, setPostseasonFilter] = useState<PostseasonFilter>("exclude");
   const {
     active: hoveredGame,
     pinned: tooltipPinned,
@@ -82,6 +96,18 @@ export default function FootballTeamScheduleDifficulty({
   const { width, isHydrated } = useResponsive();
   const isMobile = isHydrated && width <= 768;
   const CHART_WIDTH = isMobile ? CHART_WIDTH_MOBILE : CHART_WIDTH_DESKTOP;
+
+  // Nothing to include before the bowls are set, or in archived seasons.
+  const hasPostseason = postseason.length > 0 || allPostseasonData.length > 0;
+  const includePostseason = hasPostseason && postseasonFilter === "include";
+  const schedule = useMemo(
+    () => (includePostseason ? withPostseason(regularSchedule, postseason) : regularSchedule),
+    [includePostseason, regularSchedule, postseason],
+  );
+  const allScheduleData = useMemo(
+    () => (includePostseason ? [...allRegularData, ...allPostseasonData] : allRegularData),
+    [includePostseason, allRegularData, allPostseasonData],
+  );
 
   const teamGames = useMemo(
     () => filterTeamGames(schedule, allScheduleData, gameFilter),
@@ -149,6 +175,15 @@ export default function FootballTeamScheduleDifficulty({
           onSelect={setGameFilter}
           isMobile={isMobile}
         />
+        {hasPostseason && (
+          <FilterGroup
+            label="Postseason:"
+            options={POSTSEASON_OPTIONS}
+            selected={postseasonFilter}
+            onSelect={setPostseasonFilter}
+            isMobile={isMobile}
+          />
+        )}
       </div>
 
       <div className="relative mx-auto" style={{ width: CHART_WIDTH }}>

@@ -28,6 +28,9 @@ export interface TeamSchedule {
     teamConfCategory?: string;
     status: string;
   }[];
+  /** Bowl and CFP games: the team's own, and every team's. Absent in archived seasons. */
+  postseasonGames?: TeamSchedule["games"];
+  allPostseasonData?: TeamSchedule["allScheduleData"];
 }
 
 /** A shown game of a selected team, before its percentile is known. */

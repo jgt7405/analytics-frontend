@@ -14,6 +14,20 @@ import type {
   TeamStats,
 } from "./types";
 
+/** Whether any selected team's data has bowl or CFP games to include. */
+export function hasPostseasonGames(teams: TeamSchedule[]): boolean {
+  return teams.some((team) => !!team.postseasonGames?.length || !!team.allPostseasonData?.length);
+}
+
+/** The teams with bowl and CFP games added to their own and the league's games. */
+export function withPostseason(teams: TeamSchedule[]): TeamSchedule[] {
+  return teams.map((team) => ({
+    ...team,
+    games: [...team.games, ...(team.postseasonGames ?? [])],
+    allScheduleData: [...team.allScheduleData, ...(team.allPostseasonData ?? [])],
+  }));
+}
+
 /** Every selected team's games with a win probability, filtered by result. */
 export function filterTeamGames(teams: TeamSchedule[], gameFilter: GameFilter): TeamGame[] {
   return teams.flatMap((team, teamIndex) =>

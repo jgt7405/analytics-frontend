@@ -9,6 +9,7 @@ import {
   gameRank,
   layoutGames,
   positionGames,
+  withPostseason,
 } from "../data";
 import type { AllScheduleGame, FootballTeamGame } from "../types";
 
@@ -139,5 +140,24 @@ describe("stats and tooltip figures", () => {
     expect(formatGameDate("09/06")).toBe("Sep 6");
     expect(formatGameDate("")).toBe("TBD");
     expect(formatGameDate("13/01")).toBe("TBD");
+  });
+});
+
+describe("withPostseason", () => {
+  const schedule = [game({ opponent: "A", status: "W" })];
+  const postseason = [
+    { date: "12/19", opponent: "Bowl", location: "Neutral", status: "2026-12-19", sag12_win_prob: 0.4, opp_rnk: 9 },
+    { date: "01/01", opponent: "Unrated", location: "Neutral", status: "2027-01-01", sag12_win_prob: null },
+  ];
+
+  it("adds the bowl and CFP games after the regular season", () => {
+    const games = withPostseason(schedule, postseason);
+    expect(games.map((g) => g.opponent)).toEqual(["A", "Bowl", "Unrated"]);
+    expect(games[1].sagarin_rank).toBe(9);
+  });
+
+  it("shows an upcoming bowl under Remaining, and drops games without a win probability", () => {
+    const shown = filterTeamGames(withPostseason(schedule, postseason), [], "remaining");
+    expect(shown.map((g) => g.opponent)).toEqual(["Bowl"]);
   });
 });

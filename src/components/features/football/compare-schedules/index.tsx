@@ -5,7 +5,9 @@
 // probability of a #12-rated team). The calculations are in data.ts.
 
 import { useEffect, useMemo, useState } from "react";
+import { POSTSEASON_OPTIONS } from "../team-schedule-difficulty/constants";
 import FilterGroup from "../team-schedule-difficulty/FilterGroup";
+import type { PostseasonFilter } from "../team-schedule-difficulty/types";
 import { CHART_HEIGHT, COLUMN_WIDTH, COMPARISON_OPTIONS, GAME_OPTIONS, MARGIN } from "./constants";
 import {
   comparisonGames,
@@ -13,8 +15,10 @@ import {
   computeTeamStats,
   difficultyRank,
   filterTeamGames,
+  hasPostseasonGames,
   layoutGames,
   percentilePosition,
+  withPostseason,
 } from "./data";
 import GameTooltip from "./GameTooltip";
 import Legend from "./Legend";
@@ -26,15 +30,22 @@ interface CompareSchedulesChartProps {
   teams: TeamSchedule[];
 }
 
-export default function FootballCompareSchedulesChart({ teams }: CompareSchedulesChartProps) {
+export default function FootballCompareSchedulesChart({ teams: selectedTeams }: CompareSchedulesChartProps) {
   const [comparisonFilter, setComparisonFilter] = useState<ComparisonFilter>("all_fbs");
   const [gameFilter, setGameFilter] = useState<GameFilter>("all");
+  const [postseasonFilter, setPostseasonFilter] = useState<PostseasonFilter>("exclude");
   const [hoveredGame, setHoveredGame] = useState<PositionedGame | null>(null);
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
     setIsDark(window.matchMedia("(prefers-color-scheme: dark)").matches);
   }, []);
+
+  const hasPostseason = hasPostseasonGames(selectedTeams);
+  const teams = useMemo(
+    () => (postseasonFilter === "include" ? withPostseason(selectedTeams) : selectedTeams),
+    [postseasonFilter, selectedTeams],
+  );
 
   const CHART_WIDTH = MARGIN.left + teams.length * COLUMN_WIDTH + MARGIN.right;
   const PLOT_WIDTH = teams.length * COLUMN_WIDTH;
@@ -87,6 +98,15 @@ export default function FootballCompareSchedulesChart({ teams }: CompareSchedule
           onSelect={setGameFilter}
           isMobile={false}
         />
+        {hasPostseason && (
+          <FilterGroup
+            label="Postseason:"
+            options={POSTSEASON_OPTIONS}
+            selected={postseasonFilter}
+            onSelect={setPostseasonFilter}
+            isMobile={false}
+          />
+        )}
       </div>
 
       {/* Chart */}

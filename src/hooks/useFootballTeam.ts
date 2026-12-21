@@ -57,9 +57,9 @@ interface FootballTeamGame {
   team_conf_catg?: string;
 }
 
-// A bowl or CFP game. Kept out of `schedule` (which schedule difficulty and
-// win values read) so it can't move them; the team schedule and schedule
-// chart show it alongside the regular season.
+// A bowl or CFP game. Kept out of `schedule` (which win values read) so it
+// can't move them; the team schedule and schedule chart show it alongside the
+// regular season, and schedule difficulty when the visitor includes it.
 export interface FootballPostseasonGame {
   date: string;
   opponent: string;
@@ -73,7 +73,19 @@ export interface FootballPostseasonGame {
   opp_points?: number | null;
   team_win_prob?: number | null;
   sag12_win_prob?: number | null;
+  opp_rating?: number | null;
   conf?: string;
+}
+
+interface FootballLeagueGame {
+  team: string;
+  opponent: string;
+  opponent_primary_color?: string;
+  sag12_win_prob: number;
+  opp_rating?: number;
+  team_conf: string;
+  team_conf_catg: string;
+  status: string;
 }
 
 export interface FootballTeamData {
@@ -83,15 +95,9 @@ export interface FootballTeamData {
   postseason_schedule?: FootballPostseasonGame[];
   // Optional: omitted from the SSR payload to keep the crawlable HTML light;
   // the client refetches the full dataset (see initialDataUpdatedAt below).
-  all_schedule_data?: Array<{
-    team: string;
-    opponent: string;
-    opponent_primary_color?: string;
-    sag12_win_prob: number;
-    team_conf: string;
-    team_conf_catg: string;
-    status: string;
-  }>;
+  all_schedule_data?: FootballLeagueGame[];
+  // Every team's bowl / CFP games, like all_schedule_data.
+  all_postseason_data?: FootballLeagueGame[];
 }
 
 export const useFootballTeam = (

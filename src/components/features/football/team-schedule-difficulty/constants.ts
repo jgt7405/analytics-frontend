@@ -1,4 +1,4 @@
-import type { ComparisonFilter, GameFilter } from "./types";
+import type { ComparisonFilter, GameFilter, PostseasonFilter } from "./types";
 
 export const CHART_HEIGHT = 450;
 export const CHART_WIDTH_DESKTOP = 380;
@@ -19,4 +19,9 @@ export const GAME_OPTIONS = [
   { value: "wins" as GameFilter, label: "Wins" },
   { value: "losses" as GameFilter, label: "Losses" },
   { value: "remaining" as GameFilter, label: "Remaining" },
+];
+
+export const POSTSEASON_OPTIONS = [
+  { value: "exclude" as PostseasonFilter, label: "Exclude" },
+  { value: "include" as PostseasonFilter, label: "Include" },
 ];

@@ -5,8 +5,10 @@ import {
   computeTeamStats,
   difficultyRank,
   filterTeamGames,
+  hasPostseasonGames,
   layoutGames,
   percentilePosition,
+  withPostseason,
 } from "../data";
 import type { AllScheduleGame, TeamSchedule } from "../types";
 
@@ -116,5 +118,22 @@ describe("layoutGames", () => {
     for (let i = 1; i < few.length; i++) expect(few[i] - few[i - 1]).toBeGreaterThanOrEqual(32);
     const many = layoutGames(games).map((g) => g.adjustedY);
     expect(Math.max(...many)).toBeLessThanOrEqual(MARGIN.top + PLOT_HEIGHT - 15 + 1e-9);
+  });
+});
+
+describe("withPostseason", () => {
+  it("adds each team's own and the league's postseason games", () => {
+    const upcoming = { status: "2026-12-19" };
+    const teams = [
+      { ...team("Alabama", [game({ opponent: "A" })], [league({})]), postseasonGames: [game({ opponent: "Bowl", ...upcoming })], allPostseasonData: [league(upcoming)] },
+      team("Toledo", [game({ opponent: "B" })]),
+    ];
+    expect(hasPostseasonGames(teams)).toBe(true);
+    const included = withPostseason(teams);
+    expect(filterTeamGames(included, "all").map((g) => g.opponent)).toEqual(["A", "Bowl", "B"]);
+    expect(comparisonGames(included, [], "all_fbs", "remaining")).toHaveLength(1);
+    // The regular-season view is untouched.
+    expect(comparisonGames(teams, [], "all_fbs", "remaining")).toHaveLength(0);
+    expect(hasPostseasonGames([team("Toledo", [game({})])])).toBe(false);
   });
 });

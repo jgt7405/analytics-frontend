@@ -53,3 +53,5 @@ export interface Percentile {
 
 export type ComparisonFilter = "all_fbs" | "power_4" | "non_power_4" | "conference";
 export type GameFilter = "all" | "completed" | "wins" | "losses" | "remaining";
+/** Whether bowl and CFP games count (compare-schedules uses it too). */
+export type PostseasonFilter = "exclude" | "include";

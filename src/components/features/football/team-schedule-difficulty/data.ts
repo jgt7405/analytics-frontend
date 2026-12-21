@@ -3,6 +3,7 @@
 // layout, summary stats and the tooltip's rank. No React; index.tsx
 // memoizes each step.
 
+import type { FootballPostseasonGame } from "@/hooks/useFootballTeam";
 import { MARGIN, PLOT_HEIGHT } from "./constants";
 import type {
   AllScheduleGame,
@@ -14,6 +15,27 @@ import type {
   PositionedGame,
   TeamStats,
 } from "./types";
+
+/** The regular season followed by the team's bowl and CFP games. */
+export function withPostseason(
+  schedule: FootballTeamGame[],
+  postseason: FootballPostseasonGame[],
+): FootballTeamGame[] {
+  return [
+    ...schedule,
+    ...postseason.map((game) => ({
+      date: game.date,
+      opponent: game.opponent,
+      opponent_logo: game.opponent_logo,
+      opponent_primary_color: game.opponent_primary_color,
+      location: game.location,
+      status: game.status,
+      sag12_win_prob: game.sag12_win_prob ?? undefined,
+      opp_rating: game.opp_rating ?? undefined,
+      sagarin_rank: game.opp_rnk ?? undefined,
+    })),
+  ];
+}
 
 /** The team's games with a win probability, filtered by result. */
 export function filterTeamGames(

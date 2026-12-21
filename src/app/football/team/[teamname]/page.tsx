@@ -55,10 +55,10 @@ export default async function FootballTeamPage({
 async function FootballTeam({ teamname, teamName }: { teamname: string; teamName: string }) {
   const { data, missing } = await getFootballTeamPageServer(teamName);
   if (missing) notFound();
-  // Strip the league-wide all_schedule_data from the SSR payload — it's only
+  // Strip the league-wide game lists from the SSR payload — they're only
   // used by client-side charts, which refetch the full dataset on mount (see
   // initialDataUpdatedAt in useFootballTeam). Keeps the crawlable HTML light.
-  const initialData = data && { ...data, all_schedule_data: undefined };
+  const initialData = data && { ...data, all_schedule_data: undefined, all_postseason_data: undefined };
   return (
     <>
       <Suspense fallback={null}>
