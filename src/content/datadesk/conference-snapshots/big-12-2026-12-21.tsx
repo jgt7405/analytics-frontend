@@ -1,7 +1,7 @@
 // State of the Big 12, December 21, 2026. Numbers and images are from that
 // morning's projections (1,000 simulated seasons), before that day's games.
-// Figures: scripts/datadesk/big-12-2026-12-21.mjs. Anything marked mayDrop
-// shows in red while we decide whether to keep it.
+// Figures: scripts/datadesk/big-12-2026-12-21.mjs. No CWV section: nobody has
+// played a league game yet.
 
 import Link from "next/link";
 import { conferencePagePath } from "@/lib/conference-pages";
@@ -141,7 +141,6 @@ const big1220261221: ConferenceSnapshot = {
       id: "finish-history",
       kicker: "Projected finish over time",
       heading: "The bottom five haven't changed since October, but the middle keeps moving",
-      mayDrop: true,
       figures: [
         fig(
           "03b-finish-history.webp", 2428, 1234,
@@ -311,38 +310,6 @@ const big1220261221: ConferenceSnapshot = {
       ),
     },
     {
-      id: "cwv",
-      kicker: "Conference Win Value",
-      heading: "Everyone starts at zero, and West Virginia and TCU get their hardest game first",
-      mayDrop: true,
-      figures: [
-        fig(
-          "05b-cwv.webp", 2106, 2130,
-          "Conference Win Value table for the Big 12. All 16 teams are 0-0 with a value of 0.0. Each team's 18 league games are listed by date from hardest to easiest, with the January 2 openers highlighted.",
-          "Each team's 18 league games, hardest at the top. The highlighted games are the January 2 openers.",
-          live("cwv"),
-          { wide: true, displayWidth: 900 },
-        ),
-      ],
-      body: (
-        <>
-          <p>
-            CWV compares your league wins with what a .500 team would have
-            against the same schedule. Nobody has played a league game yet, so
-            all 16 teams are sitting at 0.0.
-          </p>
-          <p>
-            What you can see is who has the rough start. All 16 teams play on
-            January 2, and <strong>West Virginia</strong> (at Kansas) and{" "}
-            <strong>TCU</strong> (at Houston) open with their hardest game of
-            the whole league season. <strong>Baylor</strong> and{" "}
-            <strong>UCF</strong> get their easiest, at home against Kansas State
-            and Utah.
-          </p>
-        </>
-      ),
-    },
-    {
       id: "vs-100",
       kicker: "Depth vs. the nation",
       heading: "Three of the country's four highest-rated teams are in the Big 12",
@@ -410,7 +377,6 @@ const big1220261221: ConferenceSnapshot = {
       id: "conf-tourney",
       kicker: "Conference tournament",
       heading: "Houston's lead in the Big 12 tournament odds is down to five points",
-      mayDrop: true,
       figures: [
         fig(
           "06-conf-tourney-history.webp", 2443, 1236,
@@ -526,7 +492,6 @@ const big1220261221: ConferenceSnapshot = {
           "/basketball/season-info/",
           {
             title: "Kansas State pulled off the league's two biggest upsets",
-            mayDrop: true,
             wide: true,
             displayWidth: 820,
             commentary: (

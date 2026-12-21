@@ -5,7 +5,7 @@ export default {
   conferenceLogo: "Big_12",
   date: "2026-12-21",
   dataDate: "2026-12-21",
-  figures: ["wins", "first", "progression", "finish", "schedule", "twv", "cwv", "tourney", "seed", "ceiling", "lanes", "bids", "nonconf", "games"],
+  figures: ["wins", "first", "progression", "finish", "schedule", "twv", "tourney", "seed", "ceiling", "lanes", "bids", "nonconf", "games"],
   contenders: ["Houston", "Kansas", "Arizona"],
   bidConferences: ["Big 12", "SEC", "Big Ten"],
   // In projected-win order; the counts add up to the 16 teams.
