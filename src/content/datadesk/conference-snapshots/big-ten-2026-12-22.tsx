@@ -16,15 +16,15 @@ const matchup = matchupBuilder(
 
 const fig = figureBuilder(IMG);
 
-const TIERS_ALT = "Runaway (Illinois), Chase Pack (Indiana, UCLA, Michigan State, Nebraska, USC), Bubble Battle (Ohio State, Iowa, Michigan, Minnesota, Purdue), Long Shots (Rutgers, Maryland, Oregon, Wisconsin) and Playing for Pride (Washington, Penn State, Northwestern)";
+const TIERS_ALT = "Runaway (Illinois), Unbeaten (Indiana), Chase Pack (UCLA, Michigan State, Nebraska, USC), Bubble Battle (Ohio State, Iowa, Michigan, Minnesota, Purdue), Long Shots (Rutgers, Maryland, Oregon, Wisconsin) and Playing for Pride (Washington, Penn State, Northwestern)";
 
 const bigTen20261222: ConferenceSnapshot = {
   sport: "basketball",
   conference: "Big Ten",
   conferenceSlug: "big-ten",
   date: "2026-12-22",
-  title: "State of the Big Ten",
-  dek: "Illinois is running away with it. Behind the Illini, 17 teams are sorting out who joins them in March.",
+  title: "State of the Big Ten: Illinois Owns the Forecast, Indiana the Résumé",
+  dek: "The ratings-based projections say Illinois is running away with the league. The results so far say unbeaten Indiana has the best résumé in it.",
   description:
     "Where every Big Ten basketball team stands on December 22, 2026, and where 1,000 simulated seasons say they're headed: projected wins, standings, Conference Win Value (CWV), TWV, title odds, NCAA seeds, seeding ceilings and floors, and the season's best wins and worst losses.",
   stats: [
@@ -41,7 +41,7 @@ const bigTen20261222: ConferenceSnapshot = {
     {
       value: "+0.9",
       label: "Indiana's Conference Win Value, the league's best",
-      note: "2-0 in games a .500 team would split",
+      note: "13-0 overall, and 2nd nationally in TWV",
     },
     {
       value: "34%",
@@ -53,7 +53,7 @@ const bigTen20261222: ConferenceSnapshot = {
     {
       id: "wins",
       kicker: "Projected conference wins",
-      heading: "One runaway, a five-team chase and a crowded bubble",
+      heading: "A runaway, an unbeaten challenger and a crowded bubble",
       body: (
         <>
           <p>
@@ -63,8 +63,15 @@ const bigTen20261222: ConferenceSnapshot = {
             great season, at the 95th percentile.
           </p>
           <p>
-            Behind Illinois, five teams in the Chase Pack sit between 13.1 and
-            15.6 projected wins. Then comes the Bubble Battle: five teams
+            <strong>Indiana</strong> gets a tier of its own. At 13-0 it&apos;s
+            the Big Ten&apos;s last unbeaten team, and it projects 15.6 wins,
+            more than a win clear of everyone but Illinois. The projections
+            run on team ratings, and the ratings still like the Illini better.
+            The results so far belong to the Hoosiers.
+          </p>
+          <p>
+            Behind them, four teams in the Chase Pack sit between 13.1 and
+            14.5 projected wins. Then comes the Bubble Battle: five teams
             between 9.3 and 10.8 wins, each with NCAA odds between 36% and 75%.
             Four Long Shots and three teams Playing for Pride round out the
             18-team league.
@@ -73,9 +80,7 @@ const bigTen20261222: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "01-wins-tiers.webp",
-          2200,
-          1141,
+          "01-wins-tiers.webp", 2200, 1108,
           `Box-and-whisker chart of projected Big Ten conference wins, with teams boxed into five tiers: ${TIERS_ALT}`,
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles. Tier labels are ours.",
           live("wins"),
@@ -90,25 +95,22 @@ const bigTen20261222: ConferenceSnapshot = {
       body: (
         <p>
           Illinois has held the top projected spot all season. In the chart
-          below, follow the lines to the right edge: a gap of more than a spot and a half to the
-          Chase Pack, then three more clear breaks between the tiers. The
+          below, follow the lines to the right edge: Illinois alone at the top, then Indiana alone in second,
+          after climbing past UCLA, Michigan State and Nebraska in December.
+          After that come three more clear breaks between the tiers. The
           bottom three teams have been stuck there since mid-November.
         </p>
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp",
-          2200,
-          895,
+          "02-rankings-tiers.webp", 2200, 895,
           `Line chart of each Big Ten team's projected average finish from late October to December 21, with the same five tiers labeled at the right: ${TIERS_ALT}`,
           "Projected average finish over time. Lower is better. Tier labels are ours.",
           live("standings"),
           { wide: true },
         ),
         fig(
-          "02b-first-place-history.webp",
-          2200,
-          1125,
+          "02b-first-place-history.webp", 2200, 1125,
           "Line chart of each Big Ten team's chance to finish first, from late October to December 21. Illinois falls to 44% in mid-November, then climbs above 90%.",
           "Chance to finish first, ties included, from late October to today.",
           live("standings"),
@@ -136,7 +138,8 @@ const bigTen20261222: ConferenceSnapshot = {
       body: (
         <p>
           <strong>Indiana</strong> was projected 9th on November 1. Now, at
-          13-0, it&apos;s 2nd. <strong>Rutgers</strong> rose four spots (16th to
+          13-0, it&apos;s 2nd, and the only Big Ten team without a loss.{" "}
+          <strong>Rutgers</strong> rose four spots (16th to
           12th), and <strong>Iowa</strong> (12th to 9th) and{" "}
           <strong>Minnesota</strong> (14th to 11th) each rose three. The
           biggest fallers are <strong>Michigan</strong> (4th to 8th) and{" "}
@@ -147,9 +150,7 @@ const bigTen20261222: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "03-standings-progression.webp",
-          1078,
-          1778,
+          "03-standings-progression.webp", 1078, 1778,
           "Grid of team logos showing the projected Big Ten order on five dates from November 1 to December 21",
           "Projected order of finish on each date, best (1) to worst (18).",
           live("standings"),
@@ -176,18 +177,16 @@ const bigTen20261222: ConferenceSnapshot = {
             and <strong>Minnesota</strong> (10.4) have schedules worth more
             than half a win over <strong>Michigan</strong> (9.8) and{" "}
             <strong>Purdue</strong> (9.5). Ohio State has eight games in the
-            easiest bucket, more than anyone else. In the Chase Pack,{" "}
-            <strong>Indiana</strong> (10.8) faces just two of the
-            league&apos;s hardest games, while <strong>Michigan State</strong>{" "}
+            easiest bucket, more than anyone else. Part of{" "}
+            <strong>Indiana&apos;s</strong> edge over the Chase Pack is the
+            draw: it (10.8) faces just two of the league&apos;s hardest games, while <strong>Michigan State</strong>{" "}
             (10.3) faces five.
           </p>
         </>
       ),
       figures: [
         fig(
-          "04-schedule-difficulty.webp",
-          1240,
-          1508,
+          "04-schedule-difficulty.webp", 1240, 1508,
           "Table of Big Ten schedule difficulty: expected wins for an average conference team and games by win-probability bucket",
           "Expected wins for an average Big Ten team playing each schedule, and how many games fall in each win-probability range.",
           live("schedule"),
@@ -209,7 +208,7 @@ const bigTen20261222: ConferenceSnapshot = {
             banked the hard ones.
           </p>
           <p>
-            <strong>Indiana</strong> leads at +0.9: it won at Iowa, a game a
+            By results, <strong>Indiana</strong> is first here too, at +0.9. It won at Iowa, a game a
             .500 team wins 35% of the time, and beat Rutgers at home.{" "}
             <strong>Michigan State</strong> and <strong>Illinois</strong> (+0.8)
             are next. The Illini&apos;s road win at Minnesota (38%) is the
@@ -230,9 +229,7 @@ const bigTen20261222: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "05-cwv.webp",
-          2200,
-          2136,
+          "05-cwv.webp", 2200, 2136,
           "Grid of Big Ten Conference Win Value: each team's CWV, its 20 league games ordered from hardest to easiest with wins and losses marked, its current record and the expected record of a .500 team. Indiana leads at +0.9, Northwestern trails at −1.2.",
           <>
             CWV: conference wins above (or below) what a .500 Big Ten team
@@ -249,7 +246,7 @@ const bigTen20261222: ConferenceSnapshot = {
     {
       id: "twv",
       kicker: "True Win Value",
-      heading: "Six résumés in the national top 20",
+      heading: "Indiana's résumé is the league's best",
       body: (
         <>
           <p>
@@ -263,6 +260,12 @@ const bigTen20261222: ConferenceSnapshot = {
             are in the top 20.
           </p>
           <p>
+            This is where the two views split. The ratings make Illinois the
+            better team, but the Illini lost at Texas Tech. Against the
+            schedules each has played, Indiana (+3.6) has done more than
+            Illinois (+3.2).
+          </p>
+          <p>
             After the top six there&apos;s a cliff. Next is{" "}
             <strong>Minnesota</strong> at +0.2 (50th), Michigan is even (55th),
             and the other ten teams are below zero. <strong>Purdue</strong>{" "}
@@ -272,9 +275,7 @@ const bigTen20261222: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "05b-twv.webp",
-          1118,
-          1552,
+          "05b-twv.webp", 1118, 1552,
           "Table of Big Ten teams ranked by True Win Value with actual and expected records",
           "TWV: wins above (or below) what the 50th-rated team would be expected to have against the same schedule.",
           live("twv"),
@@ -296,17 +297,15 @@ const bigTen20261222: ConferenceSnapshot = {
             it&apos;s 6.4% now.
           </p>
           <p>
-            The Chase Pack shares most of what&apos;s left: Indiana (11.6%, its
-            season high), UCLA (8.0%), Michigan State, Nebraska (5.5%) and USC
-            (2.8%). The other 12 teams combine for 2.0%.
+            <strong>Indiana</strong> is next at 11.6%, its season high and up
+            from 7.2% two days ago. The Chase Pack shares most of the rest: UCLA
+            (8.0%), Michigan State, Nebraska (5.5%) and USC (2.8%). The other 12 teams combine for 2.0%.
           </p>
         </>
       ),
       figures: [
         fig(
-          "06-conf-tourney-history.webp",
-          2200,
-          1125,
+          "06-conf-tourney-history.webp", 2200, 1125,
           "Line chart of each Big Ten team's chance to win the conference tournament over time",
           <>
             Chance to win the Big Ten tournament, from late October to today.
@@ -326,10 +325,11 @@ const bigTen20261222: ConferenceSnapshot = {
       body: (
         <>
           <p>
-            <strong>Illinois</strong> is a 1-seed in 90% of simulations. The
-            rest of the Chase Pack is in the field every time, or nearly:
-            Indiana (average seed 3.1), Michigan State (4.3), UCLA (4.4),
-            Nebraska (4.8) and USC (5.9).
+            <strong>Illinois</strong> is a 1-seed in 90% of simulations.{" "}
+            <strong>Indiana</strong> is the only other team with a real shot
+            at the top line: a 1-seed 12% of the time, with an average seed of
+            3.1. The Chase Pack is in the field every time, or nearly:
+            Michigan State (4.3), UCLA (4.4), Nebraska (4.8) and USC (5.9).
           </p>
           <p>
             Then the bubble: <strong>Michigan</strong> (75%),{" "}
@@ -342,9 +342,7 @@ const bigTen20261222: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "07-seed.webp",
-          2200,
-          1488,
+          "07-seed.webp", 2200, 1488,
           "Table of Big Ten NCAA tournament seed probabilities, bid chances and bid type for each team",
           "Chance of each seed line, chance to make the field, and how the bid comes (automatic or at-large).",
           live("seed"),
@@ -358,9 +356,7 @@ const bigTen20261222: ConferenceSnapshot = {
       heading: "Illinois's floor is a 2-seed",
       figures: [
         fig(
-          "07b-ceiling-floor.webp",
-          1050,
-          1982,
+          "07b-ceiling-floor.webp", 1050, 1982,
           "Big Ten NCAA seeding ceilings and floors. Illinois and Indiana have 1-seed ceilings; Michigan State, UCLA and Nebraska have 2-seed ceilings; USC has a 3. Illinois's floor is a 2-seed, Indiana's a 6, Michigan State, UCLA and Nebraska's an 8 and USC's a 10. Michigan has a 7-seed ceiling, Ohio State, Iowa and Purdue 8, Minnesota 9, and Wisconsin, Rutgers and Oregon 11. Maryland, Penn State, Washington and Northwestern are outside the field even at their ceiling. The other 12 teams all have floors outside the tournament.",
           "The ceiling is the best seed or tournament status a team achieves or betters in at least 5% of simulations. The floor uses the same definition at 95%. F4O means First Four Out. N4O means Next Four Out.",
           live("seed"),
@@ -402,9 +398,10 @@ const bigTen20261222: ConferenceSnapshot = {
             other top conferences.
           </p>
           <p>
-            Illinois wins that game 98% of the time, more than any team in
-            the SEC (95%), Big 12 (96%), ACC (95%) or Big East (92%). Indiana,
-            Michigan State, Nebraska and UCLA are all above 90%. But the
+            This is the ratings view, and it&apos;s where Illinois pulls away.
+            The Illini win that game 98% of the time, more than any team in
+            the SEC (95%), Big 12 (96%), ACC (95%) or Big East (92%). Indiana
+            (93%), UCLA, Michigan State and Nebraska are all above 90%. But the
             Big Ten&apos;s lane is long. Its median team (79%) trails the Big 12
             (86%) and SEC (84%), and Northwestern (34%) is one of the weakest
             power-conference teams.
@@ -413,9 +410,7 @@ const bigTen20261222: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "08-winprob-lanes.webp",
-          2200,
-          1747,
+          "08-winprob-lanes.webp", 2200, 1747,
           "Chart of each team's chance to beat the 100th-rated team, Big Ten first, next to the other top conferences",
           "Each logo is one team. The dashed line is the conference median. Big Ten highlighted, next to the other top 10 conferences.",
           "/basketball/conf-data/",
@@ -445,9 +440,7 @@ const bigTen20261222: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "09-bid-trends.webp",
-          2200,
-          1125,
+          "09-bid-trends.webp", 2200, 1125,
           "Line chart of projected NCAA tournament bids by conference over time, with the Big Ten highlighted",
           <>
             Projected NCAA bids by conference since late October, Big Ten
@@ -477,7 +470,7 @@ const bigTen20261222: ConferenceSnapshot = {
           </p>
           <p>
             The average hides a split. <strong>Indiana</strong> (5-0 against
-            power teams), <strong>Nebraska</strong> (4-0),{" "}
+            power teams, and the league&apos;s best non-conference TWV at +2.7), <strong>Nebraska</strong> (4-0),{" "}
             <strong>USC</strong> (3-0) and <strong>UCLA</strong> (2-0) didn&apos;t
             lose one. <strong>Ohio State</strong> (0-5), <strong>Maryland</strong>,{" "}
             <strong>Northwestern</strong> (each 0-4),{" "}
@@ -489,9 +482,7 @@ const bigTen20261222: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "10-nonconf.webp",
-          2128,
-          2474,
+          "10-nonconf.webp", 2128, 2474,
           "Table of non-conference results by conference, expanded to show each Big Ten team",
           "Non-conference results against power and non-power opponents, Big Ten expanded by team. Games against other Big Ten teams excluded.",
           "/basketball/conf-data/",
@@ -505,9 +496,7 @@ const bigTen20261222: ConferenceSnapshot = {
       heading: "The games that built the résumés",
       figures: [
         fig(
-          "11a-best-wins.webp",
-          1372,
-          1096,
+          "11a-best-wins.webp", 1372, 1096,
           "Table of the Big Ten's ten best wins this season",
           "Wins where the 50th-rated team would have had the lowest chance of winning.",
           "/basketball/season-info/",
@@ -521,15 +510,14 @@ const bigTen20261222: ConferenceSnapshot = {
                 of the time. Duke lost to the Big Ten twice. Michigan State beat it
                 79-73 on a neutral floor, and UCLA&apos;s neutral-site win over
                 Arizona comes in second. UCLA and Michigan State have each
-                beaten Gonzaga, too.
+                beaten Gonzaga, too. Indiana isn&apos;t on the list: its
+                résumé is built on never losing, not on one marquee win.
               </p>
             ),
           },
         ),
         fig(
-          "11b-upsets.webp",
-          1372,
-          1096,
+          "11b-upsets.webp", 1372, 1096,
           "Table of the Big Ten's ten biggest upsets this season",
           "Wins where the team itself had the lowest chance of winning.",
           "/basketball/season-info/",
@@ -549,9 +537,7 @@ const bigTen20261222: ConferenceSnapshot = {
           },
         ),
         fig(
-          "11c-worst-losses.webp",
-          1372,
-          1096,
+          "11c-worst-losses.webp", 1372, 1096,
           "Table of the Big Ten's ten worst losses this season",
           "Losses where the 50th-rated team would have had the best chance of winning.",
           "/basketball/season-info/",
@@ -582,7 +568,7 @@ const bigTen20261222: ConferenceSnapshot = {
     {
       date: "Jan 24",
       matchups: [matchup("Illinois", "Indiana")],
-      text: "Illinois's toughest game on paper: a .500 Big Ten team would win it 13% of the time. If anyone catches the Illini, it probably starts here.",
+      text: "The forecast against the résumé. It's Illinois's toughest game on paper: a .500 Big Ten team would win it 13% of the time. If anyone catches the Illini, it probably starts here.",
     },
     {
       date: "Jan 30",
