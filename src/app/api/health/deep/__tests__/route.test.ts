@@ -64,6 +64,10 @@ describe("/api/health/deep", () => {
     expect(urls.every((u) => !u.includes("/api/proxy"))).toBe(true);
     const whatIfCall = fetchSpy.mock.calls.find((c) => String(c[0]).includes("/football/whatif"));
     expect(JSON.parse(String(whatIfCall?.[1]?.body))).toEqual({ conference: "Big 12", selections: [] });
+    // Lite, so the backend serves its cached or saved answer instead of
+    // running a full calculation on every check.
+    const bballCall = fetchSpy.mock.calls.find((c) => String(c[0]).includes("/basketball/whatif"));
+    expect(JSON.parse(String(bballCall?.[1]?.body))).toEqual({ conference: "Big 12", selections: [], lite: true });
   });
 
   it("answers 503 naming the check when the football what-if fails (2026-11-28)", async () => {

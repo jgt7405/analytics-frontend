@@ -9,8 +9,9 @@
 // when every football what-if failed for 2 h 25 min. So this runs real
 // requests, straight to the backend (not through the proxy, whose "last good
 // copy" fallback would hide an outage): a football and a basketball what-if
-// with no picks (served from the backend's cache, and not logged as visitor
-// submissions) plus standings, CFP and seeding.
+// with no picks (served from the backend's cache or saved answers, and not
+// logged as visitor submissions; the basketball one asks for lite, the only
+// kind the backend caches) plus standings, CFP and seeding.
 //
 // Each call also closes site-alarm problems that have been clean for 10
 // minutes and emails that they recovered (src/lib/site-alarm.ts).
@@ -84,7 +85,11 @@ const CHECKS: Check[] = [
     name: "Basketball what-if",
     run: async () =>
       nonEmptyList(
-        await call("basketball.whatIf", {}, { conference: CONFERENCE, selections: [] }),
+        // lite, as the site's what-if page sends it: only lite answers are
+        // cached and saved by the backend. Without it every check ran a full
+        // calculation through the 2-slot calculator, and during the nightly
+        // precompute (~3 AM CT) it was turned away as busy or timed out.
+        await call("basketball.whatIf", {}, { conference: CONFERENCE, selections: [], lite: true }),
         "current_projections_no_ties",
       ),
   },
