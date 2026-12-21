@@ -14,6 +14,8 @@ export interface SnapshotFigure {
   alt: string;
   /** Takeaway shown above the figure, for sections with more than one. */
   title?: string;
+  /** Shown in red with a "Considering dropping" label, for reviewing a draft. */
+  mayDrop?: boolean;
   /** Display width for tightly cropped figures. */
   displayWidth?: number;
   /** Analysis that belongs directly below this figure. */
@@ -33,6 +35,8 @@ export interface SnapshotSection {
   /** Short label above the heading, e.g. "Projected wins". */
   kicker: string;
   heading: string;
+  /** Shown in red with a "Considering dropping" label, for reviewing a draft. */
+  mayDrop?: boolean;
   body?: ReactNode;
   figures: SnapshotFigure[];
   /** Optional closing paragraph after the figures. */

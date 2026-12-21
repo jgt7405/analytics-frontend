@@ -17,15 +17,35 @@ import { formatSnapshotDate } from "./format";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const proseClass = "font-sans max-w-[76ch] space-y-4 text-base leading-[1.75] md:text-[1.0625rem] [&_strong]:font-semibold [&_strong]:text-[#071D43] dark:[&_strong]:text-white";
+const titleColor = "text-[#071D43] dark:text-white";
 
-function Figure({ figure }: { figure: SnapshotFigure }) {
+// Sections and figures marked mayDrop: everything we wrote turns red.
+const RED = "text-[#D71920] dark:text-[#FF7A7F]";
+const redProseClass = `font-sans max-w-[76ch] space-y-4 text-base leading-[1.75] md:text-[1.0625rem] [&_strong]:font-semibold ${RED}`;
+
+function MayDropLabel() {
+  return (
+    <span className="inline-block whitespace-nowrap rounded-full bg-[#D71920] px-2.5 py-1 text-[0.6875rem] font-bold uppercase leading-none tracking-[0.1em] text-white">
+      Considering dropping
+    </span>
+  );
+}
+
+function Figure({ figure, red }: { figure: SnapshotFigure; red?: boolean }) {
   // Saved at 2x, so half the pixel width is the natural display width.
   const displayWidth = figure.displayWidth ?? Math.round(figure.width / 2);
   const { mobile, wide } = figure;
   return (
     <div className="mx-auto w-full" style={{ maxWidth: displayWidth }}>
+      {figure.mayDrop && (
+        <div className="mb-2">
+          <MayDropLabel />
+        </div>
+      )}
       {figure.title && (
-        <h3 className="mb-4 mt-0 text-xl font-bold leading-snug tracking-[-0.015em] text-[#071D43] md:text-2xl dark:text-white">
+        <h3
+          className={`mb-4 mt-0 text-xl font-bold leading-snug tracking-[-0.015em] md:text-2xl ${red ? RED : titleColor}`}
+        >
           {figure.title}
         </h3>
       )}
@@ -77,7 +97,9 @@ function Figure({ figure }: { figure: SnapshotFigure }) {
             ← Swipe to see all of it, or tap to open full size →
           </p>
         )}
-        <figcaption className="mt-3 flex flex-col gap-1 font-sans text-sm leading-relaxed text-slate-600 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 dark:text-slate-400">
+        <figcaption
+          className={`mt-3 flex flex-col gap-1 font-sans text-sm leading-relaxed sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 ${red ? RED : "text-slate-600 dark:text-slate-400"}`}
+        >
           <span>{figure.caption}</span>
           <Link
             href={figure.livePath}
@@ -88,7 +110,9 @@ function Figure({ figure }: { figure: SnapshotFigure }) {
         </figcaption>
       </figure>
       {figure.commentary && (
-        <div className={`mt-5 ${proseClass}`}>{figure.commentary}</div>
+        <div className={`mt-5 ${red ? redProseClass : proseClass}`}>
+          {figure.commentary}
+        </div>
       )}
     </div>
   );
@@ -128,9 +152,11 @@ export default function ConferenceSnapshotArticle({
               <li key={section.id}>
                 <a
                   href={`#${section.id}`}
-                  className="group flex gap-2.5 leading-6 text-slate-700 no-underline hover:text-[#007F98] dark:text-slate-300 dark:hover:text-white"
+                  className={`group flex gap-2.5 leading-6 no-underline ${section.mayDrop ? RED : "text-slate-700 hover:text-[#007F98] dark:text-slate-300 dark:hover:text-white"}`}
                 >
-                  <span className="w-4 shrink-0 font-mono text-[0.6875rem] leading-6 text-slate-500">
+                  <span
+                    className={`w-4 shrink-0 font-mono text-[0.6875rem] leading-6 ${section.mayDrop ? "" : "text-slate-500"}`}
+                  >
                     {pad(i + 1)}
                   </span>
                   <span className="group-hover:underline group-hover:underline-offset-4">
@@ -243,37 +269,52 @@ export default function ConferenceSnapshotArticle({
             className={`${i === 0 ? "mt-10 md:mt-12" : "mt-14 md:mt-20"} scroll-mt-24`}
           >
             <div className="max-w-[85ch]">
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <span
                   className="inline-flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white"
                   style={{
-                    background: BRAND.darkTeal,
+                    background: section.mayDrop ? "#D71920" : BRAND.darkTeal,
                   }}
                 >
                   {pad(i + 1)}
                 </span>
                 <span
-                  className="text-xs font-bold uppercase tracking-[0.16em]"
-                  style={{ color: BRAND.darkTeal }}
+                  className={`text-xs font-bold uppercase tracking-[0.16em] ${section.mayDrop ? RED : ""}`}
+                  style={
+                    section.mayDrop ? undefined : { color: BRAND.darkTeal }
+                  }
                 >
                   {section.kicker}
                 </span>
+                {section.mayDrop && <MayDropLabel />}
               </div>
-              <h2 className="mt-3 text-[1.7rem] font-extrabold leading-tight tracking-[-0.025em] text-[#071D43] md:text-[2.25rem] dark:text-white">
+              <h2
+                className={`mt-3 text-[1.7rem] font-extrabold leading-tight tracking-[-0.025em] md:text-[2.25rem] ${section.mayDrop ? RED : titleColor}`}
+              >
                 {section.heading}
               </h2>
             </div>
             {/* The chart leads; the commentary reads below it. */}
             <div className="mt-6 space-y-10">
               {section.figures.map((figure) => (
-                <Figure key={figure.src} figure={figure} />
+                <Figure
+                  key={figure.src}
+                  figure={figure}
+                  red={section.mayDrop || figure.mayDrop}
+                />
               ))}
             </div>
             {section.body && (
-              <div className={`mt-6 ${proseClass}`}>{section.body}</div>
+              <div
+                className={`mt-6 ${section.mayDrop ? redProseClass : proseClass}`}
+              >
+                {section.body}
+              </div>
             )}
             {section.after && (
-              <div className={`mt-4 ${proseClass}`}>
+              <div
+                className={`mt-4 ${section.mayDrop ? redProseClass : proseClass}`}
+              >
                 {section.after}
               </div>
             )}

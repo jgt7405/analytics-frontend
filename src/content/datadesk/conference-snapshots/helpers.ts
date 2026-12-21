@@ -5,6 +5,7 @@ import type { ConferenceSnapshot, SnapshotFigure } from "../types";
 
 type FigureOptions = {
   title?: string;
+  mayDrop?: boolean;
   wide?: boolean;
   /** [file, width, height] of a version captured at phone width. */
   mobile?: [string, number, number];
@@ -30,6 +31,7 @@ export function figureBuilder(imageDir: string) {
     caption,
     livePath,
     title: opts.title,
+    mayDrop: opts.mayDrop,
     wide: opts.wide,
     displayWidth: opts.displayWidth,
     commentary: opts.commentary,

@@ -5,8 +5,7 @@ export default {
   conferenceLogo: "Big_12",
   date: "2026-12-21",
   dataDate: "2026-12-21",
-  figures: ["wins", "first", "progression", "schedule", "twv", "seed", "ceiling", "lanes", "bids", "nonconf", "games"],
-  skip: ["11b-upsets"],
+  figures: ["wins", "first", "progression", "finish", "schedule", "twv", "cwv", "tourney", "seed", "ceiling", "lanes", "bids", "nonconf", "games"],
   contenders: ["Houston", "Kansas", "Arizona"],
   bidConferences: ["Big 12", "SEC", "Big Ten"],
   // In projected-win order; the counts add up to the 16 teams.
@@ -22,19 +21,17 @@ export default {
       // Houston, Arizona and three others all draw in red. Arizona uses its navy here.
       url: "**/api/proxy/standings/**",
       edit: (json) => {
-        for (const row of json.first_place_data ?? []) {
+        for (const row of [...(json.first_place_data ?? []), ...(json.timeline_data ?? [])]) {
           if (row.team_name === "Arizona") row.team_info.primary_color = row.team_info.secondary_color;
         }
       },
     },
     {
-      // Cincinnati makes the field in exactly 95.0% of simulations, so its floor
-      // is a 12-seed. The backend adds floats, gets 94.99999999999999 and sends
-      // First Four Out. Remove this once seed.py rounds the running total.
-      url: "**/api/proxy/seed/**",
+      url: "**/api/proxy/conf_tourney/**",
       edit: (json) => {
-        const team = json.data?.find((t) => t.team_name === "Cincinnati");
-        if (team) team.seed_max = 12;
+        for (const row of json.champion_data ?? []) {
+          if (row.team_name === "Arizona") row.team_info.primary_color = row.team_info.secondary_color;
+        }
       },
     },
   ],

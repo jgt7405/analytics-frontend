@@ -1,7 +1,7 @@
 // State of the Big 12, December 21, 2026. Numbers and images are from that
 // morning's projections (1,000 simulated seasons), before that day's games.
-// Figures: scripts/datadesk/big-12-2026-12-21.mjs. No CWV section: nobody has
-// played a league game yet.
+// Figures: scripts/datadesk/big-12-2026-12-21.mjs. Anything marked mayDrop
+// shows in red while we decide whether to keep it.
 
 import Link from "next/link";
 import { conferencePagePath } from "@/lib/conference-pages";
@@ -133,6 +133,39 @@ const big1220261221: ConferenceSnapshot = {
               win that tournament
             </Link>, too:
             Houston 31%, Kansas 25% and Arizona 22%.
+          </p>
+        </>
+      ),
+    },
+    {
+      id: "finish-history",
+      kicker: "Projected finish over time",
+      heading: "The bottom five haven't changed since October, but the middle keeps moving",
+      mayDrop: true,
+      figures: [
+        fig(
+          "03b-finish-history.webp", 2428, 1234,
+          "Line chart of every Big 12 team's average projected finish since late October. Houston (1.9), Kansas (2.3) and Arizona (3.1) are at the top. West Virginia (5.0) through Baylor (8.3) are bunched in the middle. Arizona State (11.3), UCF (12.7), Colorado (13.0), Kansas State (14.7) and Utah (15.4) are at the bottom.",
+          "Average projected finish by date. Lower is better.",
+          live("standings"),
+          { mobile: ["03b-finish-history-mobile.webp", 1099, 1593] },
+        ),
+      ],
+      body: (
+        <>
+          <p>
+            <strong>Arizona State</strong>, <strong>UCF</strong>,{" "}
+            <strong>Colorado</strong>, <strong>Kansas State</strong> and{" "}
+            <strong>Utah</strong> have been the bottom five every single day
+            since October 30. They&apos;ve traded places with each other, but
+            none of them has climbed out.
+          </p>
+          <p>
+            The top has settled down, too. <strong>Texas Tech</strong> was ahead
+            of Arizona for parts of November, but Houston, Kansas and Arizona
+            have been the top three every day since the 25th. The fun is in the
+            middle, where eight teams from West Virginia (5.0) to Baylor (8.3)
+            keep trading spots.
           </p>
         </>
       ),
@@ -278,6 +311,38 @@ const big1220261221: ConferenceSnapshot = {
       ),
     },
     {
+      id: "cwv",
+      kicker: "Conference Win Value",
+      heading: "Everyone starts at zero, and West Virginia and TCU get their hardest game first",
+      mayDrop: true,
+      figures: [
+        fig(
+          "05b-cwv.webp", 2106, 2130,
+          "Conference Win Value table for the Big 12. All 16 teams are 0-0 with a value of 0.0. Each team's 18 league games are listed by date from hardest to easiest, with the January 2 openers highlighted.",
+          "Each team's 18 league games, hardest at the top. The highlighted games are the January 2 openers.",
+          live("cwv"),
+          { wide: true, displayWidth: 900 },
+        ),
+      ],
+      body: (
+        <>
+          <p>
+            CWV compares your league wins with what a .500 team would have
+            against the same schedule. Nobody has played a league game yet, so
+            all 16 teams are sitting at 0.0.
+          </p>
+          <p>
+            What you can see is who has the rough start. All 16 teams play on
+            January 2, and <strong>West Virginia</strong> (at Kansas) and{" "}
+            <strong>TCU</strong> (at Houston) open with their hardest game of
+            the whole league season. <strong>Baylor</strong> and{" "}
+            <strong>UCF</strong> get their easiest, at home against Kansas State
+            and Utah.
+          </p>
+        </>
+      ),
+    },
+    {
       id: "vs-100",
       kicker: "Depth vs. the nation",
       heading: "Three of the country's four highest-rated teams are in the Big 12",
@@ -337,6 +402,38 @@ const big1220261221: ConferenceSnapshot = {
             season started and it&apos;s half a bid today. Eleven is the most
             likely number for the Big 12, at 60% of simulations. Twelve (13%) is
             possible, but it probably takes a run from Arizona State.
+          </p>
+        </>
+      ),
+    },
+    {
+      id: "conf-tourney",
+      kicker: "Conference tournament",
+      heading: "Houston's lead in the Big 12 tournament odds is down to five points",
+      mayDrop: true,
+      figures: [
+        fig(
+          "06-conf-tourney-history.webp", 2443, 1236,
+          "Line chart of each team's chance to win the Big 12 tournament since late October. Houston peaks at 52% on December 5 and is now at 30.5%; Kansas is at 25.4% and Arizona at 22.2%. No other team is above 7%.",
+          "Chance to win the Big 12 tournament. The gray lines are the other 13 teams.",
+          live("conf-tourney"),
+          { mobile: ["06-conf-tourney-history-mobile.webp", 1121, 1593] },
+        ),
+      ],
+      body: (
+        <>
+          <p>
+            This one looks a lot like the race for first.{" "}
+            <strong>Houston</strong> was better than a coin flip to win the
+            tournament on December 5. The LSU loss cost the Cougars ten points,
+            and they&apos;re at 31% now, with <strong>Kansas</strong> (25%) and{" "}
+            <strong>Arizona</strong> (22%) right behind.
+          </p>
+          <p>
+            A few games in a few days leaves a little more room for a
+            surprise, but not much. <strong>Texas Tech</strong> and{" "}
+            <strong>Iowa State</strong> are next at 6% each, and somebody
+            outside the big three wins it a bit more than one time in five.
           </p>
         </>
       ),
@@ -418,6 +515,28 @@ const big1220261221: ConferenceSnapshot = {
                 days, and both of those are in the national top 10. Don&apos;t
                 skip over <strong>TCU</strong>, either: beating Miami by 13 on a
                 neutral floor is a big reason its résumé looks so good.
+              </p>
+            ),
+          },
+        ),
+        fig(
+          "11b-upsets.webp", 1289, 866,
+          "Table of the Big 12's eight upset wins this season, led by Kansas State 75-69 over Wichita State (18.9%), Kansas State 89-82 over Creighton (21.7%) and Texas Tech 84-78 over Illinois (24.4%)",
+          "Wins where the team itself had the lowest chance of winning that game. Only eight Big 12 wins came as an underdog.",
+          "/basketball/season-info/",
+          {
+            title: "Kansas State pulled off the league's two biggest upsets",
+            mayDrop: true,
+            wide: true,
+            displayWidth: 820,
+            commentary: (
+              <p>
+                It&apos;s been a hard season for <strong>Kansas State</strong>,
+                but the Wildcats have had their moments. They beat Creighton at
+                home with a 22% chance and Wichita State on a neutral floor with
+                a 19% chance. Texas Tech over Illinois and TCU over Miami show
+                up here, too, so there&apos;s some overlap with the list of best
+                wins.
               </p>
             ),
           },

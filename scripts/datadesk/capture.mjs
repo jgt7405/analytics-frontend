@@ -93,6 +93,13 @@ const blockWith = (page, text, inner) =>
 
 /** Waits until a chart stops redrawing: lines animate in, and an early capture cuts them short. */
 async function settled(canvas) {
+  // Phone layouts redraw at a shorter height once the chart is on screen.
+  await canvas.scrollIntoViewIfNeeded();
+  await canvas.evaluate(async (el) => {
+    for (let i = 0; i < 50 && Math.abs(el.clientHeight - el.parentElement.clientHeight) > 1; i++) {
+      await new Promise((done) => setTimeout(done, 100));
+    }
+  });
   let previous = "";
   let same = 0;
   for (let i = 0; i < 60 && same < 4; i++) {
@@ -107,7 +114,7 @@ async function settled(canvas) {
 async function historyChart(name, path, title, emphasize, mobile) {
   const page = await openPage(path, { mobile });
   const card = blockWith(page, title, "canvas");
-    for (const chip of emphasize) {
+  for (const chip of emphasize) {
     // The comma keeps "Kansas" from matching Kansas State.
     await card.locator(`button[aria-label^="${chip},"]`).click();
   }
@@ -205,8 +212,10 @@ const FIGURES = {
   wins: winsTiers,
   first: () => Promise.all([false, true].map((m) => historyChart("02-first-place-history", standings, "First Place Probability", config.contenders, m))),
   progression: () => tableFigure("03-standings-progression", standings, "Projected Conference Standings Progression", ".standings-progression-table [class*=_grid]"),
+  finish: () => Promise.all([false, true].map((m) => historyChart("03b-finish-history", standings, "Conference Rankings History", [], m))),
   schedule: () => tableFigure("04-schedule-difficulty", `/basketball/schedule/${confQuery}`, "Schedule Difficulty Summary"),
   twv: () => tableFigure("05-twv", `/basketball/twv/${confQuery}`, "True Win Value"),
+  cwv: () => tableFigure("05b-cwv", `/basketball/cwv/${confQuery}`, "Conference Win Value", ".cwv-table table"),
   tourney: () => Promise.all([false, true].map((m) => historyChart("06-conf-tourney-history", `/basketball/conf-tourney/${confQuery}`, "Conference Champion Probability", config.contenders, m))),
   seed: () => tableFigure("07-seed", `/basketball/seed/${confQuery}`, "NCAA Tournament Seed Projections"),
   ceiling: () => tableFigure("07b-ceiling-floor", `/basketball/seed/${confQuery}`, "Tournament Seeding Ceiling/Floor", ".bball-ceiling-chart"),
