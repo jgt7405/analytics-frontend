@@ -16,7 +16,7 @@ import { BRAND } from "./brand";
 import { formatSnapshotDate } from "./format";
 
 const pad = (n: number) => String(n).padStart(2, "0");
-const proseClass = "font-sans max-w-[76ch] space-y-4 text-base leading-[1.75] md:text-[1.0625rem] [&_strong]:font-semibold [&_strong]:text-[#071D43] dark:[&_strong]:text-white";
+const proseClass = "font-sans max-w-[76ch] space-y-4 text-base leading-[1.75] md:text-[1.0625rem] [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-6 [&_strong]:font-semibold [&_strong]:text-[#071D43] dark:[&_strong]:text-white";
 const titleColor = "text-[#071D43] dark:text-white";
 
 // Sections and figures marked mayDrop: everything we wrote turns red.

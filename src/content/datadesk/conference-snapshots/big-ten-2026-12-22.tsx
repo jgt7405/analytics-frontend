@@ -207,33 +207,32 @@ const bigTen20261222: ConferenceSnapshot = {
     {
       id: "cwv",
       kicker: "Conference Win Value",
-      heading: "Early returns from league play",
+      heading: "Indiana with Strongest Early Conference Results",
       body: (
         <>
           <p>
-            CWV is the conference-only version of TWV. It takes the league
-            games a team has already played and compares its wins with what a
-            .500 Big Ten team would expect to win in those same games. Everyone
-            has played only two, so these are small numbers, but they show who
-            banked the hard ones.
+            Conference Win Value (CWV) compares how many wins each team has vs
+            the number of wins that would be expected if a team went .500 with
+            that conference schedule.
           </p>
           <p>
-            By results, <strong>Indiana</strong> is first here too, at +1.0. It won at Iowa, a game a
-            .500 team wins 33% of the time, and beat Rutgers at home.{" "}
-            <strong>Michigan State</strong> and <strong>Illinois</strong> (+0.8)
-            are next. The Illini&apos;s road win at Minnesota (38%) is the
-            difference. The best single result belongs to{" "}
-            <strong>Ohio State</strong>, which won at Nebraska (18%). Four days
-            later it lost at home to Maryland (77%), and it&apos;s back to zero.
+            Each team has played only 2 conference games, so current state is
+            very preliminary, but <strong>Indiana</strong> has the best
+            collection of conference wins so far. They won their 4th most
+            difficult conference game (at Iowa) and at 2-0 in conference are 1
+            full game ahead of the 1-1 record that would be expected in two
+            games. <strong>Ohio State</strong> also won their 4th most
+            difficult game (at Nebraska), but that was offset by losing at home
+            to Maryland.
+          </p>
+          <p>
+            <strong>Michigan State</strong> and <strong>Illinois</strong>{" "}
+            (+0.8) are the next highest, with <strong>USC</strong> (+0.7) and{" "}
+            <strong>UCLA</strong> (+0.6) close behind.
           </p>
           <p>
             <strong>Northwestern</strong> is last at −1.2 after a home loss to
-            Wisconsin, a game a .500 team wins 77% of the time. CWV also
-            separates records that look the same. <strong>Minnesota</strong>,{" "}
-            <strong>Oregon</strong> and <strong>Washington</strong> are all
-            0-2, but Minnesota lost at Michigan State and at home to Illinois,
-            and a .500 team would be expected to go 0.3-1.7 in those games. Its
-            CWV is only −0.3. Oregon and Washington sit at −0.7.
+            Wisconsin and road loss to Michigan.
           </p>
         </>
       ),
@@ -270,17 +269,10 @@ const bigTen20261222: ConferenceSnapshot = {
             aren&apos;t far behind.
           </p>
           <p>
-            This is where the two views split. The ratings make Illinois the
-            better team, but the Illini lost at Texas Tech. Against the
-            schedules each has played, Indiana (+3.7) has done more than
-            Illinois (+3.2).
-          </p>
-          <p>
-            After the top six there&apos;s a cliff. Next is{" "}
-            <strong>Iowa</strong> at +0.5 (45th), then Minnesota at +0.2
-            (50th). Michigan is even (55th), and the other nine teams are below
-            zero. <strong>Purdue</strong> (−1.3, 99th) has the most ground to
-            make up among the bubble teams.
+            After the top six there&apos;s a big drop off. There are 3 other
+            teams with positive TWV values - <strong>Iowa</strong> at +0.5
+            (45th), <strong>Minnesota</strong> at +0.2 (50th), and{" "}
+            <strong>Michigan</strong> at +0.0 (55th).
           </p>
         </>
       ),
@@ -301,16 +293,16 @@ const bigTen20261222: ConferenceSnapshot = {
       body: (
         <>
           <p>
-            <strong>Illinois</strong> wins the Big Ten tournament in 66.2% of
+            <strong>Illinois</strong> wins the Big Ten tournament in 66% of
             simulations. It opened at 43%, bottomed out at 29% on Nov. 17 and
             peaked at 73% on Dec. 13. <strong>Michigan State</strong> peaked
-            on Nov. 17, at 30.7%; it&apos;s 6.7% now.
+            on Nov. 17, at 31%; they are down to 7% now.
           </p>
           <p>
-            <strong>Indiana</strong> is next at 9.6%, down from its season
-            high of 11.6% a day earlier. The Chase Pack shares most of the
-            rest: Michigan State, UCLA (6.6%), Nebraska (4.9%) and USC (3.2%).
-            The other 12 teams combine for 2.8%.
+            <strong>Indiana</strong> has second highest probability to win the
+            conference tournament at 10%. The Chase Pack shares most of the
+            rest: Michigan State (7%), UCLA (7%), Nebraska (5%) and USC (3%).
+            The other 12 teams combine for 3%.
           </p>
         </>
       ),
@@ -336,16 +328,29 @@ const bigTen20261222: ConferenceSnapshot = {
       body: (
         <>
           <p>
-            <strong>Illinois</strong> is a 1-seed in 91% of simulations.{" "}
-            <strong>Indiana</strong> is the only other team with a real shot
-            at the top line: a 1-seed 11% of the time, with an average seed of
-            3.1. The Chase Pack is in the field every time, or nearly:
-            Michigan State (4.3), UCLA (4.4), Nebraska (4.7) and USC (5.9).
+            Six teams make the NCAA tournament in 100% of simulations:
           </p>
+          <ul>
+            <li>
+              <strong>Illinois</strong>, who projects as a 1-seed in 91% of
+              simulations
+            </li>
+            <li>
+              <strong>Indiana</strong>, with an average seed of 3.1 and 1-seed
+              11% of the time
+            </li>
+            <li><strong>Michigan State</strong>, average of 4.3</li>
+            <li><strong>UCLA</strong>, 4.4</li>
+            <li><strong>Nebraska</strong>, 4.7</li>
+            <li><strong>USC</strong>, 5.9</li>
+          </ul>
           <p>
-            Then the bubble: <strong>Michigan</strong> (74%),{" "}
+            On the bubble - teams and the probability they make the
+            tournament: <strong>Michigan</strong> (74%),{" "}
             <strong>Iowa</strong> (73%), <strong>Ohio State</strong> (51%),{" "}
             <strong>Minnesota</strong> (50%) and <strong>Purdue</strong> (42%).
+          </p>
+          <p>
             Rutgers (12%), Wisconsin (11%) and Oregon (10%) need a run.
             Maryland and the bottom three need a miracle.
           </p>
