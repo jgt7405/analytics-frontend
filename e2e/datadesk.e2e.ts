@@ -38,3 +38,9 @@ test("a conference page links to its article", async ({ request }) => {
   const html = await (await request.get(`/basketball/standings/?conf=${encodeURIComponent(newest.conference)}`)).text();
   expect(html).toContain(`href="${conferenceSnapshotPath(newest)}"`);
 });
+
+test("the footer links to the DataDesk page", async ({ page }) => {
+  await page.goto("/football/standings/");
+  await page.locator("footer").getByRole("link", { name: "DataDesk" }).click();
+  await expect(page).toHaveURL(/\/datadesk\/$/);
+});
