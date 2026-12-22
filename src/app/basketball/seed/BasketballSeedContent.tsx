@@ -49,7 +49,7 @@ const BASKETBALL_SEED: SeedContentConfig<SeedRow> = {
       </a>{" "}
       and{" "}
       <a
-        href="https://neilpaine.substack.com/p/2026-ncaa-tournament-forecast?open=false#%C2%A72025-26-ncaa-tournament-model-consensus"
+        href="https://neilpaine.substack.com/p/2027-ncaa-tournament-forecast"
         target="_blank"
         rel="noopener noreferrer"
         className="text-blue-600 hover:text-blue-800 underline"
