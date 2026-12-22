@@ -58,23 +58,18 @@ const bigTen20261222: ConferenceSnapshot = {
       body: (
         <>
           <p>
-            <strong>Illinois</strong> projects to win 18.5 of 20 league games.
-            A bad season for the Illini, at the 5th percentile, is still 16
-            wins. Only Indiana, UCLA and Michigan State get past that even in
-            a great season, at the 95th percentile.
-          </p>
-          <p>
-            <strong>Indiana</strong> gets a tier of its own. At 13-0 it&apos;s
-            the Big Ten&apos;s last unbeaten team, and it projects 15.6 wins,
-            more than a win clear of everyone but Illinois. The projections
-            run on team ratings, and the ratings still like the Illini better.
-            The results so far belong to the Hoosiers.
+            <strong>Illinois</strong> is projected to win 18.5 of 20 league
+            games, a clear leader and almost 3 games expected above
+            second-place <strong>Indiana</strong>. At 13-0 they are the Big
+            Ten&apos;s last unbeaten team. The projections are based on team
+            ratings, which adore Illinois more than Indiana despite Indiana not
+            yet recording a blemish to their record.
           </p>
           <p>
             Behind them, four teams in the Chase Pack sit between 13.1 and
             14.5 projected wins. Then comes the Bubble Battle: five teams
-            between 9.3 and 10.6 wins, each with NCAA odds between 42% and 74%.
-            Four Long Shots and two teams Playing for Pride follow.{" "}
+            between 9.3 and 10.6 wins, each with NCAA odds between around 40%
+            to 75%. Four Long Shots and two teams Playing for Pride follow.{" "}
             <strong>Northwestern</strong> is on its own at the bottom: 2.2
             projected wins, more than two behind anyone else.
           </p>
@@ -84,7 +79,7 @@ const bigTen20261222: ConferenceSnapshot = {
         fig(
           "01-wins-tiers.webp", 2432, 1142,
           `Box-and-whisker chart of projected Big Ten conference wins, with teams boxed into seven tiers: ${TIERS_ALT}`,
-          "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles. Tier labels are ours.",
+          "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { wide: true },
         ),
@@ -107,7 +102,7 @@ const bigTen20261222: ConferenceSnapshot = {
         fig(
           "02-rankings-tiers.webp", 2371, 1229,
           `Line chart of each Big Ten team's projected average finish from late October to December 22, with the same seven tiers labeled at the right: ${TIERS_ALT}`,
-          "Projected average finish over time. Lower is better. Tier labels are ours.",
+          "Projected average finish over time. Lower is better.",
           live("standings"),
           { wide: true },
         ),
