@@ -10,10 +10,12 @@ export default {
   bidConferences: ["Big Ten", "SEC", "Big 12"],
   // Wins chart: each tier box sits the same distance above its highest whisker.
   stepTiers: true,
+  // Indiana's secondary color is near-white; outline its box and whiskers.
+  outlineTeams: ["Indiana"],
   // In projected-win order; the counts add up to the 18 teams.
   tiers: [
     { label: "Runaway", count: 1, color: "#071D43" },
-    { label: "Unbeaten", count: 1, color: "#071D43" },
+    { label: "Unbeaten", count: 1, color: "#071D43", labelAlign: "left" },
     { label: "Chase Pack", count: 4, color: "#007F98" },
     { label: "Bubble Battle", count: 5, color: "#007F98", dashed: true },
     { label: "Long Shots", count: 4, color: "#007F98" },

@@ -135,16 +135,28 @@ async function winsTiers() {
   const page = await openPage(`/basketball/wins/${confQuery}`);
   const plot = page.locator("section.box-whisker-container [data-screenshot-fit-content]");
   await plot.waitFor();
-  await plot.evaluate((el, { tiers, stepTiers }) => {
+  await plot.evaluate((el, { tiers, stepTiers, outlineTeams = [] }) => {
     const origin = el.getBoundingClientRect();
     const logos = [...el.querySelectorAll("img")];
+    // outlineTeams: a thin black outline around a team's box and whiskers, for near-white team colors.
+    const columns = el.querySelectorAll("[class*=teamColumn]");
+    for (const team of outlineTeams) {
+      const i = logos.findIndex((img) => img.alt.startsWith(team));
+      if (i < 0) throw new Error(`No logo for ${team}`);
+      // Only the box and whiskers: the column also holds the value, logo and name.
+      const wrap = document.createElement("div");
+      wrap.style.cssText = "position:absolute;inset:0;filter:drop-shadow(0 0 0.6px #000) drop-shadow(0 0 0.6px #000) drop-shadow(0 0 0.6px #000)";
+      wrap.append(...columns[i].querySelectorAll(":scope > [class*=whiskerLine], :scope > [class*=whiskerCap], :scope > [class*=box]"));
+      columns[i].prepend(wrap);
+    }
     // Top of each team's whisker (its 95th percentile), in team order.
     const whiskerTops = [...el.querySelectorAll("[class*=whiskerLine]")].map((w) => w.getBoundingClientRect().top - origin.top);
     // stepTiers: each box starts as far above its tier's highest whisker as the first tier's does.
     const gap = whiskerTops[0] + 34;
     let start = 0;
     // drop: px to lower a tier's top, so neighboring one-team tiers' labels don't collide.
-    for (const { label, count, color, dashed, drop = 0 } of tiers) {
+    // labelAlign "left": the tier label starts at the box's left edge instead of centering on it.
+    for (const { label, count, color, dashed, drop = 0, labelAlign } of tiers) {
       const first = logos[start].getBoundingClientRect();
       const last = logos[start + count - 1].getBoundingClientRect();
       const top = stepTiers ? Math.min(...whiskerTops.slice(start, start + count)) - gap : drop - 34;
@@ -155,11 +167,12 @@ async function winsTiers() {
       box.style.cssText = `position:absolute;left:${x}px;width:${width}px;top:${top}px;bottom:-8px;border:2px ${dashed ? "dashed" : "solid"} ${color};border-radius:14px;background:${color}0d;z-index:0`;
       const tag = document.createElement("div");
       tag.textContent = label;
-      tag.style.cssText = `position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:${color};color:#fff;font:700 12px/1 "Roboto Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;padding:6px 10px;border-radius:99px`;
+      const place = labelAlign === "left" ? "left:-2px" : "left:50%;transform:translateX(-50%)";
+      tag.style.cssText = `position:absolute;top:-13px;${place};background:${color};color:#fff;font:700 12px/1 "Roboto Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;padding:6px 10px;border-radius:99px`;
       box.append(tag);
       el.prepend(box);
     }
-  }, { tiers: config.tiers, stepTiers: config.stepTiers });
+  }, { tiers: config.tiers, stepTiers: config.stepTiers, outlineTeams: config.outlineTeams });
   // The card is page-wide; end it at the last team.
   const card = page.locator("section.box-whisker-container");
   await card.evaluate((el, plotRight) => {
