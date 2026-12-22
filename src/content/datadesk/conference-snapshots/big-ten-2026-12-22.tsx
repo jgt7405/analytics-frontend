@@ -140,19 +140,23 @@ const bigTen20261222: ConferenceSnapshot = {
     {
       id: "standings-progression",
       kicker: "Projected standings",
-      heading: "Indiana's climb",
+      heading: "Indiana's Rise and Michigan's Descent",
       body: (
-        <p>
-          <strong>Indiana</strong> was projected 9th on November 1. Now, at
-          13-0, it&apos;s 2nd, and the only Big Ten team without a loss.{" "}
-          <strong>Iowa</strong> (12th to 8th) and <strong>Rutgers</strong>{" "}
-          (16th to 12th) each rose four spots, and{" "}
-          <strong>Minnesota</strong> (14th to 11th) rose three. The biggest
-          faller is <strong>Michigan</strong> (4th to 9th), followed by{" "}
-          <strong>Maryland</strong> (11th to 15th). <strong>Purdue</strong>{" "}
-          (7th to 10th) and <strong>Wisconsin</strong> (10th to 13th) each
-          slid three.
-        </p>
+        <>
+          <p>
+            <strong>Indiana</strong> was projected 9th on November 1. Now, they
+            are projected 2nd and are the largest riser since the start of the
+            season. <strong>Iowa</strong> (12th to 8th) and{" "}
+            <strong>Rutgers</strong> (16th to 12th) each rose four spots, and{" "}
+            <strong>Minnesota</strong> (14th to 11th) rose three.
+          </p>
+          <p>
+            The biggest faller is <strong>Michigan</strong> (4th to 9th),
+            followed by <strong>Maryland</strong> (11th to 15th).{" "}
+            <strong>Purdue</strong> (7th to 10th) and{" "}
+            <strong>Wisconsin</strong> (10th to 13th) each slid three.
+          </p>
+        </>
       ),
       figures: [
         fig(
