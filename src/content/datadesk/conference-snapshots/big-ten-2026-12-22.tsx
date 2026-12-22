@@ -444,20 +444,30 @@ const bigTen20261222: ConferenceSnapshot = {
     {
       id: "bids",
       kicker: "NCAA bids over time",
-      heading: "Down nearly two bids since opening day",
+      heading: "~9 NCAA bids expected - down from 11",
       body: (
         <>
           <p>
             The Big Ten projected 11.2 NCAA bids on opening day, second only to
-            the SEC. It projects 9.2 now. That 1.9-bid drop is the biggest of
-            any conference. Most of it came in late November, and it has
-            climbed back only slightly since bottoming out at 8.8 on Dec. 18.
+            the SEC. It projects 9.2 now, 3rd highest among all conferences.
+            That 1.9-bid drop is the biggest of any conference.
+          </p>
+          <p>
+            Four teams account for most of the slide.{" "}
+            <strong>Wisconsin</strong> (77% to 11%) and{" "}
+            <strong>Maryland</strong> (66% to 1%) have gone from likely
+            tournament teams to long shots, and <strong>Purdue</strong> (97%
+            to 42%) and <strong>Ohio State</strong> (97% to 51%) have gone from
+            near-locks to the bubble. Together those four have cost the league
+            about 2.3 projected bids, and <strong>Michigan</strong> (99% to
+            74%) has slipped too. <strong>Indiana</strong> and{" "}
+            <strong>USC</strong> (both now 100%), <strong>Minnesota</strong>{" "}
+            (21% to 50%) and <strong>Iowa</strong> (59% to 73%) have made back
+            some of it.
           </p>
           <p>
             Nine bids is the most likely outcome (42% of simulations), with
-            ten (31%) and eight (18%) behind it. That puts the Big Ten
-            third nationally, behind the SEC (11.3) and Big 12 (10.8) and just
-            ahead of the ACC (8.3).
+            ten (31%) and eight (18%) behind it.
           </p>
         </>
       ),
