@@ -261,3 +261,21 @@ test("CFP seeding survey: sort a result's teams ahead / behind, see everyone's s
   await settle(page);
   expect(errors).toEqual([]);
 });
+
+test("game preview: a busy calculator ends the spinner and offers another try", async ({ page }) => {
+  let busy = true;
+  await page.route("**/api/proxy/basketball/whatif/next-game-impact/**", (route) =>
+    busy ? route.fulfill({ status: 503, json: { error: "The calculator is busy right now." } }) : route.continue(),
+  );
+  await page.goto("/basketball/game-preview/?game=fixture-1");
+  const retry = page.getByRole("button", { name: "Try again" });
+  await expect(retry).toHaveCount(2); // one per team
+  await expect(page.getByText("Calculating impact...")).toHaveCount(0);
+
+  busy = false;
+  // The fixture backend answers every team with the same one, so both panels
+  // share a request and one click fills both.
+  await retry.first().click();
+  await expect(retry).toHaveCount(0);
+  await expect(page.getByText("Calculating impact...")).toHaveCount(0);
+});

@@ -1,9 +1,9 @@
 // Data the basketball game preview loads besides the two teams' pages:
-// upcoming games, conference standings, conference-tournament analysis and
-// next-game impact.
+// upcoming games, conference standings and conference-tournament analysis.
+// (Its win/loss impact comes from src/hooks/useBasketballNextGameImpact.ts.)
 import { apiUrl } from "@/api/urls";
 import { PREVIEW_DAYS } from "@/lib/game-preview-seo";
-import type { ConfChampData, ConferenceStandingsTeam, NextGameImpactData, UpcomingGame } from "@/types/gamePreview";
+import type { ConfChampData, ConferenceStandingsTeam, UpcomingGame } from "@/types/gamePreview";
 
 /** Upcoming games and their conferences; throws when the request fails.
  *  Each team's next game plus every game in the next PREVIEW_DAYS days. */
@@ -56,31 +56,6 @@ export async function fetchConfChampDataForTeam(
       );
     }
     return null;
-  } catch {
-    return null;
-  }
-}
-
-
-/** What a win or loss in the team's game on `gameDate` (YYYY-MM-DD; its
- *  next game when omitted) changes; null on failure. */
-export async function fetchNextGameImpact(
-  conf: string,
-  teamId: string,
-  gameDate?: string,
-): Promise<NextGameImpactData | null> {
-  try {
-    const resp = await fetch(apiUrl("basketball.nextGameImpact"), {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        conference: conf,
-        team_id: parseInt(teamId),
-        ...(gameDate ? { game_date: gameDate } : {}),
-      }),
-    });
-    if (!resp.ok) return null;
-    return await resp.json();
   } catch {
     return null;
   }

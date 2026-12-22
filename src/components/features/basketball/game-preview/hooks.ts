@@ -1,8 +1,11 @@
-// Hooks used by the game preview: screen size, and the selected game kept in
-// the URL (?game=) so a preview can be shared.
+// Hooks used by the game preview: screen size, a team's win/loss impact, and
+// the selected game kept in the URL (?game=) so a preview can be shared.
 
+import { useBasketballNextGameImpact } from "@/hooks/useBasketballNextGameImpact";
 import { useResponsive } from "@/hooks/useResponsive";
+import { gamePreviewImpactDate } from "@/lib/game-preview-seo";
 import { logger } from "@/lib/logger";
+import type { NextGameImpactData, TeamDataResponse, UpcomingGame } from "@/types/gamePreview";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
@@ -17,6 +20,41 @@ const WRITE_WINDOW_MS = 5_000;
 export function useIsMobile() {
   const { width, isHydrated } = useResponsive();
   return isHydrated && width <= 768;
+}
+
+/** A team's win/loss impact: loading until it has `data` or has `failed`. */
+export interface GameImpact {
+  data: NextGameImpactData | null;
+  failed: boolean;
+  /** Asks again after a failure; absent when asking again can't help. */
+  retry?: () => void;
+}
+
+/**
+ * What a win or loss in `game` changes for one of its teams. Asked for by
+ * date: the game may not be the team's next one. A null game or team waits.
+ * A failure is reported, not hidden: on 2026-12-22 the backend answered
+ * "busy" and visitors were left with an endless "Calculating impact...".
+ */
+export function useGameImpact(
+  game: UpcomingGame | null,
+  team: TeamDataResponse | null,
+): GameImpact {
+  const ready = game !== null && team !== null;
+  const conference = (ready && team.team_info.conference) || null;
+  const teamId = (ready && Number(team.team_info.team_id)) || null;
+  const { data, isError, refetch } = useBasketballNextGameImpact(
+    conference,
+    teamId,
+    game ? gamePreviewImpactDate(game) : undefined,
+  );
+  // Without a conference or id there is nothing to ask for.
+  const cannotAsk = ready && (!conference || !teamId);
+  return {
+    data: data ?? null,
+    failed: isError || cannotAsk,
+    retry: isError ? () => void refetch() : undefined,
+  };
 }
 
 /**

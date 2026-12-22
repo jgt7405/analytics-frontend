@@ -10,25 +10,22 @@ import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import { useTWV } from "@/hooks/useTWV";
 import { storedTeamName } from "@/lib/display-names";
 import { logger } from "@/lib/logger";
-import { gamePreviewImpactDate } from "@/lib/game-preview-seo";
 import { api } from "@/services/api";
 import {
   fetchConfChampDataForTeam,
   fetchConferenceStandings,
-  fetchNextGameImpact,
   fetchUpcomingGames,
 } from "@/services/game-preview";
 import type {
   ConfChampData,
   ConferenceStandingsTeam,
-  NextGameImpactData,
   TeamDataResponse,
   UpcomingGame,
 } from "@/types/gamePreview";
 import { Download } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import GameSummary, { SUMMARY_SECTION_CLASS, summaryToShow } from "./GameSummary";
-import { useGameInUrl, useIsMobile } from "./hooks";
+import { useGameImpact, useGameInUrl, useIsMobile } from "./hooks";
 import { computeConfPosition, computeMetrics, twvRankOf } from "./metrics";
 import { generatePDF } from "./pdf";
 import HeaderPage from "./pages/HeaderPage";
@@ -85,14 +82,16 @@ export default function GamePreviewPageContent({
   const [homeConfStandings, setHomeConfStandings] = useState<
     ConferenceStandingsTeam[]
   >([]);
-  const [awayImpactData, setAwayImpactData] =
-    useState<NextGameImpactData | null>(null);
-  const [homeImpactData, setHomeImpactData] =
-    useState<NextGameImpactData | null>(null);
+  // The game the two teams' data was loaded for
+  const [loadedGameId, setLoadedGameId] = useState<string | null>(null);
   const [awayConfChampData, setAwayConfChampData] =
     useState<ConfChampData | null>(null);
   const [homeConfChampData, setHomeConfChampData] =
     useState<ConfChampData | null>(null);
+  // Each team's win/loss impact, once the teams' data is this game's
+  const impactGame = selectedGame?.game_id === loadedGameId ? selectedGame : null;
+  const awayImpact = useGameImpact(impactGame, awayTeamData);
+  const homeImpact = useGameImpact(impactGame, homeTeamData);
   const pdfContainerRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
   // All teams' TWV, for where each team ranks; loaded once a game is picked
@@ -178,8 +177,6 @@ export default function GamePreviewPageContent({
       setHomeTeamData(null);
       setAwayConfStandings([]);
       setHomeConfStandings([]);
-      setAwayImpactData(null);
-      setHomeImpactData(null);
       return;
     }
     const loadPreview = async () => {
@@ -188,8 +185,6 @@ export default function GamePreviewPageContent({
       setHomeTeamData(null);
       setAwayConfStandings([]);
       setHomeConfStandings([]);
-      setAwayImpactData(null);
-      setHomeImpactData(null);
       setAwayConfChampData(null);
       setHomeConfChampData(null);
       setError(null);
@@ -201,34 +196,24 @@ export default function GamePreviewPageContent({
         ]);
         setAwayTeamData(awayResp as unknown as TeamDataResponse);
         setHomeTeamData(homeResp as unknown as TeamDataResponse);
+        setLoadedGameId(selectedGame.game_id);
         setIsLoadingPreview(false);
 
-        // Stage 2: Load standings + impact data in background (non-blocking)
+        // Stage 2: Load standings + conference tournament data in background (non-blocking)
         const awayConf = (awayResp as unknown as TeamDataResponse).team_info
           .conference;
         const homeConf = (homeResp as unknown as TeamDataResponse).team_info
           .conference;
-        const awayTeamId = (awayResp as unknown as TeamDataResponse).team_info
-          .team_id;
-        const homeTeamId = (homeResp as unknown as TeamDataResponse).team_info
-          .team_id;
-
-        // This game's impact, by date: it may not be the team's next game.
-        const gameDateIso = gamePreviewImpactDate(selectedGame);
 
         // Fire all background fetches in parallel
         const [
           awayStandings,
           homeStandings,
-          awayImpact,
-          homeImpact,
           awayConfChamp,
           homeConfChamp,
         ] = await Promise.all([
           fetchConferenceStandings(awayConf),
           fetchConferenceStandings(homeConf),
-          fetchNextGameImpact(awayConf, awayTeamId, gameDateIso),
-          fetchNextGameImpact(homeConf, homeTeamId, gameDateIso),
           fetchConfChampDataForTeam(
             awayConf,
             (awayResp as unknown as TeamDataResponse).team_info.team_name,
@@ -240,8 +225,6 @@ export default function GamePreviewPageContent({
         ]);
         setAwayConfStandings(awayStandings);
         setHomeConfStandings(homeStandings);
-        setAwayImpactData(awayImpact);
-        setHomeImpactData(homeImpact);
         setAwayConfChampData(awayConfChamp);
         setHomeConfChampData(homeConfChamp);
       } catch (err) {
@@ -582,8 +565,8 @@ export default function GamePreviewPageContent({
                           selectedGame={selectedGame}
                           awayTeamData={awayTeamData}
                           homeTeamData={homeTeamData}
-                          awayImpactData={awayImpactData}
-                          homeImpactData={homeImpactData}
+                          awayImpact={awayImpact}
+                          homeImpact={homeImpact}
                           isMobile={isMobile}
                           twoColGrid={twoColGrid}
                           awayTwvRank={awayTwvRank}
