@@ -410,18 +410,24 @@ const bigTen20261222: ConferenceSnapshot = {
       body: (
         <>
           <p>
-            How often would each team beat the 100th-rated team in the country
-            on a neutral floor? Here&apos;s every Big Ten team next to the
-            other top conferences.
+            Looking at conference strength and distribution, this chart
+            outlines the percent of time each team would be expected to beat
+            the 100th-rated team on a neutral floor.
           </p>
           <p>
-            This is the ratings view, and it&apos;s where <strong>Illinois</strong> pulls away.
-            The <strong>Illini</strong> win that game 98% of the time, more than any team in
-            the SEC (95%), Big 12 (96%), ACC (96%) or Big East (92%). <strong>Indiana</strong>{" "}
-            (93%), <strong>UCLA</strong>, <strong>Michigan State</strong> and <strong>Nebraska</strong> are all above 90%. But the
-            Big Ten&apos;s lane is long. Its median team (80%) trails the Big 12
-            (85%) and SEC (84%), and <strong>Northwestern</strong> (33%) is one of the weakest
-            power-conference teams.
+            Ranking all conferences by their median value, the Big Ten is the
+            3rd strongest conference (behind the Big 12 and SEC).{" "}
+            <strong>Illinois</strong> is the highest rated team in the country
+            (expected to win vs the 100th rated team 98% of the time).{" "}
+            <strong>Indiana</strong> (93%), <strong>UCLA</strong>,{" "}
+            <strong>Michigan State</strong> and <strong>Nebraska</strong> are
+            all above 90%.
+          </p>
+          <p>
+            But the Big Ten&apos;s lane is long. <strong>Washington</strong>{" "}
+            (52%), <strong>Penn State</strong> (45%) and{" "}
+            <strong>Northwestern</strong> (33%) are 3 of the weakest teams
+            among power conferences.
           </p>
         </>
       ),
