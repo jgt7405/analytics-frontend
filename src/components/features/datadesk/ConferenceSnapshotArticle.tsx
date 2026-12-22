@@ -366,7 +366,7 @@ export default function ConferenceSnapshotArticle({
                         </span>
                       </Link>
                     ))}
-                    <p className="m-0 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{item.text}</p>
+                    <p className="m-0 text-sm leading-relaxed text-slate-600 dark:text-slate-300 [&_strong]:font-semibold [&_strong]:text-[#071D43] dark:[&_strong]:text-white">{item.text}</p>
                   </div>
                 </li>
               ))}
