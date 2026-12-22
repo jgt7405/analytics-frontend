@@ -11,7 +11,8 @@ const live = (slug: string) => conferencePagePath("basketball", slug, "Big Ten")
 
 const matchup = matchupBuilder(
   { Illinois: "illinois.png", Indiana: "indiana.png", USC: "usc.png", Nebraska: "nebraska.png",
-    "Michigan State": "michigan_state.png", "Ohio State": "ohio_state.png", Michigan: "michigan.png" },
+    "Michigan State": "michigan_state.png", "Ohio State": "ohio_state.png", Michigan: "michigan.png",
+    Minnesota: "minnesota.png", Purdue: "purdue.png" },
   live("schedule"),
 );
 
@@ -597,6 +598,18 @@ const bigTen20261222: ConferenceSnapshot = {
       text: "Four Chase Pack teams meet as league play resumes.",
     },
     {
+      date: "Jan 12",
+      matchups: [matchup("Minnesota", "Michigan"), matchup("Ohio State", "Purdue")],
+      text: (
+        <>
+          Four bubble teams in two games on one night:{" "}
+          <strong>Michigan</strong> (74% NCAA odds) hosts{" "}
+          <strong>Minnesota</strong> (50%), and <strong>Purdue</strong> (42%)
+          hosts <strong>Ohio State</strong> (51%).
+        </>
+      ),
+    },
+    {
       date: "Jan 24",
       matchups: [matchup("Illinois", "Indiana")],
       text: (
@@ -609,19 +622,16 @@ const bigTen20261222: ConferenceSnapshot = {
       ),
     },
     {
-      date: "Jan 30",
-      matchups: [matchup("Ohio State", "Michigan")],
+      date: "Feb 6",
+      matchups: [matchup("Indiana", "Nebraska")],
       text: (
         <>
-          Two bubble teams, head to head: <strong>Michigan</strong> (74%) and{" "}
-          <strong>Ohio State</strong> (51%).
+          <strong>Indiana&apos;s</strong> toughest game outside the Illinois
+          one: a .500 Big Ten team would win at <strong>Nebraska</strong> 17%
+          of the time. If the unbeaten run survives January, this is the next
+          big test.
         </>
       ),
-    },
-    {
-      date: "Mar 7",
-      matchups: [matchup("Michigan", "Ohio State")],
-      text: "The regular-season finale rematch, which could decide a bid.",
     },
   ],
   outro: (
