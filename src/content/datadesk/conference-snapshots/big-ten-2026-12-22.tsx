@@ -171,26 +171,26 @@ const bigTen20261222: ConferenceSnapshot = {
     {
       id: "schedule",
       kicker: "Schedule difficulty",
-      heading: "An unbalanced schedule, so the draw matters",
+      heading: "Illinois Has Easiest Conference Schedule (They Don't Have to Play Against Themselves)",
       body: (
         <>
           <p>
-            Eighteen teams can&apos;t play a double round robin in 20 games.
-            Each Big Ten team plays 17 opponents, three of them twice, so who
-            you get twice matters. An average Big Ten team would win 10.9 games
-            against Illinois&apos;s schedule, partly because Illinois never
-            has to play itself. At the other end, it would win just 9.1
-            against Northwestern&apos;s.
+            With eighteen teams in the conference, the schedules are
+            unbalanced. Each team plays three conference foes twice, and once
+            for all others. So who you play twice and where you play matters.
           </p>
           <p>
-            The draw matters most on the bubble. <strong>Ohio State</strong>{" "}
-            and <strong>Minnesota</strong> (10.3) have schedules worth half a
-            win or more over <strong>Michigan</strong> (9.8) and{" "}
-            <strong>Purdue</strong> (9.5). Ohio State has eight games in the
-            easiest bucket, more than anyone else. Part of{" "}
-            <strong>Indiana&apos;s</strong> edge over the Chase Pack is the
-            draw: it (10.8) faces just two of the league&apos;s hardest games, while <strong>Michigan State</strong>{" "}
-            (10.3) faces five.
+            An average Big Ten team would win 10.9 out of 20 conference games
+            with <strong>Illinois&apos;s</strong> schedule, partly because
+            Illinois never has to play itself. At the other end, they would win
+            just 9.1 against <strong>Northwestern&apos;s</strong>.
+          </p>
+          <p>
+            In the tight Bubble Battle group, the conference draw can make a
+            big difference. <strong>Ohio State</strong> and{" "}
+            <strong>Minnesota</strong> have the easiest conference schedules of
+            that group (10.3 projected wins for an average conference team)
+            while <strong>Purdue</strong> has the most difficult (9.5).
           </p>
         </>
       ),

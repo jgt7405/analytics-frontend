@@ -35,8 +35,9 @@ function Figure({ figure, red }: { figure: SnapshotFigure; red?: boolean }) {
   // Saved at 2x, so half the pixel width is the natural display width.
   const displayWidth = figure.displayWidth ?? Math.round(figure.width / 2);
   const { mobile, wide } = figure;
+  // Left-aligned with the text column, not centered.
   return (
-    <div className="mx-auto w-full" style={{ maxWidth: displayWidth }}>
+    <div className="w-full" style={{ maxWidth: displayWidth }}>
       {figure.mayDrop && (
         <div className="mb-2">
           <MayDropLabel />
