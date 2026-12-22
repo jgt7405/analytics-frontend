@@ -24,7 +24,7 @@ const bigTen20261222: ConferenceSnapshot = {
   conference: "Big Ten",
   conferenceSlug: "big-ten",
   date: "2026-12-22",
-  title: "An Analytics Darling (Illinois), Undefeated (Indiana), and Strong Pack of Four Headline the Big Ten So Far",
+  title: "An Analytics Darling, An Unbeaten, and A Strong Pack of 4 Headline the Big Ten So Far",
   dek: "The ratings-based projections say Illinois will run away with the league. Indiana, as only unbeaten, has a strong resume but lacks a top tier victory.",
   description:
     "Where every Big Ten basketball team stands on December 22, 2026, and where 1,000 simulated seasons say they're headed: projected wins, standings, Conference Win Value (CWV), TWV, title odds, NCAA seeds, seeding ceilings and floors, and the season's best wins and worst losses.",
