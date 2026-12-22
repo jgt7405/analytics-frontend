@@ -122,18 +122,6 @@ const bigTen20261222: ConferenceSnapshot = {
           live("standings"),
           {
             mobile: ["02-first-place-history-mobile.webp", 1123, 1586],
-            commentary: (
-              <p>
-                The <strong>Illini</strong> haven&apos;t always been this safe. After an 84-78
-                loss at <strong>Texas Tech</strong> on Nov. 10, their chance to finish first
-                fell to 43.6% by Nov. 17, while <strong>Michigan State</strong>{" "}
-                climbed to 37.9%. <strong>Illinois</strong> then won 99-78 at <strong>Duke</strong>. That&apos;s
-                now the best win by anyone in the country this season, just
-                ahead of <strong>Texas Tech&apos;s</strong> win over <strong>Illinois</strong>. The <strong>Illini</strong> have
-                been above 90% for most of December, and <strong>Indiana</strong> has climbed
-                to 11.6%.
-              </p>
-            ),
           },
         ),
       ],
