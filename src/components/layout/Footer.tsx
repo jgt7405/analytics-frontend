@@ -3,6 +3,7 @@
 
 import { X } from "lucide-react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
@@ -276,6 +277,21 @@ export default function Footer() {
             >
               Social Media
             </button>
+            {/* Not DATADESK_PATH: importing it would put every article in the
+                browser's JavaScript. */}
+            <Link
+              href="/datadesk/"
+              prefetch={false}
+              style={{
+                fontFamily: "Roboto Condensed, system-ui, sans-serif",
+                fontSize: "12px",
+                fontWeight: "400",
+                lineHeight: "1.3",
+              }}
+              className="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white no-underline"
+            >
+              DataDesk
+            </Link>
           </div>
         </div>
       </footer>
