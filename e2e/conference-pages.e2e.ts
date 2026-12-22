@@ -23,14 +23,14 @@ for (const { path, title, team, backendPath, links } of [
     title: "ACC Basketball Standings Projections",
     team: "Duke",
     backendPath: "/api/standings/Atlantic_Coast",
-    links: ["/basketball/conf-tourney/?conf=ACC", "/basketball/whatif/?conf=ACC", "/basketball/standings/?conf=SEC"],
+    links: ["/basketball/conf-tourney/?conf=ACC", "/basketball/whatif/?conf=ACC", "/basketball/standings/?conf=SEC", "/basketball/team/North%20Carolina/"],
   },
   {
     path: "/football/standings/?conf=SEC",
     title: "SEC Football Standings Projections",
     team: "Alabama",
     backendPath: "/api/football/standings/Southeastern",
-    links: ["/football/conf-champ/?conf=SEC", "/football/whatif/?conf=SEC", "/football/standings/?conf=ACC"],
+    links: ["/football/conf-champ/?conf=SEC", "/football/whatif/?conf=SEC", "/football/standings/?conf=ACC", "/football/team/Georgia/"],
   },
 ]) {
   test(`${path} is a page of its own`, async ({ request }) => {

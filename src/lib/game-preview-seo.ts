@@ -85,6 +85,27 @@ export function teamPreviewGame(
   );
 }
 
+/** Other previews to link from a game's own: each team's next game after it,
+ *  and up to `limit` more games the same day, those involving either team's
+ *  conference first. `games` are the indexable ones. */
+export function relatedPreviewGames(
+  games: UpcomingGame[],
+  game: UpcomingGame,
+  limit = 8,
+): { next: UpcomingGame[]; sameDay: UpcomingGame[] } {
+  const later = games.filter((g) => g.date_sort > game.date_sort);
+  const next = [game.away_team, game.home_team].flatMap((team) => teamPreviewGame(later, team, game.date_sort) ?? []);
+  const conferences = new Set([game.away_team_conference, game.home_team_conference]);
+  const related = (g: UpcomingGame) =>
+    Number(conferences.has(g.away_team_conference) || conferences.has(g.home_team_conference));
+  const sameDay = games
+    .filter((g) => g.date_sort === game.date_sort && g.game_id !== game.game_id)
+    .sort((a, b) => related(b) - related(a))
+    .slice(0, limit);
+  // The teams' next game can be a rematch: listed once.
+  return { next: next.filter((g, i) => next.indexOf(g) === i), sameDay };
+}
+
 /** The game's date as the win/loss impact asks for it (YYYY-MM-DD), or
  *  undefined for an undated game (the impact then uses the next game). */
 export function gamePreviewImpactDate(game: UpcomingGame): string | undefined {
@@ -179,15 +200,15 @@ export function gamePreviewTitle(game: UpcomingGame): string {
   return `${matchupName(game)} Prediction${pick}${date ? ` (${date.short})` : ""}`;
 }
 
+/** Short enough (about 160 characters) that search results show most of it. */
 export function gamePreviewDescription(game: UpcomingGame): string {
   const date = gameDate(game.date_sort);
   const favorite = gameFavorite(game);
-  const when = date ? ` for ${date.long}` : "";
   const margin = favoriteMargin(game);
   const pick = favorite
     ? margin
-      ? ` ${favorite.team} is projected to win by ${margin} and has a ${chanceLabel(favorite.pct)} chance to win.`
-      : ` ${favorite.team} has a ${chanceLabel(favorite.pct)} chance to win.`
+      ? ` ${favorite.team} is projected to win by ${margin}, with ${chanceWithArticle(favorite.pct)} chance to win.`
+      : ` ${favorite.team} has ${chanceWithArticle(favorite.pct)} chance to win.`
     : "";
-  return `${matchupName(game)} prediction${when}:${pick} Win probabilities, a head-to-head comparison of ratings and records, what a win or loss does to each team's NCAA tournament odds, and both schedules.`;
+  return `${matchupName(game)} prediction${date ? ` (${date.short})` : ""}:${pick} Ratings, NCAA tournament impact and schedules.`;
 }

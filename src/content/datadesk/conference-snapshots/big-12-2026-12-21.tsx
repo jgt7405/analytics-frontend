@@ -28,6 +28,11 @@ const big1220261221: ConferenceSnapshot = {
   dek: "Houston, Kansas and Arizona are playing for first. The eight teams behind them are in good shape for March, too.",
   description:
     "Where every Big 12 basketball team stands on December 21, 2026, before league play starts: projected wins, the title race, schedule difficulty, résumés, NCAA bids and seeds, and the season's best wins and worst losses, from 1,000 simulated seasons.",
+  teams: [
+    "Arizona", "Arizona State", "Baylor", "BYU", "Cincinnati", "Colorado", "Houston",
+    "Iowa State", "Kansas", "Kansas State", "Oklahoma State", "TCU", "Texas Tech", "UCF",
+    "Utah", "West Virginia",
+  ],
   stats: [
     {
       value: "52%",

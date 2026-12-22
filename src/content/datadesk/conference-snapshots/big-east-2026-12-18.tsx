@@ -70,6 +70,10 @@ const bigEast20261218: ConferenceSnapshot = {
   dek: "Two heavyweights, a crowded middle and a strong low end shape the Big East this year.",
   description:
     "Where every Big East basketball team stands on December 18, 2026, and where 1,000 simulated seasons say they're headed: projected wins, standings, title odds, NCAA seeds, seeding ceilings and floors, TWV and the season's best wins and worst losses.",
+  teams: [
+    "Butler", "Creighton", "DePaul", "Georgetown", "Marquette", "Providence", "Seton Hall",
+    "St. John's", "UConn", "Villanova", "Xavier",
+  ],
   stats: [
     {
       value: "6.0",

@@ -13,6 +13,7 @@ import {
   gamePreviewPath,
   gamePreviewTitle,
   gameSite,
+  relatedPreviewGames,
   teamPreviewGame,
 } from "@/lib/game-preview-seo";
 import type { UpcomingGame } from "@/types/gamePreview";
@@ -72,10 +73,10 @@ describe("game preview search wording", () => {
       "Nevada vs Dayton Prediction & Preview (Nov 28)",
     );
     expect(gamePreviewDescription(game())).toMatch(
-      /^Nevada vs Dayton prediction for Saturday, November 28, 2026: Dayton has a 64% chance to win\. /,
+      /^Nevada vs Dayton prediction \(Nov 28\): Dayton has a 64% chance to win\. /,
     );
     expect(gamePreviewDescription(game({ home_win_prob: null }))).toMatch(
-      /^Nevada vs Dayton prediction for Saturday, November 28, 2026: Win probabilities/,
+      /^Nevada vs Dayton prediction \(Nov 28\): Ratings/,
     );
   });
 
@@ -85,7 +86,7 @@ describe("game preview search wording", () => {
       "Nevada vs Dayton Prediction: Dayton by 6, 64% to Win (Nov 28)",
     );
     expect(gamePreviewDescription(withMargin)).toMatch(
-      /: Dayton is projected to win by 6 and has a 64% chance to win\. /,
+      /: Dayton is projected to win by 6, with a 64% chance to win\. /,
     );
     // Away favorite: a negative home margin
     expect(
@@ -197,5 +198,39 @@ describe("teamPreviewGame", () => {
     expect(chanceWithArticle(18)).toBe("an 18%");
     expect(chanceWithArticle(72)).toBe("a 72%");
     expect(chanceWithArticle(100)).toBe("a >99%");
+  });
+});
+
+describe("gamePreviewDescription", () => {
+  it("fits a search result and says 'an 81%'", () => {
+    const description = gamePreviewDescription(
+      game({
+        away_team: "Southeastern Louisiana",
+        home_team: "Lamar",
+        home_win_prob: 0.81,
+        away_win_prob: 0.19,
+        home_projected_margin: 9,
+      }),
+    );
+    expect(description).toContain("with an 81% chance to win.");
+    expect(description.length).toBeLessThanOrEqual(165);
+  });
+});
+
+describe("relatedPreviewGames", () => {
+  const current = game();
+  it("finds each team's next game, once for a rematch", () => {
+    const next = game({ game_id: "next", date_sort: "2026-12-02", away_team: "Duke" });
+    const last = game({ game_id: "last", date_sort: "2026-12-05", away_team: "Duke" });
+    expect(relatedPreviewGames([last, current, next], current).next.map((g) => g.game_id)).toEqual(["next"]);
+    const rematch = game({ game_id: "rematch", date_sort: "2026-12-01" });
+    expect(relatedPreviewGames([current, rematch], current).next.map((g) => g.game_id)).toEqual(["rematch"]);
+  });
+
+  it("lists the day's other games, the teams' conferences first, up to the limit", () => {
+    const other = (id: string, conference: string) =>
+      game({ game_id: id, home_team: id, away_team: `${id} foe`, home_team_conference: conference, away_team_conference: "SEC" });
+    const games = [other("a", "SEC"), current, other("b", "Atlantic 10"), other("c", "SEC")];
+    expect(relatedPreviewGames(games, current, 2).sameDay.map((g) => g.game_id)).toEqual(["b", "a"]);
   });
 });

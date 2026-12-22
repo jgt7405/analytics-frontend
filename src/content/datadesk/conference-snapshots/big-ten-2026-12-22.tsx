@@ -29,6 +29,11 @@ const bigTen20261222: ConferenceSnapshot = {
   dek: "The ratings-based projections say Illinois will run away with the league. Indiana, as only unbeaten, has a strong resume but lacks a top tier victory.",
   description:
     "Where every Big Ten basketball team stands on December 22, 2026, and where 1,000 simulated seasons say they're headed: projected wins, standings, Conference Win Value (CWV), TWV, title odds, NCAA seeds, seeding ceilings and floors, and the season's best wins and worst losses.",
+  teams: [
+    "Illinois", "Indiana", "Iowa", "Maryland", "Michigan", "Michigan State", "Minnesota",
+    "Nebraska", "Northwestern", "Ohio State", "Oregon", "Penn State", "Purdue", "Rutgers",
+    "UCLA", "USC", "Washington", "Wisconsin",
+  ],
   stats: [
     {
       value: "92%",

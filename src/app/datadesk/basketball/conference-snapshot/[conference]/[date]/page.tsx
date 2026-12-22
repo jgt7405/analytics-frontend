@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ConferenceSnapshotArticle from "@/components/features/datadesk/ConferenceSnapshotArticle";
+import JsonLd, { ORGANIZATION, SITE_URL } from "@/components/seo/JsonLd";
 import {
   CONFERENCE_SNAPSHOTS,
+  DATADESK_PATH,
   conferenceSnapshotPath,
   findConferenceSnapshot,
 } from "@/content/datadesk/conference-snapshots";
 import { formatSnapshotDate } from "@/components/features/datadesk/format";
+import type { ConferenceSnapshot } from "@/content/datadesk/types";
 
 // Snapshots are fixed once published: every page is built ahead of time and
 // any other conference or date is a 404.
@@ -59,6 +62,35 @@ export async function generateMetadata({
   };
 }
 
+function structuredData(snapshot: ConferenceSnapshot) {
+  const url = `${SITE_URL}${conferenceSnapshotPath(snapshot)}`;
+  const image = snapshot.sections[0]?.figures[0]?.src;
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "DataDesk", item: `${SITE_URL}${DATADESK_PATH}` },
+        { "@type": "ListItem", position: 3, name: snapshot.title, item: url },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "AnalysisNewsArticle",
+      headline: snapshot.title,
+      description: snapshot.description,
+      url,
+      mainEntityOfPage: url,
+      datePublished: snapshot.date,
+      ...(image ? { image: [`${SITE_URL}${image}`] } : {}),
+      author: { ...ORGANIZATION, url: `${SITE_URL}/` },
+      publisher: ORGANIZATION,
+      about: { "@type": "Thing", name: `${snapshot.conference} men's basketball` },
+    },
+  ];
+}
+
 export default async function BasketballConferenceSnapshotPage({
   params,
 }: {
@@ -67,5 +99,10 @@ export default async function BasketballConferenceSnapshotPage({
   const { conference, date } = await params;
   const snapshot = findConferenceSnapshot("basketball", conference, date);
   if (!snapshot) notFound();
-  return <ConferenceSnapshotArticle snapshot={snapshot} />;
+  return (
+    <>
+      {!snapshot.draft && <JsonLd data={structuredData(snapshot)} />}
+      <ConferenceSnapshotArticle snapshot={snapshot} />
+    </>
+  );
 }
