@@ -135,26 +135,31 @@ async function winsTiers() {
   const page = await openPage(`/basketball/wins/${confQuery}`);
   const plot = page.locator("section.box-whisker-container [data-screenshot-fit-content]");
   await plot.waitFor();
-  await plot.evaluate((el, tiers) => {
+  await plot.evaluate((el, { tiers, stepTiers }) => {
     const origin = el.getBoundingClientRect();
     const logos = [...el.querySelectorAll("img")];
+    // Top of each team's whisker (its 95th percentile), in team order.
+    const whiskerTops = [...el.querySelectorAll("[class*=whiskerLine]")].map((w) => w.getBoundingClientRect().top - origin.top);
+    // stepTiers: each box starts as far above its tier's highest whisker as the first tier's does.
+    const gap = whiskerTops[0] + 34;
     let start = 0;
     // drop: px to lower a tier's top, so neighboring one-team tiers' labels don't collide.
     for (const { label, count, color, dashed, drop = 0 } of tiers) {
       const first = logos[start].getBoundingClientRect();
       const last = logos[start + count - 1].getBoundingClientRect();
+      const top = stepTiers ? Math.min(...whiskerTops.slice(start, start + count)) - gap : drop - 34;
       start += count;
       const box = document.createElement("div");
       const x = Math.max(first.left + first.width / 2 - origin.left - 30, 1);
       const width = last.left + last.width / 2 - origin.left + 30 - x;
-      box.style.cssText = `position:absolute;left:${x}px;width:${width}px;top:${drop - 34}px;bottom:-8px;border:2px ${dashed ? "dashed" : "solid"} ${color};border-radius:14px;background:${color}0d;z-index:0`;
+      box.style.cssText = `position:absolute;left:${x}px;width:${width}px;top:${top}px;bottom:-8px;border:2px ${dashed ? "dashed" : "solid"} ${color};border-radius:14px;background:${color}0d;z-index:0`;
       const tag = document.createElement("div");
       tag.textContent = label;
       tag.style.cssText = `position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:${color};color:#fff;font:700 12px/1 "Roboto Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;padding:6px 10px;border-radius:99px`;
       box.append(tag);
       el.prepend(box);
     }
-  }, config.tiers);
+  }, { tiers: config.tiers, stepTiers: config.stepTiers });
   // The card is page-wide; end it at the last team.
   const card = page.locator("section.box-whisker-container");
   await card.evaluate((el, plotRight) => {
