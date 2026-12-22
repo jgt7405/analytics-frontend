@@ -4,6 +4,7 @@ import { ResponsiveProvider } from "@/components/providers/ResponsiveProvider";
 import { getNCAAProjectionsServer } from "@/lib/server-api";
 import { detectMobileFromHeaders } from "@/lib/server-device";
 import type { NCAAProjectionsResponse } from "@/hooks/useNCAAProjections";
+import DataDeskLinks from "@/components/seo/DataDeskLinks";
 import JsonLd, { ORGANIZATION, SITE_URL, basketballBreadcrumb } from "@/components/seo/JsonLd";
 import BasketballHomeContent from "./BasketballHomeContent";
 import ProjectedFieldSummary, { projectionDate } from "./ProjectedFieldSummary";
@@ -44,6 +45,7 @@ export default async function BasketballHomePage() {
       <Suspense fallback={null}>
         <BasketballHomeContent initialData={initialData}>
           {initialData && <ProjectedFieldSummary data={initialData} />}
+          <DataDeskLinks />
         </BasketballHomeContent>
       </Suspense>
     </ResponsiveProvider>

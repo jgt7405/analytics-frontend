@@ -10,13 +10,21 @@ import type {
   ConferenceSnapshot,
   SnapshotFigure,
 } from "@/content/datadesk/types";
-import { conferenceLogoPath } from "@/lib/display-names";
+import {
+  DATADESK_PATH,
+  conferenceSnapshotPath,
+  publishedSnapshots,
+  snapshotLinkLabel,
+} from "@/content/datadesk/conference-snapshots";
+import { conferenceLogoPath, teamPagePath } from "@/lib/display-names";
 import { conferencePagePath } from "@/lib/conference-pages";
 import { BRAND } from "./brand";
 import { formatSnapshotDate } from "./format";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const proseClass = "font-sans max-w-[76ch] space-y-4 text-base leading-[1.75] md:text-[1.0625rem] [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-6 [&_strong]:font-semibold [&_strong]:text-[#071D43] dark:[&_strong]:text-white";
+const pillClass = "rounded-full bg-white px-3.5 no-underline ring-1 ring-inset ring-slate-200 py-1.5 text-sm font-semibold text-slate-700 transition-colors hover:ring-[#007F98] hover:text-[#007F98] dark:ring-slate-700 dark:bg-slate-900 dark:text-slate-200";
+const endLabelClass = "text-xs font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400";
 const titleColor = "text-[#071D43] dark:text-white";
 
 // Sections and figures marked mayDrop: everything we wrote turns red.
@@ -127,6 +135,9 @@ export default function ConferenceSnapshotArticle({
   const dateLabel = formatSnapshotDate(snapshot.date);
   const sportLabel =
     snapshot.sport === "basketball" ? "Basketball" : "Football";
+  const others = publishedSnapshots()
+    .filter((other) => conferenceSnapshotPath(other) !== conferenceSnapshotPath(snapshot))
+    .slice(0, 6);
   const livePages: [string, string][] = [
     ["Wins", "wins"],
     ["Standings", "standings"],
@@ -187,7 +198,10 @@ export default function ConferenceSnapshotArticle({
           <div className="relative">
             <div>
               <p className="m-0 text-xs font-bold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
-                DataDesk <span className="mx-1.5 text-slate-300">/</span>{" "}
+                <Link href={DATADESK_PATH} className="text-inherit no-underline hover:underline">
+                  DataDesk
+                </Link>{" "}
+                <span className="mx-1.5 text-slate-300">/</span>{" "}
                 {sportLabel} <span className="mx-1.5 text-slate-300">/</span>{" "}
                 Conference Snapshot
                 {snapshot.draft && (
@@ -380,7 +394,7 @@ export default function ConferenceSnapshotArticle({
             {snapshot.outro}
           </div>
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
+            <p className={endLabelClass}>
               Today&apos;s {snapshot.conference} numbers
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -392,13 +406,40 @@ export default function ConferenceSnapshotArticle({
                     slug,
                     snapshot.conference,
                   )}
-                  className="rounded-full bg-white px-3.5 no-underline ring-1 ring-inset ring-slate-200 py-1.5 text-sm font-semibold text-slate-700 transition-colors hover:ring-[#007F98] hover:text-[#007F98] dark:ring-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                  className={pillClass}
                 >
                   {label}
                 </Link>
               ))}
             </div>
           </div>
+          <div>
+            <p className={endLabelClass}>{snapshot.conference} team pages</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {snapshot.teams.map((team) => (
+                <Link
+                  key={team}
+                  href={teamPagePath(snapshot.sport, team)}
+                  prefetch={false}
+                  className={pillClass}
+                >
+                  {team}
+                </Link>
+              ))}
+            </div>
+          </div>
+          {others.length > 0 && (
+            <div>
+              <p className={endLabelClass}>More from the DataDesk</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {others.map((other) => (
+                  <Link key={conferenceSnapshotPath(other)} href={conferenceSnapshotPath(other)} className={pillClass}>
+                    {snapshotLinkLabel(other)}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
           <p className="pt-5 font-sans text-xs leading-relaxed text-slate-500 shadow-[inset_0_1px_0_rgb(226_232_240)] dark:text-slate-400">
             This is a snapshot. Every number and chart above is as of {dateLabel}{" "}
             and won&apos;t change. Projections come from 1,000 simulated seasons

@@ -64,6 +64,8 @@ export interface ConferenceSnapshot {
   dek: string;
   /** Search and social description. */
   description: string;
+  /** Every team in the conference on that date: linked at the end. */
+  teams: string[];
   stats: SnapshotStat[];
   intro?: ReactNode;
   sections: SnapshotSection[];

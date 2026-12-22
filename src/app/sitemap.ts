@@ -11,7 +11,7 @@ import {
   conferencePagePath,
   conferencePageSlugs,
 } from "@/lib/conference-pages";
-import { CONFERENCE_SNAPSHOTS, conferenceSnapshotPath } from "@/content/datadesk/conference-snapshots";
+import { DATADESK_PATH, conferenceSnapshotPath, publishedSnapshots } from "@/content/datadesk/conference-snapshots";
 import { easternToday, gamePreviewPath, sitemapPreviewGames } from "@/lib/game-preview-seo";
 import { BACKGROUND_FETCH_TIMEOUT_MS, getBasketballUpcomingGamesServer } from "@/lib/server-api";
 
@@ -52,8 +52,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ),
   );
 
-  // DataDesk snapshots are dated and never change once published.
-  const datadeskPages: MetadataRoute.Sitemap = CONFERENCE_SNAPSHOTS.filter((s) => !s.draft).map((snapshot) => ({
+  // DataDesk snapshots are dated and never change once published; the page
+  // listing them changes with each new one.
+  const snapshots = publishedSnapshots();
+  const datadeskPages: MetadataRoute.Sitemap = snapshots.map((snapshot) => ({
     url: `${baseUrl}${conferenceSnapshotPath(snapshot)}`,
     lastModified: snapshot.date,
     changeFrequency: "yearly" as const,
@@ -139,6 +141,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticPages,
     ...whatIfConferencePages,
     ...conferencePages,
+    { url: `${baseUrl}${DATADESK_PATH}`, lastModified: snapshots[0]?.date, changeFrequency: "weekly", priority: 0.7 },
     ...datadeskPages,
     ...teamPages,
     ...gamePreviewPages,

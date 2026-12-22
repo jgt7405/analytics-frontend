@@ -6,6 +6,11 @@
 // team page streams without waiting for it (render it inside <Suspense>).
 import Link from "next/link";
 import type { Sport } from "@/config/seasons";
+import {
+  conferenceSnapshotPath,
+  latestConferenceSnapshot,
+  snapshotLinkLabel,
+} from "@/content/datadesk/conference-snapshots";
 import { sportPagePath } from "@/config/sports";
 import {
   conferencePageConferences,
@@ -81,6 +86,7 @@ export default async function TeamSeasonSummary({
   const sentences = teamSummarySentences(sport, info, schedule, conferenceName, standing);
   if (sentences.length === 0) return null;
   const hasConferencePages = conferencePageConferences(sport).includes(info.conference);
+  const snapshot = latestConferenceSnapshot(sport, info.conference);
   const links: { href: string; label: string }[] = [
     // The next game's preview (basketball): previews are otherwise linked
     // only from the sitemap and a browser-drawn chart.
@@ -96,6 +102,7 @@ export default async function TeamSeasonSummary({
           { href: whatIfConferencePath(info.conference, sport), label: `${conferenceName} what-if scenarios` },
         ]
       : []),
+    ...(snapshot ? [{ href: conferenceSnapshotPath(snapshot), label: snapshotLinkLabel(snapshot) }] : []),
     sport === "basketball"
       ? { href: sportPagePath(sport, "home"), label: "NCAA tournament projections" }
       : { href: sportPagePath(sport, "home"), label: "CFP projections" },

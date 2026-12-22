@@ -5,6 +5,7 @@ import { sportPageMetadata } from "@/app/metadata";
 import GamePreviewPageContent from "@/components/features/basketball/game-preview";
 import GameSummary, { SUMMARY_SECTION_CLASS } from "@/components/features/basketball/game-preview/GameSummary";
 import GameOutlook from "@/components/seo/GameOutlook";
+import GamePreviewLinks from "@/components/seo/GamePreviewLinks";
 import JsonLd, { ORGANIZATION, SITE_URL } from "@/components/seo/JsonLd";
 import {
   GAME_PREVIEW_PATH,
@@ -171,16 +172,19 @@ export default async function GamePreviewPage({
           {(game || games.length > 0) && (
             <section className={SUMMARY_SECTION_CLASS}>
               {game ? (
-                <GameSummary
-                  game={game}
-                  outlook={
-                    // Streams in on its own: two team pages and two saved
-                    // impacts shouldn't hold up the rest of the page.
-                    <Suspense fallback={null}>
-                      <GameOutlook game={game} />
-                    </Suspense>
-                  }
-                />
+                <>
+                  <GameSummary
+                    game={game}
+                    outlook={
+                      // Streams in on its own: two team pages and two saved
+                      // impacts shouldn't hold up the rest of the page.
+                      <Suspense fallback={null}>
+                        <GameOutlook game={game} />
+                      </Suspense>
+                    }
+                  />
+                  <GamePreviewLinks game={game} games={games} />
+                </>
               ) : (
                 <UpcomingGameList games={games} />
               )}

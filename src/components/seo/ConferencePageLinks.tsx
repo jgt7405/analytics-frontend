@@ -1,11 +1,17 @@
 // Server component (no "use client"): a short, server-rendered section between
 // a conference page's tables and the footer (src/lib/conference-pages.ts).
 // It gives each conference view text of its own and links the views to each
-// other: the conference's other pages and this page for every other
-// conference. Without links, the views are reachable only from the sitemap.
+// other: the conference's other pages, its teams' pages and this page for
+// every other conference. Without links, the views are reachable only from the sitemap.
 // Styled like the what-if pages' "How it works" section.
 import Link from "next/link";
+import { Suspense } from "react";
 import type { Sport } from "@/config/seasons";
+import {
+  conferenceSnapshotPath,
+  latestConferenceSnapshot,
+  snapshotLinkLabel,
+} from "@/content/datadesk/conference-snapshots";
 import {
   conferenceLinkLabel,
   conferencePageConferences,
@@ -16,6 +22,7 @@ import {
   conferenceSearchName,
 } from "@/lib/conference-pages";
 import { whatIfConferencePath } from "@/lib/whatif-conferences";
+import ConferenceTeamLinks from "./ConferenceTeamLinks";
 
 const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
@@ -37,6 +44,7 @@ export default function ConferencePageLinks({
   conference: string | null;
 }) {
   const others = conferencePageConferences(sport).filter((name) => name !== conference);
+  const snapshot = conference ? latestConferenceSnapshot(sport, conference) : undefined;
   return (
     <section aria-label="Conference pages" className="container mx-auto px-4 pb-8">
       <div className="max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-gray-300">
@@ -61,7 +69,17 @@ export default function ConferencePageLinks({
                   {conferenceSearchName(sport, conference)} what-if scenarios
                 </Link>
               </li>
+              {snapshot && (
+                <li>
+                  <Link href={conferenceSnapshotPath(snapshot)} className={LINK}>
+                    {snapshotLinkLabel(snapshot)}
+                  </Link>
+                </li>
+              )}
             </ul>
+            <Suspense fallback={null}>
+              <ConferenceTeamLinks sport={sport} conference={conference} listClassName={LIST} linkClassName={LINK} />
+            </Suspense>
           </>
         )}
         <h2 className="mb-2 text-base font-bold text-slate-700 dark:text-slate-300">

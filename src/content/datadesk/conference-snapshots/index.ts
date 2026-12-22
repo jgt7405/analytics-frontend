@@ -1,9 +1,11 @@
 // Every published conference snapshot. Add a new one by creating its file
-// here and listing it below; the route, static generation and sitemap all
-// read this list. Set `draft: true` until it is ready to be found.
+// here and listing it below; the route, static generation, sitemap,
+// /datadesk/ and the links from conference, team and game pages all read
+// this list. Set `draft: true` until it is ready to be found.
 //
 // URL: /datadesk/<sport>/conference-snapshot/<conference-slug>/<YYYY-MM-DD>/
 
+import { formatSnapshotDate } from "@/components/features/datadesk/format";
 import type { ConferenceSnapshot } from "../types";
 import big1220261221 from "./big-12-2026-12-21";
 import bigEast20261218 from "./big-east-2026-12-18";
@@ -14,6 +16,27 @@ export const CONFERENCE_SNAPSHOTS: readonly ConferenceSnapshot[] = [
   bigTen20261222,
   big1220261221,
 ];
+
+/** The page that lists every published article. */
+export const DATADESK_PATH = "/datadesk/";
+
+/** Published articles, newest first. Drafts are never linked. */
+export function publishedSnapshots(): ConferenceSnapshot[] {
+  return CONFERENCE_SNAPSHOTS.filter((s) => !s.draft).sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/** A conference's newest published snapshot (display name), if it has one. */
+export function latestConferenceSnapshot(
+  sport: ConferenceSnapshot["sport"],
+  conference: string,
+): ConferenceSnapshot | undefined {
+  return publishedSnapshots().find((s) => s.sport === sport && s.conference === conference);
+}
+
+/** Link text: "Big East DataDesk snapshot: December 18, 2026". */
+export function snapshotLinkLabel(snapshot: Pick<ConferenceSnapshot, "conference" | "date">): string {
+  return `${snapshot.conference} DataDesk snapshot: ${formatSnapshotDate(snapshot.date)}`;
+}
 
 export function conferenceSnapshotPath(
   snapshot: Pick<ConferenceSnapshot, "sport" | "conferenceSlug" | "date">,
