@@ -97,8 +97,8 @@ const bigTen20261222: ConferenceSnapshot = {
             place in the regular season, currently achieving that in 92% of
             simulations. They&apos;ve held the top projected spot all season,
             but they fell to their low point of 43.6% in mid-November,
-            following a loss to <strong>Texas Tech</strong>. However, one week later <strong>Illinois</strong>{" "}
-            won at <strong>Duke</strong> and they have not looked back since.
+            following a loss to Texas Tech. However, one week later <strong>Illinois</strong>{" "}
+            won at Duke and they have not looked back since.
           </p>
           <p>
             You can see a big break between the top six in the conference and
@@ -525,12 +525,12 @@ const bigTen20261222: ConferenceSnapshot = {
             displayWidth: 820,
             commentary: (
               <p>
-                <strong>Illinois&apos;s</strong> 99-78 win at <strong>Duke</strong> on Nov. 17
+                <strong>Illinois&apos;s</strong> 99-78 win at Duke on Nov. 17
                 tops the list: a bubble-level team would win that game 8.2%
-                of the time. <strong>Duke</strong> lost to the Big Ten twice: <strong>Michigan State&apos;s</strong>{" "}
-                79-73 neutral-site win over the <strong>Blue Devils</strong> is second, ahead of{" "}
-                <strong>UCLA&apos;s</strong> neutral-site win over <strong>Arizona</strong>. <strong>UCLA</strong> and <strong>Michigan State</strong> have each
-                beaten <strong>Gonzaga</strong>, too. <strong>Indiana</strong> isn&apos;t on the list: its
+                of the time. Duke lost to the Big Ten twice: <strong>Michigan State&apos;s</strong>{" "}
+                79-73 neutral-site win over the Blue Devils is second, ahead of{" "}
+                <strong>UCLA&apos;s</strong> neutral-site win over Arizona. <strong>UCLA</strong> and <strong>Michigan State</strong> have each
+                beaten Gonzaga, too. <strong>Indiana</strong> isn&apos;t on the list: its
                 résumé is built on never losing, not on one marquee win.
               </p>
             ),
@@ -549,9 +549,9 @@ const bigTen20261222: ConferenceSnapshot = {
                 The top two upsets both came in league play, and both involve{" "}
                 <strong>Ohio State</strong>. <strong>Maryland</strong> won 66-65 in Columbus
                 (19.9%) four days after the <strong>Buckeyes</strong> won 85-75 at <strong>Nebraska</strong>{" "}
-                (21.1%). <strong>Wisconsin&apos;s</strong> 74-60 win over <strong>Auburn</strong> on Saturday is
+                (21.1%). <strong>Wisconsin&apos;s</strong> 74-60 win over Auburn on Saturday is
                 new to the list. <strong>Minnesota</strong> appears twice, at{" "}
-                <strong>Cincinnati</strong> and against <strong>Oklahoma State</strong>.
+                Cincinnati and against Oklahoma State.
               </p>
             ),
           },
@@ -567,9 +567,9 @@ const bigTen20261222: ConferenceSnapshot = {
             commentary: (
               <p>
                 <strong>Northwestern</strong> owns three of the ten, including
-                a 75-53 home loss to <strong>Columbia</strong> that a bubble team wins 94% of the
+                a 75-53 home loss to Columbia that a bubble team wins 94% of the
                 time. The one that may matter most is{" "}
-                <strong>Purdue&apos;s</strong> 83-80 home loss to <strong>Valparaiso</strong>{" "}
+                <strong>Purdue&apos;s</strong> 83-80 home loss to Valparaiso{" "}
                 (92.4%). With bid odds at 42%, the <strong>Boilermakers</strong> may want that
                 one back in March.
               </p>
