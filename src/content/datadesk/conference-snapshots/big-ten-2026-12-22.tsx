@@ -48,7 +48,7 @@ const bigTen20261222: ConferenceSnapshot = {
     {
       value: "45%",
       label: "Win pct vs. other power conferences",
-      note: "32-39; tied with the ACC and Big East for the lowest of the six",
+      note: "32-39; tied with the ACC and Big East for the lowest of the power five",
     },
   ],
   sections: [
