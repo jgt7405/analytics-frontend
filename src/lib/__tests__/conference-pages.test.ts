@@ -73,6 +73,11 @@ describe("conferencePageHeading", () => {
     );
   });
 
+  it("names the conference on the football championship page", () => {
+    expect(conferencePageHeading("football", "conf-champ", "SEC")).toBe("SEC Championship Game Odds");
+    expect(conferencePageHeading("football", "conf-champ", "Independent")).toBeNull();
+  });
+
   it("is null without a page conference or a heading", () => {
     expect(conferencePageHeading("basketball", "conf-tourney", null)).toBeNull();
     expect(conferencePageHeading("basketball", "conf-tourney", "Nowhere")).toBeNull();

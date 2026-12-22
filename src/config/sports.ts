@@ -317,9 +317,9 @@ export const SPORTS: Record<Sport, SportConfig> = {
       },
       {
         slug: "conf-champ",
-        title: "Football Conference Championships",
+        title: "Conference Championship Game Odds & Projections",
         description:
-          "Conference championship game projections and scenarios for all FBS conferences.",
+          "Each college football team's chance of playing in and winning its conference championship game, for every FBS conference, from 1,000 simulated seasons. Updated daily.",
         navLabel: "Conf Champ",
         navDescription: "Conference championship projections",
         archive: true,
@@ -381,9 +381,9 @@ export const SPORTS: Record<Sport, SportConfig> = {
       },
       {
         slug: "seed",
-        title: "Football Conference Seedings",
+        title: "CFP Seed Projections: Every Team's Playoff Seed Odds",
         description:
-          "Conference seeding projections for championship games and tournament bracket predictions.",
+          "Each college football team's chance of landing on every College Football Playoff seed, as an automatic qualifier or at-large, from 1,000 simulated seasons. Updated daily.",
         navLabel: "Seed",
         navDescription: "CFP seed projections",
         archive: true,
@@ -406,8 +406,8 @@ export const SPORTS: Record<Sport, SportConfig> = {
       },
       {
         slug: "conf-data",
-        title: "College Football Conference Data",
-        description: "Comprehensive FBS conference data including records, trends, and analytics.",
+        title: "CFP Bids by Conference: Projected College Football Playoff Bids",
+        description: "How many College Football Playoff bids each FBS conference is projected to get, and how strong its teams are compared with every other conference.",
         navLabel: "Conf Data",
         navDescription: "Conference CFP bid projections",
         archive: true,
@@ -427,9 +427,9 @@ export const SPORTS: Record<Sport, SportConfig> = {
       },
       {
         slug: "compare",
-        title: "Compare College Football Teams",
+        title: "Compare College Football Schedules Side by Side",
         description:
-          "Compare multiple FBS teams side-by-side with detailed analytics and statistics.",
+          "Compare any FBS teams' schedules side by side: opponents, results and how hard each game is, from composite ratings.",
         navLabel: "Compare",
         navDescription: "Compare teams side by side",
         archive: true,
@@ -438,7 +438,7 @@ export const SPORTS: Record<Sport, SportConfig> = {
       },
       {
         slug: "season-info",
-        title: "College Football Season Info",
+        title: "College Football Biggest Upsets, Best Wins & Worst Losses",
         description:
           "The biggest upsets, best wins, and worst losses of the college football season.",
         navLabel: "Season Info",

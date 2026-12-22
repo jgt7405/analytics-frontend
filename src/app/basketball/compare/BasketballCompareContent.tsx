@@ -1,6 +1,7 @@
 "use client";
 
 import BasketballCompareSchedulesChart from "@/components/features/basketball/compare-schedules";
+import PageIntro from "@/components/layout/PageIntro";
 import PageLayoutWrapper from "@/components/layout/PageLayoutWrapper";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
 import { Download } from "@/components/ui/icons";
@@ -20,9 +21,6 @@ import { useCompareTracking } from "@/hooks/useCompareTracking";
 // modernized Wins/Standings/CWV/etc. pages (mirrors FootballCompareContent).
 const CARD_CLASS =
   "relative isolate border border-slate-200/90 dark:border-slate-700/90 rounded-[1.25rem] bg-gradient-to-br from-white to-[#fbfdff] dark:from-[#111827] dark:to-[#0f172a] shadow-[0_22px_55px_-36px_rgb(15_23_42_/_0.36),0_8px_22px_-18px_rgb(15_23_42_/_0.24)] dark:shadow-[0_24px_58px_-34px_rgb(0_0_0_/_0.82)]";
-
-const TITLE_CLASS =
-  "text-[clamp(1.25rem,2.2vw,1.75rem)] font-bold leading-[1.1] tracking-[-0.035em] text-slate-700 dark:text-slate-300";
 
 interface Team {
   team_name: string;
@@ -104,6 +102,13 @@ const PRIORITY_CONFERENCES = [
   "SEC",
   "Southeastern",
 ];
+
+const intro = (
+  <PageIntro title="Compare College Basketball Schedules">
+    Pick up to {MAX_TEAMS} teams to see their schedules side by side. Each game is placed by how hard it would be
+    for the #50-rated team to win, so the tougher schedules stand out.
+  </PageIntro>
+);
 
 export default function BasketballCompareContent() {
   const [availableConferences, setAvailableConferences] = useState<string[]>(
@@ -428,8 +433,11 @@ export default function BasketballCompareContent() {
   if (isLoadingInitial) {
     return (
       <PageLayoutWrapper title="Compare Schedules" hideTitle isLoading={true}>
-        <div className="flex justify-center py-12">
-          <LoadingSpinner />
+        <div className={cn(CARD_CLASS, "p-4 md:p-6")}>
+          {intro}
+          <div className="flex min-h-screen justify-center py-12">
+            <LoadingSpinner />
+          </div>
         </div>
       </PageLayoutWrapper>
     );
@@ -439,9 +447,7 @@ export default function BasketballCompareContent() {
     <PageLayoutWrapper title="Compare Schedules" hideTitle isLoading={false}>
       <ErrorBoundary level="page">
         <div className={cn(CARD_CLASS, "p-4 md:p-6")}>
-        <h1 className={cn(TITLE_CLASS, "mb-4")} data-screenshot-hide="true">
-          Compare Schedules
-        </h1>
+        {intro}
         <div className="space-y-0">
           {/* Scrollable Conference Cards with Team Logos */}
           <div

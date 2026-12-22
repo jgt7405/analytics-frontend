@@ -1,0 +1,1755 @@
+{
+ "_note": "The live response after the committee's final seeding (2026-12-22).",
+ "ballot": "2026-title-week",
+ "entries": [
+  {
+   "id": "georgia-w",
+   "logo_url": "/images/team_logos/georgia.png",
+   "played": "W",
+   "result": "W",
+   "team_name": "Georgia",
+   "win_prob": 100
+  },
+  {
+   "id": "utah-w",
+   "logo_url": "/images/team_logos/utah.png",
+   "played": "W",
+   "result": "W",
+   "team_name": "Utah",
+   "win_prob": 100
+  },
+  {
+   "id": "notre-dame",
+   "logo_url": "/images/team_logos/notre_dame.png",
+   "played": null,
+   "result": null,
+   "team_name": "Notre Dame",
+   "win_prob": null
+  },
+  {
+   "id": "wake-forest-w",
+   "logo_url": "/images/team_logos/wake_forest.png",
+   "played": "W",
+   "result": "W",
+   "team_name": "Wake Forest",
+   "win_prob": 100
+  },
+  {
+   "id": "texas-l",
+   "logo_url": "/images/team_logos/texas.png",
+   "played": "L",
+   "result": "L",
+   "team_name": "Texas",
+   "win_prob": 0
+  },
+  {
+   "id": "tennessee",
+   "logo_url": "/images/team_logos/tennessee.png",
+   "played": null,
+   "result": null,
+   "team_name": "Tennessee",
+   "win_prob": null
+  },
+  {
+   "id": "miami-l",
+   "logo_url": "/images/team_logos/miami.png",
+   "played": "L",
+   "result": "L",
+   "team_name": "Miami",
+   "win_prob": 0
+  },
+  {
+   "id": "byu",
+   "logo_url": "/images/team_logos/byu.png",
+   "played": null,
+   "result": null,
+   "team_name": "BYU",
+   "win_prob": null
+  },
+  {
+   "id": "indiana-w",
+   "logo_url": "/images/team_logos/indiana.png",
+   "played": "W",
+   "result": "W",
+   "team_name": "Indiana",
+   "win_prob": 100
+  },
+  {
+   "id": "texas-tech-l",
+   "logo_url": "/images/team_logos/texas_tech.png",
+   "played": "L",
+   "result": "L",
+   "team_name": "Texas Tech",
+   "win_prob": 0
+  },
+  {
+   "id": "iowa",
+   "logo_url": "/images/team_logos/iowa.png",
+   "played": null,
+   "result": null,
+   "team_name": "Iowa",
+   "win_prob": null
+  }
+ ],
+ "g5_entries": [
+  {
+   "id": "boise-state-w",
+   "logo_url": "/images/team_logos/boise_state.png",
+   "played": "W",
+   "result": "W",
+   "team_name": "Boise State",
+   "win_prob": 100
+  },
+  {
+   "id": "utsa-w",
+   "logo_url": "/images/team_logos/utsa.png",
+   "played": "W",
+   "result": "W",
+   "team_name": "UTSA",
+   "win_prob": 100
+  },
+  {
+   "id": "new-mexico-w",
+   "logo_url": "/images/team_logos/new_mexico.png",
+   "played": "W",
+   "result": "W",
+   "team_name": "New Mexico",
+   "win_prob": 100
+  },
+  {
+   "id": "toledo-w",
+   "logo_url": "/images/team_logos/toledo.png",
+   "played": "W",
+   "result": "W",
+   "team_name": "Toledo",
+   "win_prob": 100
+  },
+  {
+   "id": "jacksonville-state-w",
+   "logo_url": "/images/team_logos/jacksonville_state.png",
+   "played": "W",
+   "result": "W",
+   "team_name": "Jacksonville State",
+   "win_prob": 100
+  },
+  {
+   "id": "georgia-southern-w",
+   "logo_url": "/images/team_logos/georgia_southern.png",
+   "played": "W",
+   "result": "W",
+   "team_name": "Georgia Southern",
+   "win_prob": 100
+  }
+ ],
+ "g5_max_move": null,
+ "games": [
+  {
+   "conference": "SEC",
+   "group": "main",
+   "opponent": "Texas",
+   "team": "Georgia",
+   "team_prob": 100,
+   "winner": "Georgia"
+  },
+  {
+   "conference": "Big 12",
+   "group": "main",
+   "opponent": "Texas Tech",
+   "team": "Utah",
+   "team_prob": 100,
+   "winner": "Utah"
+  },
+  {
+   "conference": "ACC",
+   "group": "main",
+   "opponent": "Wake Forest",
+   "team": "Miami",
+   "team_prob": 0,
+   "winner": "Wake Forest"
+  },
+  {
+   "conference": "Big Ten",
+   "group": "main",
+   "opponent": "UCLA",
+   "team": "Indiana",
+   "team_prob": 100,
+   "winner": "Indiana"
+  },
+  {
+   "conference": "Pac-12",
+   "group": "g5",
+   "opponent": "San Diego State",
+   "team": "Boise State",
+   "team_prob": 100,
+   "winner": "Boise State"
+  },
+  {
+   "conference": "Conference USA",
+   "group": "g5",
+   "opponent": "Jacksonville State",
+   "team": "Liberty",
+   "team_prob": 0,
+   "winner": "Jacksonville State"
+  },
+  {
+   "conference": "Mountain West",
+   "group": "g5",
+   "opponent": "North Dakota State",
+   "team": "New Mexico",
+   "team_prob": 100,
+   "winner": "New Mexico"
+  },
+  {
+   "conference": "American",
+   "group": "g5",
+   "opponent": "North Texas",
+   "team": "UTSA",
+   "team_prob": 100,
+   "winner": "UTSA"
+  },
+  {
+   "conference": "Sun Belt",
+   "group": "g5",
+   "opponent": "Louisiana Tech",
+   "team": "Georgia Southern",
+   "team_prob": 100,
+   "winner": "Georgia Southern"
+  },
+  {
+   "conference": "MAC",
+   "group": "g5",
+   "opponent": "Buffalo",
+   "team": "Toledo",
+   "team_prob": 100,
+   "winner": "Toledo"
+  }
+ ],
+ "locked": true,
+ "main_max_move": null,
+ "max_move": 3,
+ "pairs": [
+  [
+   "georgia-w",
+   "utah-w"
+  ],
+  [
+   "georgia-w",
+   "notre-dame"
+  ],
+  [
+   "georgia-w",
+   "texas-l"
+  ],
+  [
+   "georgia-w",
+   "wake-forest-w"
+  ],
+  [
+   "georgia-w",
+   "tennessee"
+  ],
+  [
+   "georgia-w",
+   "byu"
+  ],
+  [
+   "georgia-w",
+   "miami-l"
+  ],
+  [
+   "georgia-w",
+   "indiana-w"
+  ],
+  [
+   "georgia-w",
+   "texas-tech-l"
+  ],
+  [
+   "georgia-w",
+   "iowa"
+  ],
+  [
+   "texas-l",
+   "miami-l"
+  ],
+  [
+   "wake-forest-w",
+   "byu"
+  ],
+  [
+   "indiana-w",
+   "iowa"
+  ],
+  [
+   "utah-w",
+   "notre-dame"
+  ],
+  [
+   "notre-dame",
+   "tennessee"
+  ],
+  [
+   "texas-l",
+   "tennessee"
+  ],
+  [
+   "tennessee",
+   "byu"
+  ],
+  [
+   "byu",
+   "texas-tech-l"
+  ],
+  [
+   "byu",
+   "iowa"
+  ],
+  [
+   "wake-forest-w",
+   "indiana-w"
+  ]
+ ],
+ "ratings": {
+  "BYU": 1.3308,
+  "Boise State": 0.6843,
+  "Buffalo": -0.7009,
+  "Georgia": 2.4716,
+  "Georgia Southern": 0.3193,
+  "Indiana": 1.5895,
+  "Iowa": 1.4706,
+  "Jacksonville State": -0.2945,
+  "Liberty": 0.2342,
+  "Louisiana Tech": -0.0276,
+  "Miami": 1.7065,
+  "New Mexico": 0.4893,
+  "North Dakota State": 0.0634,
+  "North Texas": 0.0507,
+  "Notre Dame": 2.0219,
+  "San Diego State": -0.4167,
+  "Tennessee": 1.6488,
+  "Texas": 1.8657,
+  "Texas Tech": 1.4065,
+  "Toledo": -0.1604,
+  "UCLA": 1.0173,
+  "UTSA": 0.181,
+  "Utah": 1.754,
+  "Wake Forest": 1.7157
+ },
+ "team_stats": {
+  "BYU": {
+   "cfp_rank": 8,
+   "cfp_twv": 3.08,
+   "logo_url": "/images/team_logos/byu.png",
+   "loss_list": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/ucf.png",
+     "rank": 56,
+     "rating_rank": 56,
+     "team_name": "UCF"
+    },
+    {
+     "cfp_rank": 2,
+     "logo_url": "/images/team_logos/utah.png",
+     "rank": 2,
+     "rating_rank": 4,
+     "team_name": "Utah"
+    }
+   ],
+   "losses": 2,
+   "rank": 8,
+   "rating": 1.33,
+   "rating_rank": 16,
+   "sor_rank": 8,
+   "sos_rank": 37,
+   "title_twv_loss": null,
+   "title_twv_win": null,
+   "top_wins": [
+    {
+     "cfp_rank": 3,
+     "logo_url": "/images/team_logos/notre_dame.png",
+     "rank": 3,
+     "rating_rank": 2,
+     "team_name": "Notre Dame"
+    },
+    {
+     "cfp_rank": 17,
+     "logo_url": "/images/team_logos/arizona.png",
+     "rank": 17,
+     "rating_rank": 20,
+     "team_name": "Arizona"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/baylor.png",
+     "rank": 35,
+     "rating_rank": 34,
+     "team_name": "Baylor"
+    }
+   ],
+   "twv": 0.2,
+   "twv_no_cg_loss": 0.2,
+   "wins": 10
+  },
+  "Boise State": {
+   "cfp_rank": 12,
+   "cfp_twv": 0.38,
+   "logo_url": "/images/team_logos/boise_state.png",
+   "loss_list": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/san_diego_state.png",
+     "rank": 93,
+     "rating_rank": 93,
+     "team_name": "San Diego State"
+    },
+    {
+     "cfp_rank": 18,
+     "logo_url": "/images/team_logos/oregon.png",
+     "rank": 18,
+     "rating_rank": 13,
+     "team_name": "Oregon"
+    }
+   ],
+   "losses": 2,
+   "rank": 12,
+   "rating": 0.68,
+   "rating_rank": 35,
+   "sor_rank": 27,
+   "sos_rank": 71,
+   "title_twv_loss": null,
+   "title_twv_win": null,
+   "top_wins": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/oregon_state.png",
+     "rank": 51,
+     "rating_rank": 51,
+     "team_name": "Oregon State"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/texas_state.png",
+     "rank": 54,
+     "rating_rank": 54,
+     "team_name": "Texas State"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/memphis.png",
+     "rank": 67,
+     "rating_rank": 67,
+     "team_name": "Memphis"
+    }
+   ],
+   "twv": -1.17,
+   "twv_no_cg_loss": -1.17,
+   "wins": 11
+  },
+  "Buffalo": {
+   "cfp_rank": null,
+   "cfp_twv": -3.28,
+   "logo_url": "/images/team_logos/buffalo.png",
+   "loss_list": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/fiu.png",
+     "rank": 117,
+     "rating_rank": 117,
+     "team_name": "FIU"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/western_michigan.png",
+     "rank": 87,
+     "rating_rank": 87,
+     "team_name": "Western Michigan"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/toledo.png",
+     "rank": 80,
+     "rating_rank": 80,
+     "team_name": "Toledo"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/penn_state.png",
+     "rank": 34,
+     "rating_rank": 33,
+     "team_name": "Penn State"
+    }
+   ],
+   "losses": 4,
+   "rank": 103,
+   "rating": -0.7,
+   "rating_rank": 103,
+   "sor_rank": 92,
+   "sos_rank": 116,
+   "title_twv_loss": null,
+   "title_twv_win": null,
+   "top_wins": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/toledo.png",
+     "rank": 80,
+     "rating_rank": 80,
+     "team_name": "Toledo"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/miami_(oh).png",
+     "rank": 95,
+     "rating_rank": 95,
+     "team_name": "Miami (OH)"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/central_michigan.png",
+     "rank": 110,
+     "rating_rank": 110,
+     "team_name": "Central Michigan"
+    }
+   ],
+   "twv": -3.65,
+   "twv_no_cg_loss": -2.68,
+   "wins": 9
+  },
+  "Georgia": {
+   "cfp_rank": 1,
+   "cfp_twv": 6.28,
+   "logo_url": "/images/team_logos/georgia.png",
+   "loss_list": [
+    {
+     "cfp_rank": 24,
+     "logo_url": "/images/team_logos/auburn.png",
+     "rank": 24,
+     "rating_rank": 22,
+     "team_name": "Auburn"
+    }
+   ],
+   "losses": 1,
+   "rank": 1,
+   "rating": 2.47,
+   "rating_rank": 1,
+   "sor_rank": 2,
+   "sos_rank": 17,
+   "title_twv_loss": null,
+   "title_twv_win": null,
+   "top_wins": [
+    {
+     "cfp_rank": 5,
+     "logo_url": "/images/team_logos/texas.png",
+     "rank": 5,
+     "rating_rank": 3,
+     "team_name": "Texas"
+    },
+    {
+     "cfp_rank": 14,
+     "logo_url": "/images/team_logos/alabama.png",
+     "rank": 14,
+     "rating_rank": 8,
+     "team_name": "Alabama"
+    },
+    {
+     "cfp_rank": 16,
+     "logo_url": "/images/team_logos/oklahoma.png",
+     "rank": 16,
+     "rating_rank": 18,
+     "team_name": "Oklahoma"
+    }
+   ],
+   "twv": 2.35,
+   "twv_no_cg_loss": 2.35,
+   "wins": 12
+  },
+  "Georgia Southern": {
+   "cfp_rank": null,
+   "cfp_twv": -3.13,
+   "logo_url": "/images/team_logos/georgia_southern.png",
+   "loss_list": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/jacksonville_state.png",
+     "rank": 86,
+     "rating_rank": 86,
+     "team_name": "Jacksonville State"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/james_madison.png",
+     "rank": 48,
+     "rating_rank": 48,
+     "team_name": "James Madison"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/clemson.png",
+     "rank": 41,
+     "rating_rank": 41,
+     "team_name": "Clemson"
+    },
+    {
+     "cfp_rank": 19,
+     "logo_url": "/images/team_logos/houston.png",
+     "rank": 19,
+     "rating_rank": 26,
+     "team_name": "Houston"
+    }
+   ],
+   "losses": 4,
+   "rank": 49,
+   "rating": 0.32,
+   "rating_rank": 49,
+   "sor_rank": 64,
+   "sos_rank": 103,
+   "title_twv_loss": null,
+   "title_twv_win": null,
+   "top_wins": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/louisiana_tech.png",
+     "rank": 71,
+     "rating_rank": 71,
+     "team_name": "Louisiana Tech"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/louisiana_tech.png",
+     "rank": 71,
+     "rating_rank": 71,
+     "team_name": "Louisiana Tech"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/georgia_state.png",
+     "rank": 106,
+     "rating_rank": 106,
+     "team_name": "Georgia State"
+    }
+   ],
+   "twv": -3.55,
+   "twv_no_cg_loss": -3.55,
+   "wins": 9
+  },
+  "Indiana": {
+   "cfp_rank": 9,
+   "cfp_twv": 3.13,
+   "logo_url": "/images/team_logos/indiana.png",
+   "loss_list": [
+    {
+     "cfp_rank": 23,
+     "logo_url": "/images/team_logos/washington.png",
+     "rank": 23,
+     "rating_rank": 29,
+     "team_name": "Washington"
+    },
+    {
+     "cfp_rank": 21,
+     "logo_url": "/images/team_logos/ohio_state.png",
+     "rank": 21,
+     "rating_rank": 7,
+     "team_name": "Ohio State"
+    }
+   ],
+   "losses": 2,
+   "rank": 9,
+   "rating": 1.59,
+   "rating_rank": 10,
+   "sor_rank": 11,
+   "sos_rank": 41,
+   "title_twv_loss": null,
+   "title_twv_win": null,
+   "top_wins": [
+    {
+     "cfp_rank": 13,
+     "logo_url": "/images/team_logos/usc.png",
+     "rank": 13,
+     "rating_rank": 17,
+     "team_name": "USC"
+    },
+    {
+     "cfp_rank": 15,
+     "logo_url": "/images/team_logos/ucla.png",
+     "rank": 15,
+     "rating_rank": 23,
+     "team_name": "UCLA"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/nebraska.png",
+     "rank": 30,
+     "rating_rank": 27,
+     "team_name": "Nebraska"
+    }
+   ],
+   "twv": 0.03,
+   "twv_no_cg_loss": 0.03,
+   "wins": 11
+  },
+  "Iowa": {
+   "cfp_rank": 11,
+   "cfp_twv": 3.29,
+   "logo_url": "/images/team_logos/iowa.png",
+   "loss_list": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/minnesota.png",
+     "rank": 58,
+     "rating_rank": 58,
+     "team_name": "Minnesota"
+    },
+    {
+     "cfp_rank": 21,
+     "logo_url": "/images/team_logos/ohio_state.png",
+     "rank": 21,
+     "rating_rank": 7,
+     "team_name": "Ohio State"
+    }
+   ],
+   "losses": 2,
+   "rank": 11,
+   "rating": 1.47,
+   "rating_rank": 12,
+   "sor_rank": 7,
+   "sos_rank": 33,
+   "title_twv_loss": null,
+   "title_twv_win": null,
+   "top_wins": [
+    {
+     "cfp_rank": 23,
+     "logo_url": "/images/team_logos/washington.png",
+     "rank": 23,
+     "rating_rank": 29,
+     "team_name": "Washington"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/wisconsin.png",
+     "rank": 29,
+     "rating_rank": 25,
+     "team_name": "Wisconsin"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/nebraska.png",
+     "rank": 30,
+     "rating_rank": 27,
+     "team_name": "Nebraska"
+    }
+   ],
+   "twv": -0.17,
+   "twv_no_cg_loss": -0.17,
+   "wins": 10
+  },
+  "Jacksonville State": {
+   "cfp_rank": null,
+   "cfp_twv": -1.65,
+   "logo_url": "/images/team_logos/jacksonville_state.png",
+   "loss_list": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/western_kentucky.png",
+     "rank": 121,
+     "rating_rank": 121,
+     "team_name": "Western Kentucky"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/ohio.png",
+     "rank": 100,
+     "rating_rank": 100,
+     "team_name": "Ohio"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/north_dakota_state.png",
+     "rank": 64,
+     "rating_rank": 64,
+     "team_name": "North Dakota State"
+    }
+   ],
+   "losses": 3,
+   "rank": 86,
+   "rating": -0.29,
+   "rating_rank": 86,
+   "sor_rank": 57,
+   "sos_rank": 129,
+   "title_twv_loss": null,
+   "title_twv_win": null,
+   "top_wins": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/georgia_southern.png",
+     "rank": 49,
+     "rating_rank": 49,
+     "team_name": "Georgia Southern"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/liberty.png",
+     "rank": 55,
+     "rating_rank": 55,
+     "team_name": "Liberty"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/delaware.png",
+     "rank": 107,
+     "rating_rank": 107,
+     "team_name": "Delaware"
+    }
+   ],
+   "twv": -2.76,
+   "twv_no_cg_loss": -2.76,
+   "wins": 10
+  },
+  "Liberty": {
+   "cfp_rank": null,
+   "cfp_twv": -1.52,
+   "logo_url": "/images/team_logos/liberty.png",
+   "loss_list": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/jacksonville_state.png",
+     "rank": 86,
+     "rating_rank": 86,
+     "team_name": "Jacksonville State"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/james_madison.png",
+     "rank": 48,
+     "rating_rank": 48,
+     "team_name": "James Madison"
+    }
+   ],
+   "losses": 2,
+   "rank": 55,
+   "rating": 0.23,
+   "rating_rank": 55,
+   "sor_rank": 43,
+   "sos_rank": 135,
+   "title_twv_loss": null,
+   "title_twv_win": null,
+   "top_wins": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/delaware.png",
+     "rank": 107,
+     "rating_rank": 107,
+     "team_name": "Delaware"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/kennesaw_state.png",
+     "rank": 109,
+     "rating_rank": 109,
+     "team_name": "Kennesaw State"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/middle_tennessee.png",
+     "rank": 114,
+     "rating_rank": 114,
+     "team_name": "Middle Tennessee"
+    }
+   ],
+   "twv": -1.85,
+   "twv_no_cg_loss": -0.86,
+   "wins": 11
+  },
+  "Louisiana Tech": {
+   "cfp_rank": null,
+   "cfp_twv": -3.17,
+   "logo_url": "/images/team_logos/louisiana_tech.png",
+   "loss_list": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/georgia_southern.png",
+     "rank": 49,
+     "rating_rank": 49,
+     "team_name": "Georgia Southern"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/georgia_southern.png",
+     "rank": 49,
+     "rating_rank": 49,
+     "team_name": "Georgia Southern"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/baylor.png",
+     "rank": 35,
+     "rating_rank": 34,
+     "team_name": "Baylor"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/lsu.png",
+     "rank": 26,
+     "rating_rank": 11,
+     "team_name": "LSU"
+    }
+   ],
+   "losses": 4,
+   "rank": 71,
+   "rating": -0.03,
+   "rating_rank": 71,
+   "sor_rank": 51,
+   "sos_rank": 80,
+   "title_twv_loss": null,
+   "title_twv_win": null,
+   "top_wins": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/louisiana-lafayette.png",
+     "rank": 81,
+     "rating_rank": 81,
+     "team_name": "Louisiana"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/army.png",
+     "rank": 84,
+     "rating_rank": 84,
+     "team_name": "Army"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/south_alabama.png",
+     "rank": 101,
+     "rating_rank": 101,
+     "team_name": "South Alabama"
+    }
+   ],
+   "twv": -2.88,
+   "twv_no_cg_loss": -1.99,
+   "wins": 9
+  },
+  "Miami": {
+   "cfp_rank": 7,
+   "cfp_twv": 2.97,
+   "logo_url": "/images/team_logos/miami.png",
+   "loss_list": [
+    {
+     "cfp_rank": 4,
+     "logo_url": "/images/team_logos/wake_forest.png",
+     "rank": 4,
+     "rating_rank": 5,
+     "team_name": "Wake Forest"
+    },
+    {
+     "cfp_rank": 3,
+     "logo_url": "/images/team_logos/notre_dame.png",
+     "rank": 3,
+     "rating_rank": 2,
+     "team_name": "Notre Dame"
+    }
+   ],
+   "losses": 2,
+   "rank": 7,
+   "rating": 1.71,
+   "rating_rank": 6,
+   "sor_rank": 5,
+   "sos_rank": 26,
+   "title_twv_loss": null,
+   "title_twv_win": null,
+   "top_wins": [
+    {
+     "cfp_rank": 4,
+     "logo_url": "/images/team_logos/wake_forest.png",
+     "rank": 4,
+     "rating_rank": 5,
+     "team_name": "Wake Forest"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/duke.png",
+     "rank": 36,
+     "rating_rank": 36,
+     "team_name": "Duke"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/north_carolina.png",
+     "rank": 39,
+     "rating_rank": 39,
+     "team_name": "North Carolina"
+    }
+   ],
+   "twv": 0.77,
+   "twv_no_cg_loss": 1.13,
+   "wins": 11
+  },
+  "New Mexico": {
+   "cfp_rank": null,
+   "cfp_twv": -0.67,
+   "logo_url": "/images/team_logos/new_mexico.png",
+   "loss_list": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/unlv.png",
+     "rank": 83,
+     "rating_rank": 83,
+     "team_name": "UNLV"
+    },
+    {
+     "cfp_rank": 16,
+     "logo_url": "/images/team_logos/oklahoma.png",
+     "rank": 16,
+     "rating_rank": 18,
+     "team_name": "Oklahoma"
+    }
+   ],
+   "losses": 2,
+   "rank": 42,
+   "rating": 0.49,
+   "rating_rank": 42,
+   "sor_rank": 35,
+   "sos_rank": 104,
+   "title_twv_loss": null,
+   "title_twv_win": null,
+   "top_wins": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/north_dakota_state.png",
+     "rank": 64,
+     "rating_rank": 64,
+     "team_name": "North Dakota State"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/north_dakota_state.png",
+     "rank": 64,
+     "rating_rank": 64,
+     "team_name": "North Dakota State"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/air_force.png",
+     "rank": 76,
+     "rating_rank": 76,
+     "team_name": "Air Force"
+    }
+   ],
+   "twv": -1.4,
+   "twv_no_cg_loss": -1.4,
+   "wins": 11
+  },
+  "North Dakota State": {
+   "cfp_rank": null,
+   "cfp_twv": -2.13,
+   "logo_url": "/images/team_logos/north_dakota_state.png",
+   "loss_list": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/unlv.png",
+     "rank": 83,
+     "rating_rank": 83,
+     "team_name": "UNLV"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/new_mexico.png",
+     "rank": 42,
+     "rating_rank": 42,
+     "team_name": "New Mexico"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/new_mexico.png",
+     "rank": 42,
+     "rating_rank": 42,
+     "team_name": "New Mexico"
+    }
+   ],
+   "losses": 3,
+   "rank": 64,
+   "rating": 0.06,
+   "rating_rank": 64,
+   "sor_rank": 47,
+   "sos_rank": 108,
+   "title_twv_loss": null,
+   "title_twv_win": null,
+   "top_wins": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/air_force.png",
+     "rank": 76,
+     "rating_rank": 76,
+     "team_name": "Air Force"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/jacksonville_state.png",
+     "rank": 86,
+     "rating_rank": 86,
+     "team_name": "Jacksonville State"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/wyoming.png",
+     "rank": 104,
+     "rating_rank": 104,
+     "team_name": "Wyoming"
+    }
+   ],
+   "twv": -2.59,
+   "twv_no_cg_loss": -1.74,
+   "wins": 10
+  },
+  "North Texas": {
+   "cfp_rank": null,
+   "cfp_twv": -3.63,
+   "logo_url": "/images/team_logos/north_texas.png",
+   "loss_list": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/tulane.png",
+     "rank": 99,
+     "rating_rank": 99,
+     "team_name": "Tulane"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/utsa.png",
+     "rank": 60,
+     "rating_rank": 60,
+     "team_name": "UTSA"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/utsa.png",
+     "rank": 60,
+     "rating_rank": 60,
+     "team_name": "UTSA"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/texas_state.png",
+     "rank": 54,
+     "rating_rank": 54,
+     "team_name": "Texas State"
+    },
+    {
+     "cfp_rank": 9,
+     "logo_url": "/images/team_logos/indiana.png",
+     "rank": 9,
+     "rating_rank": 10,
+     "team_name": "Indiana"
+    }
+   ],
+   "losses": 5,
+   "rank": 66,
+   "rating": 0.05,
+   "rating_rank": 66,
+   "sor_rank": 67,
+   "sos_rank": 85,
+   "title_twv_loss": null,
+   "title_twv_win": null,
+   "top_wins": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/tulsa.png",
+     "rank": 72,
+     "rating_rank": 72,
+     "team_name": "Tulsa"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/florida_atlantic.png",
+     "rank": 78,
+     "rating_rank": 78,
+     "team_name": "Florida Atlantic"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/unlv.png",
+     "rank": 83,
+     "rating_rank": 83,
+     "team_name": "UNLV"
+    }
+   ],
+   "twv": -3.94,
+   "twv_no_cg_loss": -3.02,
+   "wins": 8
+  },
+  "Notre Dame": {
+   "cfp_rank": 3,
+   "cfp_twv": 3.68,
+   "logo_url": "/images/team_logos/notre_dame.png",
+   "loss_list": [
+    {
+     "cfp_rank": 8,
+     "logo_url": "/images/team_logos/byu.png",
+     "rank": 8,
+     "rating_rank": 16,
+     "team_name": "BYU"
+    }
+   ],
+   "losses": 1,
+   "rank": 3,
+   "rating": 2.02,
+   "rating_rank": 2,
+   "sor_rank": 6,
+   "sos_rank": 57,
+   "title_twv_loss": null,
+   "title_twv_win": null,
+   "top_wins": [
+    {
+     "cfp_rank": 7,
+     "logo_url": "/images/team_logos/miami.png",
+     "rank": 7,
+     "rating_rank": 6,
+     "team_name": "Miami"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/wisconsin.png",
+     "rank": 29,
+     "rating_rank": 25,
+     "team_name": "Wisconsin"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/smu.png",
+     "rank": 38,
+     "rating_rank": 38,
+     "team_name": "SMU"
+    }
+   ],
+   "twv": 0.68,
+   "twv_no_cg_loss": 0.68,
+   "wins": 11
+  },
+  "San Diego State": {
+   "cfp_rank": null,
+   "cfp_twv": -5.37,
+   "logo_url": "/images/team_logos/san_diego_state.png",
+   "loss_list": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/colorado_state.png",
+     "rank": 119,
+     "rating_rank": 119,
+     "team_name": "Colorado State"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/washington_state.png",
+     "rank": 97,
+     "rating_rank": 97,
+     "team_name": "Washington State"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/toledo.png",
+     "rank": 80,
+     "rating_rank": 80,
+     "team_name": "Toledo"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/oregon_state.png",
+     "rank": 51,
+     "rating_rank": 51,
+     "team_name": "Oregon State"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/james_madison.png",
+     "rank": 48,
+     "rating_rank": 48,
+     "team_name": "James Madison"
+    },
+    {
+     "cfp_rank": 15,
+     "logo_url": "/images/team_logos/ucla.png",
+     "rank": 15,
+     "rating_rank": 23,
+     "team_name": "UCLA"
+    },
+    {
+     "cfp_rank": 12,
+     "logo_url": "/images/team_logos/boise_state.png",
+     "rank": 12,
+     "rating_rank": 35,
+     "team_name": "Boise State"
+    }
+   ],
+   "losses": 7,
+   "rank": 93,
+   "rating": -0.42,
+   "rating_rank": 93,
+   "sor_rank": 87,
+   "sos_rank": 75,
+   "title_twv_loss": null,
+   "title_twv_win": null,
+   "top_wins": [
+    {
+     "cfp_rank": 12,
+     "logo_url": "/images/team_logos/boise_state.png",
+     "rank": 12,
+     "rating_rank": 35,
+     "team_name": "Boise State"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/texas_state.png",
+     "rank": 54,
+     "rating_rank": 54,
+     "team_name": "Texas State"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/fresno_state.png",
+     "rank": 82,
+     "rating_rank": 82,
+     "team_name": "Fresno State"
+    }
+   ],
+   "twv": -5.94,
+   "twv_no_cg_loss": -5.15,
+   "wins": 6
+  },
+  "Tennessee": {
+   "cfp_rank": 6,
+   "cfp_twv": 3.76,
+   "logo_url": "/images/team_logos/tennessee.png",
+   "loss_list": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/south_carolina.png",
+     "rank": 33,
+     "rating_rank": 32,
+     "team_name": "South Carolina"
+    },
+    {
+     "cfp_rank": 5,
+     "logo_url": "/images/team_logos/texas.png",
+     "rank": 5,
+     "rating_rank": 3,
+     "team_name": "Texas"
+    }
+   ],
+   "losses": 2,
+   "rank": 6,
+   "rating": 1.65,
+   "rating_rank": 9,
+   "sor_rank": 10,
+   "sos_rank": 22,
+   "title_twv_loss": null,
+   "title_twv_win": null,
+   "top_wins": [
+    {
+     "cfp_rank": 14,
+     "logo_url": "/images/team_logos/alabama.png",
+     "rank": 14,
+     "rating_rank": 8,
+     "team_name": "Alabama"
+    },
+    {
+     "cfp_rank": 24,
+     "logo_url": "/images/team_logos/auburn.png",
+     "rank": 24,
+     "rating_rank": 22,
+     "team_name": "Auburn"
+    },
+    {
+     "cfp_rank": 25,
+     "logo_url": "/images/team_logos/kentucky.png",
+     "rank": 25,
+     "rating_rank": 28,
+     "team_name": "Kentucky"
+    }
+   ],
+   "twv": 0.48,
+   "twv_no_cg_loss": 0.48,
+   "wins": 10
+  },
+  "Texas": {
+   "cfp_rank": 5,
+   "cfp_twv": 4.43,
+   "logo_url": "/images/team_logos/texas.png",
+   "loss_list": [
+    {
+     "cfp_rank": 20,
+     "logo_url": "/images/team_logos/florida.png",
+     "rank": 20,
+     "rating_rank": 19,
+     "team_name": "Florida"
+    },
+    {
+     "cfp_rank": 16,
+     "logo_url": "/images/team_logos/oklahoma.png",
+     "rank": 16,
+     "rating_rank": 18,
+     "team_name": "Oklahoma"
+    },
+    {
+     "cfp_rank": 1,
+     "logo_url": "/images/team_logos/georgia.png",
+     "rank": 1,
+     "rating_rank": 1,
+     "team_name": "Georgia"
+    }
+   ],
+   "losses": 3,
+   "rank": 5,
+   "rating": 1.87,
+   "rating_rank": 3,
+   "sor_rank": 3,
+   "sos_rank": 2,
+   "title_twv_loss": null,
+   "title_twv_win": null,
+   "top_wins": [
+    {
+     "cfp_rank": 6,
+     "logo_url": "/images/team_logos/tennessee.png",
+     "rank": 6,
+     "rating_rank": 9,
+     "team_name": "Tennessee"
+    },
+    {
+     "cfp_rank": 21,
+     "logo_url": "/images/team_logos/ohio_state.png",
+     "rank": 21,
+     "rating_rank": 7,
+     "team_name": "Ohio State"
+    },
+    {
+     "cfp_rank": 22,
+     "logo_url": "/images/team_logos/ole_miss.png",
+     "rank": 22,
+     "rating_rank": 15,
+     "team_name": "Ole Miss"
+    }
+   ],
+   "twv": 1.39,
+   "twv_no_cg_loss": 1.48,
+   "wins": 10
+  },
+  "Texas Tech": {
+   "cfp_rank": 10,
+   "cfp_twv": 3.57,
+   "logo_url": "/images/team_logos/texas_tech.png",
+   "loss_list": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/cincinnati.png",
+     "rank": 61,
+     "rating_rank": 61,
+     "team_name": "Cincinnati"
+    },
+    {
+     "cfp_rank": 2,
+     "logo_url": "/images/team_logos/utah.png",
+     "rank": 2,
+     "rating_rank": 4,
+     "team_name": "Utah"
+    }
+   ],
+   "losses": 2,
+   "rank": 10,
+   "rating": 1.41,
+   "rating_rank": 14,
+   "sor_rank": 12,
+   "sos_rank": 40,
+   "title_twv_loss": null,
+   "title_twv_win": null,
+   "top_wins": [
+    {
+     "cfp_rank": 17,
+     "logo_url": "/images/team_logos/arizona.png",
+     "rank": 17,
+     "rating_rank": 20,
+     "team_name": "Arizona"
+    },
+    {
+     "cfp_rank": 19,
+     "logo_url": "/images/team_logos/houston.png",
+     "rank": 19,
+     "rating_rank": 26,
+     "team_name": "Houston"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/oklahoma_state.png",
+     "rank": 32,
+     "rating_rank": 31,
+     "team_name": "Oklahoma State"
+    }
+   ],
+   "twv": -0.1,
+   "twv_no_cg_loss": 0.24,
+   "wins": 11
+  },
+  "Toledo": {
+   "cfp_rank": null,
+   "cfp_twv": -1.36,
+   "logo_url": "/images/team_logos/toledo.png",
+   "loss_list": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/buffalo.png",
+     "rank": 103,
+     "rating_rank": 103,
+     "team_name": "Buffalo"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/michigan_state.png",
+     "rank": 69,
+     "rating_rank": 69,
+     "team_name": "Michigan State"
+    }
+   ],
+   "losses": 2,
+   "rank": 80,
+   "rating": -0.16,
+   "rating_rank": 80,
+   "sor_rank": 50,
+   "sos_rank": 138,
+   "title_twv_loss": null,
+   "title_twv_win": null,
+   "top_wins": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/western_michigan.png",
+     "rank": 87,
+     "rating_rank": 87,
+     "team_name": "Western Michigan"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/san_diego_state.png",
+     "rank": 93,
+     "rating_rank": 93,
+     "team_name": "San Diego State"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/ohio.png",
+     "rank": 100,
+     "rating_rank": 100,
+     "team_name": "Ohio"
+    }
+   ],
+   "twv": -1.89,
+   "twv_no_cg_loss": -1.89,
+   "wins": 11
+  },
+  "UCLA": {
+   "cfp_rank": 15,
+   "cfp_twv": 1.17,
+   "logo_url": "/images/team_logos/ucla.png",
+   "loss_list": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/michigan.png",
+     "rank": 44,
+     "rating_rank": 44,
+     "team_name": "Michigan"
+    },
+    {
+     "cfp_rank": 13,
+     "logo_url": "/images/team_logos/usc.png",
+     "rank": 13,
+     "rating_rank": 17,
+     "team_name": "USC"
+    },
+    {
+     "cfp_rank": 9,
+     "logo_url": "/images/team_logos/indiana.png",
+     "rank": 9,
+     "rating_rank": 10,
+     "team_name": "Indiana"
+    }
+   ],
+   "losses": 3,
+   "rank": 15,
+   "rating": 1.02,
+   "rating_rank": 23,
+   "sor_rank": 20,
+   "sos_rank": 53,
+   "title_twv_loss": null,
+   "title_twv_win": null,
+   "top_wins": [
+    {
+     "cfp_rank": 18,
+     "logo_url": "/images/team_logos/oregon.png",
+     "rank": 18,
+     "rating_rank": 13,
+     "team_name": "Oregon"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/wisconsin.png",
+     "rank": 29,
+     "rating_rank": 25,
+     "team_name": "Wisconsin"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/illinois.png",
+     "rank": 43,
+     "rating_rank": 43,
+     "team_name": "Illinois"
+    }
+   ],
+   "twv": -0.96,
+   "twv_no_cg_loss": -0.52,
+   "wins": 10
+  },
+  "UTSA": {
+   "cfp_rank": null,
+   "cfp_twv": 0.29,
+   "logo_url": "/images/team_logos/utsa.png",
+   "loss_list": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/florida_atlantic.png",
+     "rank": 78,
+     "rating_rank": 78,
+     "team_name": "Florida Atlantic"
+    },
+    {
+     "cfp_rank": 5,
+     "logo_url": "/images/team_logos/texas.png",
+     "rank": 5,
+     "rating_rank": 3,
+     "team_name": "Texas"
+    }
+   ],
+   "losses": 2,
+   "rank": 60,
+   "rating": 0.18,
+   "rating_rank": 60,
+   "sor_rank": 25,
+   "sos_rank": 84,
+   "title_twv_loss": null,
+   "title_twv_win": null,
+   "top_wins": [
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/texas_state.png",
+     "rank": 54,
+     "rating_rank": 54,
+     "team_name": "Texas State"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/north_texas.png",
+     "rank": 66,
+     "rating_rank": 66,
+     "team_name": "North Texas"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/north_texas.png",
+     "rank": 66,
+     "rating_rank": 66,
+     "team_name": "North Texas"
+    }
+   ],
+   "twv": -0.95,
+   "twv_no_cg_loss": -0.95,
+   "wins": 11
+  },
+  "Utah": {
+   "cfp_rank": 2,
+   "cfp_twv": 6.99,
+   "logo_url": "/images/team_logos/utah.png",
+   "loss_list": [],
+   "losses": 0,
+   "rank": 2,
+   "rating": 1.75,
+   "rating_rank": 4,
+   "sor_rank": 1,
+   "sos_rank": 52,
+   "title_twv_loss": null,
+   "title_twv_win": null,
+   "top_wins": [
+    {
+     "cfp_rank": 8,
+     "logo_url": "/images/team_logos/byu.png",
+     "rank": 8,
+     "rating_rank": 16,
+     "team_name": "BYU"
+    },
+    {
+     "cfp_rank": 10,
+     "logo_url": "/images/team_logos/texas_tech.png",
+     "rank": 10,
+     "rating_rank": 14,
+     "team_name": "Texas Tech"
+    },
+    {
+     "cfp_rank": 17,
+     "logo_url": "/images/team_logos/arizona.png",
+     "rank": 17,
+     "rating_rank": 20,
+     "team_name": "Arizona"
+    }
+   ],
+   "twv": 1.86,
+   "twv_no_cg_loss": 1.86,
+   "wins": 13
+  },
+  "Wake Forest": {
+   "cfp_rank": 4,
+   "cfp_twv": 4.28,
+   "logo_url": "/images/team_logos/wake_forest.png",
+   "loss_list": [
+    {
+     "cfp_rank": 7,
+     "logo_url": "/images/team_logos/miami.png",
+     "rank": 7,
+     "rating_rank": 6,
+     "team_name": "Miami"
+    }
+   ],
+   "losses": 1,
+   "rank": 4,
+   "rating": 1.72,
+   "rating_rank": 5,
+   "sor_rank": 4,
+   "sos_rank": 50,
+   "title_twv_loss": null,
+   "title_twv_win": null,
+   "top_wins": [
+    {
+     "cfp_rank": 7,
+     "logo_url": "/images/team_logos/miami.png",
+     "rank": 7,
+     "rating_rank": 6,
+     "team_name": "Miami"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/louisville.png",
+     "rank": 27,
+     "rating_rank": 21,
+     "team_name": "Louisville"
+    },
+    {
+     "cfp_rank": null,
+     "logo_url": "/images/team_logos/duke.png",
+     "rank": 36,
+     "rating_rank": 36,
+     "team_name": "Duke"
+    }
+   ],
+   "twv": 1.02,
+   "twv_no_cg_loss": 1.02,
+   "wins": 12
+  }
+ },
+ "win_before_loss": [],
+ "win_model": {
+  "home_logit": 0.4876,
+  "slope": 2.2675
+ }
+}

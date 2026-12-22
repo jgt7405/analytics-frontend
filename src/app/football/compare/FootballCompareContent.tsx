@@ -9,24 +9,18 @@ import { useFootballTWV } from "@/hooks/useFootballTWV";
 import PageLayoutWrapper from "@/components/layout/PageLayoutWrapper";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
 import { Download } from "@/components/ui/icons";
-import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import { cn } from "@/lib/utils";
 import { RotateCcw } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { apiUrl } from "@/api/urls";
 import { logger } from "@/lib/logger";
+import FootballCompareLoading, { CARD_CLASS, compareIntro, MAX_SELECTED_TEAMS } from "./FootballCompareLoading";
 import { handleListArrowKeys } from "@/lib/a11y/list-arrow-keys";
 import { useCompareTracking } from "@/hooks/useCompareTracking";
 
 // Matches the gradient/border/shadow "card" look used across the
 // modernized Wins/Standings/CWV/etc. pages.
-const CARD_CLASS =
-  "relative border border-slate-200/90 dark:border-slate-700/90 rounded-[1.25rem] bg-gradient-to-br from-white to-[#fbfdff] dark:from-[#111827] dark:to-[#0f172a] shadow-[0_22px_55px_-36px_rgb(15_23_42_/_0.36),0_8px_22px_-18px_rgb(15_23_42_/_0.24)] dark:shadow-[0_24px_58px_-34px_rgb(0_0_0_/_0.82)]";
-
-const TITLE_CLASS =
-  "text-[clamp(1.25rem,2.2vw,1.75rem)] font-bold leading-[1.1] tracking-[-0.035em] text-slate-700 dark:text-slate-300";
-
 interface Team {
   team_name: string;
   logo_url: string;
@@ -74,7 +68,6 @@ interface TeamData {
   all_postseason_data?: AllScheduleGame[];
 }
 
-const MAX_SELECTED_TEAMS = 12;
 // Each conference by its display name (current season) and its stored name
 // (archived seasons): src/config/display-names.ts.
 const PRIORITY_CONFERENCES = [
@@ -326,23 +319,13 @@ export default function FootballCompareContent() {
 
   const selectedTeamNames = new Set(selectedTeams.map((t) => t.teamName));
 
-  if (isLoadingInitial) {
-    return (
-      <PageLayoutWrapper title="Compare Schedules" hideTitle isLoading={true}>
-        <div className="flex justify-center py-12">
-          <LoadingSpinner />
-        </div>
-      </PageLayoutWrapper>
-    );
-  }
+  if (isLoadingInitial) return <FootballCompareLoading />;
 
   return (
     <PageLayoutWrapper title="Compare Schedules" hideTitle isLoading={false}>
       <ErrorBoundary level="page">
         <div className={cn(CARD_CLASS, "p-4 md:p-6")}>
-        <h1 className={cn(TITLE_CLASS, "mb-4")} data-screenshot-hide="true">
-          Compare Schedules
-        </h1>
+        {compareIntro}
         <RankQuickSelect
           rankings={rankedLists}
           isLoading={composite.isLoading || twv.isLoading || loadingTeams.size > 0}

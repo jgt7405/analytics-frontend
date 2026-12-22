@@ -93,6 +93,7 @@ const FOOTBALL: Record<string, ConferencePageCopy> = {
       `Each ${name} football team's chance of playing in and winning the ${name} Championship Game, from 1,000 simulated seasons with ${name} tiebreakers applied. Updated daily.`,
     linkLabel: "championship game odds",
     conferenceLinkLabel: (name) => `${name} title game odds`,
+    heading: (name) => `${name} Championship Game Odds`,
   },
 };
 

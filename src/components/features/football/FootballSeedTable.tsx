@@ -235,7 +235,7 @@ function FootballSeedTable({
     <div className={cn(styles.card, "seed-table", className)}>
       <div className={styles.cardHeader}>
         <div className={styles.titleGroup} data-screenshot-hide="true">
-          <h2 className={styles.title}>CFP Seed Projections</h2>
+          <h1 className={styles.title}>CFP Seed Projections</h1>
         </div>
         {headerRight && <div data-screenshot-hide="true">{headerRight}</div>}
       </div>

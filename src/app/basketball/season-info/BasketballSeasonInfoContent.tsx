@@ -3,7 +3,6 @@
 import SeasonHighlightsTable from "@/components/common/SeasonHighlightsTable";
 import PageLayoutWrapper from "@/components/layout/PageLayoutWrapper";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
-import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import {
   withLogos,
   type SeasonHighlightGame,
@@ -12,9 +11,7 @@ import {
 import { useEffect, useMemo, useState } from "react";
 import { apiUrl } from "@/api/urls";
 import { logger } from "@/lib/logger";
-
-const TITLE_CLASS =
-  "text-[clamp(1.25rem,2.2vw,1.75rem)] font-bold leading-[1.1] tracking-[-0.035em] text-slate-700 dark:text-slate-300";
+import BasketballSeasonInfoLoading, { seasonInfoIntro } from "./BasketballSeasonInfoLoading";
 
 const ALL_TEAMS = "All Teams";
 
@@ -136,20 +133,12 @@ export default function BasketballSeasonInfoContent() {
       return true;
     });
 
-  if (isLoading) {
-    return (
-      <PageLayoutWrapper title="Season Info" hideTitle isLoading={true}>
-        <div className="flex justify-center py-12">
-          <LoadingSpinner />
-        </div>
-      </PageLayoutWrapper>
-    );
-  }
+  if (isLoading) return <BasketballSeasonInfoLoading />;
 
   return (
     <PageLayoutWrapper title="Season Info" hideTitle isLoading={false}>
       <ErrorBoundary level="page">
-        <h1 className={`${TITLE_CLASS} mb-4`}>Season Info</h1>
+        {seasonInfoIntro}
 
         {error && (
           <div className="mb-4 p-3 rounded-lg border border-red-200 bg-red-50 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">

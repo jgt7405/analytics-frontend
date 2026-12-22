@@ -1,0 +1,36 @@
+{
+  "_note": "The live response for the Big 12 (2026-12-22), first four teams, with the conference names as the backend stores them.",
+  "conferences": [
+    "Southeastern"
+  ],
+  "data": [
+    {
+      "Champ_Game": 100,
+      "Champion": 100,
+      "logo_url": "/images/team_logos/utah.png",
+      "team_id": "Utah",
+      "team_name": "Utah"
+    },
+    {
+      "Champ_Game": 100,
+      "Champion": 0,
+      "logo_url": "/images/team_logos/texas_tech.png",
+      "team_id": "Texas Tech",
+      "team_name": "Texas Tech"
+    },
+    {
+      "Champ_Game": 0,
+      "Champion": 0,
+      "logo_url": "/images/team_logos/arizona_state.png",
+      "team_id": "Arizona State",
+      "team_name": "Arizona State"
+    },
+    {
+      "Champ_Game": 0,
+      "Champion": 0,
+      "logo_url": "/images/team_logos/arizona.png",
+      "team_id": "Arizona",
+      "team_name": "Arizona"
+    }
+  ]
+}
