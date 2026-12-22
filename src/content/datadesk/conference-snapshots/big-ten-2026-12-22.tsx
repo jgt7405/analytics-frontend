@@ -489,27 +489,25 @@ const bigTen20261222: ConferenceSnapshot = {
     {
       id: "non-conference",
       kicker: "Non-conference results",
-      heading: "About average, which wasn't enough",
+      heading: "Nonconference performance - weakest among Power 5",
       body: (
         <>
           <p>
             Against power-conference opponents, the Big Ten went 32-39. That
-            45% win rate ties the ACC and Big East for the lowest of the six
-            power conferences, though it&apos;s in line with the 43% a
-            bubble-level team would manage against the same schedules. Against
-            everyone else it&apos;s 111-10, a point better than a bubble
-            team&apos;s 91%. That comes to +0.14 TWV per team, fifth among the
-            six power conferences and ahead of only the Pac-12.
+            45% win rate ties the ACC and Big East for the lowest of the five
+            power conferences. Looking at the full non conference schedule, the
+            Big Ten had an average TWV per team of +0.14 - which was lowest of
+            the power five.
           </p>
           <p>
-            The average hides a split. <strong>Indiana</strong> (5-0 against
-            power teams, and the league&apos;s best non-conference TWV at +2.7), <strong>Nebraska</strong> (4-0),{" "}
-            <strong>USC</strong> (3-0) and <strong>UCLA</strong> (2-0) didn&apos;t
-            lose one. <strong>Ohio State</strong> (0-5), <strong>Maryland</strong>,{" "}
-            <strong>Northwestern</strong> (each 0-4),{" "}
-            <strong>Rutgers</strong> (0-3) and <strong>Oregon</strong> (0-2)
-            didn&apos;t win one. Together those five went 0-18, which goes a long way toward explaining the
-            shrinking bid count.
+            The average hides a major performance split. Four teams did not
+            lose against a power conference foe: <strong>Indiana</strong>{" "}
+            (5-0), <strong>Nebraska</strong> (4-0), <strong>USC</strong> (3-0)
+            and <strong>UCLA</strong> (2-0). On the other hand, five teams did
+            not win a power 5 game: <strong>Ohio State</strong> (0-5),{" "}
+            <strong>Maryland</strong> (0-4), <strong>Northwestern</strong>{" "}
+            (0-4), <strong>Rutgers</strong> (0-3) and <strong>Oregon</strong>{" "}
+            (0-2).
           </p>
         </>
       ),
