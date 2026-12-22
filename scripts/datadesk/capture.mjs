@@ -139,14 +139,15 @@ async function winsTiers() {
     const origin = el.getBoundingClientRect();
     const logos = [...el.querySelectorAll("img")];
     let start = 0;
-    for (const { label, count, color } of tiers) {
+    // drop: px to lower a tier's top, so neighboring one-team tiers' labels don't collide.
+    for (const { label, count, color, dashed, drop = 0 } of tiers) {
       const first = logos[start].getBoundingClientRect();
       const last = logos[start + count - 1].getBoundingClientRect();
       start += count;
       const box = document.createElement("div");
       const x = Math.max(first.left + first.width / 2 - origin.left - 30, 1);
       const width = last.left + last.width / 2 - origin.left + 30 - x;
-      box.style.cssText = `position:absolute;left:${x}px;width:${width}px;top:-34px;bottom:-8px;border:2px solid ${color};border-radius:14px;background:${color}0d;z-index:0`;
+      box.style.cssText = `position:absolute;left:${x}px;width:${width}px;top:${drop - 34}px;bottom:-8px;border:2px ${dashed ? "dashed" : "solid"} ${color};border-radius:14px;background:${color}0d;z-index:0`;
       const tag = document.createElement("div");
       tag.textContent = label;
       tag.style.cssText = `position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:${color};color:#fff;font:700 12px/1 "Roboto Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;padding:6px 10px;border-radius:99px`;
@@ -163,6 +164,59 @@ async function winsTiers() {
   }, await plot.evaluate((el) => el.getBoundingClientRect().right - 16));
   await page.addStyleTag({ content: ".box-whisker-container, .box-whisker-container * { overflow: visible !important } .box-whisker-container [data-screenshot-hide] { visibility: hidden }" });
   await save(page, "01-wins-tiers", card, card);
+  await page.close();
+}
+
+/**
+ * The rankings history with the wins chart's tiers labeled at the right edge:
+ * a bracket over each tier's end labels (in finish order) and its name.
+ */
+async function finishTiers() {
+  const title = "Conference Rankings History";
+  const page = await openPage(`/basketball/standings/${confQuery}`);
+  const card = blockWith(page, title, "canvas");
+  await page.mouse.move(0, 0);
+  const canvas = card.locator("canvas").first();
+  const plot = canvas.locator("xpath=..");
+  // Narrow the chart to leave room in the card for the tier labels.
+  await plot.evaluate((el) => (el.parentElement.style.paddingRight = "230px"));
+  await settled(canvas);
+  const groups = await plot.evaluate((el, tiers) => {
+    const origin = el.getBoundingClientRect();
+    const labels = [...el.querySelectorAll("div.absolute.flex.items-center")]
+      .filter((label) => label.querySelector("img"))
+      .map((label) => ({ box: label.getBoundingClientRect(), team: label.querySelector("img").alt }))
+      .sort((a, b) => a.box.top - b.box.top);
+    const x = Math.max(...labels.map((l) => l.box.right)) - origin.left + 28;
+    const layer = document.createElement("div");
+    layer.dataset.tierLayer = "";
+    layer.style.cssText = `position:absolute;left:0;top:0;bottom:0;width:${x + 210}px;pointer-events:none;z-index:20`;
+    const out = [];
+    let start = 0;
+    for (const { label, count, color, dashed } of tiers) {
+      const group = labels.slice(start, start + count);
+      start += count;
+      out.push(`${label}: ${group.map((l) => l.team).join(", ")}`);
+      const top = group[0].box.top - origin.top - 2;
+      const bottom = group.at(-1).box.bottom - origin.top + 2;
+      let pillX = x;
+      if (count > 1) {
+        const bracket = document.createElement("div");
+        bracket.style.cssText = `position:absolute;left:${x}px;top:${top}px;height:${bottom - top}px;width:9px;border:2px ${dashed ? "dashed" : "solid"} ${color};border-left:0;border-radius:0 6px 6px 0`;
+        layer.append(bracket);
+        pillX = x + 22;
+      }
+      const tag = document.createElement("div");
+      tag.textContent = label;
+      tag.style.cssText = `position:absolute;left:${pillX}px;top:${(top + bottom) / 2}px;transform:translateY(-50%);background:${color};color:#fff;font:700 12px/1 "Roboto Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;padding:6px 10px;border-radius:99px`;
+      layer.append(tag);
+    }
+    el.append(layer);
+    for (let node = el; node && node !== document.body; node = node.parentElement) node.style.overflow = "visible";
+    return out;
+  }, config.tiers);
+  console.log(groups.join("\n"));
+  await save(page, "02-rankings-tiers", heading(page, title), plot.locator("[data-tier-layer]"));
   await page.close();
 }
 
@@ -210,6 +264,7 @@ async function seasonInfo() {
 const standings = `/basketball/standings/${confQuery}`;
 const FIGURES = {
   wins: winsTiers,
+  finishTiers,
   first: () => Promise.all([false, true].map((m) => historyChart("02-first-place-history", standings, "First Place Probability", config.contenders, m))),
   progression: () => tableFigure("03-standings-progression", standings, "Projected Conference Standings Progression", ".standings-progression-table [class*=_grid]"),
   finish: () => Promise.all([false, true].map((m) => historyChart("03b-finish-history", standings, "Conference Rankings History", [], m))),
