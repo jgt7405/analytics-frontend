@@ -90,19 +90,27 @@ const bigTen20261222: ConferenceSnapshot = {
       kicker: "Projected finish over time",
       heading: "First place hasn't been in doubt since Nov. 17",
       body: (
-        <p>
-          Illinois has held the top projected spot all season. In the chart
-          below, follow the lines to the right edge: Illinois alone at the top, then Indiana alone in second,
-          after climbing past UCLA, Michigan State and Nebraska in December.
-          After that come four more breaks between the tiers. Northwestern
-          has been alone in last place since mid-November.
-        </p>
+        <>
+          <p>
+            <strong>Illinois</strong> is a heavy favorite to finish in first
+            place in the regular season, currently achieving that in 92% of
+            simulations. They&apos;ve held the top projected spot all season,
+            but they fell to their low point of 43.6% in mid-November,
+            following a loss to Texas Tech. However, one week later Illinois
+            won at Duke and they have not looked back since.
+          </p>
+          <p>
+            You can see a big break between the top six in the conference and
+            all other teams. <strong>Ohio State</strong> leads that group, but
+            is considerably lower than the top tiers in the conference.
+          </p>
+        </>
       ),
       figures: [
         fig(
           "02-rankings-tiers.webp", 2371, 1229,
           `Line chart of each Big Ten team's projected average finish from late October to December 22, with the same seven tiers labeled at the right: ${TIERS_ALT}`,
-          "Projected average finish over time. Lower is better.",
+          "Projected average finish over time.",
           live("standings"),
           { wide: true },
         ),

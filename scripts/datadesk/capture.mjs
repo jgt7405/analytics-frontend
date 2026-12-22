@@ -174,7 +174,7 @@ async function winsTiers() {
 
 /**
  * The rankings history with the wins chart's tiers labeled at the right edge:
- * a bracket over each tier's end labels (in finish order) and its name.
+ * a bracket spanning each tier's end-of-line dots (in finish order) and its name.
  */
 async function finishTiers() {
   const title = "Conference Rankings History";
@@ -192,6 +192,12 @@ async function finishTiers() {
       .filter((label) => label.querySelector("img"))
       .map((label) => ({ box: label.getBoundingClientRect(), team: label.querySelector("img").alt }))
       .sort((a, b) => a.box.top - b.box.top);
+    // End-of-line dots (the r=4.25 ring of each marker), top to bottom: same order as the labels,
+    // but at each team's true value, where the labels are pushed apart to avoid overlap.
+    const dots = [...el.querySelectorAll('circle[r="4.25"]')]
+      .map((dot) => dot.getBoundingClientRect())
+      .sort((a, b) => a.top - b.top);
+    if (dots.length !== labels.length) throw new Error(`${dots.length} end dots for ${labels.length} labels`);
     const x = Math.max(...labels.map((l) => l.box.right)) - origin.left + 28;
     const layer = document.createElement("div");
     layer.dataset.tierLayer = "";
@@ -200,10 +206,11 @@ async function finishTiers() {
     let start = 0;
     for (const { label, count, color, dashed } of tiers) {
       const group = labels.slice(start, start + count);
+      const ends = dots.slice(start, start + count);
       start += count;
       out.push(`${label}: ${group.map((l) => l.team).join(", ")}`);
-      const top = group[0].box.top - origin.top - 2;
-      const bottom = group.at(-1).box.bottom - origin.top + 2;
+      const top = ends[0].top - origin.top - 6;
+      const bottom = ends.at(-1).bottom - origin.top + 6;
       let pillX = x;
       if (count > 1) {
         const bracket = document.createElement("div");
