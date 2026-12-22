@@ -31,9 +31,9 @@ interface CompareSchedulesChartProps {
 }
 
 export default function FootballCompareSchedulesChart({ teams: selectedTeams }: CompareSchedulesChartProps) {
-  const [comparisonFilter, setComparisonFilter] = useState<ComparisonFilter>("all_fbs");
+  const [comparisonFilter, setComparisonFilter] = useState<ComparisonFilter>("power_4");
   const [gameFilter, setGameFilter] = useState<GameFilter>("all");
-  const [postseasonFilter, setPostseasonFilter] = useState<PostseasonFilter>("exclude");
+  const [postseasonFilter, setPostseasonFilter] = useState<PostseasonFilter>("include");
   const [hoveredGame, setHoveredGame] = useState<PositionedGame | null>(null);
   const [isDark, setIsDark] = useState(false);
 

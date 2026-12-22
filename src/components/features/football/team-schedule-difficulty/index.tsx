@@ -69,9 +69,9 @@ export default function FootballTeamScheduleDifficulty({
   logoUrl: _logoUrl,
   teamColor,
 }: FootballTeamScheduleDifficultyProps) {
-  const [comparisonFilter, setComparisonFilter] = useState<ComparisonFilter>("all_fbs");
+  const [comparisonFilter, setComparisonFilter] = useState<ComparisonFilter>("power_4");
   const [gameFilter, setGameFilter] = useState<GameFilter>("all");
-  const [postseasonFilter, setPostseasonFilter] = useState<PostseasonFilter>("exclude");
+  const [postseasonFilter, setPostseasonFilter] = useState<PostseasonFilter>("include");
   const {
     active: hoveredGame,
     pinned: tooltipPinned,
