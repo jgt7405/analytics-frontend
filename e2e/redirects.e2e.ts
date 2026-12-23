@@ -60,6 +60,14 @@ for (const sport of SPORT_IDS) {
   });
 }
 
+for (const from of ["/datadesk/basketball/", "/datadesk/basketball/conference-snapshot/"]) {
+  test(`${from} is a temporary (307) redirect to the DataDesk page`, async ({ request }) => {
+    const response = await request.get(from, { maxRedirects: 0 });
+    expect(response.status()).toBe(307);
+    expect(new URL(response.headers()["location"], "http://localhost").pathname).toBe("/datadesk/");
+  });
+}
+
 test("/cfpseeding/ is a temporary (307) redirect to the football CFP seeding ballot", async ({ request }) => {
   const response = await request.get("/cfpseeding/", { maxRedirects: 0 });
   expect(response.status()).toBe(307);

@@ -170,6 +170,14 @@ const nextConfig: NextConfig = {
         destination: "/football/26-27bowlpickresults/",
         permanent: false,
       },
+      // The folders above a DataDesk article have no page of their own (Dec 23
+      // error report). Send them to the list of articles. Temporary (307), in
+      // case either gets its own page.
+      ...["/datadesk/basketball", "/datadesk/basketball/conference-snapshot"].map((source) => ({
+        source,
+        destination: "/datadesk/",
+        permanent: false,
+      })),
       // The current season has no season in its URLs
       // (docs/decisions/url-policy.md): /football/2026-27/wins/ is the same
       // page as /football/wins/. Temporary (307), because at rollover the
