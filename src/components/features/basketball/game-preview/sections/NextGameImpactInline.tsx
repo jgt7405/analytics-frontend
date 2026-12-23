@@ -4,7 +4,8 @@
 
 import TeamLogo from "@/components/ui/TeamLogo";
 import { getCellColor } from "@/lib/color-utils";
-import { type NextGameImpactData, type NextGameMetrics, type TeamInfo } from "@/types/gamePreview";
+import { type NextGameMetrics, type TeamInfo } from "@/types/gamePreview";
+import type { GameImpact } from "../hooks";
 import { TEAL, getLogoUrl, ordinal } from "../metrics";
 import { resizedLogoSrc } from "@/lib/logo-src";
 
@@ -12,18 +13,33 @@ import { resizedLogoSrc } from "@/lib/logo-src";
 
 export function NextGameImpactInline({
   teamInfo,
-  impactData: externalImpactData,
+  impact,
   isConferenceGame,
 }: {
   teamId: string;
   conference: string;
   teamInfo: TeamInfo;
-  impactData?: NextGameImpactData | null;
+  impact: GameImpact;
   isConferenceGame: boolean;
 }) {
-  // Use pre-fetched data from parent
-  const impactData = externalImpactData ?? null;
+  const impactData = impact.data;
 
+  if (!impactData && impact.failed) {
+    return (
+      <div className="py-4 text-center text-xs text-gray-500" role="status">
+        <p>The win/loss impact isn&apos;t available right now.</p>
+        {impact.retry && (
+          <button
+            type="button"
+            onClick={impact.retry}
+            className="mt-2 rounded border border-gray-300 px-3 py-1 text-gray-700 hover:bg-gray-50"
+          >
+            Try again
+          </button>
+        )}
+      </div>
+    );
+  }
   if (!impactData) {
     return (
       <div className="flex items-center justify-center py-4">

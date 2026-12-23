@@ -4,7 +4,8 @@
 
 import TeamWinValues from "@/components/features/basketball/TeamWinValues";
 import TeamLogo from "@/components/ui/TeamLogo";
-import { type NextGameImpactData, type TeamDataResponse, type UpcomingGame } from "@/types/gamePreview";
+import { type TeamDataResponse, type UpcomingGame } from "@/types/gamePreview";
+import type { GameImpact } from "../hooks";
 import { buildNextGameImpactNarrative } from "../narratives/nextGameImpact";
 import { buildWinValuesNarrative, type TwvRank } from "../narratives/winValues";
 import { NextGameImpactInline } from "../sections/NextGameImpactInline";
@@ -13,8 +14,8 @@ interface ImpactPageProps {
   selectedGame: UpcomingGame;
   awayTeamData: TeamDataResponse;
   homeTeamData: TeamDataResponse;
-  awayImpactData: NextGameImpactData | null;
-  homeImpactData: NextGameImpactData | null;
+  awayImpact: GameImpact;
+  homeImpact: GameImpact;
   isMobile: boolean;
   twoColGrid: React.CSSProperties;
   /** Each team's place in the all-teams TWV table, once it has loaded. */
@@ -26,8 +27,8 @@ export default function ImpactPage({
   selectedGame,
   awayTeamData,
   homeTeamData,
-  awayImpactData,
-  homeImpactData,
+  awayImpact,
+  homeImpact,
   isMobile,
   twoColGrid,
   awayTwvRank,
@@ -62,8 +63,8 @@ export default function ImpactPage({
             selectedGame.home_team,
             awayTeamData.team_info,
             homeTeamData.team_info,
-            awayImpactData,
-            homeImpactData,
+            awayImpact.data,
+            homeImpact.data,
             selectedGame.is_conference_game,
           );
           const [awayNarr, homeNarr] = full.split("\n\n");
@@ -92,7 +93,7 @@ export default function ImpactPage({
                       awayTeamData.team_info.conference
                     }
                     teamInfo={awayTeamData.team_info}
-                    impactData={awayImpactData}
+                    impact={awayImpact}
                     isConferenceGame={selectedGame.is_conference_game}
                   />
                 </div>
@@ -114,7 +115,7 @@ export default function ImpactPage({
                       homeTeamData.team_info.conference
                     }
                     teamInfo={homeTeamData.team_info}
-                    impactData={homeImpactData}
+                    impact={homeImpact}
                     isConferenceGame={selectedGame.is_conference_game}
                   />
                 </div>
@@ -143,7 +144,7 @@ export default function ImpactPage({
                       awayTeamData.team_info.conference
                     }
                     teamInfo={awayTeamData.team_info}
-                    impactData={awayImpactData}
+                    impact={awayImpact}
                     isConferenceGame={selectedGame.is_conference_game}
                   />
                 </div>
@@ -161,7 +162,7 @@ export default function ImpactPage({
                       homeTeamData.team_info.conference
                     }
                     teamInfo={homeTeamData.team_info}
-                    impactData={homeImpactData}
+                    impact={homeImpact}
                     isConferenceGame={selectedGame.is_conference_game}
                   />
                 </div>
