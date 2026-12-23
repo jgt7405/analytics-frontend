@@ -22,7 +22,7 @@ const UNREACHABLE = "Couldn't reach the calculator. Check your connection and tr
 
 // Retry only failures that came back quickly: those are blips, and a
 // retry is cheap. A slow failure already cost the visitor that long.
-const RETRY_IF_FASTER_THAN_MS = 20_000;
+export const RETRY_IF_FASTER_THAN_MS = 20_000;
 const MAX_RETRIES = 2;
 
 /** fetch() for a what-if calculation. A request the browser got no answer

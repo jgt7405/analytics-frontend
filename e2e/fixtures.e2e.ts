@@ -264,10 +264,22 @@ test("CFP seeding survey: sort a result's teams ahead / behind, see everyone's s
 
 test("game preview: a busy calculator ends the spinner and offers another try", async ({ page }) => {
   let busy = true;
-  await page.route("**/api/proxy/basketball/whatif/next-game-impact/**", (route) =>
-    busy ? route.fulfill({ status: 503, json: { error: "The calculator is busy right now." } }) : route.continue(),
-  );
+  let asked = 0;
+  await page.route("**/api/proxy/basketball/whatif/next-game-impact/**", (route) => {
+    asked += 1;
+    return busy
+      ? route.fulfill({ status: 503, json: { error: "The calculator is busy right now." } })
+      : route.continue();
+  });
+  // The page tries twice more by itself first (after 5-7 s, then 15-20 s);
+  // the clock is moved past each wait.
+  await page.clock.install();
   await page.goto("/basketball/game-preview/?game=fixture-1");
+  await expect.poll(() => asked).toBe(1); // both panels share a request
+  await expect(page.getByText("Calculating impact...")).toHaveCount(2);
+  await page.clock.fastForward(7_000);
+  await expect.poll(() => asked).toBe(2);
+  await page.clock.fastForward(20_000);
   const retry = page.getByRole("button", { name: "Try again" });
   await expect(retry).toHaveCount(2); // one per team
   await expect(page.getByText("Calculating impact...")).toHaveCount(0);
