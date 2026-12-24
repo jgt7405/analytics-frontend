@@ -197,14 +197,22 @@ export default function BasketballWhatIfScenarios({
     clearCalculateError();
   }, [clearCalculateError]);
 
+  // Picks for this conference's games only. Picks are kept across conference
+  // switches, but the backend applies only games between two teams of the
+  // chosen conference (a subset of this list), so the rest change nothing,
+  // and sending them all once pushed a visit past the proxy's 500-pick limit
+  // (Dec 23: every Calculate turned away with a 400).
+  const conferencePicks = useMemo(() => {
+    const ids = new Set((whatIfData?.games ?? []).map((g) => g.game_id));
+    return Array.from(gameSelections.entries())
+      .filter(([g]) => ids.has(g))
+      .map(([game_id, winner_team_id]) => ({ game_id, winner_team_id }));
+  }, [gameSelections, whatIfData?.games]);
+
   const handleCalculate = useCallback(() => {
-    if (!selectedConference) return;
-    const arr = Array.from(gameSelections.entries()).map(([g, w]) => ({
-      game_id: g,
-      winner_team_id: w,
-    }));
+    if (!selectedConference || conferencePicks.length === 0) return;
     fetchWhatIf(
-      { conference: selectedConference, selections: arr },
+      { conference: selectedConference, selections: conferencePicks },
       {
         onSuccess: (d: WhatIfResponse) => {
           // Lite responses omit the games list; keep the one already loaded
@@ -218,7 +226,7 @@ export default function BasketballWhatIfScenarios({
         },
       },
     );
-  }, [selectedConference, gameSelections, fetchWhatIf]);
+  }, [selectedConference, conferencePicks, fetchWhatIf]);
 
   const handleReset = useCallback(() => {
     setGameSelections(new Map());
@@ -235,12 +243,9 @@ export default function BasketballWhatIfScenarios({
     if (!selectedConference) return;
     setIsDownloadingCSV(true);
     try {
-      const selectionsArray = Array.from(gameSelections.entries()).map(
-        ([game_id, winner_team_id]) => ({ game_id, winner_team_id }),
-      );
       const blob = await fetchBasketballWhatIfValidationCsv(
         selectedConference,
-        selectionsArray,
+        conferencePicks,
       );
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -251,11 +256,11 @@ export default function BasketballWhatIfScenarios({
     } finally {
       setIsDownloadingCSV(false);
     }
-  }, [selectedConference, gameSelections]);
+  }, [selectedConference, conferencePicks]);
 
   // Build selection legend HTML for screenshots
   const selectionLegendHtml = useMemo(() => {
-    if (gameSelections.size === 0 || !whatIfData?.games) return null;
+    if (conferencePicks.length === 0 || !whatIfData?.games) return null;
     const items = Array.from(gameSelections.entries())
       .map(([gid, wid]) => {
         const g = whatIfData.games.find((x) => x.game_id === gid);
@@ -270,8 +275,8 @@ export default function BasketballWhatIfScenarios({
         </span>`;
       })
       .join("");
-    return `<div style="font-size:11px;color:#6b7280;margin-bottom:4px;">Selections: ${gameSelections.size} games</div><div style="display:flex;flex-wrap:wrap;gap:4px;">${items}</div>`;
-  }, [gameSelections, whatIfData?.games]);
+    return `<div style="font-size:11px;color:#6b7280;margin-bottom:4px;">Selections: ${conferencePicks.length} games</div><div style="display:flex;flex-wrap:wrap;gap:4px;">${items}</div>`;
+  }, [gameSelections, conferencePicks.length, whatIfData?.games]);
 
   const gamesByDate = useMemo(() => {
     if (!whatIfData?.games) return {};
@@ -393,7 +398,7 @@ export default function BasketballWhatIfScenarios({
                 Select Game Winners and Calculate New What If Probabilities
               </h3>
               <span className="text-[11px] text-gray-400">
-                {gameSelections.size} selected
+                {conferencePicks.length} selected
               </span>
             </div>
 
@@ -429,13 +434,13 @@ export default function BasketballWhatIfScenarios({
             <div className="flex gap-2 pt-3 border-t border-gray-200 dark:border-gray-600">
               <button
                 onClick={handleCalculate}
-                disabled={gameSelections.size === 0 || isCalculating}
+                disabled={conferencePicks.length === 0 || isCalculating}
                 className="flex-1 py-2 px-3 text-sm font-medium text-white rounded transition disabled:opacity-50 disabled:cursor-not-allowed"
                 style={{ backgroundColor: TEAL_COLOR }}
               >
                 {isCalculating
                   ? "Calculating..."
-                  : `Calculate (${gameSelections.size})`}
+                  : `Calculate (${conferencePicks.length})`}
               </button>
               {gameSelections.size > 0 && (
                 <button
