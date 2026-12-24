@@ -1,4 +1,5 @@
 // src/hooks/useConferenceUrl.ts
+import { safeDecodeURIComponent } from "@/lib/safe-decode";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef } from "react";
 import { sportAndSeasonFromPath } from "@/config/seasons";
@@ -111,7 +112,7 @@ export const useConferenceUrl = (
     // teamConf takes absolute priority over conf parameter
     const teamConfParam = searchParams.get("teamConf");
     if (teamConfParam) {
-      const decodedTeamConf = decodeURIComponent(teamConfParam);
+      const decodedTeamConf = safeDecodeURIComponent(teamConfParam);
       const appropriateConference = getAppropriateConference(decodedTeamConf);
       setSelectedConference(appropriateConference);
       hasInitialized.current = true;
@@ -121,7 +122,7 @@ export const useConferenceUrl = (
     // Rule 1: Check for regular conf parameter
     const confParam = searchParams.get("conf");
     if (confParam) {
-      const decodedConf = decodeURIComponent(confParam);
+      const decodedConf = safeDecodeURIComponent(confParam);
       const appropriateConference = getAppropriateConference(decodedConf);
       setSelectedConference(appropriateConference);
       // An old name in the URL (?conf=Metro_Atlantic_Athletic) is replaced by

@@ -1,3 +1,4 @@
+import { safeDecodeURIComponent } from "@/lib/safe-decode";
 import { Suspense } from "react";
 import { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -25,7 +26,7 @@ export default async function FootballTeamPage({
   params: Promise<{ teamname: string }>;
 }) {
   const { teamname } = await params;
-  const teamName = decodeURIComponent(teamname);
+  const teamName = safeDecodeURIComponent(teamname);
   // One 301 to the canonical URL: legacy underscore slugs (e.g.
   // /team/Sam_Houston; the backend expects spaces), other capitalizations
   // (/team/purdue/), and stored names that have a display name

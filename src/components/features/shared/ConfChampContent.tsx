@@ -7,6 +7,7 @@
 // uses render slots for the table and each history section instead of plain
 // component fields.
 
+import { safeDecodeURIComponent } from "@/lib/safe-decode";
 import ConferenceSelector from "@/components/common/ConferenceSelector";
 import TableActionButtons from "@/components/common/TableActionButtons";
 import PageLayoutWrapper from "@/components/layout/PageLayoutWrapper";
@@ -133,7 +134,7 @@ export default function ConfChampContent<TData, THistory>({
 
   const [selectedConference, setSelectedConference] = useState(() => {
     const confParam = searchParams.get("conf");
-    if (confParam) return decodeURIComponent(confParam);
+    if (confParam) return safeDecodeURIComponent(confParam);
     // What the server rendered: the saved conference (localStorage) can't
     // be known there, and useConferenceUrl keeps Big 12 without ?conf=.
     return "Big 12";

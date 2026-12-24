@@ -1,5 +1,6 @@
 "use client";
 
+import { safeDecodeURIComponent } from "@/lib/safe-decode";
 import type { SiteUsageEvent, VisitContext } from "@/types/statistics";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -71,7 +72,7 @@ export function PageTracker() {
     const page = sport ? (parts[1] ?? "home") : (parts[0] ?? "home");
     const teamIndex = sport && parts[1] === "team" ? 2 : -1;
     const team = teamIndex >= 0 && parts[teamIndex]
-      ? decodeURIComponent(parts[teamIndex]).replace(/-/g, " ")
+      ? safeDecodeURIComponent(parts[teamIndex]).replace(/-/g, " ")
       : null;
     const visitorId = anonymousId(localStorage, "jthom-anonymous-visitor");
     const sessionId = anonymousId(sessionStorage, "jthom-anonymous-session");

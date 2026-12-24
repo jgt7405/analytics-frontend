@@ -10,6 +10,7 @@
 // TeamContentConfig; each section renders once and is placed into both
 // layouts by key.
 
+import { safeDecodeURIComponent } from "@/lib/safe-decode";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
 import ErrorMessage from "@/components/ui/ErrorMessage";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
@@ -159,7 +160,7 @@ export default function TeamContent<TData, THistory>({
   const searchParams = useSearchParams();
   const [isScreenshotModalOpen, setIsScreenshotModalOpen] = useState(false);
 
-  const teamname = decodeURIComponent(params.teamname);
+  const teamname = safeDecodeURIComponent(params.teamname);
 
   const useTeamData = config.useTeamData;
   const {

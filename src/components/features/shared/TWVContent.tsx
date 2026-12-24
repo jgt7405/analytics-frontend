@@ -5,6 +5,7 @@
 // copies, where page.tsx itself was the client component). Sport-specific
 // parts (hook, TWV table, explainer copy) come in through TWVContentConfig.
 
+import { safeDecodeURIComponent } from "@/lib/safe-decode";
 import ConferenceSelector from "@/components/common/ConferenceSelector";
 import TableActionButtons from "@/components/common/TableActionButtons";
 import PageLayoutWrapper from "@/components/layout/PageLayoutWrapper";
@@ -76,7 +77,7 @@ export default function TWVContent<TTeam>({
 
   const [selectedConference, setSelectedConference] = useState(() => {
     const confParam = searchParams.get("conf");
-    if (confParam) return decodeURIComponent(confParam);
+    if (confParam) return safeDecodeURIComponent(confParam);
     // What the server rendered: the saved conference (localStorage) can't
     // be known there, and useConferenceUrl keeps Big 12 without ?conf=.
     return "Big 12";

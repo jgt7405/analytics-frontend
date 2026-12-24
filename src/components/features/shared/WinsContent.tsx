@@ -7,6 +7,7 @@
 // state, and tracking live here exactly once. The sport files are thin
 // wrappers that supply a config — see BballWinsContent / FootballWinsContent.
 
+import { safeDecodeURIComponent } from "@/lib/safe-decode";
 import ConferenceSelector from "@/components/common/ConferenceSelector";
 import TableActionButtons from "@/components/common/TableActionButtons";
 import PageLayoutWrapper from "@/components/layout/PageLayoutWrapper";
@@ -144,7 +145,7 @@ export default function WinsContent<TTeam>({
   const [selectedConference, setSelectedConference] = useState(() => {
     const confParam = searchParams.get("conf");
     if (confParam) {
-      const decoded = decodeURIComponent(confParam);
+      const decoded = safeDecodeURIComponent(confParam);
       return config.resolveInitialConference
         ? config.resolveInitialConference(decoded)
         : decoded;

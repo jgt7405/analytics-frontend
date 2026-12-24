@@ -1,3 +1,4 @@
+import { safeDecodeURIComponent } from "@/lib/safe-decode";
 import { Metadata } from "next";
 import type { Sport } from "@/config/seasons";
 import { sportPage, sportPagePath } from "@/config/sports";
@@ -203,7 +204,7 @@ export function teamPageMetadata(
   teamSlug: string,
   season?: string | null,
 ): Metadata {
-  const teamName = decodeURIComponent(teamSlug).replace(/_/g, " ");
+  const teamName = safeDecodeURIComponent(teamSlug).replace(/_/g, " ");
   const description =
     sport === "football"
       ? `${teamName} football projected wins and win total, conference standings, College Football Playoff odds, schedule with win probabilities, and ratings, updated daily.`
@@ -211,7 +212,7 @@ export function teamPageMetadata(
   // Re-encode from the decoded name: the route param can arrive partly
   // decoded ("Texas%20A&M"), which made the canonical disagree with the
   // sitemap's encodeURIComponent form ("Texas%20A%26M").
-  const path = `/${sport}${season ? `/${season}` : ""}/team/${encodeURIComponent(decodeURIComponent(teamSlug))}/`;
+  const path = `/${sport}${season ? `/${season}` : ""}/team/${encodeURIComponent(safeDecodeURIComponent(teamSlug))}/`;
   // Worded the way people search for a team ("rutgers football standings",
   // "ucf win total", "duke tournament odds").
   const title =

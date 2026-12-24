@@ -1,3 +1,4 @@
+import { safeDecodeURIComponent } from "@/lib/safe-decode";
 import { notFound, permanentRedirect } from "next/navigation";
 import { sportPageMetadata } from "@/app/metadata";
 import PageLayoutWrapper from "@/components/layout/PageLayoutWrapper";
@@ -17,7 +18,7 @@ export const metadata = sportPageMetadata("football", "inputbowlpicks");
 
 export default async function InputBowlPicksPersonPage({ params }: { params: Promise<{ person: string }> }) {
   const { person } = await params;
-  const requested = decodeURIComponent(person);
+  const requested = safeDecodeURIComponent(person);
   const name = findBowlPicksParticipant(requested);
   if (!name) notFound();
   if (name !== requested) permanentRedirect(`/football/inputbowlpicks/${name}/`);

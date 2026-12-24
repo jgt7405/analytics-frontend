@@ -5,6 +5,7 @@
 // copies). Cards are real anchors (crawlable + middle-clickable); the
 // sport differences are the API endpoint, team route, and bid stat.
 
+import { safeDecodeURIComponent } from "@/lib/safe-decode";
 import ConferenceSelector from "@/components/common/ConferenceSelector";
 import PageLayoutWrapper from "@/components/layout/PageLayoutWrapper";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
@@ -81,7 +82,7 @@ export default function TeamsContent({
     const confParam = searchParams.get("conf");
     // An old stored name (?conf=Metro_Atlantic_Athletic) selects the
     // conference by the name the list shows (src/lib/display-names.ts).
-    if (confParam) return conferenceLabel(config.sport, decodeURIComponent(confParam), season);
+    if (confParam) return conferenceLabel(config.sport, safeDecodeURIComponent(confParam), season);
     return "Big 12";
   });
 

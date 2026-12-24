@@ -7,6 +7,7 @@
 // conferences to tournament regions once the real bracket exists — is
 // handled here behind config.supportsBracketMode.
 
+import { safeDecodeURIComponent } from "@/lib/safe-decode";
 import ConferenceSelector from "@/components/common/ConferenceSelector";
 import TableActionButtons from "@/components/common/TableActionButtons";
 import PageLayoutWrapper from "@/components/layout/PageLayoutWrapper";
@@ -99,7 +100,7 @@ export default function PostseasonContent<TTeam>({
 
   const [selectedConference, setSelectedConference] = useState(() => {
     const confParam = searchParams.get("conf");
-    if (confParam) return decodeURIComponent(confParam);
+    if (confParam) return safeDecodeURIComponent(confParam);
     // What the server rendered: the saved conference (localStorage) can't
     // be known there, and useConferenceUrl keeps Big 12 without ?conf=.
     return "Big 12";

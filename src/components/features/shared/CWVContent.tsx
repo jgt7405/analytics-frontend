@@ -6,6 +6,7 @@
 // come in through CWVContentConfig; the legend and explainer text were
 // already identical between sports and live here once.
 
+import { safeDecodeURIComponent } from "@/lib/safe-decode";
 import ConferenceSelector from "@/components/common/ConferenceSelector";
 import TableActionButtons from "@/components/common/TableActionButtons";
 import PageLayoutWrapper from "@/components/layout/PageLayoutWrapper";
@@ -76,9 +77,9 @@ export default function CWVContent<TData extends { teams?: unknown[] }>({
     // teamConf (set when navigating from a team page) wins over conf,
     // matching useConferenceUrl's priority rule.
     const teamConfParam = searchParams.get("teamConf");
-    if (teamConfParam) return decodeURIComponent(teamConfParam);
+    if (teamConfParam) return safeDecodeURIComponent(teamConfParam);
     const confParam = searchParams.get("conf");
-    if (confParam) return decodeURIComponent(confParam);
+    if (confParam) return safeDecodeURIComponent(confParam);
     // What the server rendered: the saved conference (localStorage) can't
     // be known there, and useConferenceUrl keeps Big 12 without ?conf=.
     return "Big 12";
