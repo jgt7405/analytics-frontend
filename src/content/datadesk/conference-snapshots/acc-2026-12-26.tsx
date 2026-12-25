@@ -20,7 +20,7 @@ const matchup = matchupBuilder(
 
 const fig = figureBuilder(IMG);
 
-const TIERS_ALT = "Pole Position (Duke), In the Draft (Miami, Virginia), Cruising (Louisville), Neck and Neck (Syracuse, NC State, Virginia Tech, Notre Dame, SMU, Pittsburgh), Losing Ground (Wake Forest, Florida State, North Carolina, California), Running on Fumes (Stanford, Clemson, Boston College) and Wreck (Georgia Tech)";
+const TIERS_ALT = "Pole Position (Duke), In the Draft (Miami, Virginia), Cruising (Louisville), Bubbly Middle (Syracuse, NC State, Virginia Tech, Notre Dame, SMU, Pittsburgh), Losing Ground (Wake Forest, Florida State, North Carolina, California), Running on Fumes (Stanford, Clemson, Boston College) and Wreck (Georgia Tech)";
 
 const acc20261226: ConferenceSnapshot = {
   draft: true,
@@ -28,7 +28,7 @@ const acc20261226: ConferenceSnapshot = {
   conference: "ACC",
   conferenceSlug: "acc",
   date: "2026-12-26",
-  title: "Projecting the ACC Before ACC Play: Duke Favorite, Two Primary Challengers, And a Six-Team Bubble Group",
+  title: "Projections Before ACC Play: Duke Favorite, Two Primary Challengers, And a Six-Team Bubble Group",
   dek: "Duke has led the projections for the whole season, but Miami and Virginia are close enough to make it a race. Behind Louisville, six teams are fighting over the league's last few bids.",
   description:
     "Where every ACC basketball team stands on December 26, 2026, before league play starts, and where 1,000 simulated seasons say they're headed: projected wins, standings, schedule difficulty, TWV, title odds, NCAA seeds, seeding ceilings and floors, and the season's best wins and worst losses.",
@@ -69,13 +69,12 @@ const acc20261226: ConferenceSnapshot = {
           <p>
             <strong>Duke</strong> is projected to win 15.2 of 18 league games,
             about a win ahead of <strong>Miami</strong> (14.3) and 1.3 ahead
-            of <strong>Virginia</strong> (13.9). In the middle half of simulations,
-            the <strong>Blue Devils</strong> win between 14 and 16.
+            of <strong>Virginia</strong> (13.9).
           </p>
           <p>
             <strong>Louisville</strong> (11.9) sits alone in fourth: two wins
             behind Virginia and 1.5 ahead of anyone else. Then comes the
-            Neck and Neck group: six teams between 8.2 and 10.4 projected wins,
+            Bubbly Middle: six teams between 8.2 and 10.4 projected wins,
             each with NCAA odds between 42% and 82%. Four teams Losing Ground
             and three Running on Fumes follow. <strong>Georgia Tech</strong> is on its
             own at the bottom: 2.5 projected wins, more than three behind
@@ -192,7 +191,7 @@ const acc20261226: ConferenceSnapshot = {
             play Duke twice; Miami plays Duke only once, at Cameron.
           </p>
           <p>
-            In the Neck and Neck group, the draw could decide a bid.{" "}
+            In the Bubbly Middle, the draw could decide a bid.{" "}
             <strong>Notre Dame</strong> (9.7) and <strong>NC State</strong>{" "}
             (9.6) have the two easiest schedules in the league.{" "}
             <strong>Pittsburgh</strong> has the second-hardest (8.4): it plays
