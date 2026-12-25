@@ -154,12 +154,12 @@ async function winsTiers() {
     // stepTiers: each box starts as far above its tier's highest whisker as the first tier's does.
     const gap = whiskerTops[0] + 34;
     let start = 0;
-    // drop: px to lower a tier's top, so neighboring one-team tiers' labels don't collide.
+    // drop: px to lower a tier's top (with or without stepTiers), so neighboring tiers' labels don't collide.
     // labelAlign "left": the tier label starts at the box's left edge instead of centering on it.
     for (const { label, count, color, dashed, drop = 0, labelAlign } of tiers) {
       const first = logos[start].getBoundingClientRect();
       const last = logos[start + count - 1].getBoundingClientRect();
-      const top = stepTiers ? Math.min(...whiskerTops.slice(start, start + count)) - gap : drop - 34;
+      const top = (stepTiers ? Math.min(...whiskerTops.slice(start, start + count)) - gap : -34) + drop;
       start += count;
       const box = document.createElement("div");
       const x = Math.max(first.left + first.width / 2 - origin.left - 30, 1);
