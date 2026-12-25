@@ -11,6 +11,8 @@ export default {
   bidConferences: ["ACC", "Big Ten", "Big 12"],
   // Wins chart: each tier box sits the same distance above its highest whisker.
   stepTiers: true,
+  // Rankings-history tier names all start at one x, bracketed or not.
+  alignFinishLabels: true,
   // Duke's and North Carolina's secondary color is white; outline their boxes and whiskers.
   outlineTeams: ["Duke", "North Carolina"],
   // In projected-win order; the counts add up to the 18 teams.

@@ -75,7 +75,7 @@ const acc20261226: ConferenceSnapshot = {
             <strong>Louisville</strong> (11.9) sits alone in fourth: two wins
             behind Virginia and 1.5 ahead of anyone else. Then comes the
             Bubbly Middle: six teams between 8.2 and 10.4 projected wins,
-            each with NCAA odds between 42% and 82%. Three teams Losing Ground
+            each with NCAA odds between around 40% and 80%. Three teams Losing Ground
             and four Running on Fumes follow. <strong>Georgia Tech</strong> is on its
             own at the bottom: 2.5 projected wins, more than three behind
             anyone else.
@@ -95,25 +95,24 @@ const acc20261226: ConferenceSnapshot = {
     {
       id: "rankings-history",
       kicker: "Projected finish over time",
-      heading: "Duke has led every day, but its grip on first has loosened",
+      heading: "Duke has led throughout the season, but its grip has loosened",
       body: (
         <>
           <p>
-            <strong>Duke</strong> has had the best chance to finish first on
-            every day since opening day, but by less than it used to. The{" "}
+            <strong>Duke</strong> has had the highest probability to finish
+            first since opening day. The{" "}
             <strong>Blue Devils</strong> opened at 83% and peaked at 91% on
             Nov. 7. A 99-78 home loss to Illinois on Nov. 17 dropped them to
             59%, and they hit a low of 46% on Nov. 29, when{" "}
             <strong>Louisville</strong> climbed past 40% after beating St.
-            John&apos;s and Tennessee. A win at Florida on Dec. 1 sent Duke back
-            above 60%. Beating Texas Tech on Dec. 21 put it at 63%, where it is
-            now.
+            John&apos;s and Tennessee. A win at Florida on Dec. 1 sent <strong>Duke</strong> back
+            above 60%.
           </p>
           <p>
             <strong>Miami</strong> (32%) and <strong>Virginia</strong> (26%)
-            have taken Louisville&apos;s place as the chasers. Louisville is
-            down to 6% after losses to Texas, Michigan and Kentucky in two
-            weeks.
+            have taken <strong>Louisville&apos;s</strong> place as the chasers.{" "}
+            <strong>Louisville</strong> is down to 6% after losses to Texas, Michigan and Kentucky in the past
+            two weeks.
           </p>
           <p>
             The top four have been the top four almost all season. The rest of
@@ -142,7 +141,7 @@ const acc20261226: ConferenceSnapshot = {
     {
       id: "standings-progression",
       kicker: "Projected standings",
-      heading: "Pittsburgh and Syracuse's Rise and Clemson's Fall",
+      heading: "Pittsburgh and Syracuse Rise While Clemson Falls",
       body: (
         <>
           <p>
@@ -154,10 +153,8 @@ const acc20261226: ConferenceSnapshot = {
           </p>
           <p>
             The biggest faller by far is <strong>Clemson</strong>, from 6th to
-            16th. The <strong>Tigers</strong> are 7-7 with seven losses to
-            Georgetown, Ole Miss, Washington, Colorado State, Auburn, TCU and
-            Cincinnati. <strong>North Carolina</strong> slid five spots (8th to
-            13th).
+            16th. <strong>North Carolina</strong> slid the next most: five
+            spots (8th to 13th).
           </p>
         </>
       ),
@@ -174,7 +171,7 @@ const acc20261226: ConferenceSnapshot = {
     {
       id: "schedule",
       kicker: "Schedule difficulty",
-      heading: "Virginia Drew a Tougher League Schedule than Duke or Miami",
+      heading: "Of Top Contenders, Virginia Has the Most Difficult Draw",
       body: (
         <>
           <p>
@@ -184,11 +181,11 @@ const acc20261226: ConferenceSnapshot = {
             miss matters.
           </p>
           <p>
-            An average ACC team would win 9.3 games with{" "}
-            <strong>Duke&apos;s</strong> schedule or{" "}
-            <strong>Miami&apos;s</strong>, but only 8.9 with{" "}
-            <strong>Virginia&apos;s</strong>. The <strong>Cavaliers</strong>{" "}
-            play Duke twice; Miami plays Duke only once, at Cameron.
+            An average ACC team would win 9.3 conference games with{" "}
+            <strong>Duke&apos;s</strong> or <strong>Miami&apos;s</strong>{" "}
+            schedule, but only 8.9 with <strong>Virginia&apos;s</strong>.
+            Contributing to <strong>Virginia&apos;s</strong> difficult schedule
+            is the fact that they play <strong>Duke</strong> twice.
           </p>
           <p>
             In the Bubbly Middle, the draw could decide a bid.{" "}

@@ -188,6 +188,8 @@ async function winsTiers() {
 /**
  * The rankings history with the wins chart's tiers labeled at the right edge:
  * a bracket spanning each tier's end-of-line dots (in finish order) and its name.
+ * alignFinishLabels: every tier name starts at the same x, bracket or not; by default a
+ * one-team tier's name sits where the brackets are.
  */
 async function finishTiers() {
   const title = "Conference Rankings History";
@@ -199,7 +201,7 @@ async function finishTiers() {
   // Narrow the chart to leave room in the card for the tier labels.
   await plot.evaluate((el) => (el.parentElement.style.paddingRight = "230px"));
   await settled(canvas);
-  const groups = await plot.evaluate((el, tiers) => {
+  const groups = await plot.evaluate((el, { tiers, alignLabels }) => {
     const origin = el.getBoundingClientRect();
     const labels = [...el.querySelectorAll("div.absolute.flex.items-center")]
       .filter((label) => label.querySelector("img"))
@@ -224,7 +226,7 @@ async function finishTiers() {
       out.push(`${label}: ${group.map((l) => l.team).join(", ")}`);
       const top = ends[0].top - origin.top - 6;
       const bottom = ends.at(-1).bottom - origin.top + 6;
-      let pillX = x;
+      let pillX = alignLabels ? x + 22 : x;
       if (count > 1) {
         const bracket = document.createElement("div");
         bracket.style.cssText = `position:absolute;left:${x}px;top:${top}px;height:${bottom - top}px;width:9px;border:2px ${dashed ? "dashed" : "solid"} ${color};border-left:0;border-radius:0 6px 6px 0`;
@@ -239,7 +241,7 @@ async function finishTiers() {
     el.append(layer);
     for (let node = el; node && node !== document.body; node = node.parentElement) node.style.overflow = "visible";
     return out;
-  }, config.tiers);
+  }, { tiers: config.tiers, alignLabels: !!config.alignFinishLabels });
   console.log(groups.join("\n"));
   await save(page, "02-rankings-tiers", heading(page, title), plot.locator("[data-tier-layer]"));
   await page.close();
