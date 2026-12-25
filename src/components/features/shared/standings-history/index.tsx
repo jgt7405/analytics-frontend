@@ -9,6 +9,7 @@ import TeamLogo from "@/components/ui/TeamLogo";
 import { buildChartLabels, filterDataToRange } from "@/lib/chartDateRange";
 import { renderExternalTooltip, TooltipRow } from "@/lib/chartTooltip";
 import { cn } from "@/lib/utils";
+import { layoutEndLabels } from "@/lib/end-label-layout";
 import { useResponsive } from "@/hooks/useResponsive";
 import type { Chart } from "chart.js";
 import { ChartArea, Chart as ChartJS, TooltipModel } from "chart.js";
@@ -325,9 +326,11 @@ export default function StandingsHistoryChart({
   const getAdjustedLogoPositions = (): LogoPosition[] => {
     if (!chartDimensions) return [];
 
-    const minSpacing = isMobile ? 21 : 25;
+    // Just over one logo's height, so close end points can stay close.
+    const minSpacing = isMobile ? 19 : 21;
+    const logoHalf = isMobile ? 9 : 10;
     const chartTop = chartDimensions.chartArea.top;
-    const chartBottom = chartDimensions.chartArea.bottom - 15;
+    const chartBottom = chartDimensions.chartArea.bottom - logoHalf;
 
     // Show logos for teams that are either all teams OR selected teams
     const visibleTeams =
@@ -348,28 +351,15 @@ export default function StandingsHistoryChart({
       };
     });
 
-    // If only one team visible, don't adjust - use ideal position
-    if (positions.length === 1) {
-      return positions;
-    }
-
-    positions.sort((a, b) => a.team.avg_standing - b.team.avg_standing);
-
-    for (let i = 1; i < positions.length; i++) {
-      const currentPos = positions[i];
-      const prevPos = positions[i - 1];
-
-      if (currentPos.adjustedY - prevPos.adjustedY < minSpacing) {
-        currentPos.adjustedY = prevPos.adjustedY + minSpacing;
-      }
-
-      if (currentPos.adjustedY > chartBottom) {
-        currentPos.adjustedY = chartBottom;
-      }
-      if (currentPos.adjustedY < chartTop) {
-        currentPos.adjustedY = chartTop;
-      }
-    }
+    // Each logo as close to its end point as it can be without overlapping:
+    // clumps spread up and down around their middle (lib/end-label-layout).
+    const adjusted = layoutEndLabels(positions, minSpacing, {
+      top: chartTop,
+      bottom: chartBottom,
+    });
+    positions.forEach((pos, i) => {
+      pos.adjustedY = adjusted[i];
+    });
 
     return positions;
   };
