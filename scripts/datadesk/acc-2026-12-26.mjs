@@ -5,7 +5,7 @@ export default {
   conferenceSlug: "acc",
   conferenceLogo: "Atlantic_Coast",
   date: "2026-12-26",
-  dataDate: "2026-12-23",
+  dataDate: "2026-12-25",
   figures: ["wins", "finishTiers", "first", "progression", "schedule", "twv", "tourney", "seed", "ceiling", "lanes", "bids", "nonconf", "games"],
   contenders: ["Duke", "Miami", "Virginia"],
   bidConferences: ["ACC", "Big Ten", "Big 12"],
@@ -15,12 +15,12 @@ export default {
   outlineTeams: ["Duke", "North Carolina"],
   // In projected-win order; the counts add up to the 18 teams.
   tiers: [
-    { label: "Favorite", count: 1, color: "#071D43" },
-    { label: "Challengers", count: 2, color: "#071D43" },
-    { label: "Safe Bet", count: 1, color: "#007F98" },
-    { label: "Bubble Battle", count: 6, color: "#007F98", dashed: true },
-    { label: "Long Shots", count: 4, color: "#007F98" },
-    { label: "Playing for Pride", count: 3, color: "#6B7280" },
-    { label: "Lonely", count: 1, color: "#6B7280" },
+    { label: "Pole Position", count: 1, color: "#071D43" },
+    { label: "In the Draft", count: 2, color: "#071D43" },
+    { label: "Cruising", count: 1, color: "#007F98" },
+    { label: "Neck and Neck", count: 6, color: "#007F98", dashed: true },
+    { label: "Losing Ground", count: 4, color: "#007F98" },
+    { label: "Running on Fumes", count: 3, color: "#6B7280" },
+    { label: "Wreck", count: 1, color: "#6B7280" },
   ],
 };

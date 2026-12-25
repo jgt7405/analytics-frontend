@@ -1,5 +1,5 @@
 // State of the ACC, December 26, 2026, before league play starts on
-// December 29. Numbers and images are from the December 23 projections
+// December 29. Numbers and images are from the December 25 projections
 // (1,000 simulated seasons); figures come from scripts/datadesk/capture.mjs
 // with scripts/datadesk/acc-2026-12-26.mjs. No CWV section: nobody has played
 // a league game yet. If the data refreshes before publishing, recapture every
@@ -20,7 +20,7 @@ const matchup = matchupBuilder(
 
 const fig = figureBuilder(IMG);
 
-const TIERS_ALT = "Favorite (Duke), Challengers (Miami, Virginia), Safe Bet (Louisville), Bubble Battle (Syracuse, NC State, Virginia Tech, SMU, Notre Dame, Pittsburgh), Long Shots (Wake Forest, Florida State, North Carolina, California), Playing for Pride (Stanford, Clemson, Boston College) and Lonely (Georgia Tech)";
+const TIERS_ALT = "Pole Position (Duke), In the Draft (Miami, Virginia), Cruising (Louisville), Neck and Neck (Syracuse, NC State, Virginia Tech, Notre Dame, SMU, Pittsburgh), Losing Ground (Wake Forest, Florida State, North Carolina, California), Running on Fumes (Stanford, Clemson, Boston College) and Wreck (Georgia Tech)";
 
 const acc20261226: ConferenceSnapshot = {
   draft: true,
@@ -28,8 +28,8 @@ const acc20261226: ConferenceSnapshot = {
   conference: "ACC",
   conferenceSlug: "acc",
   date: "2026-12-26",
-  title: "A Favorite, Two Challengers, and A Six-Team Bubble Headline the ACC Before League Play",
-  dek: "Duke has led the projections every day this season, but Miami and Virginia are close enough to make it a race. Behind Louisville, six teams are fighting over the league's last few bids.",
+  title: "Projecting the ACC Before ACC Play: Duke Favorite, Two Primary Challengers, And a Six-Team Bubble Group",
+  dek: "Duke has led the projections for the whole season, but Miami and Virginia are close enough to make it a race. Behind Louisville, six teams are fighting over the league's last few bids.",
   description:
     "Where every ACC basketball team stands on December 26, 2026, before league play starts, and where 1,000 simulated seasons say they're headed: projected wins, standings, schedule difficulty, TWV, title odds, NCAA seeds, seeding ceilings and floors, and the season's best wins and worst losses.",
   teams: [
@@ -49,24 +49,16 @@ const acc20261226: ConferenceSnapshot = {
       note: "4th most; up from 7.3 on opening day, the biggest gain in the power five",
     },
     {
-      value: "42-50",
-      label: "Record vs. other power conferences",
-      note: "46%, ahead of only the Big Ten and Big East (45% each); 14-4 vs. the Big East, 5-13 vs. the Big 12",
+      value: "76%",
+      label: "Non-conference win percentage",
+      note: "186-59; 2nd highest of the power five, behind the SEC (79%) and a hair ahead of the Big 12",
     },
     {
       value: "6",
-      label: "Bubble teams with 47% to 81% NCAA odds",
-      note: "8 bids is the most likely outcome (39% of simulations)",
+      label: "Bubble teams with 42% to 82% NCAA odds",
+      note: "3-4 bubble teams in the tournament is the most likely outcome (70% of simulations)",
     },
   ],
-  intro: (
-    <p>
-      ACC play tips off December 29, so every team is still 0-0 in the league.
-      That makes this a good time to take stock: a clear favorite, two teams
-      close enough to catch it, and a crowded middle where most of the
-      league&apos;s NCAA bids will be decided.
-    </p>
-  ),
   sections: [
     {
       id: "wins",
@@ -76,16 +68,16 @@ const acc20261226: ConferenceSnapshot = {
         <>
           <p>
             <strong>Duke</strong> is projected to win 15.2 of 18 league games,
-            a win ahead of <strong>Miami</strong> (14.2) and 1.3 ahead of{" "}
-            <strong>Virginia</strong> (13.8). In the middle half of simulations,
+            about a win ahead of <strong>Miami</strong> (14.3) and 1.3 ahead
+            of <strong>Virginia</strong> (13.9). In the middle half of simulations,
             the <strong>Blue Devils</strong> win between 14 and 16.
           </p>
           <p>
-            <strong>Louisville</strong> (11.9) sits alone in fourth: almost two
-            wins behind Virginia and 1.5 ahead of anyone else. Then comes the
-            Bubble Battle: six teams between 8.2 and 10.4 projected wins, each
-            with NCAA odds between 47% and 81%. Four Long Shots and three teams
-            Playing for Pride follow. <strong>Georgia Tech</strong> is on its
+            <strong>Louisville</strong> (11.9) sits alone in fourth: two wins
+            behind Virginia and 1.5 ahead of anyone else. Then comes the
+            Neck and Neck group: six teams between 8.2 and 10.4 projected wins,
+            each with NCAA odds between 42% and 82%. Four teams Losing Ground
+            and three Running on Fumes follow. <strong>Georgia Tech</strong> is on its
             own at the bottom: 2.5 projected wins, more than three behind
             anyone else.
           </p>
@@ -93,7 +85,7 @@ const acc20261226: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "01-wins-tiers.webp", 2430, 1142,
+          "01-wins-tiers.webp", 2431, 1142,
           `Box-and-whisker chart of projected ACC conference wins, with teams boxed into seven tiers: ${TIERS_ALT}`,
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
@@ -119,9 +111,9 @@ const acc20261226: ConferenceSnapshot = {
             now.
           </p>
           <p>
-            <strong>Miami</strong> (34%) and <strong>Virginia</strong> (24%)
+            <strong>Miami</strong> (32%) and <strong>Virginia</strong> (26%)
             have taken Louisville&apos;s place as the chasers. Louisville is
-            down to 5% after losses to Texas, Michigan and Kentucky in two
+            down to 6% after losses to Texas, Michigan and Kentucky in two
             weeks.
           </p>
           <p>
@@ -133,15 +125,15 @@ const acc20261226: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2371, 1229,
-          `Line chart of each ACC team's projected average finish from late October to December 23, with the same seven tiers labeled at the right: ${TIERS_ALT}`,
+          "02-rankings-tiers.webp", 2375, 1229,
+          `Line chart of each ACC team's projected average finish from late October to December 25, with the same seven tiers labeled at the right: ${TIERS_ALT}`,
           "Projected average finish over time.",
           live("standings"),
           { wide: true },
         ),
         fig(
           "02-first-place-history.webp", 2443, 1228,
-          "Line chart of each ACC team's chance to finish first, from late October to December 23, with Duke, Miami and Virginia highlighted. Duke opens at 83%, peaks at 91% on November 7, falls to 46% on November 29 and is at 63.1% now. Miami is at 34.5% and Virginia at 24.4%. Louisville, in gray, peaks at 42% on November 30.",
+          "Line chart of each ACC team's chance to finish first, from late October to December 25, with Duke, Miami and Virginia highlighted. Duke opens at 83%, peaks at 91% on November 7, falls to 46% on November 29 and is at 63.3% now. Miami is at 31.9% and Virginia at 25.8%. Louisville, in gray, peaks at 42% on November 30.",
           "Chance to finish first, ties included, from late October to today. The gray lines are the other 15 teams.",
           live("standings"),
           { mobile: ["02-first-place-history-mobile.webp", 1123, 1586] },
@@ -158,8 +150,8 @@ const acc20261226: ConferenceSnapshot = {
             <strong>Syracuse</strong> was projected 11th on November 1. Now
             it&apos;s 5th, the biggest climb in the league.{" "}
             <strong>Pittsburgh</strong> (15th to 10th) is next. <strong>Notre Dame</strong>{" "}
-            (12th to 9th) and <strong>Wake Forest</strong> (14th to 11th) each
-            rose three spots.
+            (12th to 8th) rose four spots and <strong>Wake Forest</strong> (14th
+            to 11th) three.
           </p>
           <p>
             The biggest faller by far is <strong>Clemson</strong>, from 6th to
@@ -173,7 +165,7 @@ const acc20261226: ConferenceSnapshot = {
       figures: [
         fig(
           "03-standings-progression.webp", 1074, 1767,
-          "Grid of team logos showing the projected ACC order on five dates from November 1 to December 23. Syracuse rises from 11th to 5th and Pittsburgh from 15th to 10th; Clemson falls from 6th to 16th and North Carolina from 8th to 13th.",
+          "Grid of team logos showing the projected ACC order on five dates from November 1 to December 25. Syracuse rises from 11th to 5th and Pittsburgh from 15th to 10th; Clemson falls from 6th to 16th and North Carolina from 8th to 13th.",
           "Projected order of finish on each date, best (1) to worst (18).",
           live("standings"),
           { displayWidth: 640 },
@@ -200,7 +192,7 @@ const acc20261226: ConferenceSnapshot = {
             play Duke twice; Miami plays Duke only once, at Cameron.
           </p>
           <p>
-            In the Bubble Battle, the draw could decide a bid.{" "}
+            In the Neck and Neck group, the draw could decide a bid.{" "}
             <strong>Notre Dame</strong> (9.7) and <strong>NC State</strong>{" "}
             (9.6) have the two easiest schedules in the league.{" "}
             <strong>Pittsburgh</strong> has the second-hardest (8.4): it plays
@@ -229,13 +221,13 @@ const acc20261226: ConferenceSnapshot = {
           <p>
             <strong>Virginia</strong> is 12-1, 2.9 wins better than the
             50th-rated team would be against the same schedule. That&apos;s
-            11th nationally, just ahead of <strong>Duke</strong> (12th, also
-            +2.9). <strong>Pittsburgh</strong> is the surprise at 14th: the{" "}
+            12th nationally, just ahead of <strong>Duke</strong> (13th, also
+            +2.9). <strong>Pittsburgh</strong> is the surprise at 15th: the{" "}
             <strong>Panthers</strong> are 13-1, and their only loss came
             against West Virginia.
           </p>
           <p>
-            <strong>Louisville</strong> (23rd) and <strong>SMU</strong> (28th)
+            <strong>Louisville</strong> (24th) and <strong>SMU</strong> (28th)
             are next. <strong>Miami</strong> is only 36th, at +1.2: the
             ratings like the <strong>Hurricanes</strong> more than their three
             losses to Florida, TCU and Texas do.
@@ -251,7 +243,7 @@ const acc20261226: ConferenceSnapshot = {
       figures: [
         fig(
           "05-twv.webp", 1114, 1554,
-          "Table of ACC teams ranked by True Win Value with actual and expected records. Virginia is 11th nationally at +2.9, Duke 12th at +2.9 and Pittsburgh 14th at +2.4. Georgia Tech is last at −3.2.",
+          "Table of ACC teams ranked by True Win Value with actual and expected records. Virginia is 12th nationally at +2.9, Duke 13th at +2.9 and Pittsburgh 15th at +2.4. Georgia Tech is last at −3.2.",
           "TWV: wins above (or below) what the 50th-rated team would be expected to have against the same schedule. Rank is national.",
           live("twv"),
           { wide: true, displayWidth: 700 },
@@ -265,28 +257,27 @@ const acc20261226: ConferenceSnapshot = {
       body: (
         <>
           <p>
-            <strong>Duke</strong> wins the ACC tournament in 43% of
+            <strong>Duke</strong> wins the ACC tournament in 44% of
             simulations. It opened at 55%, peaked at 62% on Nov. 6 and bottomed
             out at 29% on Nov. 30.
           </p>
           <p>
-            <strong>Miami</strong> (24%, up from 12% on opening day) and{" "}
-            <strong>Virginia</strong> (22%, up from 13%) have closed the gap.{" "}
+            <strong>Miami</strong> (23%, up from 12% on opening day) and{" "}
+            <strong>Virginia</strong> (23%, up from 13%) have closed the gap.{" "}
             <strong>Louisville</strong> peaked at 27% on Nov. 30 and is down to
-            6%. The other 14 teams combine for 5%.
+            6%. The other 14 teams combine for 4%.
           </p>
         </>
       ),
       figures: [
         fig(
           "06-conf-tourney-history.webp", 2444, 1229,
-          "Line chart of each ACC team's chance to win the conference tournament over time, with Duke, Miami and Virginia highlighted. Duke is at 43.4%, Miami 23.6% and Virginia 22.3%.",
+          "Line chart of each ACC team's chance to win the conference tournament over time, with Duke, Miami and Virginia highlighted. Duke is at 43.6%, Miami 23.4% and Virginia 23.0%.",
           <>
             Chance to win the ACC tournament, from late October to today. Other
-            teams as of December 23: Louisville 5.7%, Syracuse 1.9%, NC State
-            1.1%, Virginia Tech 0.8%, Pittsburgh 0.4%, SMU 0.3%, Notre Dame
-            0.2%, and Florida State, North Carolina and Wake Forest 0.1% each.
-            The other five teams are at 0.0%.
+            teams as of December 25: Louisville 6.0%, NC State 1.4%, Syracuse
+            0.9%, Pittsburgh 0.7%, Virginia Tech 0.5%, Notre Dame and SMU 0.2%
+            each, and Wake Forest 0.1%. The other seven teams are at 0.0%.
           </>,
           live("conf-tourney"),
           { mobile: ["06-conf-tourney-history-mobile.webp", 1123, 1587] },
@@ -305,28 +296,28 @@ const acc20261226: ConferenceSnapshot = {
           </p>
           <ul>
             <li>
-              <strong>Duke</strong>, who projects as a 1-seed in 41% of
+              <strong>Duke</strong>, who projects as a 1-seed in 42% of
               simulations, with an average seed of 2.0
             </li>
             <li>
-              <strong>Virginia</strong>, average of 3.3, and a 1-seed 9% of the
+              <strong>Virginia</strong>, average of 3.3, and a 1-seed 8% of the
               time
             </li>
-            <li><strong>Miami</strong>, 4.5</li>
+            <li><strong>Miami</strong>, 4.4</li>
             <li><strong>Louisville</strong>, 7.1</li>
           </ul>
           <p>On the bubble, with each team&apos;s chance to make the field:</p>
           <ul>
-            <li><strong>Pittsburgh</strong> (81%)</li>
-            <li><strong>Syracuse</strong> (79%)</li>
+            <li><strong>Pittsburgh</strong> (82%)</li>
+            <li><strong>Syracuse</strong> (80%)</li>
+            <li><strong>Virginia Tech</strong> (66%)</li>
             <li><strong>SMU</strong> (64%)</li>
-            <li><strong>Virginia Tech</strong> (64%)</li>
             <li><strong>Notre Dame</strong> (50%)</li>
-            <li><strong>NC State</strong> (47%)</li>
+            <li><strong>NC State</strong> (42%)</li>
           </ul>
           <p>
             <strong>North Carolina</strong> (21%), <strong>Wake Forest</strong>{" "}
-            (17%), <strong>Florida State</strong> (12%) and{" "}
+            (20%), <strong>Florida State</strong> (13%) and{" "}
             <strong>California</strong> (10%) need a run.{" "}
             <strong>Stanford</strong>, <strong>Boston College</strong>,{" "}
             <strong>Clemson</strong> and <strong>Georgia Tech</strong> need a
@@ -351,7 +342,7 @@ const acc20261226: ConferenceSnapshot = {
       figures: [
         fig(
           "07b-ceiling-floor.webp", 1046, 2101,
-          "ACC NCAA seeding ceilings and floors. Duke and Virginia have 1-seed ceilings, Miami a 2 and Louisville a 4. Duke's floor is a 4-seed, Virginia's a 6, Miami's an 8 and Louisville's an 11. Syracuse has a 6-seed ceiling, Pittsburgh and Virginia Tech 7, SMU 8, NC State and Notre Dame 9, North Carolina 10, Wake Forest and Florida State 11, and California 12. Stanford, Boston College, Clemson and Georgia Tech are outside the field even at their ceiling. The other 14 teams all have floors outside the tournament.",
+          "ACC NCAA seeding ceilings and floors. Duke and Virginia have 1-seed ceilings, Miami a 2 and Louisville a 4. Duke's floor is a 4-seed, Virginia's a 6, Miami's a 7 and Louisville's an 11. Syracuse has a 6-seed ceiling, Pittsburgh 7, Virginia Tech, SMU and NC State 8, Notre Dame 9, North Carolina and Wake Forest 10, Florida State 11, and California 12. Boston College, Stanford, Clemson and Georgia Tech are outside the field even at their ceiling. The other 14 teams all have floors outside the tournament.",
           "The ceiling is the best seed or tournament status a team achieves or betters in at least 5% of simulations. The floor uses the same definition at 95%. F4O means First Four Out. N4O means Next Four Out.",
           live("seed"),
           { displayWidth: 560 },
@@ -366,16 +357,16 @@ const acc20261226: ConferenceSnapshot = {
           <p>
             <strong>Duke</strong>&apos;s range is a 1 to a 4 seed.{" "}
             <strong>Virginia</strong> can also reach a 1-seed and falls no
-            lower than a 6. <strong>Miami</strong> ranges from a 2 to an 8, and{" "}
+            lower than a 6. <strong>Miami</strong> ranges from a 2 to a 7, and{" "}
             <strong>Louisville</strong> from a 4 to an 11.
           </p>
           <p>
             For teams that could be on the bubble, <strong>Syracuse</strong>{" "}
             has the highest ceiling (a 6-seed), followed by{" "}
-            <strong>Pittsburgh</strong> and <strong>Virginia Tech</strong> (7),{" "}
-            <strong>SMU</strong> (8), and <strong>NC State</strong> and{" "}
+            <strong>Pittsburgh</strong> (7), <strong>Virginia Tech</strong>,{" "}
+            <strong>SMU</strong> and <strong>NC State</strong> (8), and{" "}
             <strong>Notre Dame</strong> (9). <strong>North Carolina</strong>{" "}
-            can reach a 10, <strong>Wake Forest</strong> and{" "}
+            and <strong>Wake Forest</strong> can reach a 10,{" "}
             <strong>Florida State</strong> an 11, and{" "}
             <strong>California</strong> a 12. <strong>Stanford</strong>,{" "}
             <strong>Boston College</strong>, <strong>Clemson</strong> and{" "}
@@ -405,7 +396,7 @@ const acc20261226: ConferenceSnapshot = {
           <p>
             Below them, the ACC thins out. Its median team wins that game 73% of
             the time, a hair behind the Big East and the lowest of the power
-            five. The Big 12 (86%), SEC (84%) and Big Ten (81%) are well
+            five. The Big 12 (85%), SEC (84%) and Big Ten (81%) are well
             ahead. <strong>Georgia Tech</strong> (29%) is the second-lowest-rated
             team in the power five, ahead of only Utah.
           </p>
@@ -435,8 +426,8 @@ const acc20261226: ConferenceSnapshot = {
           </p>
           <p>
             Three bubble teams account for most of the climb.{" "}
-            <strong>Pittsburgh</strong> (5% to 81%), <strong>Syracuse</strong>{" "}
-            (11% to 79%) and <strong>Notre Dame</strong> (3% to 50%) have gone
+            <strong>Pittsburgh</strong> (5% to 82%), <strong>Syracuse</strong>{" "}
+            (11% to 80%) and <strong>Notre Dame</strong> (3% to 50%) have gone
             from afterthoughts to the bubble, adding about 1.9 projected bids
             between them. <strong>SMU</strong> (37% to 64%) has helped, too.
             The biggest drops are <strong>Clemson</strong> (60% to 0%) and{" "}
@@ -444,18 +435,18 @@ const acc20261226: ConferenceSnapshot = {
           </p>
           <p>
             Eight bids is the most likely outcome (39% of simulations), with
-            nine (33%) close behind, then ten (13%) and seven (12%).
+            nine (33%) close behind, then ten (13%) and seven (13%).
           </p>
         </>
       ),
       figures: [
         fig(
           "09-bid-trends.webp", 2372, 1229,
-          "Line chart of projected NCAA tournament bids by conference over time, with the ACC, Big Ten and Big 12 highlighted. The ACC rises from 7.3 to 8.5, the Big 12 from 9.9 to 10.8, and the Big Ten falls from 11.2 to 9.1.",
+          "Line chart of projected NCAA tournament bids by conference over time, with the ACC, Big Ten and Big 12 highlighted. The ACC rises from 7.3 to 8.5, the Big 12 from 9.9 to 10.8, and the Big Ten falls from 11.2 to 9.2.",
           <>
             Projected NCAA bids by conference since late October, ACC, Big Ten
             and Big 12 highlighted. The top gray line is the SEC (11.2 on
-            December 23); the next is the Big East (5.8).
+            December 25); the next is the Big East (5.7).
           </>,
           "/basketball/conf-data/",
           { mobile: ["09-bid-trends-mobile.webp", 1021, 1449] },
@@ -472,7 +463,9 @@ const acc20261226: ConferenceSnapshot = {
             Against power-conference opponents, the ACC went 42-50. That 46%
             win rate is third of the power five, but only just: the Big Ten
             and Big East are both at 45%, well behind the Big 12 (57%) and SEC
-            (56%). Looking at the full non conference schedule, the ACC had an
+            (56%). Counting every non-conference game, the ACC is 186-59 (76%),
+            second of the power five behind the SEC (79%) and a hair ahead of
+            the Big 12 (154-49). Looking at the full non conference schedule, the ACC had an
             average TWV per team of +0.29, fourth of the power five.
           </p>
           <p>
@@ -493,7 +486,7 @@ const acc20261226: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "10-nonconf.webp", 2196, 2388,
+          "10-nonconf.webp", 2196, 2387,
           "Table of non-conference results by conference, expanded to show each ACC team. The ACC is 42-50 (46%) against power conferences and 144-9 (94%) against everyone else.",
           "Non-conference results against power and non-power opponents, ACC expanded by team. Games against other ACC teams excluded.",
           "/basketball/conf-data/",
@@ -562,9 +555,9 @@ const acc20261226: ConferenceSnapshot = {
                 <strong>Georgia Tech</strong> and <strong>Clemson</strong> own
                 six of the ten. The worst is the <strong>Yellow
                 Jackets&apos;</strong> 92-81 home loss to Samford, a game a
-                bubble team wins 95.7% of the time. The one that may matter
+                bubble team wins 95.8% of the time. The one that may matter
                 most is <strong>NC State&apos;s</strong> 72-68 home loss to
-                South Carolina (72.4%). With bid odds at 47%, the{" "}
+                South Carolina (72.6%). With bid odds at 42%, the{" "}
                 <strong>Wolfpack</strong> may want that one back in March.
               </p>
             ),
@@ -579,9 +572,9 @@ const acc20261226: ConferenceSnapshot = {
       matchups: [matchup("Louisville", "Virginia Tech")],
       text: (
         <>
-          The Safe Bet opens on the road against the bubble.{" "}
+          The only team in the Cruising tier opens on the road against the bubble.{" "}
           <strong>Louisville</strong> wins 54% of the time at{" "}
-          <strong>Virginia Tech</strong>, whose NCAA odds are 64%.
+          <strong>Virginia Tech</strong>, whose NCAA odds are 66%.
         </>
       ),
     },
@@ -590,7 +583,7 @@ const acc20261226: ConferenceSnapshot = {
       matchups: [matchup("Miami", "Pittsburgh")],
       text: (
         <>
-          <strong>Pittsburgh</strong> (81% NCAA odds) gets its first look at
+          <strong>Pittsburgh</strong> (82% NCAA odds) gets its first look at
           one of the challengers. The <strong>Panthers</strong> win it 26% of
           the time, and they play <strong>Miami</strong> twice.
         </>
