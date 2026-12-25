@@ -4,9 +4,9 @@ import TeamLogo from "@/components/ui/TeamLogo";
 import { formatTeamName } from "@/lib/formatTeamName";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { memo, useCallback, useMemo, useState } from "react";
 import styles from "./CWVTable.module.css";
+import TeamPageLink, { teamPagePath } from "@/components/ui/TeamPageLink";
 
 interface GameData {
   rank: number;
@@ -48,18 +48,9 @@ function CWVTable({
   season,
   sport,
 }: CWVTableProps & { sport: "football" | "basketball" }) {
-  const router = useRouter();
   const [hoveredGame, setHoveredGame] = useState<HoverState | null>(null);
 
-  const navigateToTeam = useCallback(
-    (teamName: string) => {
-      const path = season
-        ? `/${sport}/${season}/team/${encodeURIComponent(teamName)}`
-        : `/${sport}/team/${encodeURIComponent(teamName)}`;
-      router.push(path);
-    },
-    [router, season, sport],
-  );
+  const teamHref = (teamName: string) => teamPagePath(sport, season, teamName);
 
   const sortedTeams = useMemo(() => {
     if (!cwvData?.teams) return [];
@@ -251,13 +242,14 @@ function CWVTable({
                     scope="col"
                     data-screenshot-team-header="true"
                   >
-                    <button
-                      type="button"
+                    <TeamPageLink
+                      buttonLike
+                      href={teamHref(team.team_name)}
                       className={styles.teamButton}
-                      onClick={() => navigateToTeam(team.team_name)}
                       aria-label={`View ${team.team_name}`}
                     >
                       <TeamLogo
+                        noLink
                         logoUrl={team.logo_url}
                         teamName={team.team_name}
                         size={32}
@@ -267,7 +259,7 @@ function CWVTable({
                       <span className={styles.teamName}>
                         {formatTeamName(team.team_name)}
                       </span>
-                    </button>
+                    </TeamPageLink>
                   </th>
               ))}
             </tr>

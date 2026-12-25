@@ -8,9 +8,9 @@ import {
 } from "@/hooks/useNCAAProjections";
 import { useResponsive } from "@/hooks/useResponsive";
 import { cn } from "@/lib/utils";
-import { useRouter } from "next/navigation";
 import { useCallback, useMemo } from "react";
 import styles from "./MultiBidLeagues.module.css";
+import TeamPageLink, { teamPagePath } from "@/components/ui/TeamPageLink";
 
 interface NCAATeamWithConfLogo extends NCAATeam {
   conf_logo_url?: string;
@@ -35,18 +35,9 @@ function MultiBidLeagues({
 }: MultiBidLeaguesProps) {
   const { isMobile } = useResponsive();
   const { data, loading, error } = useNCAAProjections(season, undefined, mode);
-  const router = useRouter();
 
-  // Navigation handler for team clicks
-  const navigateToTeam = useCallback(
-    (teamName: string) => {
-      const path = season
-        ? `/basketball/${season}/team/${encodeURIComponent(teamName)}`
-        : `/basketball/team/${encodeURIComponent(teamName)}`;
-      router.push(path);
-    },
-    [router, season]
-  );
+  // Each team row links to its team page
+  const teamHref = (teamName: string) => teamPagePath("basketball", season, teamName);
 
   // Calculate average seed for a set of teams
   const calculateAverageSeed = useCallback(
@@ -355,9 +346,9 @@ function MultiBidLeagues({
                 style={{ display: "flex", flexDirection: "column", gap: "3px" }}
               >
                 {sortedTeams.map((team, idx) => (
-                  <div
+                  <TeamPageLink
                     key={`${team.teamid}-${idx}`}
-                    onClick={() => navigateToTeam(team.team_name)}
+                    href={teamHref(team.team_name)}
                     className={styles.teamRow}
                     style={{
                       height: teamRowHeight,
@@ -371,6 +362,7 @@ function MultiBidLeagues({
                   >
                     <span className={styles.teamLogoInner}>
                       <TeamLogo
+                        noLink
                         logoUrl={team.logo_url}
                         teamName={team.team_name}
                         size={teamLogoSize}
@@ -386,7 +378,7 @@ function MultiBidLeagues({
                     >
                       {team.seed || "-"}
                     </div>
-                  </div>
+                  </TeamPageLink>
                 ))}
 
                 {/* Empty cells for alignment */}
@@ -440,9 +432,9 @@ function MultiBidLeagues({
                   const category = isF4O ? "F4O" : "N4O";
 
                   return (
-                    <div
+                    <TeamPageLink
                       key={`out-${team.teamid}-${idx}`}
-                      onClick={() => navigateToTeam(team.team_name)}
+                      href={teamHref(team.team_name)}
                       className={styles.teamRow}
                       style={{
                         height: teamRowHeight,
@@ -456,6 +448,7 @@ function MultiBidLeagues({
                     >
                       <span className={styles.teamLogoInner}>
                         <TeamLogo
+                          noLink
                           logoUrl={team.logo_url}
                           teamName={team.team_name}
                           size={teamLogoSize}
@@ -471,7 +464,7 @@ function MultiBidLeagues({
                       >
                         {category}
                       </div>
-                    </div>
+                    </TeamPageLink>
                   );
                 })}
 

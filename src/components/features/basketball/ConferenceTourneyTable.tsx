@@ -3,10 +3,10 @@
 import TeamLogo from "@/components/ui/TeamLogo";
 import { getCellColor } from "@/lib/color-utils";
 import { cn } from "@/lib/utils";
-import { useRouter } from "next/navigation";
 import { memo, ReactNode, useMemo } from "react";
 import styles from "./ConferenceTourneyTable.module.css";
 import { useConferencePageHeading } from "@/hooks/useConferencePageHeading";
+import TeamPageLink, { teamPagePath } from "@/components/ui/TeamPageLink";
 
 interface TourneyTeam {
   team_name: string;
@@ -59,14 +59,8 @@ function ConferenceTourneyTable({
   headerRight,
 }: ConferenceTourneyTableProps) {
   const conferenceHeading = useConferencePageHeading("basketball", "conf-tourney", season);
-  const router = useRouter();
 
-  const navigateToTeam = (teamName: string) => {
-    const path = season
-      ? `/basketball/${season}/team/${encodeURIComponent(teamName)}`
-      : `/basketball/team/${encodeURIComponent(teamName)}`;
-    router.push(path);
-  };
+  const teamHref = (teamName: string) => teamPagePath("basketball", season, teamName);
 
   const activeRounds = useMemo(() => {
     return ROUND_ORDER.filter((round) =>
@@ -139,13 +133,14 @@ function ConferenceTourneyTable({
             {sortedTeams.map((team, index) => (
               <tr key={`${team.team_name}-${index}`} className={styles.bodyRow}>
                 <td className={cn(styles.stickyTeam, styles.teamCell)}>
-                  <button
-                    type="button"
+                  <TeamPageLink
+                    buttonLike
+                    href={teamHref(team.team_name)}
                     className={styles.teamButton}
-                    onClick={() => navigateToTeam(team.team_name)}
                     aria-label={`View ${team.team_name}`}
                   >
                     <TeamLogo
+                      noLink
                       logoUrl={team.logo_url}
                       teamName={team.team_name}
                       size={24}
@@ -153,7 +148,7 @@ function ConferenceTourneyTable({
                       className={styles.teamLogo}
                     />
                     <span className={styles.teamName}>{team.team_name}</span>
-                  </button>
+                  </TeamPageLink>
                 </td>
                 {activeRounds.map((round) => {
                   const value =

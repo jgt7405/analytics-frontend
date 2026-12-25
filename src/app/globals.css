@@ -135,3 +135,25 @@ select {
     display: none !important;
   }
 }
+
+/* A team link that replaced a <button> (TeamPageLink buttonLike). Preflight
+   is off, so those buttons kept the browser's button font and padding; copy
+   them so the tables look the same. :where() keeps this at zero specificity,
+   so the table's own .teamButton rules (display, border, hover) still win. */
+:where(a.team-link-button) {
+  box-sizing: border-box;
+  padding: 1px 6px;
+  /* Each browser's own button font (Arial on Chrome for Windows, the system
+     font elsewhere): no font name matches them all. Firefox reads the first
+     keyword, Chrome and Safari the second, and each ignores the other's. */
+  font: -moz-button;
+  font: -webkit-small-control;
+  line-height: normal;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-align: center;
+  text-decoration: none;
+  text-transform: none;
+  text-indent: 0;
+  color: inherit;
+}

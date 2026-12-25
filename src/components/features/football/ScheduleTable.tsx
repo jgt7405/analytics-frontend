@@ -4,11 +4,11 @@ import TeamLogo from "@/components/ui/TeamLogo";
 import { formatTeamName } from "@/lib/formatTeamName";
 import { cn } from "@/lib/utils";
 import { FootballScheduleData } from "@/types/football";
-import { useRouter } from "next/navigation";
 import { memo, MouseEvent, ReactNode, useCallback, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import styles from "./ScheduleTable.module.css";
 import { resizedLogoSrc } from "@/lib/logo-src";
+import TeamPageLink, { teamPagePath } from "@/components/ui/TeamPageLink";
 
 interface FootballScheduleSummary {
   total_games: number;
@@ -79,17 +79,8 @@ function FootballScheduleTable({
   season,
   headerRight,
 }: FootballScheduleTableProps) {
-  const router = useRouter();
 
-  const navigateToTeam = useCallback(
-    (teamName: string) => {
-      const path = season
-        ? `/football/${season}/team/${encodeURIComponent(teamName)}`
-        : `/football/team/${encodeURIComponent(teamName)}`;
-      router.push(path);
-    },
-    [router, season],
-  );
+  const teamHref = (teamName: string) => teamPagePath("football", season, teamName);
 
   const getLocationStyle = useCallback((location: string) => {
     switch (location) {
@@ -390,13 +381,14 @@ function FootballScheduleTable({
                       scope="col"
                       data-screenshot-team-header="true"
                     >
-                      <button
-                        type="button"
+                      <TeamPageLink
+                        buttonLike
+                        href={teamHref(team)}
                         className={styles.teamButton}
-                        onClick={() => navigateToTeam(team)}
                         aria-label={`View ${team}`}
                       >
                         <TeamLogo
+                          noLink
                           logoUrl={teamLogos[team] || "/images/team_logos/default.png"}
                           teamName={team}
                           size={32}
@@ -406,7 +398,7 @@ function FootballScheduleTable({
                         <span className={styles.teamName} data-screenshot-label>
                           {formatTeamName(team)}
                         </span>
-                      </button>
+                      </TeamPageLink>
                     </th>
                   ))}
                 </tr>
@@ -620,13 +612,14 @@ function FootballScheduleTable({
                     return (
                       <tr key={team}>
                         <th className={styles.stickyColumn} scope="row">
-                          <button
-                            type="button"
+                          <TeamPageLink
+                            buttonLike
+                            href={teamHref(team)}
                             className={styles.summaryTeamButton}
-                            onClick={() => navigateToTeam(team)}
                             aria-label={`View ${team}`}
                           >
                             <TeamLogo
+                              noLink
                               logoUrl={teamLogos[team] || "/images/team_logos/default.png"}
                               teamName={team}
                               size={26}
@@ -636,7 +629,7 @@ function FootballScheduleTable({
                             <span className={styles.summaryTeamName} data-screenshot-label>
                               {team}
                             </span>
-                          </button>
+                          </TeamPageLink>
                         </th>
 
                         <td className={styles.statCell}>

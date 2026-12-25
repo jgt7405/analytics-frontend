@@ -3,9 +3,9 @@
 
 import TeamLogo from "@/components/ui/TeamLogo";
 import { cn } from "@/lib/utils";
-import { useRouter } from "next/navigation";
-import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import { memo, useEffect, useMemo, useState } from "react";
 import styles from "./TWVTable.module.css";
+import TeamPageLink, { teamPagePath } from "@/components/ui/TeamPageLink";
 
 interface TWVTeam {
   rank: number;
@@ -63,7 +63,6 @@ function TWVTable({
   showAllTeams = false,
   season,
 }: TWVTableProps) {
-  const router = useRouter();
   const [rowsToShow, setRowsToShow] = useState<number>(twvData.length);
   const [inputValue, setInputValue] = useState<string>(twvData.length.toString());
   const [isHydrated, setIsHydrated] = useState(false);
@@ -81,15 +80,7 @@ function TWVTable({
     setInputValue(twvData.length.toString());
   }, [twvData.length]);
 
-  const navigateToTeam = useCallback(
-    (teamName: string) => {
-      const path = season
-        ? `/basketball/${season}/team/${encodeURIComponent(teamName)}`
-        : `/basketball/team/${encodeURIComponent(teamName)}`;
-      router.push(path);
-    },
-    [router, season],
-  );
+  const teamHref = (teamName: string) => teamPagePath("basketball", season, teamName);
 
   // Use ranks from backend - no recalculation, just re-sort for display.
   const rankedTwvData = useMemo(() => {
@@ -229,13 +220,14 @@ function TWVTable({
                 </td>
 
                 <td className={cn(styles.stickyTeam, styles.teamCell)}>
-                  <button
-                    type="button"
+                  <TeamPageLink
+                    buttonLike
+                    href={teamHref(team.team_name)}
                     className={styles.teamButton}
-                    onClick={() => navigateToTeam(team.team_name)}
                     aria-label={`View ${team.team_name}`}
                   >
                     <TeamLogo
+                      noLink
                       logoUrl={team.logo_url}
                       teamName={team.team_name}
                       size={28}
@@ -243,7 +235,7 @@ function TWVTable({
                       className={styles.teamLogo}
                     />
                     <span className={styles.teamName}>{team.team_name}</span>
-                  </button>
+                  </TeamPageLink>
                 </td>
 
                 <td className={styles.twvCell} data-screenshot-tile="true">

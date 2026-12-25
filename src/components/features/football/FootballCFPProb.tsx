@@ -5,9 +5,9 @@ import TeamLogo from "@/components/ui/TeamLogo";
 import { useResponsive } from "@/hooks/useResponsive";
 import { getCellColor, readableTextColor } from "@/lib/color-utils";
 import { cn } from "@/lib/utils";
-import { useRouter } from "next/navigation";
 import { memo, useMemo, useState, useEffect } from "react";
 import styles from "./WhatIfProbTable.module.css";
+import TeamPageLink, { teamPagePath } from "@/components/ui/TeamPageLink";
 
 interface CFPTeam {
   team_name: string;
@@ -43,7 +43,6 @@ function FootballCFPProb({
   season,
 }: FootballCFPProbProps) {
   const { isMobile } = useResponsive();
-  const router = useRouter();
   const [sortColumn, setSortColumn] = useState<SortColumn>(null);
   const [sortDirection, setSortDirection] = useState<SortDirection>("desc");
   const [isDark, setIsDark] = useState(false);
@@ -52,12 +51,7 @@ function FootballCFPProb({
     setIsDark(window.matchMedia('(prefers-color-scheme: dark)').matches);
   }, []);
 
-  const navigateToTeam = (teamName: string) => {
-    const path = season
-      ? `/football/${season}/team/${encodeURIComponent(teamName)}`
-      : `/football/team/${encodeURIComponent(teamName)}`;
-    router.push(path);
-  };
+  const teamHref = (teamName: string) => teamPagePath("football", season, teamName);
 
   // Combine current and what-if data
   const combinedData = useMemo(() => {
@@ -472,12 +466,14 @@ function FootballCFPProb({
                         justifyContent: "center",
                       }}
                     >
-                      <TeamLogo
-                        logoUrl={team.logo_url}
-                        teamName={team.team_name}
-                        size={isMobile ? 20 : 24}
-                        onClick={() => navigateToTeam(team.team_name)}
-                      />
+                      <TeamPageLink href={teamHref(team.team_name)} className="flex">
+                        <TeamLogo
+                          noLink
+                          logoUrl={team.logo_url}
+                          teamName={team.team_name}
+                          size={isMobile ? 20 : 24}
+                        />
+                      </TeamPageLink>
                     </div>
                     {!isMobile && (
                       <span className="truncate">{team.team_name}</span>

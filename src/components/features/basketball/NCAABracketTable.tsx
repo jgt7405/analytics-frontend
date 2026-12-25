@@ -8,9 +8,9 @@ import {
 } from "@/hooks/useNCAAProjections";
 import { useResponsive } from "@/hooks/useResponsive";
 import { cn } from "@/lib/utils";
-import { useRouter } from "next/navigation";
 import { useCallback, useMemo } from "react";
 import styles from "./NCAABracketTable.module.css";
+import TeamPageLink, { teamPagePath } from "@/components/ui/TeamPageLink";
 
 interface NCAABracketTableProps {
   className?: string;
@@ -85,19 +85,10 @@ function NCAABracketTable({
   showAll = false,
 }: NCAABracketTableProps) {
   const { isMobile } = useResponsive();
-  const router = useRouter();
   const { data, loading, error } = useNCAAProjections(season, undefined, mode);
   const prefix = mode === "current" ? "" : "Proj ";
 
-  const navigateToTeam = useCallback(
-    (teamName: string) => {
-      const path = season
-        ? `/basketball/${season}/team/${encodeURIComponent(teamName)}`
-        : `/basketball/team/${encodeURIComponent(teamName)}`;
-      router.push(path);
-    },
-    [router, season]
-  );
+  const teamHref = (teamName: string) => teamPagePath("basketball", season, teamName);
 
   // Combine all teams and sort appropriately
   const allTeams = useMemo(() => {
@@ -292,13 +283,15 @@ function NCAABracketTable({
                       )}
                     >
                       <div className={styles.teamLink}>
-                        <TeamLogo
-                          logoUrl={team.logo_url}
-                          teamName={team.team_name}
-                          size={isMobile ? 24 : 28}
-                          onClick={() => navigateToTeam(team.team_name)}
-                          className={styles.teamLogo}
-                        />
+                        <TeamPageLink href={teamHref(team.team_name)} className="flex">
+                          <TeamLogo
+                            noLink
+                            logoUrl={team.logo_url}
+                            teamName={team.team_name}
+                            size={isMobile ? 24 : 28}
+                            className={styles.teamLogo}
+                          />
+                        </TeamPageLink>
                         <span className={styles.teamName}>{team.team_name}</span>
                       </div>
                     </td>

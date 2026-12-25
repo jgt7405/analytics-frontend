@@ -4,9 +4,9 @@ import TeamLogo from "@/components/ui/TeamLogo";
 import { formatTeamName } from "@/lib/formatTeamName";
 import { cn } from "@/lib/utils";
 import { ScheduleData } from "@/types/basketball";
-import { useRouter } from "next/navigation";
 import { memo, ReactNode, useCallback, useMemo } from "react";
 import styles from "./ScheduleTable.module.css";
+import TeamPageLink, { teamPagePath } from "@/components/ui/TeamPageLink";
 
 // Basketball-specific summary interface
 interface BasketballScheduleSummary {
@@ -70,17 +70,8 @@ function BasketballScheduleTable({
   season,
   headerRight,
 }: BasketballScheduleTableProps) {
-  const router = useRouter();
 
-  const navigateToTeam = useCallback(
-    (teamName: string) => {
-      const path = season
-        ? `/basketball/${season}/team/${encodeURIComponent(teamName)}`
-        : `/basketball/team/${encodeURIComponent(teamName)}`;
-      router.push(path);
-    },
-    [router, season]
-  );
+  const teamHref = (teamName: string) => teamPagePath("basketball", season, teamName);
 
   const getLocationStyle = useCallback((location: string) => {
     switch (location) {
@@ -333,13 +324,14 @@ function BasketballScheduleTable({
                       scope="col"
                       data-screenshot-team-header="true"
                     >
-                      <button
-                        type="button"
+                      <TeamPageLink
+                        buttonLike
+                        href={teamHref(team)}
                         className={styles.teamButton}
-                        onClick={() => navigateToTeam(team)}
                         aria-label={`View ${team}`}
                       >
                         <TeamLogo
+                          noLink
                           logoUrl={teamLogos[team] || "/images/team_logos/default.png"}
                           teamName={team}
                           size={32}
@@ -349,7 +341,7 @@ function BasketballScheduleTable({
                         <span className={styles.teamName} data-screenshot-label>
                           {formatTeamName(team)}
                         </span>
-                      </button>
+                      </TeamPageLink>
                     </th>
                   ))}
                 </tr>
@@ -550,13 +542,14 @@ function BasketballScheduleTable({
                     return (
                       <tr key={team}>
                         <th className={styles.stickyColumn} scope="row">
-                          <button
-                            type="button"
+                          <TeamPageLink
+                            buttonLike
+                            href={teamHref(team)}
                             className={styles.summaryTeamButton}
-                            onClick={() => navigateToTeam(team)}
                             aria-label={`View ${team}`}
                           >
                             <TeamLogo
+                              noLink
                               logoUrl={teamLogos[team] || "/images/team_logos/default.png"}
                               teamName={team}
                               size={26}
@@ -566,7 +559,7 @@ function BasketballScheduleTable({
                             <span className={styles.summaryTeamName} data-screenshot-label>
                               {team}
                             </span>
-                          </button>
+                          </TeamPageLink>
                         </th>
 
                         <td className={styles.statCell}>

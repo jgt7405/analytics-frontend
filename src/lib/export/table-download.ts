@@ -355,7 +355,7 @@ export async function downloadTableImage({
       width: 36px !important;
       height: 36px !important;
     }
-    [data-screenshot-team-header="true"] button > div {
+    [data-screenshot-team-header="true"] :is(button, a) > div {
       width: 40px !important;
       height: 40px !important;
     }

@@ -3,9 +3,9 @@
 
 import TeamLogo from "@/components/ui/TeamLogo";
 import { cn } from "@/lib/utils";
-import { useRouter } from "next/navigation";
-import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import { memo, useEffect, useMemo, useState } from "react";
 import styles from "./FootballTWVTable.module.css";
+import TeamPageLink, { teamPagePath } from "@/components/ui/TeamPageLink";
 
 interface FootballTWVTeam {
   rank: number;
@@ -117,7 +117,6 @@ function FootballTWVTable({
   showAllTeams = false,
   season,
 }: FootballTWVTableProps) {
-  const router = useRouter();
   const [rowsToShow, setRowsToShow] = useState<number>(twvData.length);
   const [inputValue, setInputValue] = useState<string>(twvData.length.toString());
   const [sort, setSort] = useState<{ key: SortKey; dir: SortDir }>({
@@ -130,15 +129,7 @@ function FootballTWVTable({
     setInputValue(twvData.length.toString());
   }, [twvData.length]);
 
-  const navigateToTeam = useCallback(
-    (teamName: string) => {
-      const path = season
-        ? `/football/${season}/team/${encodeURIComponent(teamName)}`
-        : `/football/team/${encodeURIComponent(teamName)}`;
-      router.push(path);
-    },
-    [router, season],
-  );
+  const teamHref = (teamName: string) => teamPagePath("football", season, teamName);
 
   // A new column sorts best-first; clicking the sorted column flips it
   const handleSort = (key: SortKey) =>
@@ -296,13 +287,14 @@ function FootballTWVTable({
                 </td>
 
                 <td className={cn(styles.stickyTeam, styles.teamCell)}>
-                  <button
-                    type="button"
+                  <TeamPageLink
+                    buttonLike
+                    href={teamHref(team.team_name)}
                     className={styles.teamButton}
-                    onClick={() => navigateToTeam(team.team_name)}
                     aria-label={`View ${team.team_name}`}
                   >
                     <TeamLogo
+                      noLink
                       logoUrl={team.logo_url}
                       teamName={team.team_name}
                       size={28}
@@ -310,7 +302,7 @@ function FootballTWVTable({
                       className={styles.teamLogo}
                     />
                     <span className={styles.teamName}>{team.team_name}</span>
-                  </button>
+                  </TeamPageLink>
                 </td>
 
                 <td className={styles.recordCell}>{team.actual_record}</td>

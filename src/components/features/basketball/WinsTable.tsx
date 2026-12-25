@@ -9,9 +9,9 @@ import {
   inferTotalGames,
 } from "@/lib/winsReachability";
 import { Standing } from "@/types/basketball";
-import { useRouter } from "next/navigation";
-import { memo, useCallback, useMemo } from "react";
+import { memo, useMemo } from "react";
 import styles from "./WinsTable.module.css";
+import TeamPageLink, { teamPagePath } from "@/components/ui/TeamPageLink";
 
 interface WinsTableProps {
   standings: Standing[];
@@ -20,17 +20,8 @@ interface WinsTableProps {
 }
 
 function WinsTable({ standings, className, season }: WinsTableProps) {
-  const router = useRouter();
 
-  const navigateToTeam = useCallback(
-    (teamName: string) => {
-      const path = season
-        ? `/basketball/${season}/team/${encodeURIComponent(teamName)}`
-        : `/basketball/team/${encodeURIComponent(teamName)}`;
-      router.push(path);
-    },
-    [router, season],
-  );
+  const teamHref = (teamName: string) => teamPagePath("basketball", season, teamName);
 
   const sortedTeams = useMemo(
     () =>
@@ -143,13 +134,14 @@ function WinsTable({ standings, className, season }: WinsTableProps) {
                   scope="col"
                   data-screenshot-team-header="true"
                 >
-                  <button
-                    type="button"
+                  <TeamPageLink
+                    buttonLike
+                    href={teamHref(team.team_name)}
                     className={styles.teamButton}
-                    onClick={() => navigateToTeam(team.team_name)}
                     aria-label={`View ${team.team_name}`}
                   >
                     <TeamLogo
+                      noLink
                       logoUrl={team.logo_url}
                       teamName={team.team_name}
                       size={32}
@@ -159,7 +151,7 @@ function WinsTable({ standings, className, season }: WinsTableProps) {
                     <span className={styles.teamName}>
                       {formatTeamName(team.team_name)}
                     </span>
-                  </button>
+                  </TeamPageLink>
                 </th>
               ))}
             </tr>
