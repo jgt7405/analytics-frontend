@@ -1,5 +1,3 @@
-import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { CONTENT_SECURITY_POLICY } from "../src/config/csp";
 
@@ -52,18 +50,22 @@ for (const path of ROUTES) {
   });
 }
 
-test("an image export (html2canvas from its CDN) breaks no rule", async ({ page }) => {
-  // Serve the CDN file from node_modules (CI has no guaranteed outside
-  // network); the policy still sees the CDN URL.
-  const html2canvas = await readFile(resolve("node_modules/html2canvas/dist/html2canvas.min.js"));
-  await page.route("https://html2canvas.hertzen.com/**", (route) =>
-    route.fulfill({ body: html2canvas, contentType: "application/javascript" }),
+test("an image export needs no other site and breaks no rule", async ({ page, baseURL }) => {
+  // html2canvas used to come from its own CDN; an outage there broke exports.
+  const outside: string[] = [];
+  await page.route(
+    (url) => url.protocol.startsWith("http") && url.origin !== new URL(baseURL!).origin,
+    (route) => {
+      if (route.request().resourceType() === "script") outside.push(route.request().url());
+      return route.abort();
+    },
   );
   const violations = await collectViolations(page);
   await page.goto("/football/standings/");
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download table as image" }).first().click();
   await download;
+  expect(outside.filter((url) => !url.includes("googletagmanager.com"))).toEqual([]);
   expect(await violations()).toEqual([]);
 });
 

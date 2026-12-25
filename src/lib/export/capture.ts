@@ -65,22 +65,15 @@ export async function toDataUri(url: string): Promise<string> {
 let loading: Promise<void> | null = null;
 
 /**
- * Load html2canvas once and install it as window.html2canvas, wrapped so
+ * Load html2canvas once, from this site's own bundle (a chunk fetched on the
+ * first export), and install it as window.html2canvas. It used to come from
+ * html2canvas.hertzen.com on click: when that host was slow or unreachable,
+ * the Download buttons silently did nothing. The installed copy is wrapped so
  * every capture waits for (or sets aside) the page's unloaded images first:
  * see withLoadedImages, without which Safari exports could hang forever.
  */
 export async function ensureHtml2Canvas(): Promise<void> {
-  loading ??= new Promise<void>((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = "https://html2canvas.hertzen.com/dist/html2canvas.min.js";
-    script.onload = () => resolve();
-    script.onerror = () => reject(new Error("Failed to load html2canvas"));
-    document.body.appendChild(script);
-  }).then(() => {
-    const raw = window.html2canvas;
-    if (typeof raw !== "function") {
-      throw new Error("Failed to load html2canvas");
-    }
+  loading ??= import("html2canvas").then(({ default: raw }) => {
     // The frame html2canvas re-lays the page out in always gets this
     // window's size, so its media queries and vw units match the layout
     // every export clone was measured in. Callers used to size it to the

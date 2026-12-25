@@ -27,7 +27,6 @@ const DIRECTIVES: Record<string, string[]> = {
     "'self'",
     "'unsafe-inline'",
     "https://www.googletagmanager.com",
-    "https://html2canvas.hertzen.com",
     "https://cdnjs.cloudflare.com",
   ],
   "connect-src": ["'self'", ...GOOGLE_ANALYTICS],

@@ -643,8 +643,9 @@ for (const route of VISUAL_ROUTES) {
   });
 }
 
-// html2canvas comes from its CDN on every export path; serve the copy in
-// node_modules instead, so both sides use the same code without the network.
+// html2canvas is part of the bundle. Builds from before 2026-12-25 (a --base
+// ref) load it from its CDN; those get the copy in node_modules, so both
+// sides use the same code without the network.
 const HTML2CANVAS = resolve("node_modules/html2canvas/dist/html2canvas.min.js");
 
 for (const route of DOWNLOAD_ROUTES) {
