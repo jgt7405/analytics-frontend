@@ -60,7 +60,11 @@ for (const sport of SPORT_IDS) {
   });
 }
 
-for (const from of ["/datadesk/basketball/", "/datadesk/basketball/conference-snapshot/"]) {
+for (const from of [
+  "/datadesk/basketball/",
+  "/datadesk/basketball/conference-snapshot/",
+  "/datadesk/basketball/conference-snapshot/acc/",
+]) {
   test(`${from} is a temporary (307) redirect to the DataDesk page`, async ({ request }) => {
     const response = await request.get(from, { maxRedirects: 0 });
     expect(response.status()).toBe(307);

@@ -25,11 +25,14 @@ const id = z.union([
   z.number().int().nonnegative(),
   z.string().regex(/^\d{1,12}$/),
 ]);
-const selections = z
-  .array(z.object({ game_id: id, winner_team_id: id }))
-  .max(500);
-
-const conferenceAndSelections = z.object({ conference, selections });
+const pick = z.object({ game_id: id, winner_team_id: id });
+const conferenceAndSelections = z.object({ conference, selections: z.array(pick).max(500) });
+// Basketball picks are kept across conferences and all of them are sent:
+// picks in other conferences move NCAA odds. The old limit of 500 turned away
+// every Calculate of a visit with more (2026-12-23). This one is above every
+// game left in the season then (about 3,300); each pick costs the backend
+// about 4 ms.
+const basketballSelections = conferenceAndSelections.extend({ selections: z.array(pick).max(3500) });
 
 // One anonymous usage event (PageTracker, src/lib/usage-tracking.ts).
 const siteUsageEvent = z.object({
@@ -74,7 +77,7 @@ const surveyAnswer = z.object({
 });
 
 export const REQUEST_SCHEMAS = {
-  "basketball.whatIf": conferenceAndSelections.extend({ lite: z.boolean().optional() }),
+  "basketball.whatIf": basketballSelections.extend({ lite: z.boolean().optional() }),
   "basketball.whatIfBaseline": z.object({ conference }),
   // game_date: the game preview's own game (it may come after another one).
   "basketball.nextGameImpact": z.object({
@@ -82,7 +85,7 @@ export const REQUEST_SCHEMAS = {
     team_id: id,
     game_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   }),
-  "basketball.whatIfValidationCsv": conferenceAndSelections,
+  "basketball.whatIfValidationCsv": basketballSelections,
   "football.whatIf": conferenceAndSelections,
   "football.gameImpacts": z.object({
     conference,

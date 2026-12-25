@@ -173,7 +173,11 @@ const nextConfig: NextConfig = {
       // The folders above a DataDesk article have no page of their own (Dec 23
       // error report). Send them to the list of articles. Temporary (307), in
       // case either gets its own page.
-      ...["/datadesk/basketball", "/datadesk/basketball/conference-snapshot"].map((source) => ({
+      ...[
+        "/datadesk/basketball",
+        "/datadesk/basketball/conference-snapshot",
+        "/datadesk/basketball/conference-snapshot/:conference",
+      ].map((source) => ({
         source,
         destination: "/datadesk/",
         permanent: false,

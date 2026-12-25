@@ -260,6 +260,18 @@ describe("proxy rejections (never reach the backend)", () => {
     expect(logged).toContain("basketball.whatIf");
     expect(logged).toContain("selections.0.winner_team_id");
   });
+
+  // Dec 23: a visit with more than 500 picks had every Calculate refused.
+  it("accepts basketball picks for every game left in the season, up to a limit", async () => {
+    const picks = (n: number) => Array.from({ length: n }, (_, i) => ({ game_id: i + 1, winner_team_id: 7 }));
+    const calculate = (n: number) =>
+      call("POST", "basketball/whatif/", { conference: "Big 12", selections: picks(n), lite: true });
+    expect((await calculate(3500)).status).toBe(200);
+    expect(JSON.parse(backendFetch.mock.calls[0][1].body).selections).toHaveLength(3500);
+    backendFetch.mockClear();
+    expect((await calculate(3501)).status).toBe(400);
+    expect(backendFetch).not.toHaveBeenCalled();
+  });
 });
 
 // Display names (src/lib/display-names.ts): labels in, stored names to the
