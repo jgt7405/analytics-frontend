@@ -30,6 +30,7 @@ import type {
   FootballConferenceApiResponse,
   FootballTWVApiResponse,
 } from "@/types/football";
+import type { CfpSeedingBallot } from "@/hooks/useFootballCfpSeeding";
 import type { TeamData } from "@/hooks/useBasketballTeamData";
 import type { FootballTeamData } from "@/hooks/useFootballTeam";
 import type { NCAAProjectionsResponse } from "@/hooks/useNCAAProjections";
@@ -173,6 +174,8 @@ export const getFootballConfChampServer = (c: string, season?: string) =>
   fetchEndpoint<FootballConfChampApiResponse>("football.confChamp", conf(c), { season });
 export const getFootballSeedServer = (c: string, season?: string) =>
   fetchEndpoint<FootballSeedApiResponse>("football.seed", conf(c), { season });
+export const getFootballCfpSeedingServer = () =>
+  fetchEndpoint<CfpSeedingBallot>("football.cfpSeeding");
 export const getFootballCWVServer = (c: string, season?: string) =>
   fetchEndpoint<FootballCWVApiResponse>("football.cwv", conf(c), { season });
 export const getFootballScheduleServer = (c: string, season?: string) =>

@@ -1,6 +1,7 @@
 "use client";
 
 import TeamLogo from "@/components/ui/TeamLogo";
+import { useConferencePageHeading } from "@/hooks/useConferencePageHeading";
 import { cn } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 import { memo, ReactNode, useMemo } from "react";
@@ -55,6 +56,7 @@ function FootballConfChampTable({
   headerRight,
 }: FootballConfChampTableProps) {
   const router = useRouter();
+  const conferenceHeading = useConferencePageHeading("football", "conf-champ", season);
 
   const navigateToTeam = (teamName: string) => {
     const path = season
@@ -82,11 +84,27 @@ function FootballConfChampTable({
     });
   }, [confChampData]);
 
+  const cardHeader = (
+    <div className={styles.cardHeader}>
+      <div className={styles.titleGroup} data-screenshot-hide="true">
+        <h1 id="football-conf-champ-title" className={styles.title}>
+          {conferenceHeading ?? "Conference Championship Projections"}
+        </h1>
+      </div>
+      {headerRight && (
+        <div data-screenshot-hide="true">{headerRight}</div>
+      )}
+    </div>
+  );
+
   if (!confChampData || confChampData.length === 0) {
     return (
-      <div className="p-4 text-center text-gray-500 dark:text-gray-300">
-        No conference championship data available
-      </div>
+      <section className={cn(styles.card, "conf-champ-card", className)} aria-labelledby="football-conf-champ-title">
+        {cardHeader}
+        <p className="m-0 p-4 text-center text-gray-500 dark:text-gray-300">
+          No conference championship data available
+        </p>
+      </section>
     );
   }
 
@@ -95,16 +113,7 @@ function FootballConfChampTable({
       className={cn(styles.card, "conf-champ-card", className)}
       aria-labelledby="football-conf-champ-title"
     >
-      <div className={styles.cardHeader}>
-        <div className={styles.titleGroup} data-screenshot-hide="true">
-          <h2 id="football-conf-champ-title" className={styles.title}>
-            Conference Championship Projections
-          </h2>
-        </div>
-        {headerRight && (
-          <div data-screenshot-hide="true">{headerRight}</div>
-        )}
-      </div>
+      {cardHeader}
 
       <div
         className={styles.scrollViewport}

@@ -121,9 +121,13 @@ async function getJson<T>(url: string): Promise<T> {
   return res.json();
 }
 
-export const useCfpSeedingBallot = () =>
+export const useCfpSeedingBallot = (initialData?: CfpSeedingBallot) =>
   useQuery({
     queryKey: queryKeys.football.cfpSeeding(),
+    initialData,
+    // The server copy can be a stale cache hit: refetch on mount, as
+    // useFootballSeed does.
+    initialDataUpdatedAt: initialData ? 0 : undefined,
     queryFn: () => getJson<CfpSeedingBallot>(apiUrl("football.cfpSeeding")),
     ...queryCachePolicy("live"),
     // The move rules and starting order can change while a page is open

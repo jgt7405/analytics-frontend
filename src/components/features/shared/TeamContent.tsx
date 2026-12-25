@@ -11,6 +11,8 @@
 // layouts by key.
 
 import { safeDecodeURIComponent } from "@/lib/safe-decode";
+import type { Sport } from "@/config/seasons";
+import { SPORTS } from "@/config/sports";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
 import ErrorMessage from "@/components/ui/ErrorMessage";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
@@ -94,7 +96,7 @@ export interface TeamSection<TData> {
 
 export interface TeamContentConfig<TData, THistory> {
   /** "basketball" | "football" — used for team routes. */
-  sport: string;
+  sport: Sport;
   /**
    * Use the modernized card shell (gradient/border/shadow, bold section
    * headings) instead of the old flat `border: 1px solid #d1d5db` chrome.
@@ -447,13 +449,16 @@ export default function TeamContent<TData, THistory>({
               : undefined,
           }}
         >
-          {teamInfo.team_name} {rankLabel}
+          {teamInfo.team_name} {rankLabel}{" "}
+          {/* Part of the heading, so it says what the page is ("Duke #3
+              Basketball Projections"), in the smaller line's own style. */}
+          <span
+            className={`block font-normal text-gray-600 dark:text-gray-300 ${mobile ? "text-sm" : "text-base"} leading-tight`}
+          >
+            {season ? `${season} ` : ""}
+            {SPORTS[config.sport].label} Projections
+          </span>
         </h1>
-        <p
-          className={`text-gray-600 dark:text-gray-300 ${mobile ? "text-sm" : ""} leading-tight -mt-0`}
-        >
-          Team Page
-        </p>
       </div>
     </div>
   );

@@ -86,7 +86,7 @@ function FootballConfDataTable({
     <div className={cn(styles.card, "conf-data-table", className)}>
       <div className={styles.cardHeader}>
         <div className={styles.titleGroup} data-screenshot-hide="true">
-          <h2 className={styles.title}>Conference CFP Bid Projections</h2>
+          <h1 className={styles.title}>Conference CFP Bid Projections</h1>
         </div>
         {headerRight && <div data-screenshot-hide="true">{headerRight}</div>}
       </div>

@@ -12,7 +12,7 @@ import BracketPicker from "@/components/features/football/cfp-seeding/BracketPic
 import TeamSummary from "@/components/features/football/cfp-seeding/TeamSummary";
 import PageLayoutWrapper from "@/components/layout/PageLayoutWrapper";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
-import { useCfpSeedingBallot } from "@/hooks/useFootballCfpSeeding";
+import { useCfpSeedingBallot, type CfpSeedingBallot } from "@/hooks/useFootballCfpSeeding";
 import { formatSeedRange, isValidOrder, seedRanges, type BallotRules } from "@/lib/cfp-seeding";
 import { useMemo, useState } from "react";
 
@@ -38,8 +38,8 @@ const legend = (locked: boolean) => (
   </p>
 );
 
-export default function FootballCfpSeedingContent() {
-  const { data: ballot, isLoading, error: queryError } = useCfpSeedingBallot();
+export default function FootballCfpSeedingContent({ initialData }: { initialData?: CfpSeedingBallot }) {
+  const { data: ballot, isLoading, error: queryError } = useCfpSeedingBallot(initialData);
   // A failed background refresh keeps what is already shown: only a fetch
   // with nothing to show is an error (a full-page error over server-rendered
   // data made Google file pages as soft 404s, 2026-12-13).
@@ -107,15 +107,21 @@ export default function FootballCfpSeedingContent() {
       : undefined;
 
   const title = "CFP Seeding Ballot";
+  const heading = (
+    <h1 className="text-[clamp(1.25rem,2.2vw,1.75rem)] font-bold leading-[1.1] tracking-[-0.035em] text-slate-700 dark:text-slate-300">
+      {locked ? "Final CFP Seeding" : title}
+    </h1>
+  );
   if (error) {
     return (
       <PageLayoutWrapper title={title} hideTitle isLoading={false}>
-        <p className="text-sm text-red-600">The ballot couldn&apos;t load. Please refresh the page.</p>
+        {heading}
+        <p className="mt-2 text-sm text-red-600">The ballot couldn&apos;t load. Please refresh the page.</p>
       </PageLayoutWrapper>
     );
   }
   if (isLoading || !ballot || !mainRules || !g5Rules) {
-    return <PageLayoutWrapper title={title} hideTitle isLoading>{null}</PageLayoutWrapper>;
+    return <PageLayoutWrapper title={title} hideTitle isLoading><div className="-mt-2 min-h-screen md:-mt-6">{heading}</div></PageLayoutWrapper>;
   }
 
   // An order made under older rules (they're refetched while the page is
@@ -138,9 +144,7 @@ export default function FootballCfpSeedingContent() {
       <PageLayoutWrapper title={title} hideTitle isLoading={false}>
         <div className="-mt-2 space-y-5 md:-mt-6">
           <div>
-            <h1 className="text-[clamp(1.25rem,2.2vw,1.75rem)] font-bold leading-[1.1] tracking-[-0.035em] text-slate-700 dark:text-slate-300">
-              {locked ? "Final CFP Seeding" : "CFP Seeding Ballot"}
-            </h1>
+            {heading}
             {locked ? (
               <p className="mt-2 max-w-3xl text-sm text-gray-700 dark:text-gray-200">
                 The committee&apos;s final seeding after the conference championship games. The ladder and the
