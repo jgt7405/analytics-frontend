@@ -20,7 +20,7 @@ const matchup = matchupBuilder(
 
 const fig = figureBuilder(IMG);
 
-const TIERS_ALT = "Pole Position (Duke), In the Draft (Miami, Virginia), Cruising (Louisville), Bubbly Middle (Syracuse, NC State, Virginia Tech, Notre Dame, SMU, Pittsburgh), Losing Ground (Wake Forest, Florida State, North Carolina, California), Running on Fumes (Stanford, Clemson, Boston College) and Wreck (Georgia Tech)";
+const TIERS_ALT = "Pole Position (Duke), In the Draft (Miami, Virginia), Cruising (Louisville), Bubbly Middle (Syracuse, NC State, Virginia Tech, Notre Dame, SMU, Pittsburgh), Losing Ground (Wake Forest, Florida State, North Carolina), Running on Fumes (California, Stanford, Clemson, Boston College) and Wreck (Georgia Tech)";
 
 const acc20261226: ConferenceSnapshot = {
   draft: true,
@@ -75,8 +75,8 @@ const acc20261226: ConferenceSnapshot = {
             <strong>Louisville</strong> (11.9) sits alone in fourth: two wins
             behind Virginia and 1.5 ahead of anyone else. Then comes the
             Bubbly Middle: six teams between 8.2 and 10.4 projected wins,
-            each with NCAA odds between 42% and 82%. Four teams Losing Ground
-            and three Running on Fumes follow. <strong>Georgia Tech</strong> is on its
+            each with NCAA odds between 42% and 82%. Three teams Losing Ground
+            and four Running on Fumes follow. <strong>Georgia Tech</strong> is on its
             own at the bottom: 2.5 projected wins, more than three behind
             anyone else.
           </p>

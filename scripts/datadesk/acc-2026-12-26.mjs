@@ -19,8 +19,8 @@ export default {
     { label: "In the Draft", count: 2, color: "#071D43", drop: 34 },
     { label: "Cruising", count: 1, color: "#007F98" },
     { label: "Bubbly Middle", count: 6, color: "#007F98", dashed: true },
-    { label: "Losing Ground", count: 4, color: "#007F98" },
-    { label: "Running on Fumes", count: 3, color: "#6B7280" },
+    { label: "Losing Ground", count: 3, color: "#007F98" },
+    { label: "Running on Fumes", count: 4, color: "#6B7280" },
     { label: "Wreck", count: 1, color: "#6B7280" },
   ],
 };
