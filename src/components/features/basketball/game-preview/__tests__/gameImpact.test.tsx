@@ -1,6 +1,6 @@
 import "@testing-library/jest-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { TeamDataResponse, UpcomingGame } from "@/types/gamePreview";
 import { useGameImpact } from "../hooks";
 import { NextGameImpactInline } from "../sections/NextGameImpactInline";
@@ -41,18 +41,34 @@ describe("game preview win/loss impact", () => {
     fetchMock.mockReset();
     global.fetch = fetchMock as unknown as typeof fetch;
   });
+  afterEach(() => {
+    jest.useRealTimers();
+  });
   afterAll(() => {
     global.fetch = originalFetch;
   });
 
-  it("stops the spinner when the calculator is busy, and tries again when asked", async () => {
+  it("fills in by itself when the calculator was only briefly busy", async () => {
+    jest.useFakeTimers({ advanceTimers: true });
     fetchMock.mockResolvedValueOnce(answer(503, { error: "busy" }));
+    fetchMock.mockResolvedValueOnce(answer(200, { success: true, team_id: 7, game: null }));
+    show(<Panel />);
+    await act(() => jest.advanceTimersByTimeAsync(7_000));
+    expect(await screen.findByText("loaded")).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("stops the spinner when the calculator stays busy, and tries again when asked", async () => {
+    jest.useFakeTimers({ advanceTimers: true });
+    fetchMock.mockResolvedValue(answer(503, { error: "busy" }));
     show(<Panel />);
     expect(screen.getByText("Calculating impact...")).toBeInTheDocument();
+    await act(() => jest.advanceTimersByTimeAsync(7_000));
+    await act(() => jest.advanceTimersByTimeAsync(20_000));
 
     const button = await screen.findByRole("button", { name: "Try again" });
     expect(screen.queryByText("Calculating impact...")).not.toBeInTheDocument();
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(3); // the first, and two automatic tries
 
     let finish: (value: unknown) => void = () => undefined;
     fetchMock.mockReturnValueOnce(new Promise((resolve) => (finish = resolve)));
