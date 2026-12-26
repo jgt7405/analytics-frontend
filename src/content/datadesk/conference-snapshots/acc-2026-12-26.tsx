@@ -23,7 +23,7 @@ const fig = figureBuilder(IMG);
 const TIERS_ALT = "Pole Position (Duke), In the Draft (Miami, Virginia), Cruising (Louisville), Mediocre Middle (Syracuse, NC State, Virginia Tech, SMU, Notre Dame, Wake Forest, Pittsburgh), Losing Ground (Florida State, North Carolina), Running on Fumes (California, Stanford, Clemson, Boston College) and Wreck (Georgia Tech)";
 
 const acc20261226: ConferenceSnapshot = {
-  draft: true,
+  draft: false,
   sport: "basketball",
   conference: "ACC",
   conferenceSlug: "acc",
