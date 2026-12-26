@@ -6,6 +6,7 @@ import type { SeedTeam } from "@/types/basketball";
 import { useEffect, useMemo, useState } from "react";
 import styles from "./BballSeedCeilingFloor.module.css";
 import { resizedLogoSrc } from "@/lib/logo-src";
+import { isTooLightOnWhite } from "@/lib/color-utils";
 
 interface BballSeedCeilingFloorProps {
   seedData: SeedTeam[];
@@ -367,13 +368,11 @@ export default function BballSeedCeilingFloor({
               const primaryColor = team.primary_color || "#1a1a1a";
               const boxFillColor = primaryColor;
               const secondaryColor = team.secondary_color || primaryColor;
-              let whiskerStrokeColor = secondaryColor;
-              if (
-                whiskerStrokeColor.toLowerCase() === "#ffffff" ||
-                whiskerStrokeColor.toLowerCase() === "white"
-              ) {
-                whiskerStrokeColor = "#000000";
-              }
+              // Light mode: a secondary color too light to see on white keeps
+              // its own color, with a black outline drawn underneath (a wider
+              // black copy of the whiskers and box edge). Dark mode keeps it as is.
+              const outlineWhiskers = !isDark && isTooLightOnWhite(secondaryColor);
+              const whiskerStrokeColor = secondaryColor;
               const medianLineColor = secondaryColor;
 
               const boxHeight = isMobile ? 10 : 14;
@@ -405,6 +404,41 @@ export default function BballSeedCeilingFloor({
 
               return (
                 <g key={`box-whisker-${team.team_id}`} opacity={0.85}>
+                  {outlineWhiskers && (
+                    <g stroke="#000000" fill="none">
+                      <line
+                        x1={adjustedMinX}
+                        y1={yPos}
+                        x2={adjustedMaxX}
+                        y2={yPos}
+                        strokeWidth={(isMobile ? 1.5 : 2) + 2}
+                      />
+                      <line
+                        x1={adjustedMinX}
+                        y1={yPos - boxHeight / 3}
+                        x2={adjustedMinX}
+                        y2={yPos + boxHeight / 3}
+                        strokeWidth={(isMobile ? 1.5 : 2) + 2}
+                      />
+                      <line
+                        x1={adjustedMaxX}
+                        y1={yPos - boxHeight / 3}
+                        x2={adjustedMaxX}
+                        y2={yPos + boxHeight / 3}
+                        strokeWidth={(isMobile ? 1.5 : 2) + 2}
+                      />
+                      <rect
+                        x={Math.min(adjustedQ25Pos, adjustedQ75Pos)}
+                        y={yPos - boxHeight / 2}
+                        width={Math.max(
+                          Math.abs(adjustedQ75Pos - adjustedQ25Pos),
+                          2
+                        )}
+                        height={boxHeight}
+                        strokeWidth={(isMobile ? 1 : 1.5) + 2}
+                      />
+                    </g>
+                  )}
                   {/* Whisker line (min to max) */}
                   <line
                     x1={adjustedMinX}

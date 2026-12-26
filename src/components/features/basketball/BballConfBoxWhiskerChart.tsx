@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { ReactNode, useEffect, useMemo, useState } from "react";
 import styles from "./BballConfBoxWhiskerChart.module.css";
+import { LIGHT_COLOR_OUTLINE, isTooLightOnWhite } from "@/lib/color-utils";
 
 /** What the boxes measure: the net rating itself, or the neutral-site win
  * probability vs the average D1 team / the #100 team / the #50 team. */
@@ -362,6 +363,13 @@ export default function BballConfBoxWhiskerChart({
                     ? conf.secondary_color
                     : "#64748b";
 
+                // Light mode: a secondary color too light to see on white is
+                // drawn as itself with a thin black outline, not swapped for black.
+                const outlineWhiskers = !isDark && isTooLightOnWhite(rawSecondaryColor);
+                const whiskerColor = outlineWhiskers
+                  ? rawSecondaryColor
+                  : adjustColorIfWhite(rawSecondaryColor);
+
                 const bottom = stats.min;
                 const q1 = stats.q25;
                 const median = stats.median;
@@ -378,54 +386,60 @@ export default function BballConfBoxWhiskerChart({
                       marginLeft: index === 0 ? 0 : teamSpacing,
                     }}
                   >
-                    {/* Whisker line */}
+                    {/* Whiskers and box, outlined together when the secondary color is too light. */}
                     <div
-                      className="absolute"
-                      style={{
-                        top: scale(top),
-                        height: scale(bottom) - scale(top),
-                        width: lineThickness,
-                        backgroundColor: adjustColorIfWhite(rawSecondaryColor),
-                        left: (boxWidth - lineThickness) / 2,
-                        borderRadius: capRadius,
-                      }}
-                    />
-                    {/* Top whisker */}
-                    <div
-                      className="absolute"
-                      style={{
-                        top: scale(top),
-                        width: whiskerWidth,
-                        height: lineThickness,
-                        backgroundColor: adjustColorIfWhite(rawSecondaryColor),
-                        left: (boxWidth - whiskerWidth) / 2,
-                        borderRadius: capRadius,
-                      }}
-                    />
-                    {/* Bottom whisker */}
-                    <div
-                      className="absolute"
-                      style={{
-                        top: scale(bottom),
-                        width: whiskerWidth,
-                        height: lineThickness,
-                        backgroundColor: adjustColorIfWhite(rawSecondaryColor),
-                        left: (boxWidth - whiskerWidth) / 2,
-                        borderRadius: capRadius,
-                      }}
-                    />
-                    {/* Box (Q1 to Q3) */}
-                    <div
-                      className="absolute"
-                      style={{
-                        top: scale(q3),
-                        height: scale(q1) - scale(q3),
-                        width: boxWidth,
-                        backgroundColor: primaryColor,
-                        borderRadius: boxRadius,
-                        boxShadow: `inset 0 0 0 ${lineThickness}px ${adjustColorIfWhite(rawSecondaryColor)}`,
-                      }}
-                    />
+                      className="absolute inset-0"
+                      style={outlineWhiskers ? { filter: LIGHT_COLOR_OUTLINE } : undefined}
+                    >
+                      {/* Whisker line */}
+                      <div
+                        className="absolute"
+                        style={{
+                          top: scale(top),
+                          height: scale(bottom) - scale(top),
+                          width: lineThickness,
+                          backgroundColor: whiskerColor,
+                          left: (boxWidth - lineThickness) / 2,
+                          borderRadius: capRadius,
+                        }}
+                      />
+                      {/* Top whisker */}
+                      <div
+                        className="absolute"
+                        style={{
+                          top: scale(top),
+                          width: whiskerWidth,
+                          height: lineThickness,
+                          backgroundColor: whiskerColor,
+                          left: (boxWidth - whiskerWidth) / 2,
+                          borderRadius: capRadius,
+                        }}
+                      />
+                      {/* Bottom whisker */}
+                      <div
+                        className="absolute"
+                        style={{
+                          top: scale(bottom),
+                          width: whiskerWidth,
+                          height: lineThickness,
+                          backgroundColor: whiskerColor,
+                          left: (boxWidth - whiskerWidth) / 2,
+                          borderRadius: capRadius,
+                        }}
+                      />
+                      {/* Box (Q1 to Q3) */}
+                      <div
+                        className="absolute"
+                        style={{
+                          top: scale(q3),
+                          height: scale(q1) - scale(q3),
+                          width: boxWidth,
+                          backgroundColor: primaryColor,
+                          borderRadius: boxRadius,
+                          boxShadow: `inset 0 0 0 ${lineThickness}px ${whiskerColor}`,
+                        }}
+                      />
+                    </div>
                     {/* Median line */}
                     <div
                       className="absolute"
@@ -434,7 +448,7 @@ export default function BballConfBoxWhiskerChart({
                         width: boxWidth,
                         height: lineThickness,
                         backgroundColor: medianLineColor(
-                          adjustColorIfWhite(rawSecondaryColor),
+                          whiskerColor,
                           primaryColor,
                         ),
                         borderRadius: capRadius,

@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { ReactNode, useEffect, useMemo, useState } from "react";
 import styles from "./ConferenceSagarinBoxWhiskerChart.module.css";
+import { LIGHT_COLOR_OUTLINE, isTooLightOnWhite } from "@/lib/color-utils";
 
 interface ConferenceData {
   conference_name: string;
@@ -293,6 +294,13 @@ export default function ConferenceSagarinBoxWhiskerChart({
                     ? conf.secondary_color
                     : "#64748b";
 
+                // Light mode: a secondary color too light to see on white is
+                // drawn as itself with a thin black outline, not swapped for black.
+                const outlineWhiskers = !isDark && isTooLightOnWhite(rawSecondaryColor);
+                const whiskerColor = outlineWhiskers
+                  ? rawSecondaryColor
+                  : adjustColorIfWhite(rawSecondaryColor);
+
                 const bottom = conf.winprob_min;
                 const q1 = conf.winprob_q25;
                 const median = conf.winprob_median;
@@ -314,69 +322,77 @@ export default function ConferenceSagarinBoxWhiskerChart({
                       marginLeft: index === 0 ? 0 : teamSpacing,
                     }}
                   >
-                    {/* Whisker line */}
+                    {/* Whiskers, box and median, outlined together when the secondary
+                        color is too light (the outline traces only the group's outer
+                        edge, so a median over the box gets none). */}
                     <div
-                      className="absolute"
-                      style={{
-                        top: scale(top),
-                        height: Math.max(0, scale(bottom) - scale(top)),
-                        width: lineThickness,
-                        backgroundColor: adjustColorIfWhite(rawSecondaryColor),
-                        left: (boxWidth - lineThickness) / 2,
-                        borderRadius: 999,
-                      }}
-                    />
-                    {/* Top whisker */}
-                    <div
-                      className="absolute"
-                      style={{
-                        top: scale(top),
-                        width: whiskerWidth,
-                        height: lineThickness,
-                        backgroundColor: adjustColorIfWhite(rawSecondaryColor),
-                        left: (boxWidth - whiskerWidth) / 2,
-                        borderRadius: 999,
-                      }}
-                    />
-                    {/* Bottom whisker */}
-                    <div
-                      className="absolute"
-                      style={{
-                        top: scale(bottom),
-                        width: whiskerWidth,
-                        height: lineThickness,
-                        backgroundColor: adjustColorIfWhite(rawSecondaryColor),
-                        left: (boxWidth - whiskerWidth) / 2,
-                        borderRadius: 999,
-                      }}
-                    />
-                    {/* Box (Q1 to Q3) — only when there are enough teams
-                        for the quartiles to be meaningful */}
-                    {hasBox && (
+                      className="absolute inset-0"
+                      style={outlineWhiskers ? { filter: LIGHT_COLOR_OUTLINE } : undefined}
+                    >
+                      {/* Whisker line */}
                       <div
                         className="absolute"
                         style={{
-                          top: scale(q3),
-                          height: Math.max(0, scale(q1) - scale(q3)),
-                          width: boxWidth,
-                          backgroundColor: primaryColor,
-                          border: `${lineThickness}px solid ${adjustColorIfWhite(rawSecondaryColor)}`,
-                          borderRadius: 5,
+                          top: scale(top),
+                          height: Math.max(0, scale(bottom) - scale(top)),
+                          width: lineThickness,
+                          backgroundColor: whiskerColor,
+                          left: (boxWidth - lineThickness) / 2,
+                          borderRadius: 999,
                         }}
                       />
-                    )}
-                    {/* Median line (midpoint for 2-team conferences) */}
-                    <div
-                      className="absolute"
-                      style={{
-                        top: scale(median),
-                        width: hasBox ? boxWidth : whiskerWidth,
-                        height: lineThickness,
-                        backgroundColor: rawSecondaryColor,
-                        left: hasBox ? 0 : (boxWidth - whiskerWidth) / 2,
-                        borderRadius: 999,
-                      }}
-                    />
+                      {/* Top whisker */}
+                      <div
+                        className="absolute"
+                        style={{
+                          top: scale(top),
+                          width: whiskerWidth,
+                          height: lineThickness,
+                          backgroundColor: whiskerColor,
+                          left: (boxWidth - whiskerWidth) / 2,
+                          borderRadius: 999,
+                        }}
+                      />
+                      {/* Bottom whisker */}
+                      <div
+                        className="absolute"
+                        style={{
+                          top: scale(bottom),
+                          width: whiskerWidth,
+                          height: lineThickness,
+                          backgroundColor: whiskerColor,
+                          left: (boxWidth - whiskerWidth) / 2,
+                          borderRadius: 999,
+                        }}
+                      />
+                      {/* Box (Q1 to Q3) — only when there are enough teams
+                          for the quartiles to be meaningful */}
+                      {hasBox && (
+                        <div
+                          className="absolute"
+                          style={{
+                            top: scale(q3),
+                            height: Math.max(0, scale(q1) - scale(q3)),
+                            width: boxWidth,
+                            backgroundColor: primaryColor,
+                            border: `${lineThickness}px solid ${whiskerColor}`,
+                            borderRadius: 5,
+                          }}
+                        />
+                      )}
+                      {/* Median line (midpoint for 2-team conferences) */}
+                      <div
+                        className="absolute"
+                        style={{
+                          top: scale(median),
+                          width: hasBox ? boxWidth : whiskerWidth,
+                          height: lineThickness,
+                          backgroundColor: rawSecondaryColor,
+                          left: hasBox ? 0 : (boxWidth - whiskerWidth) / 2,
+                          borderRadius: 999,
+                        }}
+                      />
+                    </div>
                     {/* Conference logo */}
                     <div
                       className="absolute flex justify-center items-center"

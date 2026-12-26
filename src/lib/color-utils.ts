@@ -153,3 +153,23 @@ export function getCellColor(
     color: textColor,
   };
 }
+
+/**
+ * Whether a color is too light to see on the light card (under 1.5:1, the
+ * same line teamAccentColor draws): white, creams like Indiana's #EEEDEB,
+ * pale yellows like Oregon's #FEE123. Box-and-whisker charts draw such a
+ * secondary color as itself with LIGHT_COLOR_OUTLINE around it, rather than
+ * swapping it for black. Colors that can't be parsed count as not light.
+ */
+export function isTooLightOnWhite(color: string | null | undefined): boolean {
+  if (!color) return false;
+  const named = color.trim().toLowerCase() === "white" ? "#ffffff" : color;
+  const fg = parseColor(named);
+  if (!fg) return false;
+  return ratio(luminance(...fg), luminance(255, 255, 255)) < TOO_LIGHT_RATIO;
+}
+
+/** A thin black outline around whatever an element draws (CSS `filter`), so
+ *  a too-light whisker, cap or box edge stays visible on white. */
+export const LIGHT_COLOR_OUTLINE =
+  "drop-shadow(0 0 0.6px #000) drop-shadow(0 0 0.6px #000) drop-shadow(0 0 0.6px #000)";

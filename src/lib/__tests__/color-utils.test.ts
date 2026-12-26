@@ -1,4 +1,4 @@
-import { DARK_CARD_BG, ensureContrast, getCellColor, readableTextColor, teamAccentColor } from "../color-utils";
+import { DARK_CARD_BG, ensureContrast, getCellColor, isTooLightOnWhite, readableTextColor, teamAccentColor } from "../color-utils";
 
 describe("readableTextColor", () => {
   it("keeps the preferred color when it reaches 4.5:1", () => {
@@ -106,4 +106,15 @@ describe("teamAccentColor", () => {
   it("returns colors it can't parse unchanged", () => {
     expect(teamAccentColor("not-a-color", false)).toBe("not-a-color");
   });
+});
+
+describe("isTooLightOnWhite", () => {
+  it.each(["#ffffff", "#FFF", "white", "#FDF9D8", "#EEEDEB", "#FEE123", "#D9D9D9", "rgb(255, 255, 255)"])(
+    "counts %s as too light",
+    (color) => expect(isTooLightOnWhite(color)).toBe(true),
+  );
+  it.each(["#FFCC33", "#d1d1d1", "#000000", "#013CA6", "#64748b", "", null, undefined, "not-a-color"])(
+    "counts %s as visible",
+    (color) => expect(isTooLightOnWhite(color)).toBe(false),
+  );
 });

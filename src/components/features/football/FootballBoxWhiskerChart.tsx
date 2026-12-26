@@ -8,6 +8,7 @@ import { FootballStanding } from "@/types/football";
 import { ReactNode, useEffect, useMemo, useState } from "react";
 import styles from "./FootballBoxWhiskerChart.module.css";
 import TeamPageLink, { teamPagePath } from "@/components/ui/TeamPageLink";
+import { LIGHT_COLOR_OUTLINE, isTooLightOnWhite } from "@/lib/color-utils";
 
 interface FootballBoxWhiskerChartProps {
   standings: FootballStanding[];
@@ -306,7 +307,13 @@ export default function FootballBoxWhiskerChart({
 
                 const primaryColor = team.primary_color || "#1e40af";
                 const rawSecondaryColor = team.secondary_color || "#64748b";
-                const secondaryColor = adjustColorIfWhite(rawSecondaryColor);
+                // Light mode: a secondary color too light to see on white
+                // (white, cream, pale yellow) is drawn as itself with a thin
+                // black outline around the whiskers and box, not swapped for black.
+                const outlineWhiskers = !isDark && isTooLightOnWhite(rawSecondaryColor);
+                const secondaryColor = outlineWhiskers
+                  ? rawSecondaryColor
+                  : adjustColorIfWhite(rawSecondaryColor);
                 const isHovered = hovered?.index === index;
 
                 // A white secondary color reads fine sitting on the tinted
@@ -316,8 +323,10 @@ export default function FootballBoxWhiskerChart({
                 // border/background instead. Only use true white when the
                 // median is strictly interior to the box.
                 const medianAtBoxEdge = median <= q1 + 0.02 || median >= q3 - 0.02;
-                const medianColor =
-                  isWhiteColor(rawSecondaryColor) && !medianAtBoxEdge
+                // Outlined teams keep their own color for the median, too.
+                const medianColor = outlineWhiskers
+                  ? rawSecondaryColor
+                  : isWhiteColor(rawSecondaryColor) && !medianAtBoxEdge
                     ? rawSecondaryColor
                     : secondaryColor;
 
@@ -339,66 +348,72 @@ export default function FootballBoxWhiskerChart({
                     }
                     onMouseLeave={() => setHovered(null)}
                   >
-                    {/* Vertical whisker line */}
+                    {/* Whiskers, box and median, outlined together when the secondary color
+                        is too light (the outline traces only the group's outer edge). */}
                     <div
-                      className={cn(styles.whiskerLine, "absolute")}
-                      style={{
-                        top: scale(top),
-                        height: scale(bottom) - scale(top),
-                        width: lineThickness,
-                        backgroundColor: secondaryColor,
-                        left: (boxWidth - lineThickness) / 2,
-                      }}
-                    />
+                      className="absolute inset-0"
+                      style={outlineWhiskers ? { filter: LIGHT_COLOR_OUTLINE } : undefined}
+                    >
+                      {/* Vertical whisker line */}
+                      <div
+                        className={cn(styles.whiskerLine, "absolute")}
+                        style={{
+                          top: scale(top),
+                          height: scale(bottom) - scale(top),
+                          width: lineThickness,
+                          backgroundColor: secondaryColor,
+                          left: (boxWidth - lineThickness) / 2,
+                        }}
+                      />
 
-                    {/* Top whisker cap */}
-                    <div
-                      className={cn(styles.whiskerCap, "absolute")}
-                      style={{
-                        top: scale(top) - (capThickness - lineThickness) / 2,
-                        width: whiskerWidth,
-                        height: capThickness,
-                        backgroundColor: secondaryColor,
-                        left: (boxWidth - whiskerWidth) / 2,
-                      }}
-                    />
+                      {/* Top whisker cap */}
+                      <div
+                        className={cn(styles.whiskerCap, "absolute")}
+                        style={{
+                          top: scale(top) - (capThickness - lineThickness) / 2,
+                          width: whiskerWidth,
+                          height: capThickness,
+                          backgroundColor: secondaryColor,
+                          left: (boxWidth - whiskerWidth) / 2,
+                        }}
+                      />
 
-                    {/* Bottom whisker cap */}
-                    <div
-                      className={cn(styles.whiskerCap, "absolute")}
-                      style={{
-                        top: scale(bottom) - (capThickness - lineThickness) / 2,
-                        width: whiskerWidth,
-                        height: capThickness,
-                        backgroundColor: secondaryColor,
-                        left: (boxWidth - whiskerWidth) / 2,
-                      }}
-                    />
+                      {/* Bottom whisker cap */}
+                      <div
+                        className={cn(styles.whiskerCap, "absolute")}
+                        style={{
+                          top: scale(bottom) - (capThickness - lineThickness) / 2,
+                          width: whiskerWidth,
+                          height: capThickness,
+                          backgroundColor: secondaryColor,
+                          left: (boxWidth - whiskerWidth) / 2,
+                        }}
+                      />
 
-                    {/* Box */}
-                    <div
-                      className={cn(styles.box, isHovered && styles.boxHovered)}
-                      style={{
-                        position: "absolute",
-                        top: scale(q3),
-                        height: scale(q1) - scale(q3),
-                        width: boxWidth,
-                        backgroundColor: softenColor(primaryColor, 0.12),
-                        border: `${boxBorderWidth}px solid ${secondaryColor}`,
-                      }}
-                    />
-
-                    {/* Median line */}
-                    <div
-                      className={cn(styles.medianLine, "absolute")}
-                      style={{
-                        top: scale(median) - capThickness / 2,
-                        left: 2,
-                        width: boxWidth - 4,
-                        height: capThickness,
-                        backgroundColor: medianColor,
-                      }}
-                    />
+                      {/* Box */}
+                      <div
+                        className={cn(styles.box, isHovered && styles.boxHovered)}
+                        style={{
+                          position: "absolute",
+                          top: scale(q3),
+                          height: scale(q1) - scale(q3),
+                          width: boxWidth,
+                          backgroundColor: softenColor(primaryColor, 0.12),
+                          border: `${boxBorderWidth}px solid ${secondaryColor}`,
+                        }}
+                      />
+                      {/* Median line */}
+                      <div
+                        className={cn(styles.medianLine, "absolute")}
+                        style={{
+                          top: scale(median) - capThickness / 2,
+                          left: 2,
+                          width: boxWidth - 4,
+                          height: capThickness,
+                          backgroundColor: medianColor,
+                        }}
+                      />
+                    </div>
 
                     {/* Average projected wins */}
                     <div
