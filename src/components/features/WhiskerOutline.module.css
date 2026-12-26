@@ -15,8 +15,13 @@
 .outlined > .box::before {
   content: "";
   position: absolute;
-  inset: -1.5px;
-  border-radius: inherit;
+  /* Fractional insets round unevenly on opposite sides at 1x. */
+  inset: -2px;
+  border-radius: 3px;
   background: black;
   z-index: -1;
+}
+
+.outlined > .box::before {
+  border-radius: 7px;
 }
