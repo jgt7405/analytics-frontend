@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ConferenceSnapshotArticle from "@/components/features/datadesk/ConferenceSnapshotArticle";
+import Footer from "@/components/layout/Footer";
 import JsonLd, { ORGANIZATION, SITE_URL } from "@/components/seo/JsonLd";
 import {
   CONFERENCE_SNAPSHOTS,
@@ -103,6 +104,8 @@ export default async function BasketballConferenceSnapshotPage({
     <>
       {!snapshot.draft && <JsonLd data={structuredData(snapshot)} />}
       <ConferenceSnapshotArticle snapshot={snapshot} />
+      {/* The site's bottom menu (Methodology, Contact, Social Media, DataDesk). */}
+      <Footer />
     </>
   );
 }
