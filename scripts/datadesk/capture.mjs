@@ -111,15 +111,44 @@ async function settled(canvas) {
   if (same < 4) throw new Error("chart never finished drawing");
 }
 
-async function historyChart(name, path, title, emphasize, mobile) {
+/**
+ * grayOthers: after emphasizing, put back the end-of-line logos and numbers of every other
+ * conference that has one when nothing is selected, grayed out (the page itself drops them).
+ */
+async function historyChart(name, path, title, emphasize, mobile, { grayOthers = false } = {}) {
   const page = await openPage(path, { mobile });
   const card = blockWith(page, title, "canvas");
+  const plot = card.locator("canvas").first().locator("xpath=..");
+  if (grayOthers) {
+    await page.mouse.move(0, 0);
+    await settled(card.locator("canvas").first());
+    // The end-label layer as laid out for all conferences; the y scale doesn't change with the selection.
+    await plot.evaluate((el) => (window.__allEnds = el.querySelector(":scope > div.pointer-events-none").cloneNode(true)));
+  }
   for (const chip of emphasize) {
     // The comma keeps "Kansas" from matching Kansas State.
     await card.locator(`button[aria-label^="${chip},"]`).click();
   }
   await page.mouse.move(0, 0);
   await settled(card.locator("canvas").first());
+  if (grayOthers) {
+    await plot.evaluate((el, keep) => {
+      const all = window.__allEnds;
+      const markers = [...all.querySelectorAll(":scope > div:not(.inset-0)")];
+      const logos = [...all.querySelectorAll(":scope > div.inset-0 > div")];
+      logos.forEach((logo, i) => {
+        if (keep.includes(logo.querySelector("img")?.alt)) return;
+        logo.style.opacity = "0.6";
+        logo.querySelector("img").style.filter = "grayscale(100%)";
+        logo.querySelector("span").style.color = "#9ca3af";
+        for (const shape of markers[i].querySelectorAll("line, circle")) {
+          for (const attr of ["stroke", "fill"]) if (shape.getAttribute(attr) && shape.getAttribute(attr) !== "#ffffff") shape.setAttribute(attr, "#d1d5db");
+          shape.style.filter = "none";
+        }
+      });
+      el.querySelector(":scope > div.pointer-events-none").replaceWith(all);
+    }, emphasize);
+  }
   await save(page, mobile ? `${name}-mobile` : name, heading(page, title), card.locator("canvas").first().locator("xpath=.."));
   await page.close();
 }
@@ -318,7 +347,7 @@ const FIGURES = {
   seed: () => tableFigure("07-seed", `/basketball/seed/${confQuery}`, "NCAA Tournament Seed Projections"),
   ceiling: () => tableFigure("07b-ceiling-floor", `/basketball/seed/${confQuery}`, "Tournament Seeding Ceiling/Floor", ".bball-ceiling-chart"),
   lanes,
-  bids: () => Promise.all([false, true].map((m) => historyChart("09-bid-trends", "/basketball/conf-data/", "Conference Tournament Bid Trends", config.bidConferences, m))),
+  bids: () => Promise.all([false, true].map((m) => historyChart("09-bid-trends", "/basketball/conf-data/", "Conference Tournament Bid Trends", config.bidConferences, m, { grayOthers: !!config.grayOtherBidConferences }))),
   nonconf: nonConference,
   games: seasonInfo,
 };

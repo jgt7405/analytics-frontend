@@ -8,7 +8,9 @@ export default {
   dataDate: "2026-12-26",
   figures: ["wins", "finishTiers", "first", "progression", "schedule", "twv", "tourney", "seed", "ceiling", "lanes", "bids", "nonconf", "games"],
   contenders: ["Duke", "Miami", "Virginia"],
-  bidConferences: ["ACC", "Big Ten", "Big 12"],
+  bidConferences: ["ACC"],
+  // The other conferences' end logos and bid counts stay on the chart, grayed out.
+  grayOtherBidConferences: true,
   // Wins chart: each tier box sits the same distance above its highest whisker.
   stepTiers: true,
   // Rankings-history tier names all start at one x, bracketed or not.

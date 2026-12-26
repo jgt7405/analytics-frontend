@@ -441,36 +441,36 @@ const acc20261226: ConferenceSnapshot = {
       figures: [
         fig(
           "09-bid-trends.webp", 2372, 1229,
-          "Line chart of projected NCAA tournament bids by conference over time, with the ACC, Big Ten and Big 12 highlighted. The ACC rises from 7.3 to 8.4, the Big 12 from 9.9 to 10.8, and the Big Ten falls from 11.2 to 9.2.",
+          "Line chart of projected NCAA tournament bids by conference over time, with the ACC highlighted and every other conference in gray. The ACC rises from 7.3 to 8.4. On December 26 the SEC projects 11.2 bids, the Big 12 10.8, the Big Ten 9.2 and the Big East 5.8.",
           <>
-            Projected NCAA bids by conference since late October, ACC, Big Ten
-            and Big 12 highlighted. The top gray line is the SEC (11.2 on
-            December 26); the next is the Big East (5.8).
+            Projected NCAA bids by conference since late October, ACC
+            highlighted. Other conferences are in gray, labeled with their
+            projected bids on December 26.
           </>,
           "/basketball/conf-data/",
-          { mobile: ["09-bid-trends-mobile.webp", 1021, 1449] },
+          { mobile: ["09-bid-trends-mobile.webp", 1022, 1449] },
         ),
       ],
     },
     {
       id: "non-conference",
       kicker: "Non-conference results",
-      heading: "Strong vs. the Big East, Weak vs. the Big 12 and SEC",
+      heading: "ACC with 2nd Highest Non Conf Win Percent at 76%",
       body: (
         <>
           <p>
-            Against power-conference opponents, the ACC went 42-50. That 46%
-            win rate is third of the power five, but only just: the Big Ten
-            and Big East are both at 45%, well behind the Big 12 (57%) and SEC
-            (56%). Counting every non-conference game, the ACC is 186-59 (76%),
-            second of the power five behind the SEC (79%) and a hair ahead of
-            the Big 12 (154-49). Looking at the full non conference schedule, the ACC had an
-            average TWV per team of +0.29, fourth of the power five.
+            Overall, the ACC is 186-59 (76%) in non-conference games, second of
+            the power five behind the SEC (79%) and a hair ahead of the Big 12
+            (also 76%). Looking at the full non-conference schedule, the ACC
+            had an average TWV per team of +0.29, fourth of the power five.
           </p>
           <p>
-            The record depends a lot on the opponent. The ACC went 14-4
-            against the Big East and 9-6 against the Big Ten, but 14-27 against
-            the SEC and 5-13 against the Big 12.
+            Against power-conference opponents only, the ACC went 42-50. That
+            46% win rate is third of the power five. The Big Ten and Big East
+            are both at 45%, all well behind the Big 12 (57%) and SEC (56%).
+            The ACC&apos;s results followed that order: it went 14-4 against
+            the Big East and 9-6 against the Big Ten, but 14-27 against the SEC
+            and 5-13 against the Big 12.
           </p>
           <p>
             <strong>Pittsburgh</strong> (6-1) and <strong>Virginia</strong>{" "}
@@ -529,9 +529,10 @@ const acc20261226: ConferenceSnapshot = {
             displayWidth: 820,
             commentary: (
               <p>
-                The biggest upset came from the team having the worst season:{" "}
-                <strong>Clemson</strong> won 66-57 at South Carolina on Dec. 15
-                (27.7%). <strong>Notre Dame&apos;s</strong> 78-73 win over
+                The biggest upset came from <strong>Clemson</strong>, winning
+                66-57 at South Carolina on Dec. 15 (the{" "}
+                <strong>Tigers</strong> had a 27.7% chance of winning that
+                game). <strong>Notre Dame&apos;s</strong> 78-73 win over
                 Auburn (30.2%) is second, and it&apos;s on the best-wins list,
                 too. One upset came inside the league: <strong>North
                 Carolina</strong> beat <strong>NC State</strong> 86-84 on a
