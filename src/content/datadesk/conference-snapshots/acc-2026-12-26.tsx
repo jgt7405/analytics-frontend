@@ -63,7 +63,7 @@ const acc20261226: ConferenceSnapshot = {
     {
       id: "wins",
       kicker: "Projected conference wins",
-      heading: "Duke on top, two challengers close behind and a six-team bubble",
+      heading: "Duke on top, two challengers close behind and a large middle group fighting for a tourney bid",
       body: (
         <>
           <p>
