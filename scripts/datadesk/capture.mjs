@@ -292,22 +292,37 @@ async function finishTiers() {
   await page.close();
 }
 
-async function lanes() {
+/** allConferences: switch the conference-data page from its top 12 conferences to all of them. */
+async function openConfData() {
   const page = await openPage("/basketball/conf-data/");
+  if (config.allConferences) {
+    await page.getByRole("button", { name: "Show All Conferences" }).first().click();
+    await page.waitForTimeout(800);
+  }
+  return page;
+}
+
+/** lowestLanes: show only this many lanes, the lowest medians (lanes run high to low). */
+async function lanes() {
+  const page = await openConfData();
   const plot = page.locator(".team-winprob-lanes-container [data-screenshot-fit-content]");
   await plot.waitFor();
-  await plot.evaluate((el, logo) => {
+  await plot.evaluate((el, { logo, keepLast }) => {
+    if (keepLast) {
+      const all = [...el.lastElementChild.children].filter((lane) => lane.querySelector("img"));
+      all.slice(0, -keepLast).forEach((lane) => (lane.style.display = "none"));
+    }
     for (const lane of el.lastElementChild.children) {
       const images = [...lane.querySelectorAll("img")].map((img) => decodeURIComponent(img.src));
       if (images.length && !images.some((src) => src.includes(logo))) lane.style.opacity = "0.3";
     }
-  }, config.conferenceLogo);
+  }, { logo: config.conferenceLogo, keepLast: config.lowestLanes });
   await save(page, "08-winprob-lanes", heading(page, "Team Win Probability vs #100"), plot.locator("xpath=../.."));
   await page.close();
 }
 
 async function nonConference() {
-  const page = await openPage("/basketball/conf-data/");
+  const page = await openConfData();
   const table = page.locator(".nonconf-analysis-table table").first();
   await table.waitFor();
   await table.locator("tr").filter({ hasText: config.conference }).first().locator("td").first().click();
