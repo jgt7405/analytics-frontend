@@ -97,12 +97,6 @@ export default function FootballBoxWhiskerChart({
     return color;
   };
 
-  const isWhiteColor = (color: string) => {
-    if (!color) return false;
-    const white = ["#ffffff", "#fff", "white", "rgb(255,255,255)"];
-    return white.includes(color.toLowerCase());
-  };
-
   const teamHref = (teamName: string) => teamPagePath("football", season, teamName);
 
   if (!standings || standings.length === 0) {
@@ -318,20 +312,6 @@ export default function FootballBoxWhiskerChart({
                 const isHovered = hovered?.index === index;
                 const expandBox = isHovered && outlineWhiskers;
 
-                // A white secondary color reads fine sitting on the tinted
-                // fill in the middle of the box, but disappears (or looks
-                // like a rendering glitch) if the median lands exactly on
-                // the box's own edge, where it'd sit on the white-ish
-                // border/background instead. Only use true white when the
-                // median is strictly interior to the box.
-                const medianAtBoxEdge = median <= q1 + 0.02 || median >= q3 - 0.02;
-                // Outlined teams keep their own color for the median, too.
-                const medianColor = outlineWhiskers
-                  ? rawSecondaryColor
-                  : isWhiteColor(rawSecondaryColor) && !medianAtBoxEdge
-                    ? rawSecondaryColor
-                    : secondaryColor;
-
                 return (
                   <div
                     key={team.team_name}
@@ -412,7 +392,7 @@ export default function FootballBoxWhiskerChart({
                           left: 2,
                           width: boxWidth - 4,
                           height: capThickness,
-                          backgroundColor: medianColor,
+                          backgroundColor: rawSecondaryColor,
                         }}
                       />
                     </div>
