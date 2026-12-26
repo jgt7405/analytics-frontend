@@ -168,8 +168,3 @@ export function isTooLightOnWhite(color: string | null | undefined): boolean {
   if (!fg) return false;
   return ratio(luminance(...fg), luminance(255, 255, 255)) < TOO_LIGHT_RATIO;
 }
-
-/** A thin black outline around whatever an element draws (CSS `filter`), so
- *  a too-light whisker, cap or box edge stays visible on white. */
-export const LIGHT_COLOR_OUTLINE =
-  "drop-shadow(0 0 0.6px #000) drop-shadow(0 0 0.6px #000) drop-shadow(0 0 0.6px #000)";

@@ -1,0 +1,22 @@
+.outlined {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
+
+.stroke,
+.box {
+  position: absolute;
+}
+
+/* Paint all outlines behind the entire plot so intersections stay open.
+   The opaque box covers the stem, and the median has no outline. */
+.outlined > .stroke::before,
+.outlined > .box::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  background: black;
+  z-index: -1;
+}

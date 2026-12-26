@@ -11,7 +11,8 @@ import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { ReactNode, useEffect, useMemo, useState } from "react";
 import styles from "./BballConfBoxWhiskerChart.module.css";
-import { LIGHT_COLOR_OUTLINE, isTooLightOnWhite } from "@/lib/color-utils";
+import plot from "../WhiskerOutline.module.css";
+import { isTooLightOnWhite } from "@/lib/color-utils";
 
 /** What the boxes measure: the net rating itself, or the neutral-site win
  * probability vs the average D1 team / the #100 team / the #50 team. */
@@ -388,48 +389,47 @@ export default function BballConfBoxWhiskerChart({
                   >
                     {/* Whiskers and box, outlined together when the secondary color is too light. */}
                     <div
-                      className="absolute inset-0"
-                      style={outlineWhiskers ? { filter: LIGHT_COLOR_OUTLINE } : undefined}
+                      className={outlineWhiskers ? plot.outlined : "absolute inset-0"}
                     >
                       {/* Whisker line */}
                       <div
-                        className="absolute"
+                        className={plot.stroke}
                         style={{
                           top: scale(top),
                           height: scale(bottom) - scale(top),
                           width: lineThickness,
                           backgroundColor: whiskerColor,
                           left: (boxWidth - lineThickness) / 2,
-                          borderRadius: capRadius,
+                          borderRadius: 1.5,
                         }}
                       />
                       {/* Top whisker */}
                       <div
-                        className="absolute"
+                        className={plot.stroke}
                         style={{
                           top: scale(top),
                           width: whiskerWidth,
                           height: lineThickness,
                           backgroundColor: whiskerColor,
                           left: (boxWidth - whiskerWidth) / 2,
-                          borderRadius: capRadius,
+                          borderRadius: 1.5,
                         }}
                       />
                       {/* Bottom whisker */}
                       <div
-                        className="absolute"
+                        className={plot.stroke}
                         style={{
                           top: scale(bottom),
                           width: whiskerWidth,
                           height: lineThickness,
                           backgroundColor: whiskerColor,
                           left: (boxWidth - whiskerWidth) / 2,
-                          borderRadius: capRadius,
+                          borderRadius: 1.5,
                         }}
                       />
                       {/* Box (Q1 to Q3) */}
                       <div
-                        className="absolute"
+                        className={plot.box}
                         style={{
                           top: scale(q3),
                           height: scale(q1) - scale(q3),

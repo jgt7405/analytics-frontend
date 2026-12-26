@@ -7,7 +7,8 @@ import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { ReactNode, useEffect, useMemo, useState } from "react";
 import styles from "./ConferenceSagarinBoxWhiskerChart.module.css";
-import { LIGHT_COLOR_OUTLINE, isTooLightOnWhite } from "@/lib/color-utils";
+import plot from "../WhiskerOutline.module.css";
+import { isTooLightOnWhite } from "@/lib/color-utils";
 
 interface ConferenceData {
   conference_name: string;
@@ -322,60 +323,56 @@ export default function ConferenceSagarinBoxWhiskerChart({
                       marginLeft: index === 0 ? 0 : teamSpacing,
                     }}
                   >
-                    {/* Whiskers, box and median, outlined together when the secondary
-                        color is too light (the outline traces only the group's outer
-                        edge, so a median over the box gets none). */}
                     <div
-                      className="absolute inset-0"
-                      style={outlineWhiskers ? { filter: LIGHT_COLOR_OUTLINE } : undefined}
+                      className={outlineWhiskers ? plot.outlined : "absolute inset-0"}
                     >
                       {/* Whisker line */}
                       <div
-                        className="absolute"
+                        className={plot.stroke}
                         style={{
                           top: scale(top),
                           height: Math.max(0, scale(bottom) - scale(top)),
                           width: lineThickness,
                           backgroundColor: whiskerColor,
                           left: (boxWidth - lineThickness) / 2,
-                          borderRadius: 999,
+                          borderRadius: 1.5,
                         }}
                       />
                       {/* Top whisker */}
                       <div
-                        className="absolute"
+                        className={plot.stroke}
                         style={{
                           top: scale(top),
                           width: whiskerWidth,
                           height: lineThickness,
                           backgroundColor: whiskerColor,
                           left: (boxWidth - whiskerWidth) / 2,
-                          borderRadius: 999,
+                          borderRadius: 1.5,
                         }}
                       />
                       {/* Bottom whisker */}
                       <div
-                        className="absolute"
+                        className={plot.stroke}
                         style={{
                           top: scale(bottom),
                           width: whiskerWidth,
                           height: lineThickness,
                           backgroundColor: whiskerColor,
                           left: (boxWidth - whiskerWidth) / 2,
-                          borderRadius: 999,
+                          borderRadius: 1.5,
                         }}
                       />
                       {/* Box (Q1 to Q3) — only when there are enough teams
                           for the quartiles to be meaningful */}
                       {hasBox && (
                         <div
-                          className="absolute"
+                          className={plot.box}
                           style={{
                             top: scale(q3),
                             height: Math.max(0, scale(q1) - scale(q3)),
                             width: boxWidth,
                             backgroundColor: primaryColor,
-                            border: `${lineThickness}px solid ${whiskerColor}`,
+                            boxShadow: `inset 0 0 0 ${lineThickness}px ${whiskerColor}`,
                             borderRadius: 5,
                           }}
                         />

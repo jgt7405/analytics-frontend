@@ -8,7 +8,8 @@ import { Standing } from "@/types/basketball";
 import { ReactNode, useEffect, useMemo, useState } from "react";
 import styles from "./BoxWhiskerChart.module.css";
 import TeamPageLink, { teamPagePath } from "@/components/ui/TeamPageLink";
-import { LIGHT_COLOR_OUTLINE, isTooLightOnWhite } from "@/lib/color-utils";
+import plot from "../WhiskerOutline.module.css";
+import { isTooLightOnWhite } from "@/lib/color-utils";
 
 interface BoxWhiskerChartProps {
   standings: Standing[];
@@ -137,7 +138,7 @@ export default function BoxWhiskerChart({
   // Whisker caps and the median line need real thickness for their
   // border-radius to read as rounded at all - CSS clamps a pill radius to
   // half the element's height, so a 2px-tall bar barely rounds.
-  const capThickness = isMobile ? 4 : 4;
+  const capThickness = 4;
   const boxBorderWidth = isMobile ? 2 : 3;
   const teamSpacing = isMobile ? 15 : 35;
   // The name label is wider than the box itself, borrowing from the gap
@@ -342,6 +343,7 @@ export default function BoxWhiskerChart({
                   ? rawSecondaryColor
                   : adjustColorIfWhite(rawSecondaryColor);
                 const isHovered = hovered?.index === index;
+                const expandBox = isHovered && outlineWhiskers;
 
                 // A white secondary color reads fine sitting on the tinted
                 // fill in the middle of the box, but disappears (or looks
@@ -375,15 +377,12 @@ export default function BoxWhiskerChart({
                     }
                     onMouseLeave={() => setHovered(null)}
                   >
-                    {/* Whiskers, box and median, outlined together when the secondary color
-                        is too light (the outline traces only the group's outer edge). */}
                     <div
-                      className="absolute inset-0"
-                      style={outlineWhiskers ? { filter: LIGHT_COLOR_OUTLINE } : undefined}
+                      className={outlineWhiskers ? plot.outlined : "absolute inset-0"}
                     >
                       {/* Vertical whisker line */}
                       <div
-                        className={cn(styles.whiskerLine, "absolute")}
+                        className={cn(plot.stroke, styles.whiskerLine)}
                         style={{
                           top: scale(top),
                           height: Math.max(scale(bottom) - scale(top), 0),
@@ -395,7 +394,7 @@ export default function BoxWhiskerChart({
 
                       {/* Top whisker cap */}
                       <div
-                        className={cn(styles.whiskerCap, "absolute")}
+                        className={cn(plot.stroke, styles.whiskerCap)}
                         style={{
                           top: scale(top) - (capThickness - lineThickness) / 2,
                           width: whiskerWidth,
@@ -407,7 +406,7 @@ export default function BoxWhiskerChart({
 
                       {/* Bottom whisker cap */}
                       <div
-                        className={cn(styles.whiskerCap, "absolute")}
+                        className={cn(plot.stroke, styles.whiskerCap)}
                         style={{
                           top: scale(bottom) - (capThickness - lineThickness) / 2,
                           width: whiskerWidth,
@@ -419,14 +418,17 @@ export default function BoxWhiskerChart({
 
                       {/* Box */}
                       <div
-                        className={cn(styles.box, isHovered && styles.boxHovered)}
+                        className={cn(plot.box, styles.box, isHovered && !outlineWhiskers && styles.boxHovered)}
                         style={{
                           position: "absolute",
                           top: scale(q3),
                           height: Math.max(scale(q1) - scale(q3), 0),
-                          width: boxWidth,
+                          width: expandBox ? boxWidth + 2 : boxWidth,
+                          left: expandBox ? -1 : 0,
                           backgroundColor: softenColor(primaryColor, 0.12),
-                          border: `${boxBorderWidth}px solid ${secondaryColor}`,
+                          ...(outlineWhiskers
+                            ? { boxShadow: `inset 0 0 0 ${boxBorderWidth}px ${secondaryColor}` }
+                            : { border: `${boxBorderWidth}px solid ${secondaryColor}` }),
                         }}
                       />
                       {/* Median line */}

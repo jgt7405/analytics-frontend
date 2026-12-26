@@ -63,7 +63,7 @@
 }
 
 .whiskerCap {
-  border-radius: 999px;
+  border-radius: 1.5px;
 }
 
 .box {
@@ -75,9 +75,9 @@
 }
 
 .boxHovered {
+  box-shadow: 0 8px 18px -10px rgb(15 23 42 / 0.45);
   transform: scaleX(1.08);
   filter: brightness(1.04);
-  box-shadow: 0 8px 18px -10px rgb(15 23 42 / 0.45);
 }
 
 .medianLine {
