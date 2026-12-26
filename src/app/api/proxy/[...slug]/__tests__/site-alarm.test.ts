@@ -86,6 +86,26 @@ describe("proxy failure reporting", () => {
     );
   });
 
+  it("counts a busy game-preview calculator apart, but not its other failures or a busy Calculate", async () => {
+    const busy = () => new Response(JSON.stringify({ error: "The calculator is busy right now. Please try again in a minute." }), { status: 503 });
+    const impact = () => call("POST", ["basketball", "whatif", "next-game-impact"], { conference: "Big 12", team_id: 7 });
+
+    backendFetch.mockResolvedValueOnce(busy());
+    const res = await impact();
+    expect(res.status).toBe(503);
+    expect(res.headers.get("x-proxy-error")).toBeNull(); // internal only
+    backendFetch.mockResolvedValueOnce(new Response("down", { status: 503 }));
+    await impact();
+    backendFetch.mockResolvedValueOnce(busy());
+    await call("POST", ["football", "whatif"], { conference: "Big Ten", selections: [] });
+
+    expect(recordFailure.mock.calls.map(([failure]) => failure.group)).toEqual([
+      "busy:basketball.nextGameImpact",
+      "basketball.nextGameImpact",
+      "football.whatIf",
+    ]);
+  });
+
   it("doesn't report a visitor's bad request", async () => {
     backendFetch.mockResolvedValue(new Response(JSON.stringify({ error: "Conference is required" }), { status: 400 }));
     await call("POST", ["football", "whatif"], { conference: "Big Ten", selections: [] });

@@ -69,6 +69,13 @@ const ALARM_LABELS: Record<string, string> = {
   "basketball.nextGameImpact": "Basketball what-if next-game impact",
 };
 
+// The game preview's impact panel: a "busy" answer is the backend turning away
+// a burst on purpose (scrapers opening dozens of previews at once), so it is
+// counted apart and emails only when it lasts (src/lib/site-alarm.ts). A
+// what-if Calculate turned away still counts as a failure.
+const BUSY_WHEN_LASTING = "basketball.nextGameImpact";
+const CALCULATOR_BUSY = "calculator busy";
+
 /** Report a failure the visitor saw to the site alarm (src/lib/site-alarm.ts),
  *  after the response is sent. 4xx answers are about the request, not an
  *  outage; a "last good copy" served because the backend failed counts. */
@@ -84,9 +91,14 @@ function watchForFailure(request: NextRequest, response: Response, started: numb
 
   const seconds = `${(durationMs / 1000).toFixed(1)} s`;
   const name = ALARM_LABELS[endpoint] ?? `${endpoint.replace(".", " ")} data`;
+  const busy = endpoint === BUSY_WHEN_LASTING && cause === CALCULATOR_BUSY;
   const failure = {
-    group: slow ? `slow:${endpoint}` : endpoint,
-    label: slow ? `${name} is slow (over ${SLOW_POST_MS / 1000} s)` : name,
+    group: slow ? `slow:${endpoint}` : busy ? `busy:${endpoint}` : endpoint,
+    label: slow
+      ? `${name} is slow (over ${SLOW_POST_MS / 1000} s)`
+      : busy
+        ? `${name} (calculator busy)`
+        : name,
     visitor: request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? null,
     detail: slow
       ? `answered in ${seconds}`
@@ -373,10 +385,15 @@ async function forwardPost(
       status: response.status,
       preview: text.slice(0, 200),
     });
-    return NextResponse.json(
+    const failed = NextResponse.json(
       { error: `Backend request failed: ${response.status}`, details: text.slice(0, 200) },
       { status: response.status },
     );
+    // For the site alarm (removed before the response goes out).
+    if (response.status === 503 && text.includes("calculator is busy")) {
+      failed.headers.set("x-proxy-error", CALCULATOR_BUSY);
+    }
+    return failed;
   }
 
   if (endpoint.response === "csv") {

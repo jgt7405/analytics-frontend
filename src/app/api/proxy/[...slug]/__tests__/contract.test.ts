@@ -73,6 +73,7 @@ const QUERY_SAMPLE: Record<QueryParam, string> = {
   twv_weight: "50",
   include_same_conf: "1",
   conference: "Big_12",
+  league: "0",
 };
 const ALL_QUERY = Object.keys(QUERY_SAMPLE) as QueryParam[];
 

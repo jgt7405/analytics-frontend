@@ -284,15 +284,18 @@ export interface TeamPageData<T> {
 async function teamPageData<T extends { team_info?: unknown }>(
   key: "basketball.team" | "football.team",
   teamName: string,
+  query: EndpointQuery = {},
 ): Promise<TeamPageData<T>> {
-  const result = await requestEndpoint<T>(key, { team: teamName });
+  const result = await requestEndpoint<T>(key, { team: teamName }, query);
   if (result.ok) return { data: result.data, missing: !result.data?.team_info };
   return { missing: result.status === 404 };
 }
 export const getBasketballTeamPageServer = (teamName: string) =>
   teamPageData<TeamData>("basketball.team", teamName);
+// Without the league-wide game lists (~95% of the answer): the page strips them
+// from its HTML anyway, and the browser fetches them for its charts.
 export const getFootballTeamPageServer = (teamName: string) =>
-  teamPageData<FootballTeamData>("football.team", teamName);
+  teamPageData<FootballTeamData>("football.team", teamName, { league: "0" });
 
 // A team's name as its sport's team list spells it: one response, cached for
 // a day, covers every team, so this rarely waits on the backend; when it

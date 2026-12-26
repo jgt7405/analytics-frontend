@@ -39,7 +39,8 @@ export type QueryParam =
   | "value2"
   | "twv_weight"
   | "include_same_conf"
-  | "conference";
+  | "conference"
+  | "league";
 
 export interface Endpoint {
   /** Unique id, `<sport>.<name>`. */
@@ -104,6 +105,8 @@ const QUERY_PATTERNS: Record<QueryParam, RegExp> = {
   twv_weight: /^(100|[1-9]?\d)$/,
   include_same_conf: /^1$/,
   conference: /^[A-Za-z0-9_ .-]{1,80}$/,
+  // 0: a football team without the league-wide game lists.
+  league: /^0$/,
 };
 
 export function isValidQueryValue(name: QueryParam, value: string): boolean {
@@ -235,7 +238,10 @@ export const ENDPOINTS = [
   get("seed", "football", ["football_seed/:conference", "football/seed/:conference"], "/football_seed/:conference", "currentStandings", { params: conference }),
   get("cfpHistory", "football", ["cfp/:team/history", "football/cfp/:team/history"], "/cfp/:team/history", "history", { params: team }),
   get("cfp", "football", ["cfp/:conference", "football/cfp/:conference"], "/cfp/:conference", "currentStandings", { params: conference }),
-  get("team", "football", ["football_team/:team", "football/team/:team"], "/football_team/:team", "currentStandings", { params: team }),
+  get("team", "football", ["football_team/:team", "football/team/:team"], "/football_team/:team", "currentStandings", {
+    params: team,
+    query: ["season", "league"],
+  }),
   get("teamConfWinsHistory", "football", ["football/team/:team/history/conf_wins"], "/football/team/:team/history/conf_wins", "history", { params: team }),
   // The site sends `All_Teams` as a placeholder; the backend path has none.
   get("playoffRankings", "football", ["football/playoff_rankings/All_Teams"], "/football/playoff_rankings", "currentStandings", { query: ["season", "mode", "metric", "twv_weight"] }),

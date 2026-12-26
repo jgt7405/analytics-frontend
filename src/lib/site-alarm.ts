@@ -7,6 +7,11 @@
 //   - 6+ failures from 3+ visitors across the site (one "site-wide" email
 //     instead of one per feature).
 //
+// Groups starting "busy:" (the game preview's calculator turning a burst away)
+// never count toward the site-wide pattern, and email only once they have kept
+// coming for 10 minutes: on 2026-12-26 a scraper's 30 busy answers in 7
+// seconds sent six emails.
+//
 // One email when a problem starts, a reminder each hour it continues, and a
 // "recovered" email once it has been clean for 10 minutes (checked by
 // /api/health/deep, which the outside monitor calls every few minutes).
@@ -28,6 +33,8 @@ const GROUP_VISITORS = 2;
 const SITE_FAILURES = 6;
 const SITE_VISITORS = 3;
 const REMIND_S = 3600;
+const BUSY_LASTS_MS = 10 * 60 * 1000;
+const BUSY_GAP_S = 300; // this long without one: the next starts a new spell
 const RECOVERED_AFTER_MS = 10 * 60 * 1000;
 const STORE_TIMEOUT_MS = 2_000;
 const PREFIX = "alarm:v1";
@@ -216,8 +223,9 @@ export async function recordFailure(failure: Failure, now = Date.now()): Promise
       ["LTRIM", key("recent", group), 0, 9],
       ["EXPIRE", key("recent", group), 86400],
     ];
-    // Slow answers are their own alarm; they don't count as the site failing.
-    const siteWide = !failure.group.startsWith("slow:");
+    // Slow and busy answers are their own alarms; they don't count as the site failing.
+    const busy = failure.group.startsWith("busy:");
+    const siteWide = !busy && !failure.group.startsWith("slow:");
     const per = counts(failure.group).length;
     const results = await pipeline([
       ...counts(failure.group),
@@ -238,6 +246,7 @@ export async function recordFailure(failure: Failure, now = Date.now()): Promise
     }
     // While a site-wide problem is open, its emails cover every feature.
     if (siteOpen) return;
+    if (busy && !(await busyHasLasted(failure.group, now))) return;
     if (group.failures >= GROUP_FAILURES && group.visitors >= GROUP_VISITORS) {
       await openOrRemind(failure.group, failure.label, group, now);
     }
@@ -247,6 +256,16 @@ export async function recordFailure(failure: Failure, now = Date.now()): Promise
       reason: error instanceof Error ? error.message : String(error),
     });
   }
+}
+
+/** Notes a busy answer; true once they have kept coming for BUSY_LASTS_MS. */
+async function busyHasLasted(group: string, now: number): Promise<boolean> {
+  const [, , since] = await pipeline([
+    ["SET", key("busy-since", group), now, "NX", "EX", BUSY_GAP_S],
+    ["EXPIRE", key("busy-since", group), BUSY_GAP_S],
+    ["GET", key("busy-since", group)],
+  ]);
+  return now - Number(since ?? now) >= BUSY_LASTS_MS;
 }
 
 async function openOrRemind(

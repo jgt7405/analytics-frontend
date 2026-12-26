@@ -93,6 +93,36 @@ describe("site alarm", () => {
     expect(subjects()).toEqual(["[JThom ALERT] DOWN: Football what-if (Calculate) is slow"]);
   });
 
+  describe("a busy calculator", () => {
+    const busy = (i: number) =>
+      whatIf(`10.0.0.${i}`, { group: "busy:basketball.nextGameImpact", label: "Impact (calculator busy)", detail: "503 after 0.0 s" });
+
+    it("stays quiet for a scraper's burst (2026-12-26)", async () => {
+      for (let i = 0; i < 30; i++) await recordFailure(busy(i), T0 + i * 250);
+      expect(sendAlertMail).not.toHaveBeenCalled();
+    });
+
+    it("emails, not as site-wide, once it has lasted 10 minutes", async () => {
+      // The in-memory store expires keys by the real clock, so move it.
+      const clock = jest.spyOn(Date, "now");
+      for (let minute = 0; minute <= 10; minute++) {
+        clock.mockReturnValue(T0 + minute * MIN);
+        if (minute === 10) expect(sendAlertMail).not.toHaveBeenCalled();
+        await recordFailure(busy(minute), T0 + minute * MIN);
+      }
+      expect(subjects()).toEqual(["[JThom ALERT] DOWN: Impact (calculator busy)"]);
+    });
+
+    it("starts over after a quiet spell", async () => {
+      const clock = jest.spyOn(Date, "now");
+      for (const minute of [0, 1, 2, 10, 11, 12]) {
+        clock.mockReturnValue(T0 + minute * MIN);
+        for (let i = 0; i < 5; i++) await recordFailure(busy(i), T0 + minute * MIN);
+      }
+      expect(sendAlertMail).not.toHaveBeenCalled();
+    });
+  });
+
   it("reminds every hour while it continues", async () => {
     await recordFailure(whatIf("1.1.1.1"), T0);
     await recordFailure(whatIf("2.2.2.2"), T0 + 1000);
