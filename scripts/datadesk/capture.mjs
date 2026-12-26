@@ -190,6 +190,8 @@ async function winsTiers() {
  * a bracket spanning each tier's end-of-line dots (in finish order) and its name.
  * alignFinishLabels: every tier name starts at the same x, bracket or not; by default a
  * one-team tier's name sits where the brackets are.
+ * trimFinishBrackets: where two neighboring tiers' end dots nearly touch, both brackets stop
+ * short of the midpoint between them instead of overlapping.
  */
 async function finishTiers() {
   const title = "Conference Rankings History";
@@ -201,7 +203,7 @@ async function finishTiers() {
   // Narrow the chart to leave room in the card for the tier labels.
   await plot.evaluate((el) => (el.parentElement.style.paddingRight = "230px"));
   await settled(canvas);
-  const groups = await plot.evaluate((el, { tiers, alignLabels }) => {
+  const groups = await plot.evaluate((el, { tiers, alignLabels, trim }) => {
     const origin = el.getBoundingClientRect();
     const labels = [...el.querySelectorAll("div.absolute.flex.items-center")]
       .filter((label) => label.querySelector("img"))
@@ -219,13 +221,27 @@ async function finishTiers() {
     layer.style.cssText = `position:absolute;left:0;top:0;bottom:0;width:${x + 210}px;pointer-events:none;z-index:20`;
     const out = [];
     let start = 0;
-    for (const { label, count, color, dashed } of tiers) {
-      const group = labels.slice(start, start + count);
+    const spans = tiers.map(({ count }) => {
       const ends = dots.slice(start, start + count);
       start += count;
+      return { top: ends[0].top - origin.top - 6, bottom: ends.at(-1).bottom - origin.top + 6 };
+    });
+    if (trim) {
+      for (let i = 0; i + 1 < spans.length; i++) {
+        const [a, b] = [spans[i], spans[i + 1]];
+        if (a.bottom + 4 <= b.top) continue;
+        // Midpoint between the last dot of one tier and the first of the next, 2px clear each side.
+        const mid = (a.bottom - 6 - 4.25 + b.top + 6 + 4.25) / 2;
+        a.bottom = Math.min(a.bottom, mid - 2);
+        b.top = Math.max(b.top, mid + 2);
+      }
+    }
+    start = 0;
+    tiers.forEach(({ label, count, color, dashed }, i) => {
+      const group = labels.slice(start, start + count);
+      start += count;
       out.push(`${label}: ${group.map((l) => l.team).join(", ")}`);
-      const top = ends[0].top - origin.top - 6;
-      const bottom = ends.at(-1).bottom - origin.top + 6;
+      const { top, bottom } = spans[i];
       let pillX = alignLabels ? x + 22 : x;
       if (count > 1) {
         const bracket = document.createElement("div");
@@ -237,11 +253,11 @@ async function finishTiers() {
       tag.textContent = label;
       tag.style.cssText = `position:absolute;left:${pillX}px;top:${(top + bottom) / 2}px;transform:translateY(-50%);background:${color};color:#fff;font:700 12px/1 "Roboto Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;padding:6px 10px;border-radius:99px`;
       layer.append(tag);
-    }
+    });
     el.append(layer);
     for (let node = el; node && node !== document.body; node = node.parentElement) node.style.overflow = "visible";
     return out;
-  }, { tiers: config.tiers, alignLabels: !!config.alignFinishLabels });
+  }, { tiers: config.tiers, alignLabels: !!config.alignFinishLabels, trim: !!config.trimFinishBrackets });
   console.log(groups.join("\n"));
   await save(page, "02-rankings-tiers", heading(page, title), plot.locator("[data-tier-layer]"));
   await page.close();

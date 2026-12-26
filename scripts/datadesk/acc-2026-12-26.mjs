@@ -13,6 +13,8 @@ export default {
   stepTiers: true,
   // Rankings-history tier names all start at one x, bracketed or not.
   alignFinishLabels: true,
+  // Pittsburgh and Wake Forest end at nearly the same point: keep their tiers' brackets apart.
+  trimFinishBrackets: true,
   // Duke's and North Carolina's secondary color is white; outline their boxes and whiskers.
   outlineTeams: ["Duke", "North Carolina"],
   // In projected-win order; the counts add up to the 18 teams.
