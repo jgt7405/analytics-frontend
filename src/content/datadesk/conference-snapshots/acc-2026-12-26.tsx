@@ -28,8 +28,8 @@ const acc20261226: ConferenceSnapshot = {
   conference: "ACC",
   conferenceSlug: "acc",
   date: "2026-12-26",
-  title: "Projections Before ACC Play: Duke Favorite, Two Primary Challengers, And a Six-Team Bubble Group",
-  dek: "Duke has led the projections for the whole season, but Miami and Virginia are close enough to make it a race. Behind Louisville, six teams are fighting over the league's last few bids.",
+  title: "Projections Before ACC Play: Duke Favorite with Two Primary Challengers",
+  dek: "Duke has led the projections for the whole season, but Miami and Virginia are close enough to make it a race. Behind them is Louisville, and then seven teams battling for an NCAA bid.",
   description:
     "Where every ACC basketball team stands on December 26, 2026, before league play starts, and where 1,000 simulated seasons say they're headed: projected wins, standings, schedule difficulty, TWV, title odds, NCAA seeds, seeding ceilings and floors, and the season's best wins and worst losses.",
   teams: [
@@ -54,9 +54,9 @@ const acc20261226: ConferenceSnapshot = {
       note: "186-59; 2nd highest of the power five, behind the SEC (79%) and a hair ahead of the Big 12",
     },
     {
-      value: "6",
-      label: "Bubble teams with 47% to 81% NCAA odds",
-      note: "3-4 bubble teams in the tournament is the most likely outcome (67% of simulations)",
+      value: "3-4",
+      label: "Bubble teams make the tournament (67% of the simulations)",
+      note: "out of six bubble teams with 47% to 81% NCAA odds",
     },
   ],
   sections: [
@@ -75,9 +75,14 @@ const acc20261226: ConferenceSnapshot = {
             <strong>Louisville</strong> (12.0) sits alone in fourth: two wins
             behind Virginia and 1.6 ahead of anyone else. Then comes the
             Mediocre Middle: seven teams between 8.2 and 10.4 projected wins.
-            Six of them have NCAA odds between around 50% and 80%;{" "}
-            <strong>Wake Forest</strong> is at 18%. Two teams Losing Ground and
-            four Running on Fumes follow. <strong>Georgia Tech</strong> is on its
+            Six of the seven are projected to be firmly on the NCAA tournament
+            bubble, with odds between around 50% and 80%.{" "}
+            <strong>Wake Forest</strong> is the lone team in that group that is
+            much lower, at only 18% NCAA tournament odds.
+          </p>
+          <p>
+            Two teams Losing Ground and four Running on Fumes follow.{" "}
+            <strong>Georgia Tech</strong> is on its
             own at the bottom: 2.5 projected wins, more than three behind
             anyone else.
           </p>
