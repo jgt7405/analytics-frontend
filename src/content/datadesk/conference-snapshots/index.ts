@@ -28,6 +28,7 @@ import metro20261227 from "./metro-2026-12-27";
 import missouriValley20261227 from "./missouri-valley-2026-12-27";
 import mountainWest20261227 from "./mountain-west-2026-12-27";
 import nec20261227 from "./nec-2026-12-27";
+import ovc20261227 from "./ovc-2026-12-27";
 
 export const CONFERENCE_SNAPSHOTS: readonly ConferenceSnapshot[] = [
   bigEast20261218,
@@ -51,6 +52,7 @@ export const CONFERENCE_SNAPSHOTS: readonly ConferenceSnapshot[] = [
   missouriValley20261227,
   mountainWest20261227,
   nec20261227,
+  ovc20261227,
 ];
 
 /** The page that lists every published article. */
