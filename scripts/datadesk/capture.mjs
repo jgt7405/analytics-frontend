@@ -186,7 +186,7 @@ async function winsTiers() {
     // wrapNames: long team names wrap between words, never mid-word, so tier borders don't cross them.
     if (wrapNames) {
       for (const name of el.querySelectorAll("[class*=teamName]:not([class*=teamNameWrap])")) {
-        name.style.cssText += ";width:min-content;min-width:46px;hyphens:none";
+        name.style.cssText += ";width:min-content;min-width:44px;hyphens:none";
       }
     }
     const origin = el.getBoundingClientRect();
