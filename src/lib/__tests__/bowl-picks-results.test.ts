@@ -65,6 +65,20 @@ describe("buildBowlPicksSheet", () => {
     expect(sheet[38].Winner).toBe("");
   });
 
+  it("names a CFP game's teams as soon as the earlier games are decided", () => {
+    const sheet = buildBowlPicksSheet(
+      results({
+        finals: [
+          { winner: "Miami", loser: "Texas Tech" },
+          { winner: "Miami", loser: "Utah" },
+        ],
+      }),
+    );
+    expect([sheet[32]["Team 1"], sheet[32]["Team 2"]]).toEqual(["Utah", "Miami"]);
+    // The semifinal: one team known, the other quarterfinal not played.
+    expect([sheet[45]["Team 1"], sheet[45]["Team 2"]]).toEqual(["Miami", "Game 38 Winner"]);
+  });
+
   it("leaves a CFP game open until its teams are known", () => {
     const sheet = buildBowlPicksSheet(results({ finals: [{ winner: "Utah", loser: "Miami" }] }));
     expect(sheet[32].Winner).toBe("");

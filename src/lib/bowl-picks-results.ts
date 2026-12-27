@@ -78,8 +78,9 @@ export function buildBowlPicksSheet(
     const row: BowlGameData = {
       "#": String(game.number),
       "Bowl Name": game.bowl,
-      "Team 1": refLabel(game.team1),
-      "Team 2": refLabel(game.team2),
+      // An earlier game's winner once it's known, "Game 9 Winner" until then.
+      "Team 1": team1 ?? refLabel(game.team1),
+      "Team 2": team2 ?? refLabel(game.team2),
       Winner: winner,
       Date: sheetDate(game.date),
       Time: game.time,
