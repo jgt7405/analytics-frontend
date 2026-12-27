@@ -21,10 +21,10 @@ export default {
   alignFinishLabels: true,
   // Neighboring tiers' end points can nearly touch: keep their brackets apart.
   trimFinishBrackets: true,
-  // In projected-win order; the counts add up to the 8 teams.
+  // In projected-win order; the counts add up to the 9 teams.
   tiers: [
     { label: "Star", count: 1, color: "#071D43" },
-    { label: "Supporting Cast", count: 4, color: "#007F98" },
+    { label: "Supporting Cast", count: 5, color: "#007F98" },
     { label: "Extras", count: 3, color: "#6B7280" },
   ],
 };
