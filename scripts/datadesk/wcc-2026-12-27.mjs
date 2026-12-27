@@ -21,9 +21,9 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 10 teams.
   tiers: [
-    { label: "Loaded", count: 1, color: "#071D43" },
-    { label: "Paid in Full", count: 2, color: "#071D43" },
-    { label: "Minimum Payment", count: 4, color: "#007F98" },
-    { label: "Card Declined", count: 3, color: "#6B7280" },
+    { label: "Valet", count: 1, color: "#071D43" },
+    { label: "Front Spot", count: 2, color: "#071D43" },
+    { label: "Circling the Lot", count: 4, color: "#007F98" },
+    { label: "Towed", count: 3, color: "#6B7280" },
   ],
 };

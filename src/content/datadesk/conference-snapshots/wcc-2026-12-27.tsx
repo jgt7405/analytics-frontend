@@ -67,20 +67,20 @@ const wcc20261227: ConferenceSnapshot = {
             (11.0) are the only teams within four wins.
           </p>
           <p>
-            <strong>San Diego</strong> leads the Minimum Payment tier at 8.8,
+            <strong>San Diego</strong> leads the Circling the Lot tier at 8.8,
             followed by <strong>Pacific</strong> (7.6), <strong>Pepperdine</strong>{" "}
             (7.2) and <strong>San Francisco</strong> (7.0).
           </p>
           <p>
             <strong>Loyola Marymount</strong> (5.4), <strong>Portland</strong> and{" "}
-            <strong>Denver</strong> (4.5 each) had their Card Declined.
+            <strong>Denver</strong> (4.5 each) got Towed.
           </p>
         </>
       ),
       figures: [
         fig(
           "01-wins-tiers.webp", 1390, 1142,
-          "Box-and-whisker chart of projected WCC conference wins, with teams boxed into four tiers: Loaded (Saint Mary's), Paid in Full (Santa Clara, Seattle), Minimum Payment (San Diego, Pacific, Pepperdine, San Francisco) and Card Declined (Loyola Marymount, Portland, Denver). Projected wins run from 12.9 for Saint Mary's to 4.5 for Denver.",
+          "Box-and-whisker chart of projected WCC conference wins, with teams boxed into four tiers: Valet (Saint Mary's), Front Spot (Santa Clara, Seattle), Circling the Lot (San Diego, Pacific, Pepperdine, San Francisco) and Towed (Loyola Marymount, Portland, Denver). Projected wins run from 12.9 for Saint Mary's to 4.5 for Denver.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 760 },
@@ -113,8 +113,8 @@ const wcc20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2369, 1236,
-          "Line chart of each WCC team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Loaded (Saint Mary's), Paid in Full (Santa Clara, Seattle), Minimum Payment (San Diego, Pacific, Pepperdine, San Francisco) and Card Declined (Loyola Marymount, Portland, Denver)",
+          "02-rankings-tiers.webp", 2355, 1236,
+          "Line chart of each WCC team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Valet (Saint Mary's), Front Spot (Santa Clara, Seattle), Circling the Lot (San Diego, Pacific, Pepperdine, San Francisco) and Towed (Loyola Marymount, Portland, Denver)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },

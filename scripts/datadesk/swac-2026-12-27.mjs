@@ -23,9 +23,9 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 12 teams.
   tiers: [
-    { label: "The Hero", count: 1, color: "#071D43" },
-    { label: "Sidekicks", count: 5, color: "#007F98" },
-    { label: "Henchmen", count: 3, color: "#007F98" },
-    { label: "Collateral Damage", count: 3, color: "#6B7280" },
+    { label: "Plugged In", count: 1, color: "#071D43" },
+    { label: "Half Charged", count: 5, color: "#007F98" },
+    { label: "Low Power Mode", count: 3, color: "#007F98" },
+    { label: "Dead Phone", count: 3, color: "#6B7280" },
   ],
 };
