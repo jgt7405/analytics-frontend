@@ -338,7 +338,8 @@ const ovc20261227: ConferenceSnapshot = {
           <p>
             The OVC is 60-83 (42%) in non-conference games, 24th of 32 conferences.
             Thirty-three of the wins came against teams from outside Division I,
-            more than half the total.
+            more than half the total. <strong>Little Rock&apos;s</strong> 5-9 record
+            is part of that 60-83.
           </p>
           <p>
             It is 0-23 against the power five, including 0-8 against both the Big
