@@ -49,7 +49,11 @@ async function openPage(path, { mobile = false } = {}) {
   }
   await page.goto(`${base}${path}`, { waitUntil: "load" });
   await page.waitForLoadState("networkidle").catch(() => {});
-  await page.evaluate(() => document.fonts.ready);
+  // Load every web font before anything is measured: a late one leaves a title in the fallback font.
+  await page.evaluate(async () => {
+    await Promise.all([...document.fonts].map((font) => font.load().catch(() => {})));
+    await document.fonts.ready;
+  });
   await page.addStyleTag({
     content: "header.main-header, nextjs-portal, .conference-selector-inline, select { visibility: hidden !important }",
   });
@@ -99,6 +103,7 @@ async function settled(canvas) {
     for (let i = 0; i < 50 && Math.abs(el.clientHeight - el.parentElement.clientHeight) > 1; i++) {
       await new Promise((done) => setTimeout(done, 100));
     }
+    if (Math.abs(el.clientHeight - el.parentElement.clientHeight) > 1) throw new Error("chart never shrank to its phone height");
   });
   let previous = "";
   let same = 0;
@@ -115,8 +120,19 @@ async function settled(canvas) {
  * grayOthers: after emphasizing, put back the end-of-line logos and numbers of every other
  * conference that has one when nothing is selected, grayed out (the page itself drops them).
  */
-async function historyChart(name, path, title, emphasize, mobile, { grayOthers = false } = {}) {
-  const page = await openPage(path, { mobile });
+async function historyChart(...args) {
+  // A phone chart now and then stays at its desktop height for good; a fresh page fixes it.
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await captureHistoryChart(...args);
+    } catch (error) {
+      if (attempt === 4) throw error;
+    }
+  }
+}
+
+async function captureHistoryChart(name, path, title, emphasize, mobile, { grayOthers = false } = {}) {
+  const page = await (path === "/basketball/conf-data/" ? openConfData({ mobile }) : openPage(path, { mobile }));
   const card = blockWith(page, title, "canvas");
   const plot = card.locator("canvas").first().locator("xpath=..");
   if (grayOthers) {
@@ -125,6 +141,8 @@ async function historyChart(name, path, title, emphasize, mobile, { grayOthers =
     // The end-label layer as laid out for all conferences; the y scale doesn't change with the selection.
     await plot.evaluate((el) => (window.__allEnds = el.querySelector(":scope > div.pointer-events-none").cloneNode(true)));
   }
+  // Until a phone chart shrinks to its final height it covers the team buttons below it.
+  if (emphasize.length) await settled(card.locator("canvas").first());
   for (const chip of emphasize) {
     // The comma keeps "Kansas" from matching Kansas State.
     await card.locator(`button[aria-label^="${chip},"]`).click();
@@ -299,8 +317,8 @@ async function finishTiers() {
 }
 
 /** allConferences: switch the conference-data page from its top 12 conferences to all of them. */
-async function openConfData() {
-  const page = await openPage("/basketball/conf-data/");
+async function openConfData(options) {
+  const page = await openPage("/basketball/conf-data/", options);
   if (config.allConferences) {
     await page.getByRole("button", { name: "Show All Conferences" }).first().click();
     await page.waitForTimeout(800);

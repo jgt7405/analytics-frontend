@@ -256,7 +256,7 @@ const asun20261227: ConferenceSnapshot = {
             <strong>West Florida</strong> 0.5%.
           </>,
           live("conf-tourney"),
-          { mobile: ["06-conf-tourney-history-mobile.webp", 1123, 1659] },
+          { mobile: ["06-conf-tourney-history-mobile.webp", 1121, 1593] },
         ),
       ],
     },
@@ -346,7 +346,7 @@ const asun20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "10-nonconf.webp", 2196, 3112,
+          "10-nonconf.webp", 2196, 3111,
           "Table of non-conference results by conference, expanded to show each ASUN team. The ASUN is 0-30 against power conferences and 49-41 (54%) against everyone else, with an average TWV of −5.37.",
           "Non-conference results against power and non-power opponents, ASUN expanded by team. Games against other ASUN teams excluded.",
           "/basketball/conf-data/",
@@ -360,7 +360,7 @@ const asun20261227: ConferenceSnapshot = {
       heading: "Road Wins Lead the List, and Home Losses Fill the Other One",
       figures: [
         fig(
-          "11a-best-wins.webp", 1301, 1016,
+          "11a-best-wins.webp", 1303, 1018,
           "Table of the ASUN's ten best wins this season, led by North Florida's 93-89 road win over Columbia",
           "Wins where the 50th-rated team would have had the lowest chance of winning.",
           "/basketball/season-info/",
@@ -380,7 +380,7 @@ const asun20261227: ConferenceSnapshot = {
           },
         ),
         fig(
-          "11b-upsets.webp", 1295, 1015,
+          "11b-upsets.webp", 1297, 1017,
           "Table of the ASUN's ten biggest upsets this season, led by North Florida's 93-89 road win over Columbia",
           "Wins where the team itself had the lowest chance of winning.",
           "/basketball/season-info/",
@@ -400,7 +400,7 @@ const asun20261227: ConferenceSnapshot = {
           },
         ),
         fig(
-          "11c-worst-losses.webp", 1345, 1014,
+          "11c-worst-losses.webp", 1345, 1016,
           "Table of the ASUN's ten worst losses this season, led by West Florida's 76-73 home loss to Navy",
           "Losses where the 50th-rated team would have had the best chance of winning.",
           "/basketball/season-info/",
