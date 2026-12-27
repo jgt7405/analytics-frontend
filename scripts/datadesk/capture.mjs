@@ -302,21 +302,30 @@ async function openConfData() {
   return page;
 }
 
-/** lowestLanes: show only this many lanes, the lowest medians (lanes run high to low). */
+/**
+ * lowestLanes: show only this many lanes, the lowest medians (lanes run high to low).
+ * laneWindow: show only this many lanes, the featured conference and those closest to it in order.
+ */
 async function lanes() {
   const page = await openConfData();
   const plot = page.locator(".team-winprob-lanes-container [data-screenshot-fit-content]");
   await plot.waitFor();
-  await plot.evaluate((el, { logo, keepLast }) => {
+  await plot.evaluate((el, { logo, keepLast, keepAround }) => {
+    const all = [...el.lastElementChild.children].filter((lane) => lane.querySelector("img"));
     if (keepLast) {
-      const all = [...el.lastElementChild.children].filter((lane) => lane.querySelector("img"));
       all.slice(0, -keepLast).forEach((lane) => (lane.style.display = "none"));
+    }
+    if (keepAround) {
+      const own = all.findIndex((lane) => [...lane.querySelectorAll("img")].some((img) => decodeURIComponent(img.src).includes(logo)));
+      if (own < 0) throw new Error(`No lane for ${logo}`);
+      const start = Math.max(0, Math.min(own - Math.floor(keepAround / 2), all.length - keepAround));
+      all.forEach((lane, i) => (i < start || i >= start + keepAround) && (lane.style.display = "none"));
     }
     for (const lane of el.lastElementChild.children) {
       const images = [...lane.querySelectorAll("img")].map((img) => decodeURIComponent(img.src));
       if (images.length && !images.some((src) => src.includes(logo))) lane.style.opacity = "0.3";
     }
-  }, { logo: config.conferenceLogo, keepLast: config.lowestLanes });
+  }, { logo: config.conferenceLogo, keepLast: config.lowestLanes, keepAround: config.laneWindow });
   await save(page, "08-winprob-lanes", heading(page, "Team Win Probability vs #100"), plot.locator("xpath=../.."));
   await page.close();
 }
