@@ -106,6 +106,52 @@ describe("proxy failure reporting", () => {
     ]);
   });
 
+  describe("a request dropped while the backend restarts (instant 502)", () => {
+    const dropped = () => new Response("Application failed to respond", { status: 502 });
+    const impact = () =>
+      call("POST", ["basketball", "whatif", "next-game-impact"], { conference: "Big East", team_id: 58 });
+
+    it("is sent once more, and a success isn't reported", async () => {
+      backendFetch
+        .mockResolvedValueOnce(dropped())
+        .mockResolvedValueOnce(new Response(JSON.stringify({ success: true })));
+      expect((await impact()).status).toBe(200);
+      expect(backendFetch).toHaveBeenCalledTimes(2);
+      expect(backendFetch.mock.calls[1][1].body).toBe(backendFetch.mock.calls[0][1].body);
+      expect(recordFailure).not.toHaveBeenCalled();
+    });
+
+    it("is reported when it fails again, without a third try", async () => {
+      backendFetch.mockImplementation(async () => dropped());
+      expect((await impact()).status).toBe(502);
+      expect(backendFetch).toHaveBeenCalledTimes(2);
+      expect(recordFailure).toHaveBeenCalledTimes(1);
+    });
+
+    it("isn't resent after a slow 502, another error or for a Calculate", async () => {
+      const now = jest.spyOn(Date, "now");
+      let clock = 1_000_000;
+      now.mockImplementation(() => clock);
+      backendFetch.mockImplementation(async () => {
+        clock += 25_000;
+        return dropped();
+      });
+      await impact();
+      expect(backendFetch).toHaveBeenCalledTimes(1);
+      now.mockRestore();
+
+      backendFetch.mockReset();
+      backendFetch.mockImplementation(async () => new Response("{}", { status: 503 }));
+      await impact();
+      expect(backendFetch).toHaveBeenCalledTimes(1);
+
+      backendFetch.mockReset();
+      backendFetch.mockImplementation(async () => dropped());
+      await call("POST", ["football", "whatif"], { conference: "Big Ten", selections: [] });
+      expect(backendFetch).toHaveBeenCalledTimes(1);
+    });
+  });
+
   it("doesn't report a visitor's bad request", async () => {
     backendFetch.mockResolvedValue(new Response(JSON.stringify({ error: "Conference is required" }), { status: 400 }));
     await call("POST", ["football", "whatif"], { conference: "Big Ten", selections: [] });

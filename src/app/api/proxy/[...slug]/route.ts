@@ -333,6 +333,32 @@ function checkResponseShape(endpoint: Endpoint, data: unknown) {
   }
 }
 
+// The backend's web process restarts every ~1000 requests, and a request that
+// arrives at that moment is dropped: Railway answers 502 within milliseconds.
+// Railway resends GETs itself but not POSTs, so these two are sent once more.
+// Safe to repeat: the impact only reads, and at worst a visit is logged twice.
+// The what-if Calculates have their own retry in the browser
+// (src/lib/whatif-request.ts).
+const RESEND_WHEN_DROPPED: ReadonlySet<string> = new Set([
+  "basketball.statisticsEvent",
+  "basketball.nextGameImpact",
+]);
+const DROPPED_WITHIN_MS = 500;
+const RESEND_AFTER_MS = 250;
+
+async function sendPost(endpoint: Endpoint, backendUrl: string, init: RequestInit): Promise<Response> {
+  const send = () =>
+    fetch(backendUrl, { ...init, signal: AbortSignal.timeout(endpoint.timeoutMs) });
+  const started = Date.now();
+  const response = await send();
+  const dropped = response.status === 502 && Date.now() - started < DROPPED_WITHIN_MS;
+  if (!dropped || !RESEND_WHEN_DROPPED.has(endpoint.key)) return response;
+  logger.info("Backend dropped the request; sending it once more", { endpoint: endpoint.key });
+  await response.body?.cancel();
+  await new Promise((resolve) => setTimeout(resolve, RESEND_AFTER_MS));
+  return send();
+}
+
 async function forwardPost(
   endpoint: Endpoint,
   backendUrl: string,
@@ -373,10 +399,7 @@ async function forwardPost(
           },
           body: JSON.stringify(storedRequestBody(endpoint.sport, body.json)),
         };
-  const response = await fetch(backendUrl, {
-    ...init,
-    signal: AbortSignal.timeout(endpoint.timeoutMs),
-  });
+  const response = await sendPost(endpoint, backendUrl, init);
   const text = await response.text();
 
   if (!response.ok) {
