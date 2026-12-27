@@ -271,9 +271,10 @@ const swac20261227: ConferenceSnapshot = {
           </p>
           <p>
             <strong>Bethune-Cookman</strong> averages a 15.4 seed when it makes the
-            field, and every other team is a 16. The simulations don&apos;t give{" "}
-            <strong>Alabama A&amp;M</strong> a bid even when it wins the conference
-            tournament, so another team goes in its place.
+            field, and every other team is a 16. <strong>Alabama A&amp;M</strong>{" "}
+            isn&apos;t eligible for the NCAA tournament this season because of an
+            NCAA academic progress (APR) ban. When it wins the conference tournament
+            in the simulations, another team gets the bid.
           </p>
         </>
       ),

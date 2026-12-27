@@ -462,7 +462,7 @@ const horizonLeague20261227: ConferenceSnapshot = {
                 <strong>Cleveland State</strong> (98.7%) in the same week. Five of
                 the ten are league games, all home losses.{" "}
                 <strong>Green Bay</strong> is on the list for losing 87-69 at West
-                Florida, a team from outside Division I.
+                Florida, which is still moving up from Division II.
               </p>
             ),
           },
