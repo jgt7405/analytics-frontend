@@ -30,6 +30,7 @@ import mountainWest20261227 from "./mountain-west-2026-12-27";
 import nec20261227 from "./nec-2026-12-27";
 import ovc20261227 from "./ovc-2026-12-27";
 import patriotLeague20261227 from "./patriot-league-2026-12-27";
+import socon20261227 from "./socon-2026-12-27";
 
 export const CONFERENCE_SNAPSHOTS: readonly ConferenceSnapshot[] = [
   bigEast20261218,
@@ -55,6 +56,7 @@ export const CONFERENCE_SNAPSHOTS: readonly ConferenceSnapshot[] = [
   nec20261227,
   ovc20261227,
   patriotLeague20261227,
+  socon20261227,
 ];
 
 /** The page that lists every published article. */
