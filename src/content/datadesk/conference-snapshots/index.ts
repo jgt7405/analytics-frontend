@@ -25,6 +25,7 @@ import ivyLeague20261227 from "./ivy-league-2026-12-27";
 import mac20261227 from "./mac-2026-12-27";
 import meac20261227 from "./meac-2026-12-27";
 import metro20261227 from "./metro-2026-12-27";
+import missouriValley20261227 from "./missouri-valley-2026-12-27";
 
 export const CONFERENCE_SNAPSHOTS: readonly ConferenceSnapshot[] = [
   bigEast20261218,
@@ -45,6 +46,7 @@ export const CONFERENCE_SNAPSHOTS: readonly ConferenceSnapshot[] = [
   metro20261227,
   mac20261227,
   meac20261227,
+  missouriValley20261227,
 ];
 
 /** The page that lists every published article. */
