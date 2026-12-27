@@ -13,6 +13,8 @@ export default {
   grayOtherBidConferences: true,
   // Wins chart: each tier box sits the same distance above its highest whisker.
   stepTiers: true,
+  // Two-word team names wrap inside their tier box.
+  wrapNames: true,
   // Rankings-history tier names all start at one x, bracketed or not.
   alignFinishLabels: true,
   // Neighboring tiers' end points can nearly touch: keep their brackets apart.

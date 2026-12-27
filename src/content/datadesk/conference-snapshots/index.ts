@@ -10,9 +10,11 @@ import type { ConferenceSnapshot } from "../types";
 import acc20261226 from "./acc-2026-12-26";
 import americaEast20261226 from "./america-east-2026-12-26";
 import american20261227 from "./american-2026-12-27";
+import asun20261227 from "./asun-2026-12-27";
 import atlantic1020261227 from "./atlantic-10-2026-12-27";
 import big1220261221 from "./big-12-2026-12-21";
 import bigEast20261218 from "./big-east-2026-12-18";
+import bigSky20261227 from "./big-sky-2026-12-27";
 import bigTen20261222 from "./big-ten-2026-12-22";
 
 export const CONFERENCE_SNAPSHOTS: readonly ConferenceSnapshot[] = [
@@ -23,6 +25,8 @@ export const CONFERENCE_SNAPSHOTS: readonly ConferenceSnapshot[] = [
   americaEast20261226,
   american20261227,
   atlantic1020261227,
+  asun20261227,
+  bigSky20261227,
 ];
 
 /** The page that lists every published article. */

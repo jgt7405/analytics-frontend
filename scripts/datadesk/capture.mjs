@@ -164,7 +164,13 @@ async function winsTiers() {
   const page = await openPage(`/basketball/wins/${confQuery}`);
   const plot = page.locator("section.box-whisker-container [data-screenshot-fit-content]");
   await plot.waitFor();
-  await plot.evaluate((el, { tiers, stepTiers, outlineTeams = [] }) => {
+  await plot.evaluate((el, { tiers, stepTiers, outlineTeams = [], wrapNames }) => {
+    // wrapNames: long team names wrap between words, never mid-word, so tier borders don't cross them.
+    if (wrapNames) {
+      for (const name of el.querySelectorAll("[class*=teamName]:not([class*=teamNameWrap])")) {
+        name.style.cssText += ";width:min-content;min-width:46px;hyphens:none";
+      }
+    }
     const origin = el.getBoundingClientRect();
     const logos = [...el.querySelectorAll("img")];
     // outlineTeams: a thin black outline around a team's box and whiskers, for near-white team colors.
@@ -201,7 +207,7 @@ async function winsTiers() {
       box.append(tag);
       el.prepend(box);
     }
-  }, { tiers: config.tiers, stepTiers: config.stepTiers, outlineTeams: config.outlineTeams });
+  }, { tiers: config.tiers, stepTiers: config.stepTiers, outlineTeams: config.outlineTeams, wrapNames: config.wrapNames });
   // The card is page-wide; end it at the last team.
   const card = page.locator("section.box-whisker-container");
   await card.evaluate((el, plotRight) => {
