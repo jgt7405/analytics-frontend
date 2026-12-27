@@ -21,6 +21,7 @@ import bigWest20261227 from "./big-west-2026-12-27";
 import caa20261227 from "./caa-2026-12-27";
 import conferenceUsa20261227 from "./conference-usa-2026-12-27";
 import horizonLeague20261227 from "./horizon-league-2026-12-27";
+import ivyLeague20261227 from "./ivy-league-2026-12-27";
 
 export const CONFERENCE_SNAPSHOTS: readonly ConferenceSnapshot[] = [
   bigEast20261218,
@@ -37,6 +38,7 @@ export const CONFERENCE_SNAPSHOTS: readonly ConferenceSnapshot[] = [
   conferenceUsa20261227,
   caa20261227,
   horizonLeague20261227,
+  ivyLeague20261227,
 ];
 
 /** The page that lists every published article. */
