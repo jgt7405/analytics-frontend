@@ -23,7 +23,14 @@ const browser = await chromium.launch({ executablePath: existsSync(PREINSTALLED)
 async function check(name, width, height) {
   const page = await browser.newPage({ viewport: { width, height } });
   // A check isn't a visit: keep it out of the site's statistics.
-  await page.route("**/api/proxy/statistics/**", (route) => route.fulfill({ status: 204 }));
+  // Replaces fetch because page.route misses the events sent as a page closes.
+  await page.addInitScript(() => {
+    const send = window.fetch;
+    window.fetch = (input, init) =>
+      String(input?.url ?? input).includes("/statistics/event")
+        ? Promise.resolve(new Response(null, { status: 204 }))
+        : send(input, init);
+  });
   const problems = [];
   page.on("response", (response) => {
     if (response.status() >= 400 && /datadesk|team_logos|conf_logos|_next\/image/.test(response.url())) {
