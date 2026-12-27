@@ -67,20 +67,20 @@ const wcc20261227: ConferenceSnapshot = {
             (11.0) are the only teams within four wins.
           </p>
           <p>
-            <strong>San Diego</strong> leads the Paid for the Seminar tier at 8.8,
+            <strong>San Diego</strong> leads the Watched One Video tier at 8.8,
             followed by <strong>Pacific</strong> (7.6), <strong>Pepperdine</strong>{" "}
             (7.2) and <strong>San Francisco</strong> (7.0).
           </p>
           <p>
             <strong>Loyola Marymount</strong> (5.4), <strong>Portland</strong> and{" "}
-            <strong>Denver</strong> (4.5 each) are in the Wants a Refund tier.
+            <strong>Denver</strong> (4.5 each) Flooded the House.
           </p>
         </>
       ),
       figures: [
         fig(
           "01-wins-tiers.webp", 1390, 1142,
-          "Box-and-whisker chart of projected WCC conference wins, with teams boxed into four tiers: Guru (Saint Mary's), Inner Circle (Santa Clara, Seattle), Paid for the Seminar (San Diego, Pacific, Pepperdine, San Francisco) and Wants a Refund (Loyola Marymount, Portland, Denver). Projected wins run from 12.9 for Saint Mary's to 4.5 for Denver.",
+          "Box-and-whisker chart of projected WCC conference wins, with teams boxed into four tiers: The Pro (Saint Mary's), Handy (Santa Clara, Seattle), Watched One Video (San Diego, Pacific, Pepperdine, San Francisco) and Flooded the House (Loyola Marymount, Portland, Denver). Projected wins run from 12.9 for Saint Mary's to 4.5 for Denver.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 760 },
@@ -113,8 +113,8 @@ const wcc20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2411, 1236,
-          "Line chart of each WCC team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Guru (Saint Mary's), Inner Circle (Santa Clara, Seattle), Paid for the Seminar (San Diego, Pacific, Pepperdine, San Francisco) and Wants a Refund (Loyola Marymount, Portland, Denver)",
+          "02-rankings-tiers.webp", 2385, 1236,
+          "Line chart of each WCC team's projected average finish from late October to December 27, with the same four tiers labeled at the right: The Pro (Saint Mary's), Handy (Santa Clara, Seattle), Watched One Video (San Diego, Pacific, Pepperdine, San Francisco) and Flooded the House (Loyola Marymount, Portland, Denver)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },

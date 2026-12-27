@@ -24,7 +24,7 @@ export default {
   tiers: [
     { label: "Perfect Game", count: 2, color: "#071D43" },
     { label: "Picked Up the Spare", count: 4, color: "#007F98" },
-    { label: "Rented Shoes", count: 2, color: "#007F98" },
+    { label: "Split", count: 2, color: "#007F98" },
     { label: "Gutter Balls", count: 4, color: "#6B7280" },
   ],
 };

@@ -24,9 +24,9 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 11 teams.
   tiers: [
-    { label: "Kingpin", count: 1, color: "#071D43" },
-    { label: "Safecrackers", count: 2, color: "#071D43" },
-    { label: "Lookouts", count: 4, color: "#007F98" },
-    { label: "Caught on Camera", count: 4, color: "#6B7280" },
+    { label: "Ace", count: 1, color: "#071D43" },
+    { label: "On the Green", count: 2, color: "#071D43" },
+    { label: "In the Rough", count: 4, color: "#007F98" },
+    { label: "Threw the Clubs", count: 4, color: "#6B7280" },
   ],
 };

@@ -67,21 +67,21 @@ const pac1220261227: ConferenceSnapshot = {
             <strong>San Diego State</strong> is third at 10.6.
           </p>
           <p>
-            There&apos;s a gap of almost three games to the teams Still in Beta,
-            where <strong>Oregon State</strong> (7.8), <strong>Texas State</strong>{" "}
-            (7.7) and <strong>Boise State</strong> (7.5) are nearly even.{" "}
+            There&apos;s a gap of almost three games to the Candy Corn tier, where{" "}
+            <strong>Oregon State</strong> (7.8), <strong>Texas State</strong> (7.7)
+            and <strong>Boise State</strong> (7.5) are nearly even.{" "}
             <strong>Colorado State</strong> is at 6.3.
           </p>
           <p>
             <strong>Washington State</strong> (3.2) and{" "}
-            <strong>Fresno State</strong> (2.8) are a 404 Error.
+            <strong>Fresno State</strong> (2.8) are handing out Toothbrushes.
           </p>
         </>
       ),
       figures: [
         fig(
           "01-wins-tiers.webp", 1260, 1142,
-          "Box-and-whisker chart of projected Pac-12 conference wins, with teams boxed into four tiers: Unicorns (Gonzaga, Utah State), Funded (San Diego State), Still in Beta (Oregon State, Texas State, Boise State, Colorado State) and 404 Error (Washington State, Fresno State). Projected wins run from 13.1 for Gonzaga to 2.8 for Fresno State.",
+          "Box-and-whisker chart of projected Pac-12 conference wins, with teams boxed into four tiers: Full-Size Bars (Gonzaga, Utah State), Fun Size (San Diego State), Candy Corn (Oregon State, Texas State, Boise State, Colorado State) and Toothbrushes (Washington State, Fresno State). Projected wins run from 13.1 for Gonzaga to 2.8 for Fresno State.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 760 },
@@ -113,8 +113,8 @@ const pac1220261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2311, 1236,
-          "Line chart of each Pac-12 team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Unicorns (Gonzaga, Utah State), Funded (San Diego State), Still in Beta (Oregon State, Texas State, Boise State, Colorado State) and 404 Error (Washington State, Fresno State)",
+          "02-rankings-tiers.webp", 2333, 1236,
+          "Line chart of each Pac-12 team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Full-Size Bars (Gonzaga, Utah State), Fun Size (San Diego State), Candy Corn (Oregon State, Texas State, Boise State, Colorado State) and Toothbrushes (Washington State, Fresno State)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },

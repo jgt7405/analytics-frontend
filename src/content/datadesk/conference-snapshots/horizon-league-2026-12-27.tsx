@@ -76,7 +76,7 @@ const horizonLeague20261227: ConferenceSnapshot = {
           </p>
           <p>
             <strong>Oakland</strong> (8.7) and <strong>Milwaukee</strong> (8.4) are
-            next in Rented Shoes. <strong>Robert Morris</strong>,{" "}
+            next, stuck with a Split. <strong>Robert Morris</strong>,{" "}
             <strong>Cleveland State</strong>, <strong>Purdue Fort Wayne</strong> and{" "}
             <strong>Detroit Mercy</strong> are the Gutter Balls, all between 5.5 and
             6.4 wins.
@@ -86,7 +86,7 @@ const horizonLeague20261227: ConferenceSnapshot = {
       figures: [
         fig(
           "01-wins-tiers.webp", 1650, 1142,
-          "Box-and-whisker chart of projected Horizon League conference wins, with teams boxed into four tiers: Perfect Game (Wright State, Northern Illinois), Picked Up the Spare (Green Bay, Youngstown State, IU Indy, Northern Kentucky), Rented Shoes (Oakland, Milwaukee) and Gutter Balls (Robert Morris, Cleveland State, Purdue Fort Wayne, Detroit Mercy). Projected wins run from 15.5 for Wright State to 5.5 for Detroit Mercy.",
+          "Box-and-whisker chart of projected Horizon League conference wins, with teams boxed into four tiers: Perfect Game (Wright State, Northern Illinois), Picked Up the Spare (Green Bay, Youngstown State, IU Indy, Northern Kentucky), Split (Oakland, Milwaukee) and Gutter Balls (Robert Morris, Cleveland State, Purdue Fort Wayne, Detroit Mercy). Projected wins run from 15.5 for Wright State to 5.5 for Detroit Mercy.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 825 },
@@ -122,7 +122,7 @@ const horizonLeague20261227: ConferenceSnapshot = {
       figures: [
         fig(
           "02-rankings-tiers.webp", 2397, 1236,
-          "Line chart of each Horizon League team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Perfect Game (Wright State, Northern Illinois), Picked Up the Spare (Green Bay, Youngstown State, IU Indy, Northern Kentucky), Rented Shoes (Oakland, Milwaukee) and Gutter Balls (Robert Morris, Cleveland State, Purdue Fort Wayne, Detroit Mercy)",
+          "Line chart of each Horizon League team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Perfect Game (Wright State, Northern Illinois), Picked Up the Spare (Green Bay, Youngstown State, IU Indy, Northern Kentucky), Split (Oakland, Milwaukee) and Gutter Balls (Robert Morris, Cleveland State, Purdue Fort Wayne, Detroit Mercy)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },
