@@ -35,6 +35,7 @@ import southland20261227 from "./southland-2026-12-27";
 import summitLeague20261227 from "./summit-league-2026-12-27";
 import sunBelt20261227 from "./sun-belt-2026-12-27";
 import swac20261227 from "./swac-2026-12-27";
+import wcc20261227 from "./wcc-2026-12-27";
 
 export const CONFERENCE_SNAPSHOTS: readonly ConferenceSnapshot[] = [
   bigEast20261218,
@@ -65,6 +66,7 @@ export const CONFERENCE_SNAPSHOTS: readonly ConferenceSnapshot[] = [
   swac20261227,
   summitLeague20261227,
   sunBelt20261227,
+  wcc20261227,
 ];
 
 /** The page that lists every published article. */
