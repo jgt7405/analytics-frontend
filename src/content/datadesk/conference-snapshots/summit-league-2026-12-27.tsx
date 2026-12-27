@@ -21,7 +21,7 @@ const matchup = matchupBuilder(
 const fig = figureBuilder(IMG);
 
 const summitLeague20261227: ConferenceSnapshot = {
-  draft: true,
+  draft: false,
   sport: "basketball",
   conference: "Summit League",
   conferenceSlug: "summit-league",

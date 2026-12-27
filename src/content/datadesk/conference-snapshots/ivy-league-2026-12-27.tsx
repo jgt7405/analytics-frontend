@@ -21,7 +21,7 @@ const matchup = matchupBuilder(
 const fig = figureBuilder(IMG);
 
 const ivyLeague20261227: ConferenceSnapshot = {
-  draft: true,
+  draft: false,
   sport: "basketball",
   conference: "Ivy League",
   conferenceSlug: "ivy-league",

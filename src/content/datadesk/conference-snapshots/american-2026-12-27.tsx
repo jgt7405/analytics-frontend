@@ -19,7 +19,7 @@ const matchup = matchupBuilder(
 const fig = figureBuilder(IMG);
 
 const american20261227: ConferenceSnapshot = {
-  draft: true,
+  draft: false,
   sport: "basketball",
   conference: "American",
   conferenceSlug: "american",

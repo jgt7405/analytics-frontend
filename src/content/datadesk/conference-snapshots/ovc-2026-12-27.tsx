@@ -21,7 +21,7 @@ const matchup = matchupBuilder(
 const fig = figureBuilder(IMG);
 
 const ovc20261227: ConferenceSnapshot = {
-  draft: true,
+  draft: false,
   sport: "basketball",
   conference: "OVC",
   conferenceSlug: "ovc",

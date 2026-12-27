@@ -21,7 +21,7 @@ const matchup = matchupBuilder(
 const fig = figureBuilder(IMG);
 
 const patriotLeague20261227: ConferenceSnapshot = {
-  draft: true,
+  draft: false,
   sport: "basketball",
   conference: "Patriot League",
   conferenceSlug: "patriot-league",

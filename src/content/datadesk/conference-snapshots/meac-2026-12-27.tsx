@@ -21,7 +21,7 @@ const matchup = matchupBuilder(
 const fig = figureBuilder(IMG);
 
 const meac20261227: ConferenceSnapshot = {
-  draft: true,
+  draft: false,
   sport: "basketball",
   conference: "MEAC",
   conferenceSlug: "meac",

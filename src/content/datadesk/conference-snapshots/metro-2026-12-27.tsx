@@ -20,7 +20,7 @@ const matchup = matchupBuilder(
 const fig = figureBuilder(IMG);
 
 const metro20261227: ConferenceSnapshot = {
-  draft: true,
+  draft: false,
   sport: "basketball",
   conference: "Metro",
   conferenceSlug: "metro",

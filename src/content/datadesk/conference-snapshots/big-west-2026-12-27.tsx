@@ -20,7 +20,7 @@ const matchup = matchupBuilder(
 const fig = figureBuilder(IMG);
 
 const bigWest20261227: ConferenceSnapshot = {
-  draft: true,
+  draft: false,
   sport: "basketball",
   conference: "Big West",
   conferenceSlug: "big-west",
