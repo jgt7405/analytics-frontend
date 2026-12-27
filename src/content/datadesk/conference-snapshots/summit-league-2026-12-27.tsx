@@ -66,23 +66,23 @@ const summitLeague20261227: ConferenceSnapshot = {
           <p>
             St. Thomas is projected to win 10.1 of 14 league games.{" "}
             <strong>South Dakota State</strong> (8.6) and{" "}
-            <strong>Oral Roberts</strong> (7.8) are Tasteful.
+            <strong>Oral Roberts</strong> (7.8) get Room Service.
           </p>
           <p>
-            Three teams have a Spring Break Tattoo, all within half a game:{" "}
+            Three teams are Next to the Ice Machine, all within half a game:{" "}
             <strong>Kansas City</strong> (6.6), <strong>North Dakota State</strong>{" "}
             (6.4) and <strong>South Dakota</strong> (6.2).
           </p>
           <p>
             <strong>Omaha</strong> (5.5) and <strong>North Dakota</strong> (4.9) got
-            Misspelled.
+            Bed Bugs.
           </p>
         </>
       ),
       figures: [
         fig(
           "01-wins-tiers.webp", 1130, 1142,
-          "Box-and-whisker chart of projected Summit League conference wins, with teams boxed into four tiers: Fresh Ink (St. Thomas (MN)), Tasteful (South Dakota State, Oral Roberts), Spring Break Tattoo (Kansas City, North Dakota State, South Dakota) and Misspelled (Omaha, North Dakota). Projected wins run from 10.1 for St. Thomas (MN) to 4.9 for North Dakota.",
+          "Box-and-whisker chart of projected Summit League conference wins, with teams boxed into four tiers: Penthouse (St. Thomas (MN)), Room Service (South Dakota State, Oral Roberts), Next to the Ice Machine (Kansas City, North Dakota State, South Dakota) and Bed Bugs (Omaha, North Dakota). Projected wins run from 10.1 for St. Thomas (MN) to 4.9 for North Dakota.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 760 },
@@ -115,8 +115,8 @@ const summitLeague20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2409, 1236,
-          "Line chart of each Summit League team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Fresh Ink (St. Thomas (MN)), Tasteful (South Dakota State, Oral Roberts), Spring Break Tattoo (Kansas City, North Dakota State, South Dakota) and Misspelled (Omaha, North Dakota)",
+          "02-rankings-tiers.webp", 2447, 1236,
+          "Line chart of each Summit League team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Penthouse (St. Thomas (MN)), Room Service (South Dakota State, Oral Roberts), Next to the Ice Machine (Kansas City, North Dakota State, South Dakota) and Bed Bugs (Omaha, North Dakota)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },

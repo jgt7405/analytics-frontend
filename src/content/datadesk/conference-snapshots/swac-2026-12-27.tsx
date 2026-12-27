@@ -61,7 +61,7 @@ const swac20261227: ConferenceSnapshot = {
     {
       id: "wins",
       kicker: "Projected conference wins",
-      heading: "Bethune-Cookman, Then Five Teams in the Front Row",
+      heading: "Bethune-Cookman, Then Five Teams Fighting Over the Aux",
       body: (
         <>
           <p>
@@ -74,18 +74,19 @@ const swac20261227: ConferenceSnapshot = {
             <strong>Southern</strong> (10.1) are next, all within a game of each
             other. <strong>Texas Southern</strong> (9.4),{" "}
             <strong>Alabama State</strong> (9.2) and{" "}
-            <strong>Mississippi Valley State</strong> (8.3) have a Two-Hour Wait.
+            <strong>Mississippi Valley State</strong> (8.3) are in the Needs a
+            Bathroom tier.
           </p>
           <p>
             <strong>Alcorn State</strong> (5.7), <strong>Florida A&amp;M</strong>{" "}
-            (4.0) and <strong>UAPB</strong> (2.8) Lost Their Lunch.
+            (4.0) and <strong>UAPB</strong> (2.8) got Left at the Gas Station.
           </p>
         </>
       ),
       figures: [
         fig(
           "01-wins-tiers.webp", 1650, 1142,
-          "Box-and-whisker chart of projected SWAC conference wins, with teams boxed into four tiers: Fast Pass (Bethune-Cookman), Front Row (Grambling State, Jackson State, Alabama A&M, Prairie View A&M, Southern), Two-Hour Wait (Texas Southern, Alabama State, Mississippi Valley State) and Lost Their Lunch (Alcorn State, Florida A&M, UAPB). Projected wins run from 15.4 for Bethune-Cookman to 2.8 for UAPB.",
+          "Box-and-whisker chart of projected SWAC conference wins, with teams boxed into four tiers: Driver (Bethune-Cookman), Fighting Over the Aux (Grambling State, Jackson State, Alabama A&M, Prairie View A&M, Southern), Needs a Bathroom (Texas Southern, Alabama State, Mississippi Valley State) and Left at the Gas Station (Alcorn State, Florida A&M, UAPB). Projected wins run from 15.4 for Bethune-Cookman to 2.8 for UAPB.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 825 },
@@ -117,8 +118,8 @@ const swac20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2363, 1234,
-          "Line chart of each SWAC team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Fast Pass (Bethune-Cookman), Front Row (Grambling State, Jackson State, Alabama A&M, Prairie View A&M, Southern), Two-Hour Wait (Texas Southern, Alabama State, Mississippi Valley State) and Lost Their Lunch (Alcorn State, Florida A&M, UAPB)",
+          "02-rankings-tiers.webp", 2443, 1234,
+          "Line chart of each SWAC team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Driver (Bethune-Cookman), Fighting Over the Aux (Grambling State, Jackson State, Alabama A&M, Prairie View A&M, Southern), Needs a Bathroom (Texas Southern, Alabama State, Mississippi Valley State) and Left at the Gas Station (Alcorn State, Florida A&M, UAPB)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },

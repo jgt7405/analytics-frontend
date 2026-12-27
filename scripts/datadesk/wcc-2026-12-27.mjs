@@ -21,9 +21,9 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 10 teams.
   tiers: [
-    { label: "The Pro", count: 1, color: "#071D43" },
-    { label: "Handy", count: 2, color: "#071D43" },
-    { label: "Watched One Video", count: 4, color: "#007F98" },
-    { label: "Flooded the House", count: 3, color: "#6B7280" },
+    { label: "Hang Ten", count: 1, color: "#071D43" },
+    { label: "Caught a Wave", count: 2, color: "#071D43" },
+    { label: "Swallowed Seawater", count: 4, color: "#007F98" },
+    { label: "Shark Bait", count: 3, color: "#6B7280" },
   ],
 };

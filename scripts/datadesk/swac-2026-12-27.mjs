@@ -23,9 +23,9 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 12 teams.
   tiers: [
-    { label: "Fast Pass", count: 1, color: "#071D43" },
-    { label: "Front Row", count: 5, color: "#007F98" },
-    { label: "Two-Hour Wait", count: 3, color: "#007F98" },
-    { label: "Lost Their Lunch", count: 3, color: "#6B7280" },
+    { label: "Driver", count: 1, color: "#071D43" },
+    { label: "Fighting Over the Aux", count: 5, color: "#007F98" },
+    { label: "Needs a Bathroom", count: 3, color: "#007F98" },
+    { label: "Left at the Gas Station", count: 3, color: "#6B7280" },
   ],
 };

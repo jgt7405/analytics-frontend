@@ -73,15 +73,15 @@ const mountainWest20261227: ConferenceSnapshot = {
             <strong>UTEP</strong> (6.7 each) are on the Bunny Hill.
           </p>
           <p>
-            <strong>UC Davis</strong> (5.1) and <strong>Air Force</strong> (3.1)
-            wiped out in a Yard Sale.
+            <strong>UC Davis</strong> (5.1) and <strong>Air Force</strong> (3.1) did
+            a Face Plant.
           </p>
         </>
       ),
       figures: [
         fig(
           "01-wins-tiers.webp", 1390, 1142,
-          "Box-and-whisker chart of projected Mountain West conference wins, with teams boxed into four tiers: Black Diamond (Grand Canyon, Nevada, New Mexico), Fresh Powder (Wyoming, UNLV), Bunny Hill (San José State, Hawai'i, UTEP) and Yard Sale (UC Davis, Air Force). Projected wins run from 14.6 for Grand Canyon to 3.1 for Air Force.",
+          "Box-and-whisker chart of projected Mountain West conference wins, with teams boxed into four tiers: Black Diamond (Grand Canyon, Nevada, New Mexico), Fresh Powder (Wyoming, UNLV), Bunny Hill (San José State, Hawai'i, UTEP) and Face Plant (UC Davis, Air Force). Projected wins run from 14.6 for Grand Canyon to 3.1 for Air Force.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 760 },
@@ -115,7 +115,7 @@ const mountainWest20261227: ConferenceSnapshot = {
       figures: [
         fig(
           "02-rankings-tiers.webp", 2339, 1236,
-          "Line chart of each Mountain West team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Black Diamond (Grand Canyon, Nevada, New Mexico), Fresh Powder (Wyoming, UNLV), Bunny Hill (San José State, Hawai'i, UTEP) and Yard Sale (UC Davis, Air Force)",
+          "Line chart of each Mountain West team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Black Diamond (Grand Canyon, Nevada, New Mexico), Fresh Powder (Wyoming, UNLV), Bunny Hill (San José State, Hawai'i, UTEP) and Face Plant (UC Davis, Air Force)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },

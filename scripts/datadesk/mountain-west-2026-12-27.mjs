@@ -24,6 +24,6 @@ export default {
     { label: "Black Diamond", count: 3, color: "#071D43" },
     { label: "Fresh Powder", count: 2, color: "#007F98" },
     { label: "Bunny Hill", count: 3, color: "#007F98" },
-    { label: "Yard Sale", count: 2, color: "#6B7280" },
+    { label: "Face Plant", count: 2, color: "#6B7280" },
   ],
 };
