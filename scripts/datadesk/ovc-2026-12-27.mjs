@@ -21,7 +21,7 @@ export default {
   alignFinishLabels: true,
   // Neighboring tiers' end points can nearly touch: keep their brackets apart.
   trimFinishBrackets: true,
-  // In projected-win order; the counts add up to the 10 teams.
+  // In projected-win order; the counts add up to the 9 teams.
   tiers: [
     { label: "Roaring Fire", count: 2, color: "#071D43" },
     { label: "Slow Burn", count: 5, color: "#007F98" },

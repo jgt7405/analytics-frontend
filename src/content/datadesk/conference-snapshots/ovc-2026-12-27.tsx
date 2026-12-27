@@ -27,22 +27,22 @@ const ovc20261227: ConferenceSnapshot = {
   conferenceSlug: "ovc",
   date: "2026-12-27",
   title: "Tennessee State Has Held Off UT Martin So Far",
-  dek: "Tennessee State opened as an 80% favorite to finish first, lost the lead three times and has it back at 76%. UT Martin is the only other team above 4%.",
+  dek: "Tennessee State opened as an 80% favorite to finish first, lost the lead three times and has it back at 79%. UT Martin is the only other team above 4%.",
   description:
     "Where every OVC basketball team stands on December 27, 2026, before the main part of league play starts, and where 1,000 simulated seasons say they're headed: projected wins, standings, schedule difficulty, TWV, conference tournament odds, NCAA seeds, and the season's best wins and worst losses.",
   teams: [
-    "Eastern Illinois", "Lindenwood", "Little Rock", "Morehead State", "SIUE",
+    "Eastern Illinois", "Lindenwood", "Morehead State", "SIUE",
     "Southeast Missouri State", "Southern Indiana", "Tennessee State", "UT Martin",
     "Western Illinois",
   ],
   stats: [
     {
-      value: "76%",
+      value: "79%",
       label: "Tennessee State finishes first",
       note: "ties included; it was 45% on Nov. 28",
     },
     {
-      value: "34%",
+      value: "32%",
       label: "UT Martin finishes first",
       note: "it was 4% on opening day and 64% on Nov. 28",
     },
@@ -52,9 +52,9 @@ const ovc20261227: ConferenceSnapshot = {
       note: "UT Martin at 11.6 of 16, SIUE at 8.8",
     },
     {
-      value: "0-23",
+      value: "0-22",
       label: "Record against the power five",
-      note: "60-83 in all non-conference games",
+      note: "55-74 in all non-conference games",
     },
   ],
   sections: [
@@ -65,32 +65,27 @@ const ovc20261227: ConferenceSnapshot = {
       body: (
         <>
           <p>
-            <strong>Tennessee State</strong> is projected to win 12.9 of 16 league
+            <strong>Tennessee State</strong> is projected to win 13.1 of 16 league
             games and <strong>UT Martin</strong> 11.6. <strong>SIUE</strong> is
             third at 8.8.
           </p>
           <p>
             Five teams are in the Slow Burn tier, from <strong>SIUE</strong> to{" "}
             <strong>Southern Indiana</strong> (6.5). <strong>Morehead State</strong>{" "}
-            (8.4), <strong>Lindenwood</strong> (7.7) and{" "}
-            <strong>Southeast Missouri State</strong> (7.3) are in between, and none
-            of the five finishes first in more than 3% of simulations.
+            (8.3), <strong>Lindenwood</strong> (7.7) and{" "}
+            <strong>Southeast Missouri State</strong> (7.2) are in between, and none
+            of the five finishes first in more than 4% of simulations.
           </p>
           <p>
-            <strong>Western Illinois</strong> (4.7) and{" "}
+            <strong>Western Illinois</strong> (4.8) and{" "}
             <strong>Eastern Illinois</strong> (4.1) are at the bottom.
-          </p>
-          <p>
-            Some of the charts also list <strong>Little Rock</strong> at 0.0 league
-            wins. Its league schedule is against UAC teams, so it isn&apos;t covered
-            here.
           </p>
         </>
       ),
       figures: [
         fig(
-          "01-wins-tiers.webp", 1390, 1142,
-          "Box-and-whisker chart of projected OVC conference wins, with teams boxed into three tiers: Roaring Fire (Tennessee State, UT Martin), Slow Burn (SIUE, Morehead State, Lindenwood, Southeast Missouri State, Southern Indiana) and Embers (Western Illinois, Eastern Illinois). Projected wins run from 12.9 for Tennessee State to 0.0 for Little Rock.",
+          "01-wins-tiers.webp", 1260, 1142,
+          "Box-and-whisker chart of projected OVC conference wins, with teams boxed into three tiers: Roaring Fire (Tennessee State, UT Martin), Slow Burn (SIUE, Morehead State, Lindenwood, Southeast Missouri State, Southern Indiana) and Embers (Western Illinois, Eastern Illinois). Projected wins run from 13.1 for Tennessee State to 4.1 for Eastern Illinois.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 760 },
@@ -120,7 +115,7 @@ const ovc20261227: ConferenceSnapshot = {
           </p>
           <p>
             <strong>Southeast Missouri State</strong> was at 32% on Nov. 10 and is
-            down to 1%.
+            now below 1%.
           </p>
         </>
       ),
@@ -134,8 +129,8 @@ const ovc20261227: ConferenceSnapshot = {
         ),
         fig(
           "02-first-place-history.webp", 2442, 1235,
-          "Line chart of each OVC team's chance to finish first, from late October to December 27, with Tennessee State and UT Martin highlighted. Tennessee State opens at 80%, peaks at 81% on October 31 and is at 75.8% now. UT Martin opens at 4%, peaks at 64% on November 28 and is at 33.9% now.",
-          "Chance to finish first, ties included, from late October to today. The gray lines are the other eight teams.",
+          "Line chart of each OVC team's chance to finish first, from late October to December 27, with Tennessee State and UT Martin highlighted. Tennessee State opens at 80%, peaks at 81% on October 31 and is at 78.7% now. UT Martin opens at 4%, peaks at 64% on November 28 and is at 31.5% now.",
+          "Chance to finish first, ties included, from late October to today. The gray lines are the other seven teams.",
           live("standings"),
           { mobile: ["02-first-place-history-mobile.webp", 1121, 1592] },
         ),
@@ -160,9 +155,9 @@ const ovc20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "03-standings-progression.webp", 1074, 1097,
+          "03-standings-progression.webp", 1074, 1012,
           "Grid of team logos showing the projected OVC order on five dates from November 1 to December 27. Tennessee State is 1st now. UT Martin rises from 5th to 2nd; Southeast Missouri State falls from 2nd to 6th.",
-          "Projected order of finish on each date, best (1) to worst (10).",
+          "Projected order of finish on each date, best (1) to worst (9).",
           live("standings"),
           { displayWidth: 640 },
         ),
@@ -176,8 +171,8 @@ const ovc20261227: ConferenceSnapshot = {
         <>
           <p>
             Each team plays eight league opponents at home and on the road. An
-            average OVC team would win 8.7 of 16 games with{" "}
-            <strong>Tennessee State&apos;s</strong> schedule and 7.7 with{" "}
+            average OVC team would win 8.6 of 16 games with{" "}
+            <strong>Tennessee State&apos;s</strong> schedule and 7.6 with{" "}
             <strong>Eastern Illinois&apos;</strong>.
           </p>
           <p>
@@ -189,8 +184,8 @@ const ovc20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "04-schedule-difficulty.webp", 1236, 985,
-          "Table of OVC schedule difficulty: expected wins for an average conference team and games by win-probability bucket. Tennessee State has the easiest schedule at 8.7 expected wins and Little Rock the hardest at 0.0.",
+          "04-schedule-difficulty.webp", 1236, 919,
+          "Table of OVC schedule difficulty: expected wins for an average conference team and games by win-probability bucket. Tennessee State has the easiest schedule at 8.6 expected wins and Eastern Illinois the hardest at 7.6.",
           "Expected wins for an average OVC team playing each schedule, and how many games fall in each win-probability range.",
           live("schedule"),
           { wide: true, displayWidth: 760 },
@@ -220,7 +215,7 @@ const ovc20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "05-twv.webp", 1114, 996,
+          "05-twv.webp", 1114, 926,
           "Table of OVC teams ranked by True Win Value with actual and expected records. Tennessee State 101st nationally at −1.5, UT Martin 239th nationally at −4.9 and Morehead State 265th nationally at −5.5 lead. Western Illinois 352nd nationally at −8.2 is last.",
           "TWV: wins above (or below) what the 50th-rated team would be expected to have against the same schedule. Rank is national.",
           live("twv"),
@@ -231,42 +226,41 @@ const ovc20261227: ConferenceSnapshot = {
     {
       id: "conf-tourney",
       kicker: "OVC tournament",
-      heading: "Tennessee State Is Close to Its High",
+      heading: "Tennessee State Is at Its High",
       body: (
         <>
           <p>
-            <strong>Tennessee State</strong> wins the OVC tournament in 48% of
-            simulations. Its high of 50% came yesterday, and its low was 30% on Nov.
-            11.
+            <strong>Tennessee State</strong> wins the OVC tournament in 58% of
+            simulations, its highest of the season. Its low was 30% on Nov. 11.
           </p>
           <p>
-            <strong>UT Martin</strong> is at 28% after getting as high as 43% on
-            Nov. 27. <strong>SIUE</strong> (7%), <strong>Morehead State</strong>{" "}
-            (5%) and <strong>Lindenwood</strong> (4%) are next.
+            The top eight teams qualify, and the top two seeds start in the
+            semifinals. The projections began using that format on Dec. 27, which is
+            part of why <strong>Tennessee State</strong> is up from 50% the day
+            before.
           </p>
           <p>
-            The simulations also give 5% to <strong>Little Rock</strong>, which
-            plays its league games in the UAC. The other teams&apos; odds would be
-            slightly higher without it.
+            <strong>UT Martin</strong> is at 29% after getting as high as 43% on
+            Nov. 27. <strong>SIUE</strong> (5%), <strong>Morehead State</strong>{" "}
+            (4%) and <strong>Lindenwood</strong> (3%) are next.
           </p>
         </>
       ),
       figures: [
         fig(
           "06-conf-tourney-history.webp", 2443, 1236,
-          "Line chart of each OVC team's chance to win the conference tournament over time, with Tennessee State and UT Martin highlighted. Tennessee State is at 47.9%. UT Martin is at 27.6%.",
+          "Line chart of each OVC team's chance to win the conference tournament over time, with Tennessee State and UT Martin highlighted. Tennessee State is at 57.7%. UT Martin is at 28.7%.",
           <>
             Chance to win the OVC tournament, from late October to today. Other
-            teams as of December 27: <strong>SIUE</strong> 7.2%,{" "}
-            <strong>Little Rock</strong> 5.2%, <strong>Morehead State</strong> 4.8%,{" "}
-            <strong>Lindenwood</strong> 3.8%,{" "}
-            <strong>Southeast Missouri State</strong> 2.2%,{" "}
-            <strong>Southern Indiana</strong> 0.8%,{" "}
-            <strong>Western Illinois</strong> 0.4% and{" "}
-            <strong>Eastern Illinois</strong> 0.1%.
+            teams as of December 27: <strong>SIUE</strong> 5.0%,{" "}
+            <strong>Morehead State</strong> 3.6%, <strong>Lindenwood</strong> 2.5%,{" "}
+            <strong>Southeast Missouri State</strong> 1.8%,{" "}
+            <strong>Southern Indiana</strong> 0.5% and{" "}
+            <strong>Western Illinois</strong> 0.2%.{" "}
+            <strong>Eastern Illinois</strong> is at 0.0%.
           </>,
           live("conf-tourney"),
-          { mobile: ["06-conf-tourney-history-mobile.webp", 1121, 1593] },
+          { mobile: ["06-conf-tourney-history-mobile.webp", 1123, 1593] },
         ),
       ],
     },
@@ -277,19 +271,19 @@ const ovc20261227: ConferenceSnapshot = {
       body: (
         <>
           <p>
-            The OVC gets one bid in every simulation. Its champion is a 16-seed 48%
-            of the time, a 15-seed 46% and a 14-seed 6%.
+            The OVC gets one bid in every simulation. Its champion is a 15-seed 52%
+            of the time, a 16-seed 40% and a 14-seed 8%.
           </p>
           <p>
-            <strong>Tennessee State</strong> averages a 15.1 seed when it makes the
-            field and <strong>UT Martin</strong> a 15.5. Every other team is a 16.
+            <strong>Tennessee State</strong> averages a 15.0 seed when it makes the
+            field and <strong>UT Martin</strong> a 15.5. Anyone else would be a 16.
           </p>
         </>
       ),
       figures: [
         fig(
-          "07-seed.webp", 2363, 1038,
-          "Table of OVC NCAA tournament seed probabilities, bid chances and bid type for each team. Chance to make the field: Tennessee State 48%, UT Martin 28%, SIUE 7%, Little Rock 5% and Morehead State 5%.",
+          "07-seed.webp", 2363, 968,
+          "Table of OVC NCAA tournament seed probabilities, bid chances and bid type for each team. Chance to make the field: Tennessee State 58%, UT Martin 29%, SIUE 5%, Morehead State 4% and Lindenwood 2%.",
           "Chance of each seed line, chance to make the field, and how the bid comes (automatic or at-large).",
           live("seed"),
           { wide: true },
@@ -313,7 +307,7 @@ const ovc20261227: ConferenceSnapshot = {
             <strong>UT Martin</strong> is at 20%.
           </p>
           <p>
-            Nobody else is above 11%. The median OVC team is at 8.4%, 26th of 32
+            Nobody else is above 11%. The median OVC team is at 7.8%, 26th of 32
             conferences and between the Big South and Patriot League.{" "}
             <strong>Eastern Illinois</strong> is lowest at 3%.
           </p>
@@ -332,17 +326,16 @@ const ovc20261227: ConferenceSnapshot = {
     {
       id: "non-conference",
       kicker: "Non-conference results",
-      heading: "Even Outside the Power Five, With Help",
+      heading: "Just Above .500 Outside the Power Five, With Help",
       body: (
         <>
           <p>
-            The OVC is 60-83 (42%) in non-conference games, 24th of 32 conferences.
-            Thirty-three of the wins came against teams from outside Division I,
-            more than half the total. <strong>Little Rock&apos;s</strong> 5-9 record
-            is part of that 60-83.
+            The OVC is 55-74 (43%) in non-conference games, 24th of 32 conferences.
+            Thirty-one of the wins came against teams from outside Division I, more
+            than half the total.
           </p>
           <p>
-            It is 0-23 against the power five, including 0-8 against both the Big
+            It is 0-22 against the power five, including 0-8 against both the Big
             Ten and SEC.
           </p>
           <p>
@@ -355,8 +348,8 @@ const ovc20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "10-nonconf.webp", 2196, 3256,
-          "Table of non-conference results by conference, expanded to show each OVC team. The OVC is 0-23 against power conferences and 60-60 (50%) against everyone else, with an average TWV of −5.68.",
+          "10-nonconf.webp", 2196, 3184,
+          "Table of non-conference results by conference, expanded to show each OVC team. The OVC is 0-22 against power conferences and 55-52 (51%) against everyone else, with an average TWV of −5.60.",
           "Non-conference results against power and non-power opponents, OVC expanded by team. Games against other OVC teams excluded.",
           "/basketball/conf-data/",
           { wide: true },
@@ -369,7 +362,7 @@ const ovc20261227: ConferenceSnapshot = {
       heading: "UT Martin Has Half of the Best Wins",
       figures: [
         fig(
-          "11a-best-wins.webp", 1360, 1016,
+          "11a-best-wins.webp", 1327, 1018,
           "Table of the OVC's ten best wins this season, led by UT Martin's 82-65 road win over Arkansas State",
           "Wins where the 50th-rated team would have had the lowest chance of winning.",
           "/basketball/season-info/",
@@ -387,7 +380,7 @@ const ovc20261227: ConferenceSnapshot = {
           },
         ),
         fig(
-          "11b-upsets.webp", 1301, 1017,
+          "11b-upsets.webp", 1301, 1020,
           "Table of the OVC's ten biggest upsets this season, led by Southern Indiana's 65-64 road win over Indiana State",
           "Wins where the team itself had the lowest chance of winning.",
           "/basketball/season-info/",
@@ -408,7 +401,7 @@ const ovc20261227: ConferenceSnapshot = {
           },
         ),
         fig(
-          "11c-worst-losses.webp", 1406, 1015,
+          "11c-worst-losses.webp", 1374, 1010,
           "Table of the OVC's ten worst losses this season, led by Lindenwood's 63-60 neutral-site loss to New Haven",
           "Losses where the 50th-rated team would have had the best chance of winning.",
           "/basketball/season-info/",
