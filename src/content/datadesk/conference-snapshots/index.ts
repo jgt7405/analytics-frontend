@@ -81,6 +81,22 @@ export function publishedSnapshots(): ConferenceSnapshot[] {
   return CONFERENCE_SNAPSHOTS.filter((s) => !s.draft).sort((a, b) => b.date.localeCompare(a.date));
 }
 
+const POWER_CONFERENCES = new Set(["ACC", "Big 12", "Big East", "Big Ten", "SEC"]);
+
+/**
+ * Published articles in the /datadesk/ list's order: power conferences newest
+ * first, the other conferences A to Z. The group with the newest article leads.
+ */
+export function listedSnapshots(): ConferenceSnapshot[] {
+  const newestFirst = publishedSnapshots();
+  const isPower = (s: ConferenceSnapshot) => POWER_CONFERENCES.has(s.conference);
+  const power = newestFirst.filter(isPower);
+  const others = newestFirst
+    .filter((s) => !isPower(s))
+    .sort((a, b) => a.conference.localeCompare(b.conference, "en"));
+  return newestFirst[0] === power[0] ? [...power, ...others] : [...others, ...power];
+}
+
 /** A conference's newest published snapshot (display name), if it has one. */
 export function latestConferenceSnapshot(
   sport: ConferenceSnapshot["sport"],

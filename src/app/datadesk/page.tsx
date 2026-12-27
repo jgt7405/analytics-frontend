@@ -8,19 +8,21 @@ import JsonLd, { SITE_URL } from "@/components/seo/JsonLd";
 import {
   DATADESK_PATH,
   conferenceSnapshotPath,
+  listedSnapshots,
   publishedSnapshots,
 } from "@/content/datadesk/conference-snapshots";
 import { conferenceLogoPath } from "@/lib/display-names";
 
-// Every published DataDesk article, newest first (drafts are left out).
+// Every published DataDesk article (drafts are left out).
 // Static: the list changes only when an article is added.
 
 const TITLE = "DataDesk: College Basketball Conference Snapshots";
 const DESCRIPTION =
   "In-depth looks at college basketball's conferences: projected wins, title races, NCAA tournament seeds and bids, and the best and worst results, in charts.";
 
-const snapshots = publishedSnapshots();
-const image = snapshots[0]?.sections[0]?.figures[0]?.src ?? "/og-image.png";
+const snapshots = listedSnapshots();
+// The share image comes from the newest article.
+const image = publishedSnapshots()[0]?.sections[0]?.figures[0]?.src ?? "/og-image.png";
 
 export const metadata: Metadata = {
   title: TITLE,
