@@ -29,6 +29,7 @@ import missouriValley20261227 from "./missouri-valley-2026-12-27";
 import mountainWest20261227 from "./mountain-west-2026-12-27";
 import nec20261227 from "./nec-2026-12-27";
 import ovc20261227 from "./ovc-2026-12-27";
+import pac1220261227 from "./pac-12-2026-12-27";
 import patriotLeague20261227 from "./patriot-league-2026-12-27";
 import socon20261227 from "./socon-2026-12-27";
 import southland20261227 from "./southland-2026-12-27";
@@ -69,6 +70,7 @@ export const CONFERENCE_SNAPSHOTS: readonly ConferenceSnapshot[] = [
   sunBelt20261227,
   wcc20261227,
   uac20261227,
+  pac1220261227,
 ];
 
 /** The page that lists every published article. */
