@@ -112,8 +112,8 @@ const conferenceUsa20261227: ConferenceSnapshot = {
           </p>
           <p>
             <strong>Liberty</strong> fell to 7% on Nov. 27 but has worked back to
-            21%. <strong>Kennesaw State</strong> has been the steadiest of the
-            group, opening at 12% and sitting at 14% now.
+            21%. <strong>Kennesaw State</strong> hit its low the same day, at 4%,
+            and is up to 14%.
           </p>
         </>
       ),

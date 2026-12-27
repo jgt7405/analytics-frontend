@@ -27,7 +27,7 @@ const caa20261227: ConferenceSnapshot = {
   conferenceSlug: "caa",
   date: "2026-12-27",
   title: "UNCW Is Pulling Away, and Five Teams Are Chasing Second",
-  dek: "UNCW is 12-1 and at a season high to finish first. Charleston was nearly even with the Seahawks in mid-November and Towson was closing in last week, but both have fallen back.",
+  dek: "UNCW is 12-1 and at a season high to finish first. Charleston was nearly even with the Seahawks in mid-November and Towson was closing in 10 days ago, but both have fallen back.",
   description:
     "Where every CAA basketball team stands on December 27, 2026, before league play starts, and where 1,000 simulated seasons say they're headed: projected wins, standings, schedule difficulty, TWV, conference tournament odds, NCAA seeds, and the season's best wins and worst losses.",
   teams: [
@@ -97,7 +97,7 @@ const caa20261227: ConferenceSnapshot = {
     {
       id: "rankings-history",
       kicker: "Projected finish over time",
-      heading: "Charleston Caught Up, Then Lost Three Times in Three Weeks",
+      heading: "Charleston Caught Up, Then Lost Four Times in Three Weeks",
       body: (
         <>
           <p>
@@ -108,9 +108,9 @@ const caa20261227: ConferenceSnapshot = {
           </p>
           <p>
             Then <strong>Charleston</strong> lost at Drake, at Charlotte and at home
-            to Davidson. Each loss cost about 10 points, and the{" "}
-            <strong>Cougars</strong> were down to 19% by Dec. 7. They&apos;re at 12%
-            now.
+            to Davidson. Each loss cost about 10 points, there was a loss to UTEP in
+            between, and the <strong>Cougars</strong> were down to 19% by Dec. 7.
+            They&apos;re at 12% now.
           </p>
           <p>
             <strong>Towson</strong> had its turn next. The <strong>Tigers</strong>{" "}
