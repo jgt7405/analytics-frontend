@@ -69,7 +69,7 @@ const bigWest20261227: ConferenceSnapshot = {
             games. Nobody else is above 12.9.
           </p>
           <p>
-            Four teams are Paddling Out behind them:{" "}
+            Four teams have a Partial Ocean View:{" "}
             <strong>Cal State Fullerton</strong> (12.9), <strong>CSUN</strong>{" "}
             (12.2), <strong>Utah Valley</strong> (11.4) and{" "}
             <strong>Cal State Bakersfield</strong> (10.8). They have a combined 3%
@@ -79,14 +79,14 @@ const bigWest20261227: ConferenceSnapshot = {
             <strong>Cal Poly</strong>, <strong>Long Beach State</strong>,{" "}
             <strong>Sacramento State</strong> and <strong>UC San Diego</strong> are
             between 8.4 and 9.3 wins. <strong>California Baptist</strong> (7.7) and{" "}
-            <strong>UC Riverside</strong> (6.9) are at the bottom.
+            <strong>UC Riverside</strong> (6.9) are living the Van Life.
           </p>
         </>
       ),
       figures: [
         fig(
           "01-wins-tiers.webp", 1651, 1142,
-          "Box-and-whisker chart of projected Big West conference wins, with teams boxed into four tiers: Riding the Wave (UC Santa Barbara, UC Irvine), Paddling Out (Cal State Fullerton, CSUN, Utah Valley, Cal State Bakersfield), Treading Water (Cal Poly, Long Beach State, Sacramento State, UC San Diego) and Wiped Out (California Baptist, UC Riverside). Projected wins run from 17.5 for UC Santa Barbara to 6.9 for UC Riverside.",
+          "Box-and-whisker chart of projected Big West conference wins, with teams boxed into four tiers: Beachfront (UC Santa Barbara, UC Irvine), Partial Ocean View (Cal State Fullerton, CSUN, Utah Valley, Cal State Bakersfield), Five Roommates (Cal Poly, Long Beach State, Sacramento State, UC San Diego) and Van Life (California Baptist, UC Riverside). Projected wins run from 17.5 for UC Santa Barbara to 6.9 for UC Riverside.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 825 },
@@ -121,8 +121,8 @@ const bigWest20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2349, 1236,
-          "Line chart of each Big West team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Riding the Wave (UC Santa Barbara, UC Irvine), Paddling Out (Cal State Fullerton, CSUN, Utah Valley, Cal State Bakersfield), Treading Water (Cal Poly, Long Beach State, Sacramento State, UC San Diego) and Wiped Out (California Baptist, UC Riverside)",
+          "02-rankings-tiers.webp", 2391, 1236,
+          "Line chart of each Big West team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Beachfront (UC Santa Barbara, UC Irvine), Partial Ocean View (Cal State Fullerton, CSUN, Utah Valley, Cal State Bakersfield), Five Roommates (Cal Poly, Long Beach State, Sacramento State, UC San Diego) and Van Life (California Baptist, UC Riverside)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },
@@ -387,7 +387,7 @@ const bigWest20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "10-nonconf.webp", 2196, 3399,
+          "10-nonconf.webp", 2196, 3400,
           "Table of non-conference results by conference, expanded to show each Big West team. The Big West is 1-12 against power conferences and 59-46 (56%) against everyone else, with an average TWV of −3.07.",
           "Non-conference results against power and non-power opponents, Big West expanded by team. Games against other Big West teams excluded.",
           "/basketball/conf-data/",

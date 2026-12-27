@@ -71,10 +71,11 @@ const american20261227: ConferenceSnapshot = {
             <strong>South Florida</strong> (11.0) and <strong>Charlotte</strong>{" "}
             (10.9) are the outside threats, at 6% and 5% to finish first. Below
             them, <strong>Temple</strong>, <strong>North Texas</strong> and{" "}
-            <strong>Rice</strong> are packed between 8.2 and 9.3 wins.
+            <strong>Rice</strong> are in the Middle Seat, packed between 8.2 and 9.3
+            wins.
           </p>
           <p>
-            Four teams on Standby follow, from <strong>Florida Atlantic</strong>{" "}
+            Four Overbooked teams follow, from <strong>Florida Atlantic</strong>{" "}
             (6.9) to <strong>East Carolina</strong> (5.2). <strong>UTSA</strong> is
             alone at the bottom with 3.5 projected wins.
           </p>
@@ -83,7 +84,7 @@ const american20261227: ConferenceSnapshot = {
       figures: [
         fig(
           "01-wins-tiers.webp", 1780, 1144,
-          "Box-and-whisker chart of projected American conference wins, with teams boxed into six tiers: First Class (Memphis, Wichita State), Business (Tulsa), Exit Row (South Florida, Charlotte), Economy (Temple, North Texas, Rice), Standby (Florida Atlantic, Tulane, UAB, East Carolina) and Grounded (UTSA). Projected wins run from 13.9 for Memphis to 3.5 for UTSA.",
+          "Box-and-whisker chart of projected American conference wins, with teams boxed into six tiers: Private Jet (Memphis, Wichita State), Upgraded (Tulsa), Extra Legroom (South Florida, Charlotte), Middle Seat (Temple, North Texas, Rice), Overbooked (Florida Atlantic, Tulane, UAB, East Carolina) and Lost Bag (UTSA). Projected wins run from 13.9 for Memphis to 3.5 for UTSA.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { wide: true },
@@ -117,8 +118,8 @@ const american20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2297, 1236,
-          "Line chart of each American team's projected average finish from late October to December 27, with the same six tiers labeled at the right: First Class (Memphis, Wichita State), Business (Tulsa), Exit Row (South Florida, Charlotte), Economy (Temple, North Texas, Rice), Standby (Florida Atlantic, Tulane, UAB, East Carolina) and Grounded (UTSA)",
+          "02-rankings-tiers.webp", 2341, 1236,
+          "Line chart of each American team's projected average finish from late October to December 27, with the same six tiers labeled at the right: Private Jet (Memphis, Wichita State), Upgraded (Tulsa), Extra Legroom (South Florida, Charlotte), Middle Seat (Temple, North Texas, Rice), Overbooked (Florida Atlantic, Tulane, UAB, East Carolina) and Lost Bag (UTSA)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },

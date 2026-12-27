@@ -59,7 +59,7 @@ const mountainWest20261227: ConferenceSnapshot = {
     {
       id: "wins",
       kicker: "Projected conference wins",
-      heading: "Three High Rollers, With Grand Canyon Out Front",
+      heading: "Three Teams Playing With House Money",
       body: (
         <>
           <p>
@@ -70,18 +70,18 @@ const mountainWest20261227: ConferenceSnapshot = {
           <p>
             <strong>UNLV</strong> (9.3) rounds out the top half.{" "}
             <strong>San José State</strong> (7.5), <strong>Hawai&apos;i</strong> and{" "}
-            <strong>UTEP</strong> (6.7 each) are in the Breaking Even tier.
+            <strong>UTEP</strong> (6.7 each) are in the One More Hand tier.
           </p>
           <p>
             <strong>UC Davis</strong> (5.1) and <strong>Air Force</strong> (3.1) are
-            at the bottom.
+            on the Bus Home.
           </p>
         </>
       ),
       figures: [
         fig(
           "01-wins-tiers.webp", 1390, 1142,
-          "Box-and-whisker chart of projected Mountain West conference wins, with teams boxed into four tiers: High Rollers (Grand Canyon, Nevada, New Mexico), In the Black (Wyoming, UNLV), Breaking Even (San José State, Hawai'i, UTEP) and In the Red (UC Davis, Air Force). Projected wins run from 14.6 for Grand Canyon to 3.1 for Air Force.",
+          "Box-and-whisker chart of projected Mountain West conference wins, with teams boxed into four tiers: House Money (Grand Canyon, Nevada, New Mexico), Card Counters (Wyoming, UNLV), One More Hand (San José State, Hawai'i, UTEP) and Bus Home (UC Davis, Air Force). Projected wins run from 14.6 for Grand Canyon to 3.1 for Air Force.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 760 },
@@ -114,8 +114,8 @@ const mountainWest20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2331, 1236,
-          "Line chart of each Mountain West team's projected average finish from late October to December 27, with the same four tiers labeled at the right: High Rollers (Grand Canyon, Nevada, New Mexico), In the Black (Wyoming, UNLV), Breaking Even (San José State, Hawai'i, UTEP) and In the Red (UC Davis, Air Force)",
+          "02-rankings-tiers.webp", 2339, 1236,
+          "Line chart of each Mountain West team's projected average finish from late October to December 27, with the same four tiers labeled at the right: House Money (Grand Canyon, Nevada, New Mexico), Card Counters (Wyoming, UNLV), One More Hand (San José State, Hawai'i, UTEP) and Bus Home (UC Davis, Air Force)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },

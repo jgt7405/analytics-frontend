@@ -21,11 +21,11 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 13 teams.
   tiers: [
-    { label: "First Class", count: 2, color: "#071D43" },
-    { label: "Business", count: 1, color: "#071D43" },
-    { label: "Exit Row", count: 2, color: "#007F98" },
-    { label: "Economy", count: 3, color: "#007F98" },
-    { label: "Standby", count: 4, color: "#6B7280" },
-    { label: "Grounded", count: 1, color: "#6B7280" },
+    { label: "Private Jet", count: 2, color: "#071D43" },
+    { label: "Upgraded", count: 1, color: "#071D43" },
+    { label: "Extra Legroom", count: 2, color: "#007F98" },
+    { label: "Middle Seat", count: 3, color: "#007F98" },
+    { label: "Overbooked", count: 4, color: "#6B7280" },
+    { label: "Lost Bag", count: 1, color: "#6B7280" },
   ],
 };

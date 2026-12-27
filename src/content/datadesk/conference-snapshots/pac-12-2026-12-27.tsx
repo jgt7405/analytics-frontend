@@ -67,21 +67,21 @@ const pac1220261227: ConferenceSnapshot = {
             <strong>San Diego State</strong> is third at 10.6.
           </p>
           <p>
-            There&apos;s a gap of almost three games to the Undercard, where{" "}
-            <strong>Oregon State</strong> (7.8), <strong>Texas State</strong> (7.7)
-            and <strong>Boise State</strong> (7.5) are nearly even.{" "}
+            There&apos;s a gap of almost three games to the Shared Custody tier,
+            where <strong>Oregon State</strong> (7.8), <strong>Texas State</strong>{" "}
+            (7.7) and <strong>Boise State</strong> (7.5) are nearly even.{" "}
             <strong>Colorado State</strong> is at 6.3.
           </p>
           <p>
             <strong>Washington State</strong> (3.2) and{" "}
-            <strong>Fresno State</strong> (2.8) are at the bottom.
+            <strong>Fresno State</strong> (2.8) are sleeping On the Couch.
           </p>
         </>
       ),
       figures: [
         fig(
           "01-wins-tiers.webp", 1260, 1142,
-          "Box-and-whisker chart of projected Pac-12 conference wins, with teams boxed into four tiers: Main Event (Gonzaga, Utah State), Co-Main (San Diego State), Undercard (Oregon State, Texas State, Boise State, Colorado State) and Knocked Out (Washington State, Fresno State). Projected wins run from 13.1 for Gonzaga to 2.8 for Fresno State.",
+          "Box-and-whisker chart of projected Pac-12 conference wins, with teams boxed into four tiers: Got the House (Gonzaga, Utah State), Alimony (San Diego State), Shared Custody (Oregon State, Texas State, Boise State, Colorado State) and On the Couch (Washington State, Fresno State). Projected wins run from 13.1 for Gonzaga to 2.8 for Fresno State.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 760 },
@@ -113,8 +113,8 @@ const pac1220261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2311, 1236,
-          "Line chart of each Pac-12 team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Main Event (Gonzaga, Utah State), Co-Main (San Diego State), Undercard (Oregon State, Texas State, Boise State, Colorado State) and Knocked Out (Washington State, Fresno State)",
+          "02-rankings-tiers.webp", 2353, 1236,
+          "Line chart of each Pac-12 team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Got the House (Gonzaga, Utah State), Alimony (San Diego State), Shared Custody (Oregon State, Texas State, Boise State, Colorado State) and On the Couch (Washington State, Fresno State)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },

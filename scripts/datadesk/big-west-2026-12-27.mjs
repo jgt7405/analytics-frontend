@@ -22,9 +22,9 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 12 teams.
   tiers: [
-    { label: "Riding the Wave", count: 2, color: "#071D43" },
-    { label: "Paddling Out", count: 4, color: "#007F98" },
-    { label: "Treading Water", count: 4, color: "#007F98" },
-    { label: "Wiped Out", count: 2, color: "#6B7280" },
+    { label: "Beachfront", count: 2, color: "#071D43" },
+    { label: "Partial Ocean View", count: 4, color: "#007F98" },
+    { label: "Five Roommates", count: 4, color: "#007F98" },
+    { label: "Van Life", count: 2, color: "#6B7280" },
   ],
 };

@@ -60,7 +60,7 @@ const sunBelt20261227: ConferenceSnapshot = {
     {
       id: "wins",
       kicker: "Projected conference wins",
-      heading: "Four Black Belts Within a Game and a Half",
+      heading: "Four Teams Buckled Up Within a Game and a Half",
       body: (
         <>
           <p>
@@ -71,22 +71,22 @@ const sunBelt20261227: ConferenceSnapshot = {
           </p>
           <p>
             <strong>Marshall</strong> (10.7) and <strong>Louisiana Tech</strong>{" "}
-            (10.6) are close behind as the Brown Belts.{" "}
-            <strong>Georgia State</strong> (9.2), <strong>Coastal Carolina</strong>{" "}
-            (9.0) and <strong>Louisiana</strong> (7.9) are in the middle.
+            (10.6) needed an Extra Notch. <strong>Georgia State</strong> (9.2),{" "}
+            <strong>Coastal Carolina</strong> (9.0) and <strong>Louisiana</strong>{" "}
+            (7.9) are in the middle.
           </p>
           <p>
             <strong>Troy</strong> (7.1), <strong>South Alabama</strong> (6.8) and{" "}
             <strong>Southern Miss</strong> (6.3) are next, and{" "}
             <strong>UL Monroe</strong> (4.3) and <strong>Georgia Southern</strong>{" "}
-            (3.9) are the White Belts.
+            (3.9) got caught with their Pants Down.
           </p>
         </>
       ),
       figures: [
         fig(
           "01-wins-tiers.webp", 1910, 1142,
-          "Box-and-whisker chart of projected Sun Belt conference wins, with teams boxed into five tiers: Black Belts (James Madison, Arkansas State, Old Dominion, Appalachian State), Brown Belts (Marshall, Louisiana Tech), Green Belts (Georgia State, Coastal Carolina, Louisiana), Yellow Belts (Troy, South Alabama, Southern Miss) and White Belts (UL Monroe, Georgia Southern). Projected wins run from 13.4 for James Madison to 3.9 for Georgia Southern.",
+          "Box-and-whisker chart of projected Sun Belt conference wins, with teams boxed into five tiers: Buckled Up (James Madison, Arkansas State, Old Dominion, Appalachian State), Extra Notch (Marshall, Louisiana Tech), Sagging (Georgia State, Coastal Carolina, Louisiana), Plumber's Crack (Troy, South Alabama, Southern Miss) and Pants Down (UL Monroe, Georgia Southern). Projected wins run from 13.4 for James Madison to 3.9 for Georgia Southern.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { wide: true },
@@ -119,8 +119,8 @@ const sunBelt20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2315, 1236,
-          "Line chart of each Sun Belt team's projected average finish from late October to December 27, with the same five tiers labeled at the right: Black Belts (James Madison, Arkansas State, Old Dominion, Appalachian State), Brown Belts (Marshall, Louisiana Tech), Green Belts (Georgia State, Coastal Carolina, Louisiana), Yellow Belts (Troy, South Alabama, Southern Miss) and White Belts (UL Monroe, Georgia Southern)",
+          "02-rankings-tiers.webp", 2359, 1236,
+          "Line chart of each Sun Belt team's projected average finish from late October to December 27, with the same five tiers labeled at the right: Buckled Up (James Madison, Arkansas State, Old Dominion, Appalachian State), Extra Notch (Marshall, Louisiana Tech), Sagging (Georgia State, Coastal Carolina, Louisiana), Plumber's Crack (Troy, South Alabama, Southern Miss) and Pants Down (UL Monroe, Georgia Southern)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },
@@ -368,7 +368,7 @@ const sunBelt20261227: ConferenceSnapshot = {
       body: (
         <>
           <p>
-            The Sun Belt is 91-84 (52%) in non-conference games, 17th of 32
+            The Sun Belt is 91-84 (52%) in non-conference games, 16th of 32
             conferences. Twenty-five of the wins came against teams from outside
             Division I.
           </p>

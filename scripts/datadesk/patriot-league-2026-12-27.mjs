@@ -23,8 +23,8 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 10 teams.
   tiers: [
-    { label: "Founding Fathers", count: 3, color: "#071D43" },
-    { label: "Minutemen", count: 3, color: "#007F98" },
-    { label: "Redcoats", count: 4, color: "#6B7280" },
+    { label: "John Hancocks", count: 3, color: "#071D43" },
+    { label: "Tea Tossers", count: 3, color: "#007F98" },
+    { label: "Overtaxed", count: 4, color: "#6B7280" },
   ],
 };

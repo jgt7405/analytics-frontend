@@ -23,8 +23,8 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 9 teams.
   tiers: [
-    { label: "Star", count: 1, color: "#071D43" },
-    { label: "Supporting Cast", count: 5, color: "#007F98" },
-    { label: "Extras", count: 3, color: "#6B7280" },
+    { label: "A-Lister", count: 1, color: "#071D43" },
+    { label: "Straight to Streaming", count: 5, color: "#007F98" },
+    { label: "Cut in Editing", count: 3, color: "#6B7280" },
   ],
 };

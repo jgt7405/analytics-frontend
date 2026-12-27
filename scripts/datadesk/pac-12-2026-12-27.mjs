@@ -21,9 +21,9 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 9 teams.
   tiers: [
-    { label: "Main Event", count: 2, color: "#071D43" },
-    { label: "Co-Main", count: 1, color: "#071D43" },
-    { label: "Undercard", count: 4, color: "#007F98" },
-    { label: "Knocked Out", count: 2, color: "#6B7280" },
+    { label: "Got the House", count: 2, color: "#071D43" },
+    { label: "Alimony", count: 1, color: "#071D43" },
+    { label: "Shared Custody", count: 4, color: "#007F98" },
+    { label: "On the Couch", count: 2, color: "#6B7280" },
   ],
 };

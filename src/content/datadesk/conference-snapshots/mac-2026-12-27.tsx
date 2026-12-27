@@ -71,11 +71,11 @@ const mac20261227: ConferenceSnapshot = {
           <p>
             <strong>Kent State</strong> is third at 14.0 wins and 13%.{" "}
             <strong>Ohio</strong> (12.2) and <strong>Western Michigan</strong>{" "}
-            (12.0) are with the <strong>Golden Flashes</strong> in the Second Shift,
-            but neither is above 2% to finish first.
+            (12.0) are Middle Managers with the <strong>Golden Flashes</strong>, but
+            neither is above 2% to finish first.
           </p>
           <p>
-            Five teams are within about a win of each other in the middle:{" "}
+            Five teams are Stuck in Meetings, within about a win of each other:{" "}
             <strong>Toledo</strong> (10.8), <strong>Eastern Michigan</strong> and{" "}
             <strong>UMass</strong> (10.4 each), <strong>Bowling Green</strong>{" "}
             (10.1) and <strong>Buffalo</strong> (9.5). <strong>Ball State</strong>{" "}
@@ -86,7 +86,7 @@ const mac20261227: ConferenceSnapshot = {
       figures: [
         fig(
           "01-wins-tiers.webp", 1651, 1142,
-          "Box-and-whisker chart of projected MAC conference wins, with teams boxed into four tiers: First Shift (Akron, Miami (OH)), Second Shift (Kent State, Ohio, Western Michigan), Third Shift (Toledo, Eastern Michigan, UMass, Bowling Green, Buffalo) and Off the Clock (Ball State, Central Michigan). Projected wins run from 16.8 for Akron to 4.9 for Central Michigan.",
+          "Box-and-whisker chart of projected MAC conference wins, with teams boxed into four tiers: Corner Office (Akron, Miami (OH)), Middle Managers (Kent State, Ohio, Western Michigan), Stuck in Meetings (Toledo, Eastern Michigan, UMass, Bowling Green, Buffalo) and Pink Slips (Ball State, Central Michigan). Projected wins run from 16.8 for Akron to 4.9 for Central Michigan.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 825 },
@@ -120,8 +120,8 @@ const mac20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2325, 1236,
-          "Line chart of each MAC team's projected average finish from late October to December 27, with the same four tiers labeled at the right: First Shift (Akron, Miami (OH)), Second Shift (Kent State, Ohio, Western Michigan), Third Shift (Toledo, Eastern Michigan, UMass, Bowling Green, Buffalo) and Off the Clock (Ball State, Central Michigan)",
+          "02-rankings-tiers.webp", 2377, 1236,
+          "Line chart of each MAC team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Corner Office (Akron, Miami (OH)), Middle Managers (Kent State, Ohio, Western Michigan), Stuck in Meetings (Toledo, Eastern Michigan, UMass, Bowling Green, Buffalo) and Pink Slips (Ball State, Central Michigan)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },
@@ -381,7 +381,7 @@ const mac20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "10-nonconf.webp", 2196, 3399,
+          "10-nonconf.webp", 2196, 3400,
           "Table of non-conference results by conference, expanded to show each MAC team. The MAC is 0-14 against power conferences and 64-24 (73%) against everyone else, with an average TWV of −1.86.",
           "Non-conference results against power and non-power opponents, MAC expanded by team. Games against other MAC teams excluded.",
           "/basketball/conf-data/",

@@ -23,9 +23,9 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 13 teams.
   tiers: [
-    { label: "High Tide", count: 1, color: "#071D43" },
-    { label: "Rising Tide", count: 5, color: "#007F98" },
-    { label: "Low Tide", count: 4, color: "#007F98" },
-    { label: "Washed Out", count: 3, color: "#6B7280" },
+    { label: "The Host", count: 1, color: "#071D43" },
+    { label: "Life of the Party", count: 5, color: "#007F98" },
+    { label: "Guarding the Chips", count: 4, color: "#007F98" },
+    { label: "Called an Uber", count: 3, color: "#6B7280" },
   ],
 };

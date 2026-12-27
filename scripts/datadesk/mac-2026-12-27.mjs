@@ -22,9 +22,9 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 12 teams.
   tiers: [
-    { label: "First Shift", count: 2, color: "#071D43" },
-    { label: "Second Shift", count: 3, color: "#007F98" },
-    { label: "Third Shift", count: 5, color: "#007F98" },
-    { label: "Off the Clock", count: 2, color: "#6B7280" },
+    { label: "Corner Office", count: 2, color: "#071D43" },
+    { label: "Middle Managers", count: 3, color: "#007F98" },
+    { label: "Stuck in Meetings", count: 5, color: "#007F98" },
+    { label: "Pink Slips", count: 2, color: "#6B7280" },
   ],
 };

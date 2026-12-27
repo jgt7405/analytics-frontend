@@ -64,10 +64,10 @@ const ivyLeague20261227: ConferenceSnapshot = {
       body: (
         <>
           <p>
-            <strong>Penn</strong> is projected to win 9.8 of 14 league games. Four
-            teams are between 7.2 and 8.3: <strong>Princeton</strong> (8.3),{" "}
-            <strong>Columbia</strong> (8.0), <strong>Cornell</strong> (7.4) and{" "}
-            <strong>Yale</strong> (7.2).
+            <strong>Penn</strong> is projected to win 9.8 of 14 league games. The
+            Trust Fund tier has four teams between 7.2 and 8.3:{" "}
+            <strong>Princeton</strong> (8.3), <strong>Columbia</strong> (8.0),{" "}
+            <strong>Cornell</strong> (7.4) and <strong>Yale</strong> (7.2).
           </p>
           <p>
             Any of those four could still win the league. <strong>Princeton</strong>{" "}
@@ -75,16 +75,16 @@ const ivyLeague20261227: ConferenceSnapshot = {
             <strong>Cornell</strong> 14% and <strong>Yale</strong> 10%.
           </p>
           <p>
-            <strong>Harvard</strong> is sixth at 6.2 wins, and{" "}
-            <strong>Dartmouth</strong> (4.8) and <strong>Brown</strong> (4.3) are at
-            the bottom.
+            <strong>Harvard</strong> is on the Waitlist at 6.2 wins, and{" "}
+            <strong>Dartmouth</strong> (4.8) and <strong>Brown</strong> (4.3) are
+            the Safety Schools.
           </p>
         </>
       ),
       figures: [
         fig(
           "01-wins-tiers.webp", 1130, 1142,
-          "Box-and-whisker chart of projected Ivy League conference wins, with teams boxed into four tiers: Dean's List (Penn), Honor Roll (Princeton, Columbia, Cornell, Yale), Exams (Harvard) and Incomplete (Dartmouth, Brown). Projected wins run from 9.8 for Penn to 4.3 for Brown.",
+          "Box-and-whisker chart of projected Ivy League conference wins, with teams boxed into four tiers: Old Money (Penn), Trust Fund (Princeton, Columbia, Cornell, Yale), Waitlist (Harvard) and Safety School (Dartmouth, Brown). Projected wins run from 9.8 for Penn to 4.3 for Brown.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 760 },
@@ -120,8 +120,8 @@ const ivyLeague20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2299, 1236,
-          "Line chart of each Ivy League team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Dean's List (Penn), Honor Roll (Princeton, Columbia, Cornell, Yale), Exams (Harvard) and Incomplete (Dartmouth, Brown)",
+          "02-rankings-tiers.webp", 2335, 1236,
+          "Line chart of each Ivy League team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Old Money (Penn), Trust Fund (Princeton, Columbia, Cornell, Yale), Waitlist (Harvard) and Safety School (Dartmouth, Brown)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },

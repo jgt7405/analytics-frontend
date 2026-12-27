@@ -23,8 +23,8 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 9 teams.
   tiers: [
-    { label: "Double Shot", count: 2, color: "#071D43" },
-    { label: "House Blend", count: 4, color: "#007F98" },
-    { label: "Decaf", count: 3, color: "#6B7280" },
+    { label: "Triple Espresso", count: 2, color: "#071D43" },
+    { label: "Office Drip", count: 4, color: "#007F98" },
+    { label: "Gas Station Coffee", count: 3, color: "#6B7280" },
   ],
 };

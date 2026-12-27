@@ -70,21 +70,22 @@ const bigSouth20261227: ConferenceSnapshot = {
           </p>
           <p>
             <strong>Presbyterian</strong> (9.6), <strong>Radford</strong> (9.1) and{" "}
-            <strong>Longwood</strong> (9.0) are in the Race for Second, separated by
-            about half a win. Each finishes first in fewer than 1% of simulations.
+            <strong>Longwood</strong> (9.0) are Fixin&apos; To chase second,
+            separated by about half a win. Each finishes first in fewer than 1% of
+            simulations.
           </p>
           <p>
             <strong>Winthrop</strong>, <strong>Charleston Southern</strong> and{" "}
-            <strong>UNC Asheville</strong> come next, between 6.3 and 7.3 wins.{" "}
-            <strong>Gardner-Webb</strong> (4.3) and <strong>USC Upstate</strong>{" "}
-            (3.9) are at the bottom.
+            <strong>UNC Asheville</strong> come next, between 6.3 and 7.3 wins. As
+            for <strong>Gardner-Webb</strong> (4.3) and <strong>USC Upstate</strong>{" "}
+            (3.9), Bless Your Heart.
           </p>
         </>
       ),
       figures: [
         fig(
           "01-wins-tiers.webp", 1260, 1142,
-          "Box-and-whisker chart of projected Big South conference wins, with teams boxed into four tiers: Fast Lane (High Point), Race for Second (Presbyterian, Radford, Longwood), Slow Lane (Winthrop, Charleston Southern, UNC Asheville) and Shoulder (Gardner-Webb, USC Upstate). Projected wins run from 15.2 for High Point to 3.9 for USC Upstate.",
+          "Box-and-whisker chart of projected Big South conference wins, with teams boxed into four tiers: Sweet Tea (High Point), Fixin' To (Presbyterian, Radford, Longwood), Might Could (Winthrop, Charleston Southern, UNC Asheville) and Bless Your Heart (Gardner-Webb, USC Upstate). Projected wins run from 15.2 for High Point to 3.9 for USC Upstate.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 760 },
@@ -112,8 +113,8 @@ const bigSouth20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2357, 1236,
-          "Line chart of each Big South team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Fast Lane (High Point), Race for Second (Presbyterian, Radford, Longwood), Slow Lane (Winthrop, Charleston Southern, UNC Asheville) and Shoulder (Gardner-Webb, USC Upstate)",
+          "02-rankings-tiers.webp", 2369, 1236,
+          "Line chart of each Big South team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Sweet Tea (High Point), Fixin' To (Presbyterian, Radford, Longwood), Might Could (Winthrop, Charleston Southern, UNC Asheville) and Bless Your Heart (Gardner-Webb, USC Upstate)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },
@@ -426,8 +427,8 @@ const bigSouth20261227: ConferenceSnapshot = {
       matchups: [matchup("Presbyterian", "Longwood")],
       text: (
         <>
-          An early swing game in the Race for Second. <strong>Longwood</strong> wins
-          57% of the time at home.
+          An early swing game in the chase for second. <strong>Longwood</strong>{" "}
+          wins 57% of the time at home.
         </>
       ),
     },

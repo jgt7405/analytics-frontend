@@ -70,10 +70,11 @@ const southland20261227: ConferenceSnapshot = {
             <strong>Stephen F. Austin</strong> (14.3) are next.
           </p>
           <p>
-            Four more teams are close behind them: <strong>Lamar</strong> (13.3),{" "}
-            <strong>Northwestern State</strong> (12.8),{" "}
-            <strong>Houston Christian</strong> (12.7) and <strong>UTRGV</strong>{" "}
-            (12.3). <strong>Southeastern Louisiana</strong> is by itself at 10.0.
+            Four more teams are Hanging On for Dear Life with them:{" "}
+            <strong>Lamar</strong> (13.3), <strong>Northwestern State</strong>{" "}
+            (12.8), <strong>Houston Christian</strong> (12.7) and{" "}
+            <strong>UTRGV</strong> (12.3). <strong>Southeastern Louisiana</strong>{" "}
+            is by itself at 10.0.
           </p>
           <p>
             <strong>East Texas A&amp;M</strong> (6.3),{" "}
@@ -84,8 +85,8 @@ const southland20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "01-wins-tiers.webp", 1651, 1142,
-          "Box-and-whisker chart of projected Southland conference wins, with teams boxed into four tiers: Champ (McNeese), Still Riding (Texas A&M-Corpus Christi, Stephen F. Austin, Lamar, Northwestern State, Houston Christian, UTRGV), Slipping (Southeastern Louisiana) and Bucked Off (East Texas A&M, Incarnate Word, LSU New Orleans, Nicholls). Projected wins run from 18.9 for McNeese to 5.4 for Nicholls.",
+          "01-wins-tiers.webp", 1651, 1151,
+          "Box-and-whisker chart of projected Southland conference wins, with teams boxed into four tiers: Big Hat (McNeese), Hanging On for Dear Life (Texas A&M-Corpus Christi, Stephen F. Austin, Lamar, Northwestern State, Houston Christian, UTRGV), Thrown (Southeastern Louisiana) and Rodeo Clowns (East Texas A&M, Incarnate Word, LSU New Orleans, Nicholls). Projected wins run from 18.9 for McNeese to 5.4 for Nicholls.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 825 },
@@ -121,8 +122,8 @@ const southland20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2301, 1234,
-          "Line chart of each Southland team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Champ (McNeese), Still Riding (Texas A&M-Corpus Christi, Stephen F. Austin, Lamar, Northwestern State, Houston Christian, UTRGV), Slipping (Southeastern Louisiana) and Bucked Off (East Texas A&M, Incarnate Word, LSU New Orleans, Nicholls)",
+          "02-rankings-tiers.webp", 2459, 1234,
+          "Line chart of each Southland team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Big Hat (McNeese), Hanging On for Dear Life (Texas A&M-Corpus Christi, Stephen F. Austin, Lamar, Northwestern State, Houston Christian, UTRGV), Thrown (Southeastern Louisiana) and Rodeo Clowns (East Texas A&M, Incarnate Word, LSU New Orleans, Nicholls)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },

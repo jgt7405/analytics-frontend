@@ -22,10 +22,10 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 11 teams.
   tiers: [
-    { label: "Summit", count: 1, color: "#071D43" },
-    { label: "Ridge", count: 1, color: "#071D43" },
-    { label: "Base Camp", count: 6, color: "#007F98" },
-    { label: "Foothills", count: 2, color: "#6B7280" },
-    { label: "Canyon", count: 1, color: "#6B7280" },
+    { label: "Glamping", count: 1, color: "#071D43" },
+    { label: "S'mores", count: 1, color: "#071D43" },
+    { label: "Mosquito Bait", count: 6, color: "#007F98" },
+    { label: "Lost the Map", count: 2, color: "#6B7280" },
+    { label: "Eaten", count: 1, color: "#6B7280" },
   ],
 };

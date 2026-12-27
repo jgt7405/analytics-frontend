@@ -21,11 +21,11 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 14 teams.
   tiers: [
-    { label: "Front-Runners", count: 2, color: "#071D43" },
-    { label: "Swing States", count: 2, color: "#071D43" },
-    { label: "Outsider", count: 1, color: "#007F98" },
-    { label: "Too Close to Call", count: 6, color: "#007F98" },
-    { label: "Trailing", count: 2, color: "#6B7280" },
-    { label: "Conceded", count: 1, color: "#6B7280" },
+    { label: "Going Steady", count: 2, color: "#071D43" },
+    { label: "Situationship", count: 2, color: "#071D43" },
+    { label: "Crush", count: 1, color: "#007F98" },
+    { label: "Friend Zone", count: 6, color: "#007F98" },
+    { label: "Left on Read", count: 2, color: "#6B7280" },
+    { label: "Ghosted", count: 1, color: "#6B7280" },
   ],
 };

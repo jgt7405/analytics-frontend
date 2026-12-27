@@ -23,9 +23,9 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 8 teams.
   tiers: [
-    { label: "Dean's List", count: 1, color: "#071D43" },
-    { label: "Honor Roll", count: 4, color: "#071D43" },
-    { label: "Exams", count: 1, color: "#007F98" },
-    { label: "Incomplete", count: 2, color: "#6B7280" },
+    { label: "Old Money", count: 1, color: "#071D43" },
+    { label: "Trust Fund", count: 4, color: "#071D43" },
+    { label: "Waitlist", count: 1, color: "#007F98" },
+    { label: "Safety School", count: 2, color: "#6B7280" },
   ],
 };

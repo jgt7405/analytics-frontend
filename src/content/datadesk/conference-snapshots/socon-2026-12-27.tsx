@@ -68,7 +68,7 @@ const socon20261227: ConferenceSnapshot = {
           </p>
           <p>
             <strong>East Tennessee State</strong> is third at 12.6 and leads the
-            Slow Cooked tier, ahead of <strong>Mercer</strong> (11.2),{" "}
+            Still Simmering tier, ahead of <strong>Mercer</strong> (11.2),{" "}
             <strong>Western Carolina</strong> (10.9) and <strong>Samford</strong>{" "}
             (10.0). The <strong>Buccaneers</strong> are 3-0, but they finish first
             in only 7% of simulations.
@@ -76,14 +76,14 @@ const socon20261227: ConferenceSnapshot = {
           <p>
             <strong>Chattanooga</strong> (8.7), <strong>Wofford</strong> (7.8),{" "}
             <strong>VMI</strong> (6.9) and <strong>UNCG</strong> (6.3) are next.{" "}
-            <strong>The Citadel</strong> is last at 4.5.
+            <strong>The Citadel</strong> is Inedible at 4.5.
           </p>
         </>
       ),
       figures: [
         fig(
           "01-wins-tiers.webp", 1521, 1142,
-          "Box-and-whisker chart of projected SoCon conference wins, with teams boxed into four tiers: Prime Cuts (Tennessee Tech, Furman), Slow Cooked (East Tennessee State, Mercer, Western Carolina, Samford), Leftovers (Chattanooga, Wofford, VMI, UNCG) and Burnt (The Citadel). Projected wins run from 16.5 for Tennessee Tech to 4.5 for The Citadel.",
+          "Box-and-whisker chart of projected SoCon conference wins, with teams boxed into four tiers: Chef's Kiss (Tennessee Tech, Furman), Still Simmering (East Tennessee State, Mercer, Western Carolina, Samford), Microwaved (Chattanooga, Wofford, VMI, UNCG) and Inedible (The Citadel). Projected wins run from 16.5 for Tennessee Tech to 4.5 for The Citadel.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 760 },
@@ -117,8 +117,8 @@ const socon20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2313, 1234,
-          "Line chart of each SoCon team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Prime Cuts (Tennessee Tech, Furman), Slow Cooked (East Tennessee State, Mercer, Western Carolina, Samford), Leftovers (Chattanooga, Wofford, VMI, UNCG) and Burnt (The Citadel)",
+          "02-rankings-tiers.webp", 2351, 1234,
+          "Line chart of each SoCon team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Chef's Kiss (Tennessee Tech, Furman), Still Simmering (East Tennessee State, Mercer, Western Carolina, Samford), Microwaved (Chattanooga, Wofford, VMI, UNCG) and Inedible (The Citadel)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },

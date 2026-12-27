@@ -23,9 +23,9 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 12 teams.
   tiers: [
-    { label: "End Zone", count: 1, color: "#071D43" },
-    { label: "Red Zone", count: 5, color: "#007F98" },
-    { label: "Midfield", count: 3, color: "#007F98" },
-    { label: "Punting", count: 3, color: "#6B7280" },
+    { label: "Spiked It", count: 1, color: "#071D43" },
+    { label: "Goal to Go", count: 5, color: "#007F98" },
+    { label: "Fourth and Long", count: 3, color: "#007F98" },
+    { label: "Fumbled Snap", count: 3, color: "#6B7280" },
   ],
 };

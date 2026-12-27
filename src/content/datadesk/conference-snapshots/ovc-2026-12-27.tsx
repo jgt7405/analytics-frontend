@@ -70,7 +70,7 @@ const ovc20261227: ConferenceSnapshot = {
             third at 8.8.
           </p>
           <p>
-            Five teams are in the Slow Burn tier, from <strong>SIUE</strong> to{" "}
+            Five teams are Second Cousins, from <strong>SIUE</strong> to{" "}
             <strong>Southern Indiana</strong> (6.5). <strong>Morehead State</strong>{" "}
             (8.3), <strong>Lindenwood</strong> (7.7) and{" "}
             <strong>Southeast Missouri State</strong> (7.2) are in between, and none
@@ -78,14 +78,14 @@ const ovc20261227: ConferenceSnapshot = {
           </p>
           <p>
             <strong>Western Illinois</strong> (4.8) and{" "}
-            <strong>Eastern Illinois</strong> (4.1) are at the bottom.
+            <strong>Eastern Illinois</strong> (4.1) are at the Kids&apos; Table.
           </p>
         </>
       ),
       figures: [
         fig(
           "01-wins-tiers.webp", 1260, 1142,
-          "Box-and-whisker chart of projected OVC conference wins, with teams boxed into three tiers: Roaring Fire (Tennessee State, UT Martin), Slow Burn (SIUE, Morehead State, Lindenwood, Southeast Missouri State, Southern Indiana) and Embers (Western Illinois, Eastern Illinois). Projected wins run from 13.1 for Tennessee State to 4.1 for Eastern Illinois.",
+          "Box-and-whisker chart of projected OVC conference wins, with teams boxed into three tiers: Favorite Kids (Tennessee State, UT Martin), Second Cousins (SIUE, Morehead State, Lindenwood, Southeast Missouri State, Southern Indiana) and Kids' Table (Western Illinois, Eastern Illinois). Projected wins run from 13.1 for Tennessee State to 4.1 for Eastern Illinois.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 760 },
@@ -121,8 +121,8 @@ const ovc20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2309, 1236,
-          "Line chart of each OVC team's projected average finish from late October to December 27, with the same three tiers labeled at the right: Roaring Fire (Tennessee State, UT Martin), Slow Burn (SIUE, Morehead State, Lindenwood, Southeast Missouri State, Southern Indiana) and Embers (Western Illinois, Eastern Illinois)",
+          "02-rankings-tiers.webp", 2349, 1236,
+          "Line chart of each OVC team's projected average finish from late October to December 27, with the same three tiers labeled at the right: Favorite Kids (Tennessee State, UT Martin), Second Cousins (SIUE, Morehead State, Lindenwood, Southeast Missouri State, Southern Indiana) and Kids' Table (Western Illinois, Eastern Illinois)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },

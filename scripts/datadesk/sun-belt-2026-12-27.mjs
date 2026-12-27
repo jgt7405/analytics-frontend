@@ -22,10 +22,10 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 14 teams.
   tiers: [
-    { label: "Black Belts", count: 4, color: "#071D43" },
-    { label: "Brown Belts", count: 2, color: "#007F98" },
-    { label: "Green Belts", count: 3, color: "#007F98" },
-    { label: "Yellow Belts", count: 3, color: "#6B7280" },
-    { label: "White Belts", count: 2, color: "#6B7280" },
+    { label: "Buckled Up", count: 4, color: "#071D43" },
+    { label: "Extra Notch", count: 2, color: "#007F98" },
+    { label: "Sagging", count: 3, color: "#007F98" },
+    { label: "Plumber's Crack", count: 3, color: "#6B7280" },
+    { label: "Pants Down", count: 2, color: "#6B7280" },
   ],
 };

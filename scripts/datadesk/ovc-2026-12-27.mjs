@@ -23,8 +23,8 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 9 teams.
   tiers: [
-    { label: "Roaring Fire", count: 2, color: "#071D43" },
-    { label: "Slow Burn", count: 5, color: "#007F98" },
-    { label: "Embers", count: 2, color: "#6B7280" },
+    { label: "Favorite Kids", count: 2, color: "#071D43" },
+    { label: "Second Cousins", count: 5, color: "#007F98" },
+    { label: "Kids' Table", count: 2, color: "#6B7280" },
   ],
 };

@@ -70,7 +70,7 @@ const patriotLeague20261227: ConferenceSnapshot = {
             included.
           </p>
           <p>
-            <strong>Lehigh</strong> is a distant fourth at 9.9, followed by{" "}
+            <strong>Lehigh</strong> leads the Tea Tossers at 9.9, followed by{" "}
             <strong>Lafayette</strong> (9.1) and <strong>Bucknell</strong> (8.1).
           </p>
           <p>
@@ -84,7 +84,7 @@ const patriotLeague20261227: ConferenceSnapshot = {
       figures: [
         fig(
           "01-wins-tiers.webp", 1390, 1142,
-          "Box-and-whisker chart of projected Patriot League conference wins, with teams boxed into three tiers: Founding Fathers (American, Boston University, Colgate), Minutemen (Lehigh, Lafayette, Bucknell) and Redcoats (Army, Navy, Loyola Maryland, Holy Cross). Projected wins run from 13.3 for American to 4.7 for Holy Cross.",
+          "Box-and-whisker chart of projected Patriot League conference wins, with teams boxed into three tiers: John Hancocks (American, Boston University, Colgate), Tea Tossers (Lehigh, Lafayette, Bucknell) and Overtaxed (Army, Navy, Loyola Maryland, Holy Cross). Projected wins run from 13.3 for American to 4.7 for Holy Cross.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 760 },
@@ -118,8 +118,8 @@ const patriotLeague20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2371, 1236,
-          "Line chart of each Patriot League team's projected average finish from late October to December 27, with the same three tiers labeled at the right: Founding Fathers (American, Boston University, Colgate), Minutemen (Lehigh, Lafayette, Bucknell) and Redcoats (Army, Navy, Loyola Maryland, Holy Cross)",
+          "02-rankings-tiers.webp", 2345, 1236,
+          "Line chart of each Patriot League team's projected average finish from late October to December 27, with the same three tiers labeled at the right: John Hancocks (American, Boston University, Colgate), Tea Tossers (Lehigh, Lafayette, Bucknell) and Overtaxed (Army, Navy, Loyola Maryland, Holy Cross)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },

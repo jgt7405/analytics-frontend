@@ -68,21 +68,21 @@ const asun20261227: ConferenceSnapshot = {
             more than <strong>Florida Gulf Coast</strong> (8.9).
           </p>
           <p>
-            Three teams are in the Golden Hour, between 7.1 and 7.6 projected wins.{" "}
+            Three teams are Slightly Toasted, between 7.1 and 7.6 projected wins.{" "}
             <strong>Bellarmine</strong> has a 14% chance to finish first,{" "}
             <strong>North Florida</strong> 12% and <strong>Jacksonville</strong> 8%.
           </p>
           <p>
             <strong>Lipscomb</strong> (6.5) and <strong>Stetson</strong> (5.3) are
-            Partly Cloudy, and <strong>West Florida</strong> is alone at the bottom
-            with 3.2.
+            Peeling, and <strong>West Florida</strong> is alone at the bottom with
+            3.2.
           </p>
         </>
       ),
       figures: [
         fig(
           "01-wins-tiers.webp", 1130, 1142,
-          "Box-and-whisker chart of projected ASUN conference wins, with teams boxed into four tiers: High Noon (Queens (NC), Florida Gulf Coast), Golden Hour (Bellarmine, North Florida, Jacksonville), Partly Cloudy (Lipscomb, Stetson) and Eclipse (West Florida). Projected wins run from 9.9 for Queens (NC) to 3.2 for West Florida.",
+          "Box-and-whisker chart of projected ASUN conference wins, with teams boxed into four tiers: Hot Stuff (Queens (NC), Florida Gulf Coast), Slightly Toasted (Bellarmine, North Florida, Jacksonville), Peeling (Lipscomb, Stetson) and Sunburnt (West Florida). Projected wins run from 9.9 for Queens (NC) to 3.2 for West Florida.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 760 },
@@ -116,8 +116,8 @@ const asun20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2329, 1236,
-          "Line chart of each ASUN team's projected average finish from late October to December 27, with the same four tiers labeled at the right: High Noon (Queens (NC), Florida Gulf Coast), Golden Hour (Bellarmine, North Florida, Jacksonville), Partly Cloudy (Lipscomb, Stetson) and Eclipse (West Florida)",
+          "02-rankings-tiers.webp", 2365, 1236,
+          "Line chart of each ASUN team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Hot Stuff (Queens (NC), Florida Gulf Coast), Slightly Toasted (Bellarmine, North Florida, Jacksonville), Peeling (Lipscomb, Stetson) and Sunburnt (West Florida)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },
@@ -346,7 +346,7 @@ const asun20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "10-nonconf.webp", 2196, 3111,
+          "10-nonconf.webp", 2196, 3112,
           "Table of non-conference results by conference, expanded to show each ASUN team. The ASUN is 0-30 against power conferences and 49-41 (54%) against everyone else, with an average TWV of −5.37.",
           "Non-conference results against power and non-power opponents, ASUN expanded by team. Games against other ASUN teams excluded.",
           "/basketball/conf-data/",

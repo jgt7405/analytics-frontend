@@ -70,9 +70,9 @@ const horizonLeague20261227: ConferenceSnapshot = {
           </p>
           <p>
             <strong>Youngstown State</strong> (11.1), <strong>IU Indy</strong>{" "}
-            (10.8) and <strong>Northern Kentucky</strong> (9.9) are in the First
-            Light tier with <strong>Green Bay</strong>. None of the four finishes
-            first in more than 3% of simulations.
+            (10.8) and <strong>Northern Kentucky</strong> (9.9) Hit Snooze along
+            with <strong>Green Bay</strong>. None of the four finishes first in more
+            than 3% of simulations.
           </p>
           <p>
             <strong>Oakland</strong> (8.7) and <strong>Milwaukee</strong> (8.4) are
@@ -85,7 +85,7 @@ const horizonLeague20261227: ConferenceSnapshot = {
       figures: [
         fig(
           "01-wins-tiers.webp", 1650, 1142,
-          "Box-and-whisker chart of projected Horizon League conference wins, with teams boxed into four tiers: Sunrise (Wright State, Northern Illinois), First Light (Green Bay, Youngstown State, IU Indy, Northern Kentucky), Dusk (Oakland, Milwaukee) and After Dark (Robert Morris, Cleveland State, Purdue Fort Wayne, Detroit Mercy). Projected wins run from 15.5 for Wright State to 5.5 for Detroit Mercy.",
+          "Box-and-whisker chart of projected Horizon League conference wins, with teams boxed into four tiers: Up at 5 A.M. (Wright State, Northern Illinois), Hit Snooze (Green Bay, Youngstown State, IU Indy, Northern Kentucky), Slept In (Oakland, Milwaukee) and Back to Bed (Robert Morris, Cleveland State, Purdue Fort Wayne, Detroit Mercy). Projected wins run from 15.5 for Wright State to 5.5 for Detroit Mercy.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 825 },
@@ -120,8 +120,8 @@ const horizonLeague20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2293, 1236,
-          "Line chart of each Horizon League team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Sunrise (Wright State, Northern Illinois), First Light (Green Bay, Youngstown State, IU Indy, Northern Kentucky), Dusk (Oakland, Milwaukee) and After Dark (Robert Morris, Cleveland State, Purdue Fort Wayne, Detroit Mercy)",
+          "02-rankings-tiers.webp", 2301, 1236,
+          "Line chart of each Horizon League team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Up at 5 A.M. (Wright State, Northern Illinois), Hit Snooze (Green Bay, Youngstown State, IU Indy, Northern Kentucky), Slept In (Oakland, Milwaukee) and Back to Bed (Robert Morris, Cleveland State, Purdue Fort Wayne, Detroit Mercy)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },

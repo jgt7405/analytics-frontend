@@ -69,7 +69,7 @@ const meac20261227: ConferenceSnapshot = {
             second.
           </p>
           <p>
-            The race behind the <strong>Bison</strong> is close.{" "}
+            The race among the Opening Acts is close.{" "}
             <strong>South Carolina State</strong> (8.2),{" "}
             <strong>Delaware State</strong> (7.7), <strong>Norfolk State</strong>{" "}
             (7.5) and <strong>Coppin State</strong> (7.0) are separated by 1.2 wins.
@@ -84,7 +84,7 @@ const meac20261227: ConferenceSnapshot = {
       figures: [
         fig(
           "01-wins-tiers.webp", 1130, 1142,
-          "Box-and-whisker chart of projected MEAC conference wins, with teams boxed into four tiers: Solo (Howard), Backup Vocals (South Carolina State, Delaware State, Norfolk State, Coppin State), Soundcheck (North Carolina Central, Morgan State) and Muted (Maryland Eastern Shore). Projected wins run from 12.0 for Howard to 2.4 for Maryland Eastern Shore.",
+          "Box-and-whisker chart of projected MEAC conference wins, with teams boxed into four tiers: Headliner (Howard), Opening Acts (South Carolina State, Delaware State, Norfolk State, Coppin State), Merch Table (North Carolina Central, Morgan State) and Booed (Maryland Eastern Shore). Projected wins run from 12.0 for Howard to 2.4 for Maryland Eastern Shore.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 760 },
@@ -111,8 +111,8 @@ const meac20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2339, 1236,
-          "Line chart of each MEAC team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Solo (Howard), Backup Vocals (South Carolina State, Delaware State, Norfolk State, Coppin State), Soundcheck (North Carolina Central, Morgan State) and Muted (Maryland Eastern Shore)",
+          "02-rankings-tiers.webp", 2319, 1236,
+          "Line chart of each MEAC team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Headliner (Howard), Opening Acts (South Carolina State, Delaware State, Norfolk State, Coppin State), Merch Table (North Carolina Central, Morgan State) and Booed (Maryland Eastern Shore)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },

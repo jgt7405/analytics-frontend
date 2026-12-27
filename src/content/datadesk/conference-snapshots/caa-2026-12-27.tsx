@@ -69,25 +69,25 @@ const caa20261227: ConferenceSnapshot = {
             more than anyone else.
           </p>
           <p>
-            Five teams are in the Rising Tide group behind it:{" "}
-            <strong>Charleston</strong> (11.3), <strong>Towson</strong> (11.2),{" "}
-            <strong>Stony Brook</strong> (10.6), <strong>William &amp; Mary</strong>{" "}
-            (10.4) and <strong>Campbell</strong> (9.9). Each finishes first in
-            between 4% and 12% of simulations.
+            The Life of the Party tier has five teams: <strong>Charleston</strong>{" "}
+            (11.3), <strong>Towson</strong> (11.2), <strong>Stony Brook</strong>{" "}
+            (10.6), <strong>William &amp; Mary</strong> (10.4) and{" "}
+            <strong>Campbell</strong> (9.9). Each finishes first in between 4% and
+            12% of simulations.
           </p>
           <p>
             <strong>Northeastern</strong>, <strong>Elon</strong>,{" "}
             <strong>Hofstra</strong> and <strong>Drexel</strong> are between 7.4 and
             8.8 wins. <strong>Monmouth</strong> (6.6),{" "}
             <strong>North Carolina A&amp;T</strong> (5.6) and{" "}
-            <strong>Hampton</strong> (4.3) are at the bottom.
+            <strong>Hampton</strong> (4.3) have already Called an Uber.
           </p>
         </>
       ),
       figures: [
         fig(
           "01-wins-tiers.webp", 1780, 1142,
-          "Box-and-whisker chart of projected CAA conference wins, with teams boxed into four tiers: High Tide (UNCW), Rising Tide (Charleston, Towson, Stony Brook, William & Mary, Campbell), Low Tide (Northeastern, Elon, Hofstra, Drexel) and Washed Out (Monmouth, North Carolina A&T, Hampton). Projected wins run from 14.3 for UNCW to 4.3 for Hampton.",
+          "Box-and-whisker chart of projected CAA conference wins, with teams boxed into four tiers: The Host (UNCW), Life of the Party (Charleston, Towson, Stony Brook, William & Mary, Campbell), Guarding the Chips (Northeastern, Elon, Hofstra, Drexel) and Called an Uber (Monmouth, North Carolina A&T, Hampton). Projected wins run from 14.3 for UNCW to 4.3 for Hampton.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { wide: true },
@@ -122,8 +122,8 @@ const caa20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2301, 1236,
-          "Line chart of each CAA team's projected average finish from late October to December 27, with the same four tiers labeled at the right: High Tide (UNCW), Rising Tide (Charleston, Towson, Stony Brook, William & Mary, Campbell), Low Tide (Northeastern, Elon, Hofstra, Drexel) and Washed Out (Monmouth, North Carolina A&T, Hampton)",
+          "02-rankings-tiers.webp", 2391, 1236,
+          "Line chart of each CAA team's projected average finish from late October to December 27, with the same four tiers labeled at the right: The Host (UNCW), Life of the Party (Charleston, Towson, Stony Brook, William & Mary, Campbell), Guarding the Chips (Northeastern, Elon, Hofstra, Drexel) and Called an Uber (Monmouth, North Carolina A&T, Hampton)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },

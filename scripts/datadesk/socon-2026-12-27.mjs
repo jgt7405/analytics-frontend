@@ -22,9 +22,9 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 11 teams.
   tiers: [
-    { label: "Prime Cuts", count: 2, color: "#071D43" },
-    { label: "Slow Cooked", count: 4, color: "#007F98" },
-    { label: "Leftovers", count: 4, color: "#6B7280" },
-    { label: "Burnt", count: 1, color: "#6B7280" },
+    { label: "Chef's Kiss", count: 2, color: "#071D43" },
+    { label: "Still Simmering", count: 4, color: "#007F98" },
+    { label: "Microwaved", count: 4, color: "#6B7280" },
+    { label: "Inedible", count: 1, color: "#6B7280" },
   ],
 };

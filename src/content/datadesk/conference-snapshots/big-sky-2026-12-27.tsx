@@ -25,7 +25,7 @@ const bigSky20261227: ConferenceSnapshot = {
   conference: "Big Sky",
   conferenceSlug: "big-sky",
   date: "2026-12-27",
-  title: "Montana State on Top, Portland State Closing and Six Teams at Base Camp",
+  title: "Montana State on Top, Portland State Closing and Six Teams Stuck Together",
   dek: "Montana State has led the projections every day of the season, but an 0-1 start and a 2-0 one for Portland State have turned a runaway into a race.",
   description:
     "Where every Big Sky basketball team stands on December 27, 2026, after the first weekend of league play, and where 1,000 simulated seasons say they're headed: projected wins, standings, schedule difficulty, TWV, conference tournament odds, NCAA seeds, and the season's best wins and worst losses.",
@@ -60,7 +60,7 @@ const bigSky20261227: ConferenceSnapshot = {
     {
       id: "wins",
       kicker: "Projected conference wins",
-      heading: "Two Teams Clear of the Field and Six Stuck Together",
+      heading: "Two Teams Clear of the Field and Six Teams of Mosquito Bait",
       body: (
         <>
           <p>
@@ -69,8 +69,8 @@ const bigSky20261227: ConferenceSnapshot = {
             10.8.
           </p>
           <p>
-            Then comes Base Camp: six teams between 9.9 and 10.8 projected wins.{" "}
-            <strong>Idaho</strong>, <strong>Northern Arizona</strong>,{" "}
+            Then comes the Mosquito Bait: six teams between 9.9 and 10.8 projected
+            wins. <strong>Idaho</strong>, <strong>Northern Arizona</strong>,{" "}
             <strong>Montana</strong>, <strong>Northern Colorado</strong>,{" "}
             <strong>Eastern Washington</strong> and <strong>Utah Tech</strong> each
             have between a 1% and 3% chance to finish first, and their order could
@@ -78,7 +78,7 @@ const bigSky20261227: ConferenceSnapshot = {
           </p>
           <p>
             <strong>Idaho State</strong> (6.5) and <strong>Weber State</strong>{" "}
-            (6.4) are in the Foothills, with <strong>Southern Utah</strong> (5.1) on
+            (6.4) have Lost the Map, with <strong>Southern Utah</strong> (5.1) on
             its own at the bottom.
           </p>
         </>
@@ -86,7 +86,7 @@ const bigSky20261227: ConferenceSnapshot = {
       figures: [
         fig(
           "01-wins-tiers.webp", 1520, 1142,
-          "Box-and-whisker chart of projected Big Sky conference wins, with teams boxed into five tiers: Summit (Montana State), Ridge (Portland State), Base Camp (Idaho, Northern Arizona, Montana, Northern Colorado, Eastern Washington, Utah Tech), Foothills (Idaho State, Weber State) and Canyon (Southern Utah). Projected wins run from 15.3 for Montana State to 5.1 for Southern Utah.",
+          "Box-and-whisker chart of projected Big Sky conference wins, with teams boxed into five tiers: Glamping (Montana State), S'mores (Portland State), Mosquito Bait (Idaho, Northern Arizona, Montana, Northern Colorado, Eastern Washington, Utah Tech), Lost the Map (Idaho State, Weber State) and Eaten (Southern Utah). Projected wins run from 15.3 for Montana State to 5.1 for Southern Utah.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 760 },
@@ -120,8 +120,8 @@ const bigSky20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2285, 1234,
-          "Line chart of each Big Sky team's projected average finish from late October to December 27, with the same five tiers labeled at the right: Summit (Montana State), Ridge (Portland State), Base Camp (Idaho, Northern Arizona, Montana, Northern Colorado, Eastern Washington, Utah Tech), Foothills (Idaho State, Weber State) and Canyon (Southern Utah)",
+          "02-rankings-tiers.webp", 2331, 1234,
+          "Line chart of each Big Sky team's projected average finish from late October to December 27, with the same five tiers labeled at the right: Glamping (Montana State), S'mores (Portland State), Mosquito Bait (Idaho, Northern Arizona, Montana, Northern Colorado, Eastern Washington, Utah Tech), Lost the Map (Idaho State, Weber State) and Eaten (Southern Utah)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },
@@ -480,7 +480,7 @@ const bigSky20261227: ConferenceSnapshot = {
       text: (
         <>
           A real test for <strong>Portland State</strong> against the best of the
-          Base Camp group. It&apos;s close to even, with <strong>Idaho</strong>{" "}
+          Mosquito Bait tier. It&apos;s close to even, with <strong>Idaho</strong>{" "}
           winning 48% of the time.
         </>
       ),

@@ -70,22 +70,22 @@ const metro20261227: ConferenceSnapshot = {
             chance to catch the <strong>Saints</strong>.
           </p>
           <p>
-            After that there&apos;s a big drop to a group of six that&apos;s nearly
-            even: <strong>Saint Peter&apos;s</strong> and <strong>Marist</strong>{" "}
-            (9.7 each), <strong>Quinnipiac</strong> (9.5),{" "}
+            After that there&apos;s a big drop to Standing Room Only, a group of six
+            that&apos;s nearly even: <strong>Saint Peter&apos;s</strong> and{" "}
+            <strong>Marist</strong> (9.7 each), <strong>Quinnipiac</strong> (9.5),{" "}
             <strong>Manhattan</strong> and <strong>Niagara</strong> (8.9 each) and{" "}
             <strong>Sacred Heart</strong> (8.7).
           </p>
           <p>
             <strong>Mount St. Mary&apos;s</strong> (7.4) and <strong>Rider</strong>{" "}
-            (6.0) are next, and <strong>Canisius</strong> is last at 3.6.
+            (6.0) are next, and <strong>Canisius</strong> is the Pizza Rat at 3.6.
           </p>
         </>
       ),
       figures: [
         fig(
           "01-wins-tiers.webp", 1781, 1142,
-          "Box-and-whisker chart of projected Metro conference wins, with teams boxed into five tiers: Express (Siena), Rush Hour (Merrimack, Iona, Fairfield), Local Stops (Saint Peter's, Marist, Quinnipiac, Manhattan, Niagara, Sacred Heart), Delayed (Mount St. Mary's, Rider) and Stalled (Canisius). Projected wins run from 16.3 for Siena to 3.6 for Canisius.",
+          "Box-and-whisker chart of projected Metro conference wins, with teams boxed into five tiers: Town Car (Siena), Got a Seat (Merrimack, Iona, Fairfield), Standing Room Only (Saint Peter's, Marist, Quinnipiac, Manhattan, Niagara, Sacred Heart), Stuck Train (Mount St. Mary's, Rider) and Pizza Rat (Canisius). Projected wins run from 16.3 for Siena to 3.6 for Canisius.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { wide: true },
@@ -119,8 +119,8 @@ const metro20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2307, 1236,
-          "Line chart of each Metro team's projected average finish from late October to December 27, with the same five tiers labeled at the right: Express (Siena), Rush Hour (Merrimack, Iona, Fairfield), Local Stops (Saint Peter's, Marist, Quinnipiac, Manhattan, Niagara, Sacred Heart), Delayed (Mount St. Mary's, Rider) and Stalled (Canisius)",
+          "02-rankings-tiers.webp", 2401, 1236,
+          "Line chart of each Metro team's projected average finish from late October to December 27, with the same five tiers labeled at the right: Town Car (Siena), Got a Seat (Merrimack, Iona, Fairfield), Standing Room Only (Saint Peter's, Marist, Quinnipiac, Manhattan, Niagara, Sacred Heart), Stuck Train (Mount St. Mary's, Rider) and Pizza Rat (Canisius)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },

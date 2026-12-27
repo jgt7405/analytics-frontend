@@ -67,20 +67,20 @@ const wcc20261227: ConferenceSnapshot = {
             (11.0) are the only teams within four wins.
           </p>
           <p>
-            <strong>San Diego</strong> leads the House Wine tier at 8.8, followed by{" "}
-            <strong>Pacific</strong> (7.6), <strong>Pepperdine</strong> (7.2) and{" "}
-            <strong>San Francisco</strong> (7.0).
+            <strong>San Diego</strong> leads the Straight From the Box tier at 8.8,
+            followed by <strong>Pacific</strong> (7.6), <strong>Pepperdine</strong>{" "}
+            (7.2) and <strong>San Francisco</strong> (7.0).
           </p>
           <p>
             <strong>Loyola Marymount</strong> (5.4), <strong>Portland</strong> and{" "}
-            <strong>Denver</strong> (4.5 each) are at the bottom.
+            <strong>Denver</strong> (4.5 each) are Basically Vinegar.
           </p>
         </>
       ),
       figures: [
         fig(
           "01-wins-tiers.webp", 1390, 1142,
-          "Box-and-whisker chart of projected WCC conference wins, with teams boxed into four tiers: Reserve (Saint Mary's), Top Shelf (Santa Clara, Seattle), House Wine (San Diego, Pacific, Pepperdine, San Francisco) and Corked (Loyola Marymount, Portland, Denver). Projected wins run from 12.9 for Saint Mary's to 4.5 for Denver.",
+          "Box-and-whisker chart of projected WCC conference wins, with teams boxed into four tiers: Grand Cru (Saint Mary's), Decanted (Santa Clara, Seattle), Straight From the Box (San Diego, Pacific, Pepperdine, San Francisco) and Basically Vinegar (Loyola Marymount, Portland, Denver). Projected wins run from 12.9 for Saint Mary's to 4.5 for Denver.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 760 },
@@ -113,8 +113,8 @@ const wcc20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2293, 1236,
-          "Line chart of each WCC team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Reserve (Saint Mary's), Top Shelf (Santa Clara, Seattle), House Wine (San Diego, Pacific, Pepperdine, San Francisco) and Corked (Loyola Marymount, Portland, Denver)",
+          "02-rankings-tiers.webp", 2433, 1236,
+          "Line chart of each WCC team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Grand Cru (Saint Mary's), Decanted (Santa Clara, Seattle), Straight From the Box (San Diego, Pacific, Pepperdine, San Francisco) and Basically Vinegar (Loyola Marymount, Portland, Denver)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },

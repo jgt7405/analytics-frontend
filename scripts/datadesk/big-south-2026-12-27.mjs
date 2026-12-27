@@ -23,9 +23,9 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 9 teams.
   tiers: [
-    { label: "Fast Lane", count: 1, color: "#071D43" },
-    { label: "Race for Second", count: 3, color: "#007F98" },
-    { label: "Slow Lane", count: 3, color: "#007F98" },
-    { label: "Shoulder", count: 2, color: "#6B7280" },
+    { label: "Sweet Tea", count: 1, color: "#071D43" },
+    { label: "Fixin' To", count: 3, color: "#007F98" },
+    { label: "Might Could", count: 3, color: "#007F98" },
+    { label: "Bless Your Heart", count: 2, color: "#6B7280" },
   ],
 };

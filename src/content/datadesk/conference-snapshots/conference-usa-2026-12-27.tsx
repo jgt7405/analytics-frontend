@@ -71,7 +71,7 @@ const conferenceUsa20261227: ConferenceSnapshot = {
             catch it.
           </p>
           <p>
-            Four teams are in the Countdown tier, separated by less than a win:{" "}
+            Four teams are Lurkers, separated by less than a win:{" "}
             <strong>Delaware</strong> (9.0), <strong>FIU</strong> (8.6),{" "}
             <strong>Middle Tennessee</strong> (8.4) and{" "}
             <strong>New Mexico State</strong> (8.2). <strong>Delaware</strong> has
@@ -79,14 +79,14 @@ const conferenceUsa20261227: ConferenceSnapshot = {
           </p>
           <p>
             <strong>Jacksonville State</strong> is ninth at 6.6 wins, and{" "}
-            <strong>Missouri State</strong> is well behind everyone at 3.0.
+            <strong>Missouri State</strong> is Blocked at 3.0.
           </p>
         </>
       ),
       figures: [
         fig(
           "01-wins-tiers.webp", 1390, 1142,
-          "Box-and-whisker chart of projected Conference USA conference wins, with teams boxed into five tiers: In Orbit (Western Kentucky), Cleared to Launch (Sam Houston, Liberty, Kennesaw State), Countdown (Delaware, FIU, Middle Tennessee, New Mexico State), On Hold (Jacksonville State) and Scrubbed (Missouri State). Projected wins run from 13.1 for Western Kentucky to 3.0 for Missouri State.",
+          "Box-and-whisker chart of projected Conference USA conference wins, with teams boxed into five tiers: Admin (Western Kentucky), Main Characters (Sam Houston, Liberty, Kennesaw State), Lurkers (Delaware, FIU, Middle Tennessee, New Mexico State), On Mute (Jacksonville State) and Blocked (Missouri State). Projected wins run from 13.1 for Western Kentucky to 3.0 for Missouri State.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 760 },
@@ -119,8 +119,8 @@ const conferenceUsa20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2385, 1236,
-          "Line chart of each Conference USA team's projected average finish from late October to December 27, with the same five tiers labeled at the right: In Orbit (Western Kentucky), Cleared to Launch (Sam Houston, Liberty, Kennesaw State), Countdown (Delaware, FIU, Middle Tennessee, New Mexico State), On Hold (Jacksonville State) and Scrubbed (Missouri State)",
+          "02-rankings-tiers.webp", 2367, 1236,
+          "Line chart of each Conference USA team's projected average finish from late October to December 27, with the same five tiers labeled at the right: Admin (Western Kentucky), Main Characters (Sam Houston, Liberty, Kennesaw State), Lurkers (Delaware, FIU, Middle Tennessee, New Mexico State), On Mute (Jacksonville State) and Blocked (Missouri State)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },
@@ -351,7 +351,7 @@ const conferenceUsa20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "10-nonconf.webp", 2196, 3255,
+          "10-nonconf.webp", 2196, 3256,
           "Table of non-conference results by conference, expanded to show each Conference USA team. Conference USA is 2-11 against power conferences and 78-41 (66%) against everyone else, with an average TWV of −2.92.",
           "Non-conference results against power and non-power opponents, Conference USA expanded by team. Games against other Conference USA teams excluded.",
           "/basketball/conf-data/",

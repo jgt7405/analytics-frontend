@@ -23,10 +23,10 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 10 teams.
   tiers: [
-    { label: "In Orbit", count: 1, color: "#071D43" },
-    { label: "Cleared to Launch", count: 3, color: "#071D43" },
-    { label: "Countdown", count: 4, color: "#007F98" },
-    { label: "On Hold", count: 1, color: "#6B7280" },
-    { label: "Scrubbed", count: 1, color: "#6B7280" },
+    { label: "Admin", count: 1, color: "#071D43" },
+    { label: "Main Characters", count: 3, color: "#071D43" },
+    { label: "Lurkers", count: 4, color: "#007F98" },
+    { label: "On Mute", count: 1, color: "#6B7280" },
+    { label: "Blocked", count: 1, color: "#6B7280" },
   ],
 };

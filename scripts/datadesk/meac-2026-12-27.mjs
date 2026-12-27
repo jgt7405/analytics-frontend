@@ -23,9 +23,9 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 8 teams.
   tiers: [
-    { label: "Solo", count: 1, color: "#071D43" },
-    { label: "Backup Vocals", count: 4, color: "#007F98" },
-    { label: "Soundcheck", count: 2, color: "#6B7280" },
-    { label: "Muted", count: 1, color: "#6B7280" },
+    { label: "Headliner", count: 1, color: "#071D43" },
+    { label: "Opening Acts", count: 4, color: "#007F98" },
+    { label: "Merch Table", count: 2, color: "#6B7280" },
+    { label: "Booed", count: 1, color: "#6B7280" },
   ],
 };

@@ -21,9 +21,9 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 10 teams.
   tiers: [
-    { label: "High Rollers", count: 3, color: "#071D43" },
-    { label: "In the Black", count: 2, color: "#007F98" },
-    { label: "Breaking Even", count: 3, color: "#007F98" },
-    { label: "In the Red", count: 2, color: "#6B7280" },
+    { label: "House Money", count: 3, color: "#071D43" },
+    { label: "Card Counters", count: 2, color: "#007F98" },
+    { label: "One More Hand", count: 3, color: "#007F98" },
+    { label: "Bus Home", count: 2, color: "#6B7280" },
   ],
 };

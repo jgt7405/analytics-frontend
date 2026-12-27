@@ -22,9 +22,9 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 12 teams.
   tiers: [
-    { label: "Champ", count: 1, color: "#071D43" },
-    { label: "Still Riding", count: 6, color: "#007F98" },
-    { label: "Slipping", count: 1, color: "#6B7280" },
-    { label: "Bucked Off", count: 4, color: "#6B7280" },
+    { label: "Big Hat", count: 1, color: "#071D43" },
+    { label: "Hanging On for Dear Life", count: 6, color: "#007F98" },
+    { label: "Thrown", count: 1, color: "#6B7280" },
+    { label: "Rodeo Clowns", count: 4, color: "#6B7280" },
   ],
 };

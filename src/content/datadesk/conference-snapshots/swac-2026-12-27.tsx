@@ -61,7 +61,7 @@ const swac20261227: ConferenceSnapshot = {
     {
       id: "wins",
       kicker: "Projected conference wins",
-      heading: "Bethune-Cookman, Then Five Teams in the Red Zone",
+      heading: "Bethune-Cookman, Then Five Teams at Goal to Go",
       body: (
         <>
           <p>
@@ -74,8 +74,8 @@ const swac20261227: ConferenceSnapshot = {
             <strong>Southern</strong> (10.1) are next, all within a game of each
             other. <strong>Texas Southern</strong> (9.4),{" "}
             <strong>Alabama State</strong> (9.2) and{" "}
-            <strong>Mississippi Valley State</strong> (8.3) are in the Midfield
-            tier.
+            <strong>Mississippi Valley State</strong> (8.3) are facing Fourth and
+            Long.
           </p>
           <p>
             <strong>Alcorn State</strong> (5.7), <strong>Florida A&amp;M</strong>{" "}
@@ -86,7 +86,7 @@ const swac20261227: ConferenceSnapshot = {
       figures: [
         fig(
           "01-wins-tiers.webp", 1650, 1142,
-          "Box-and-whisker chart of projected SWAC conference wins, with teams boxed into four tiers: End Zone (Bethune-Cookman), Red Zone (Grambling State, Jackson State, Alabama A&M, Prairie View A&M, Southern), Midfield (Texas Southern, Alabama State, Mississippi Valley State) and Punting (Alcorn State, Florida A&M, UAPB). Projected wins run from 15.4 for Bethune-Cookman to 2.8 for UAPB.",
+          "Box-and-whisker chart of projected SWAC conference wins, with teams boxed into four tiers: Spiked It (Bethune-Cookman), Goal to Go (Grambling State, Jackson State, Alabama A&M, Prairie View A&M, Southern), Fourth and Long (Texas Southern, Alabama State, Mississippi Valley State) and Fumbled Snap (Alcorn State, Florida A&M, UAPB). Projected wins run from 15.4 for Bethune-Cookman to 2.8 for UAPB.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 825 },
@@ -118,8 +118,8 @@ const swac20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2265, 1234,
-          "Line chart of each SWAC team's projected average finish from late October to December 27, with the same four tiers labeled at the right: End Zone (Bethune-Cookman), Red Zone (Grambling State, Jackson State, Alabama A&M, Prairie View A&M, Southern), Midfield (Texas Southern, Alabama State, Mississippi Valley State) and Punting (Alcorn State, Florida A&M, UAPB)",
+          "02-rankings-tiers.webp", 2361, 1234,
+          "Line chart of each SWAC team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Spiked It (Bethune-Cookman), Goal to Go (Grambling State, Jackson State, Alabama A&M, Prairie View A&M, Southern), Fourth and Long (Texas Southern, Alabama State, Mississippi Valley State) and Fumbled Snap (Alcorn State, Florida A&M, UAPB)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },

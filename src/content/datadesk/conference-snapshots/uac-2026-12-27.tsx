@@ -71,11 +71,12 @@ const uac20261227: ConferenceSnapshot = {
             <strong>Tarleton State</strong> (8.9), <strong>Austin Peay</strong>{" "}
             (8.7), <strong>Abilene Christian</strong> (8.5) and{" "}
             <strong>UT Arlington</strong> (8.4) are almost even behind it.{" "}
-            <strong>Little Rock</strong> (7.8) is the last of the Supporting Cast.
+            <strong>Little Rock</strong> (7.8) is the last team in the Straight to
+            Streaming tier.
           </p>
           <p>
             <strong>Eastern Kentucky</strong> (6.1), <strong>North Alabama</strong>{" "}
-            (5.8) and <strong>West Georgia</strong> (5.3) are the Extras.
+            (5.8) and <strong>West Georgia</strong> (5.3) were Cut in Editing.
           </p>
           <p>
             <strong>Little Rock</strong> was added to the UAC projections on Dec.
@@ -87,7 +88,7 @@ const uac20261227: ConferenceSnapshot = {
       figures: [
         fig(
           "01-wins-tiers.webp", 1260, 1142,
-          "Box-and-whisker chart of projected UAC conference wins, with teams boxed into three tiers: Star (Central Arkansas), Supporting Cast (Tarleton State, Austin Peay, Abilene Christian, UT Arlington, Little Rock) and Extras (Eastern Kentucky, North Alabama, West Georgia). Projected wins run from 12.7 for Central Arkansas to 5.3 for West Georgia.",
+          "Box-and-whisker chart of projected UAC conference wins, with teams boxed into three tiers: A-Lister (Central Arkansas), Straight to Streaming (Tarleton State, Austin Peay, Abilene Christian, UT Arlington, Little Rock) and Cut in Editing (Eastern Kentucky, North Alabama, West Georgia). Projected wins run from 12.7 for Central Arkansas to 5.3 for West Georgia.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 760 },
@@ -120,8 +121,8 @@ const uac20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2363, 1236,
-          "Line chart of each UAC team's projected average finish from late October to December 27, with the same three tiers labeled at the right: Star (Central Arkansas), Supporting Cast (Tarleton State, Austin Peay, Abilene Christian, UT Arlington, Little Rock) and Extras (Eastern Kentucky, North Alabama, West Georgia)",
+          "02-rankings-tiers.webp", 2437, 1236,
+          "Line chart of each UAC team's projected average finish from late October to December 27, with the same three tiers labeled at the right: A-Lister (Central Arkansas), Straight to Streaming (Tarleton State, Austin Peay, Abilene Christian, UT Arlington, Little Rock) and Cut in Editing (Eastern Kentucky, North Alabama, West Georgia)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },
@@ -428,8 +429,8 @@ const uac20261227: ConferenceSnapshot = {
       matchups: [matchup("Central Arkansas", "Tarleton State")],
       text: (
         <>
-          The league opener is the first of five road games against the Supporting
-          Cast. <strong>Tarleton State</strong> wins 36% of the time.
+          The league opener is the first of five road games against the Straight to
+          Streaming tier. <strong>Tarleton State</strong> wins 36% of the time.
         </>
       ),
     },
