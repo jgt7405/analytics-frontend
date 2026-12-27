@@ -32,6 +32,7 @@ import ovc20261227 from "./ovc-2026-12-27";
 import patriotLeague20261227 from "./patriot-league-2026-12-27";
 import socon20261227 from "./socon-2026-12-27";
 import southland20261227 from "./southland-2026-12-27";
+import summitLeague20261227 from "./summit-league-2026-12-27";
 import swac20261227 from "./swac-2026-12-27";
 
 export const CONFERENCE_SNAPSHOTS: readonly ConferenceSnapshot[] = [
@@ -61,6 +62,7 @@ export const CONFERENCE_SNAPSHOTS: readonly ConferenceSnapshot[] = [
   socon20261227,
   southland20261227,
   swac20261227,
+  summitLeague20261227,
 ];
 
 /** The page that lists every published article. */
