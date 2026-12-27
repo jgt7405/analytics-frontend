@@ -22,9 +22,9 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 12 teams.
   tiers: [
-    { label: "Up at 5 A.M.", count: 2, color: "#071D43" },
-    { label: "Hit Snooze", count: 4, color: "#007F98" },
-    { label: "Slept In", count: 2, color: "#007F98" },
-    { label: "Back to Bed", count: 4, color: "#6B7280" },
+    { label: "Perfect Game", count: 2, color: "#071D43" },
+    { label: "Picked Up the Spare", count: 4, color: "#007F98" },
+    { label: "Rented Shoes", count: 2, color: "#007F98" },
+    { label: "Gutter Balls", count: 4, color: "#6B7280" },
   ],
 };

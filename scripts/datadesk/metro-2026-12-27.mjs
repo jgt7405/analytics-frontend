@@ -22,10 +22,10 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 13 teams.
   tiers: [
-    { label: "Town Car", count: 1, color: "#071D43" },
-    { label: "Got a Seat", count: 3, color: "#071D43" },
-    { label: "Standing Room Only", count: 6, color: "#007F98" },
-    { label: "Stuck Train", count: 2, color: "#6B7280" },
-    { label: "Pizza Rat", count: 1, color: "#6B7280" },
+    { label: "5G", count: 1, color: "#071D43" },
+    { label: "Stole Your Wi-Fi", count: 3, color: "#071D43" },
+    { label: "Buffering", count: 6, color: "#007F98" },
+    { label: "Dial-Up", count: 2, color: "#6B7280" },
+    { label: "Offline", count: 1, color: "#6B7280" },
   ],
 };

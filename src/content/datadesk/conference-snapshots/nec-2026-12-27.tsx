@@ -68,10 +68,10 @@ const nec20261227: ConferenceSnapshot = {
             league games and <strong>LIU</strong> 9.4.
           </p>
           <p>
-            The Office Drip tier is close behind: <strong>Mercyhurst</strong> (8.8),{" "}
-            <strong>Le Moyne</strong> (8.4), <strong>Stonehill</strong> (8.1) and{" "}
-            <strong>Chicago State</strong> (7.8). Each of them finishes first in
-            between 9% and 18% of simulations.
+            The Passes the Sniff Test tier is close behind:{" "}
+            <strong>Mercyhurst</strong> (8.8), <strong>Le Moyne</strong> (8.4),{" "}
+            <strong>Stonehill</strong> (8.1) and <strong>Chicago State</strong>{" "}
+            (7.8). Each of them finishes first in between 9% and 18% of simulations.
           </p>
           <p>
             <strong>Central Connecticut State</strong> (7.0) and{" "}
@@ -84,7 +84,7 @@ const nec20261227: ConferenceSnapshot = {
       figures: [
         fig(
           "01-wins-tiers.webp", 1260, 1142,
-          "Box-and-whisker chart of projected NEC conference wins, with teams boxed into three tiers: Triple Espresso (Fairleigh Dickinson, LIU), Office Drip (Mercyhurst, Le Moyne, Stonehill, Chicago State) and Gas Station Coffee (Central Connecticut State, Wagner, New Haven). Projected wins run from 10.2 for Fairleigh Dickinson to 5.5 for New Haven.",
+          "Box-and-whisker chart of projected NEC conference wins, with teams boxed into three tiers: Freshly Pressed (Fairleigh Dickinson, LIU), Passes the Sniff Test (Mercyhurst, Le Moyne, Stonehill, Chicago State) and Found on the Floor (Central Connecticut State, Wagner, New Haven). Projected wins run from 10.2 for Fairleigh Dickinson to 5.5 for New Haven.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 760 },
@@ -118,8 +118,8 @@ const nec20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2389, 1236,
-          "Line chart of each NEC team's projected average finish from late October to December 27, with the same three tiers labeled at the right: Triple Espresso (Fairleigh Dickinson, LIU), Office Drip (Mercyhurst, Le Moyne, Stonehill, Chicago State) and Gas Station Coffee (Central Connecticut State, Wagner, New Haven)",
+          "02-rankings-tiers.webp", 2419, 1236,
+          "Line chart of each NEC team's projected average finish from late October to December 27, with the same three tiers labeled at the right: Freshly Pressed (Fairleigh Dickinson, LIU), Passes the Sniff Test (Mercyhurst, Le Moyne, Stonehill, Chicago State) and Found on the Floor (Central Connecticut State, Wagner, New Haven)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },

@@ -21,9 +21,9 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 9 teams.
   tiers: [
-    { label: "Got the House", count: 2, color: "#071D43" },
-    { label: "Alimony", count: 1, color: "#071D43" },
-    { label: "Shared Custody", count: 4, color: "#007F98" },
-    { label: "On the Couch", count: 2, color: "#6B7280" },
+    { label: "Unicorns", count: 2, color: "#071D43" },
+    { label: "Funded", count: 1, color: "#071D43" },
+    { label: "Still in Beta", count: 4, color: "#007F98" },
+    { label: "404 Error", count: 2, color: "#6B7280" },
   ],
 };

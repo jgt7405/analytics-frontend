@@ -60,7 +60,7 @@ const bigSky20261227: ConferenceSnapshot = {
     {
       id: "wins",
       kicker: "Projected conference wins",
-      heading: "Two Teams Clear of the Field and Six Teams of Mosquito Bait",
+      heading: "Two Teams Clear of the Field and Six in Free Fall",
       body: (
         <>
           <p>
@@ -69,8 +69,8 @@ const bigSky20261227: ConferenceSnapshot = {
             10.8.
           </p>
           <p>
-            Then comes the Mosquito Bait: six teams between 9.9 and 10.8 projected
-            wins. <strong>Idaho</strong>, <strong>Northern Arizona</strong>,{" "}
+            Then comes the Free Fall: six teams between 9.9 and 10.8 projected wins.{" "}
+            <strong>Idaho</strong>, <strong>Northern Arizona</strong>,{" "}
             <strong>Montana</strong>, <strong>Northern Colorado</strong>,{" "}
             <strong>Eastern Washington</strong> and <strong>Utah Tech</strong> each
             have between a 1% and 3% chance to finish first, and their order could
@@ -78,15 +78,15 @@ const bigSky20261227: ConferenceSnapshot = {
           </p>
           <p>
             <strong>Idaho State</strong> (6.5) and <strong>Weber State</strong>{" "}
-            (6.4) have Lost the Map, with <strong>Southern Utah</strong> (5.1) on
-            its own at the bottom.
+            (6.4) jumped with the Wrong Backpack, and <strong>Southern Utah</strong>{" "}
+            (5.1) went Splat.
           </p>
         </>
       ),
       figures: [
         fig(
           "01-wins-tiers.webp", 1520, 1142,
-          "Box-and-whisker chart of projected Big Sky conference wins, with teams boxed into five tiers: Glamping (Montana State), S'mores (Portland State), Mosquito Bait (Idaho, Northern Arizona, Montana, Northern Colorado, Eastern Washington, Utah Tech), Lost the Map (Idaho State, Weber State) and Eaten (Southern Utah). Projected wins run from 15.3 for Montana State to 5.1 for Southern Utah.",
+          "Box-and-whisker chart of projected Big Sky conference wins, with teams boxed into four tiers: Soaring (Montana State, Portland State), Free Fall (Idaho, Northern Arizona, Montana, Northern Colorado, Eastern Washington, Utah Tech), Wrong Backpack (Idaho State, Weber State) and Splat (Southern Utah). Projected wins run from 15.3 for Montana State to 5.1 for Southern Utah.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 760 },
@@ -120,8 +120,8 @@ const bigSky20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2331, 1234,
-          "Line chart of each Big Sky team's projected average finish from late October to December 27, with the same five tiers labeled at the right: Glamping (Montana State), S'mores (Portland State), Mosquito Bait (Idaho, Northern Arizona, Montana, Northern Colorado, Eastern Washington, Utah Tech), Lost the Map (Idaho State, Weber State) and Eaten (Southern Utah)",
+          "02-rankings-tiers.webp", 2359, 1234,
+          "Line chart of each Big Sky team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Soaring (Montana State, Portland State), Free Fall (Idaho, Northern Arizona, Montana, Northern Colorado, Eastern Washington, Utah Tech), Wrong Backpack (Idaho State, Weber State) and Splat (Southern Utah)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },
@@ -480,7 +480,7 @@ const bigSky20261227: ConferenceSnapshot = {
       text: (
         <>
           A real test for <strong>Portland State</strong> against the best of the
-          Mosquito Bait tier. It&apos;s close to even, with <strong>Idaho</strong>{" "}
+          Free Fall tier. It&apos;s close to even, with <strong>Idaho</strong>{" "}
           winning 48% of the time.
         </>
       ),

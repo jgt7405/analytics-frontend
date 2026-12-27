@@ -71,7 +71,7 @@ const missouriValley20261227: ConferenceSnapshot = {
             <strong>Drake</strong> (11.1), <strong>Belmont</strong> (10.7),{" "}
             <strong>Valparaiso</strong> (10.3) and{" "}
             <strong>Southern Illinois</strong> (9.9) are within about a win of each
-            other. All four Skipped Leg Day.
+            other. They&apos;re the Lookouts.
           </p>
           <p>
             <strong>Northern Iowa</strong> is at 7.6, and{" "}
@@ -84,7 +84,7 @@ const missouriValley20261227: ConferenceSnapshot = {
       figures: [
         fig(
           "01-wins-tiers.webp", 1521, 1142,
-          "Box-and-whisker chart of projected Missouri Valley conference wins, with teams boxed into four tiers: Swole (Murray State), Spotters (Illinois State, UIC), Skipped Leg Day (Drake, Belmont, Valparaiso, Southern Illinois) and Hogging the Bench (Northern Iowa, Evansville, Indiana State, Bradley). Projected wins run from 18.2 for Murray State to 4.1 for Bradley.",
+          "Box-and-whisker chart of projected Missouri Valley conference wins, with teams boxed into four tiers: Kingpin (Murray State), Safecrackers (Illinois State, UIC), Lookouts (Drake, Belmont, Valparaiso, Southern Illinois) and Caught on Camera (Northern Iowa, Evansville, Indiana State, Bradley). Projected wins run from 18.2 for Murray State to 4.1 for Bradley.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 760 },
@@ -116,8 +116,8 @@ const missouriValley20261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2387, 1234,
-          "Line chart of each Missouri Valley team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Swole (Murray State), Spotters (Illinois State, UIC), Skipped Leg Day (Drake, Belmont, Valparaiso, Southern Illinois) and Hogging the Bench (Northern Iowa, Evansville, Indiana State, Bradley)",
+          "02-rankings-tiers.webp", 2383, 1234,
+          "Line chart of each Missouri Valley team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Kingpin (Murray State), Safecrackers (Illinois State, UIC), Lookouts (Drake, Belmont, Valparaiso, Southern Illinois) and Caught on Camera (Northern Iowa, Evansville, Indiana State, Bradley)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },

@@ -73,18 +73,18 @@ const atlantic1020261227: ConferenceSnapshot = {
             <strong>George Mason</strong> (9.9) is on its own in fifth. Then six
             teams are separated by 1.2 projected wins, from{" "}
             <strong>Rhode Island</strong> (9.1) to <strong>St. Bonaventure</strong>{" "}
-            (7.9), so almost any order is possible in the Friend Zone.
+            (7.9), so almost any order is possible in the Skipping Class tier.
           </p>
           <p>
             <strong>Richmond</strong> (6.9) and <strong>Duquesne</strong> (5.6)
-            trail that group, and <strong>La Salle</strong> got Ghosted at 3.4.
+            trail that group, and <strong>La Salle</strong> got Expelled at 3.4.
           </p>
         </>
       ),
       figures: [
         fig(
           "01-wins-tiers.webp", 1910, 1142,
-          "Box-and-whisker chart of projected Atlantic 10 conference wins, with teams boxed into six tiers: Going Steady (George Washington, VCU), Situationship (Saint Louis, Davidson), Crush (George Mason), Friend Zone (Rhode Island, Saint Joseph's, Loyola Chicago, Fordham, Dayton, St. Bonaventure), Left on Read (Richmond, Duquesne) and Ghosted (La Salle). Projected wins run from 13.5 for George Washington to 3.4 for La Salle.",
+          "Box-and-whisker chart of projected Atlantic 10 conference wins, with teams boxed into six tiers: Prom Court (George Washington, VCU), Cool Table (Saint Louis, Davidson), Hall Pass (George Mason), Skipping Class (Rhode Island, Saint Joseph's, Loyola Chicago, Fordham, Dayton, St. Bonaventure), Detention (Richmond, Duquesne) and Expelled (La Salle). Projected wins run from 13.5 for George Washington to 3.4 for La Salle.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { wide: true },
@@ -118,8 +118,8 @@ const atlantic1020261227: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2327, 1236,
-          "Line chart of each Atlantic 10 team's projected average finish from late October to December 27, with the same six tiers labeled at the right: Going Steady (George Washington, VCU), Situationship (Saint Louis, Davidson), Crush (George Mason), Friend Zone (Rhode Island, Saint Joseph's, Loyola Chicago, Fordham, Dayton, St. Bonaventure), Left on Read (Richmond, Duquesne) and Ghosted (La Salle)",
+          "02-rankings-tiers.webp", 2339, 1236,
+          "Line chart of each Atlantic 10 team's projected average finish from late October to December 27, with the same six tiers labeled at the right: Prom Court (George Washington, VCU), Cool Table (Saint Louis, Davidson), Hall Pass (George Mason), Skipping Class (Rhode Island, Saint Joseph's, Loyola Chicago, Fordham, Dayton, St. Bonaventure), Detention (Richmond, Duquesne) and Expelled (La Salle)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },

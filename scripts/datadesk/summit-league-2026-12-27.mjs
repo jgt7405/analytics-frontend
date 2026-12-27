@@ -23,9 +23,9 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 8 teams.
   tiers: [
-    { label: "Snowbird", count: 1, color: "#071D43" },
-    { label: "Heated Seats", count: 2, color: "#007F98" },
-    { label: "Scraping Ice", count: 3, color: "#007F98" },
-    { label: "In the Ditch", count: 2, color: "#6B7280" },
+    { label: "HOA Boss", count: 1, color: "#071D43" },
+    { label: "Nice Lawns", count: 2, color: "#007F98" },
+    { label: "Warning Letter", count: 3, color: "#007F98" },
+    { label: "Car on Blocks", count: 2, color: "#6B7280" },
   ],
 };

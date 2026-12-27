@@ -82,7 +82,7 @@ const asun20261227: ConferenceSnapshot = {
       figures: [
         fig(
           "01-wins-tiers.webp", 1130, 1142,
-          "Box-and-whisker chart of projected ASUN conference wins, with teams boxed into four tiers: Hot Stuff (Queens (NC), Florida Gulf Coast), Slightly Toasted (Bellarmine, North Florida, Jacksonville), Peeling (Lipscomb, Stetson) and Sunburnt (West Florida). Projected wins run from 9.9 for Queens (NC) to 3.2 for West Florida.",
+          "Box-and-whisker chart of projected ASUN conference wins, with teams boxed into four tiers: Perfect Tan (Queens (NC), Florida Gulf Coast), Slightly Toasted (Bellarmine, North Florida, Jacksonville), Peeling (Lipscomb, Stetson) and Sunburnt (West Florida). Projected wins run from 9.9 for Queens (NC) to 3.2 for West Florida.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { displayWidth: 760 },
@@ -117,7 +117,7 @@ const asun20261227: ConferenceSnapshot = {
       figures: [
         fig(
           "02-rankings-tiers.webp", 2365, 1236,
-          "Line chart of each ASUN team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Hot Stuff (Queens (NC), Florida Gulf Coast), Slightly Toasted (Bellarmine, North Florida, Jacksonville), Peeling (Lipscomb, Stetson) and Sunburnt (West Florida)",
+          "Line chart of each ASUN team's projected average finish from late October to December 27, with the same four tiers labeled at the right: Perfect Tan (Queens (NC), Florida Gulf Coast), Slightly Toasted (Bellarmine, North Florida, Jacksonville), Peeling (Lipscomb, Stetson) and Sunburnt (West Florida)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },

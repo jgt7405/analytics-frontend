@@ -21,9 +21,9 @@ export default {
   trimFinishBrackets: true,
   // In projected-win order; the counts add up to the 10 teams.
   tiers: [
-    { label: "Grand Cru", count: 1, color: "#071D43" },
-    { label: "Decanted", count: 2, color: "#071D43" },
-    { label: "Straight From the Box", count: 4, color: "#007F98" },
-    { label: "Basically Vinegar", count: 3, color: "#6B7280" },
+    { label: "Guru", count: 1, color: "#071D43" },
+    { label: "Inner Circle", count: 2, color: "#071D43" },
+    { label: "Paid for the Seminar", count: 4, color: "#007F98" },
+    { label: "Wants a Refund", count: 3, color: "#6B7280" },
   ],
 };
