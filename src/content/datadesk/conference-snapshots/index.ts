@@ -15,7 +15,9 @@ import atlantic1020261227 from "./atlantic-10-2026-12-27";
 import big1220261221 from "./big-12-2026-12-21";
 import bigEast20261218 from "./big-east-2026-12-18";
 import bigSky20261227 from "./big-sky-2026-12-27";
+import bigSouth20261227 from "./big-south-2026-12-27";
 import bigTen20261222 from "./big-ten-2026-12-22";
+import bigWest20261227 from "./big-west-2026-12-27";
 
 export const CONFERENCE_SNAPSHOTS: readonly ConferenceSnapshot[] = [
   bigEast20261218,
@@ -27,6 +29,8 @@ export const CONFERENCE_SNAPSHOTS: readonly ConferenceSnapshot[] = [
   atlantic1020261227,
   asun20261227,
   bigSky20261227,
+  bigSouth20261227,
+  bigWest20261227,
 ];
 
 /** The page that lists every published article. */
