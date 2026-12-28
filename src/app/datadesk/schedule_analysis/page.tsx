@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SeasonComparisonChart from "@/components/features/datadesk/SeasonComparisonChart";
+import VenueGapChart from "@/components/features/datadesk/VenueGapChart";
 import VenueWinProbabilityChart from "@/components/features/datadesk/VenueWinProbabilityChart";
 import { formatSnapshotDate } from "@/components/features/datadesk/format";
 import Footer from "@/components/layout/Footer";
@@ -118,6 +119,29 @@ export default async function ScheduleAnalysisPage() {
             </p>
           </section>
         )}
+
+        <section aria-labelledby="location-value" className="mt-16">
+          <h2 id="location-value" className={sectionHeadingClass}>
+            How much is the location worth?
+          </h2>
+          <p className="mb-0 mt-3 max-w-[70ch] font-sans text-base leading-relaxed text-slate-600 dark:text-slate-300">
+            The difference in No. {BASE_RANK}&apos;s chance to win between each pair of locations, in percentage points.
+            Location matters most against an equal team, where home instead of away is worth 24 points. Against better
+            teams, most of that comes from home over neutral; against worse teams, from neutral over away.
+          </p>
+          {currentTeams.length >= BASE_RANK && (
+            <div className={cardClass}>
+              <h3 className={seasonHeadingClass}>This season ({currentSeason})</h3>
+              <p className={noteClass}>Percentage points gained from the better location</p>
+              <VenueGapChart teams={currentTeams} baseRank={BASE_RANK} season={currentSeason} />
+            </div>
+          )}
+          <div className={cardClass}>
+            <h3 className={seasonHeadingClass}>Last season ({LAST_SEASON})</h3>
+            <p className={noteClass}>Percentage points gained from the better location</p>
+            <VenueGapChart teams={lastSeasonTeams} baseRank={BASE_RANK} season={LAST_SEASON} />
+          </div>
+        </section>
 
         <p className="mb-0 mt-10 max-w-[76ch] font-sans text-xs leading-relaxed text-slate-500 dark:text-slate-400">
           Composite ratings are based on KenPom, Bart Torvik and EvanMiya. Win probabilities use the same formula as

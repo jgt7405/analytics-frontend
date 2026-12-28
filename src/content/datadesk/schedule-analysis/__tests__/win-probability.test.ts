@@ -28,3 +28,18 @@ it("2025-26 ratings are complete and in rank order", () => {
   const values = ratings2025.map(([, rating]) => rating as number);
   expect(values).toEqual([...values].sort((a, b) => b - a));
 });
+
+// Claims made in the page's text and the gap chart's fixed 0-25 axis.
+it("location is worth the most, 24 points, against an equal team", () => {
+  const gap = (diff: number) => {
+    const p = venueProbabilities(diff, 0);
+    return { total: p.home - p.away, home: p.home - p.neutral, away: p.neutral - p.away };
+  };
+  expect(gap(0).total).toBeCloseTo(0.24, 3);
+  for (let diff = 1; diff <= 60; diff++) {
+    expect(gap(diff).total).toBeLessThan(gap(0).total);
+    expect(gap(-diff).total).toBeLessThan(gap(0).total);
+    expect(gap(-diff).home).toBeGreaterThan(gap(-diff).away);
+    expect(gap(diff).away).toBeGreaterThan(gap(diff).home);
+  }
+});
