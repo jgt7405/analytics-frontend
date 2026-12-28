@@ -9,7 +9,7 @@
 
 import { PREVIEW_DAYS } from "@/lib/game-preview-seo";
 import type { BowlWinProbability } from "@/lib/bowl-picks-probability";
-import type { StandingsApiResponse } from "@/types/basketball";
+import type { BasketballCompositeRatingsResponse, StandingsApiResponse } from "@/types/basketball";
 import type {
   CWVApiResponse,
   NCAATeamApiResponse,
@@ -232,6 +232,10 @@ export const getFootballPlayoffRankingsServer = (
   mode?: "current",
 ) =>
   fetchEndpoint<PlayoffRankingsResponse>("football.playoffRankings", {}, { season, mode });
+
+// --- Composite ratings (every team, current season) -------------------------
+export const getBasketballCompositeRatingsServer = () =>
+  fetchEndpoint<BasketballCompositeRatingsResponse>("basketball.compositeRatings");
 
 // --- TWV --------------------------------------------------------------------
 export const getBasketballTWVServer = (c: string, season?: string) =>

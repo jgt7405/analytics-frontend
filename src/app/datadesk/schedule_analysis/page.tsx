@@ -1,0 +1,107 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import VenueWinProbabilityChart from "@/components/features/datadesk/VenueWinProbabilityChart";
+import { formatSnapshotDate } from "@/components/features/datadesk/format";
+import Footer from "@/components/layout/Footer";
+import { SEASONS } from "@/config/seasons";
+import { DATADESK_PATH } from "@/content/datadesk/conference-snapshots";
+import ratings2025 from "@/content/datadesk/schedule-analysis/ratings-2025-26.json";
+import type { RatedTeam } from "@/content/datadesk/schedule-analysis/win-probability";
+import { teamLabel } from "@/lib/display-names";
+import { getBasketballCompositeRatingsServer } from "@/lib/server-api";
+
+// A series of schedule analyses, one numbered section each. Not linked from
+// the site or listed in the sitemap yet, and noindex until it is.
+
+// Same lifetime as the current ratings (CACHE_POLICIES.currentStandings).
+export const revalidate = 300;
+
+const PATH = `${DATADESK_PATH}schedule_analysis/`;
+const TITLE = "College Basketball Schedule Analysis: Home, Neutral and Away";
+const DESCRIPTION =
+  "How much game location matters: the chance that the 50th-rated college basketball team beats every opponent at home, on a neutral floor and away.";
+const BASE_RANK = 50;
+const LAST_SEASON = "2025-26";
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: PATH },
+  robots: { index: false, follow: true },
+};
+
+// The season's final ratings, from kenpom_rankings_archive. Nothing earlier
+// than 2025-26 was archived.
+const lastSeasonTeams: RatedTeam[] = ratings2025.map(([team, rating]) => [
+  teamLabel("basketball", team as string, LAST_SEASON),
+  rating as number,
+]);
+
+const cardClass =
+  "mt-6 rounded-2xl bg-white px-4 py-5 ring-1 ring-inset ring-slate-200 md:px-7 md:py-6 dark:bg-slate-900 dark:ring-slate-700";
+const seasonHeadingClass = "m-0 text-xl font-bold tracking-[-0.015em] text-[#071D43] md:text-2xl dark:text-white";
+const noteClass = "mb-4 mt-1 font-sans text-sm text-slate-600 dark:text-slate-300";
+
+export default async function ScheduleAnalysisPage() {
+  const current = await getBasketballCompositeRatingsServer();
+  const currentTeams: RatedTeam[] = (current?.teams ?? []).flatMap((team) =>
+    team.combo_rating === null ? [] : [[team.team_name, team.combo_rating] as const],
+  );
+  const currentSeason = SEASONS.basketball.current;
+
+  return (
+    <>
+      <div className="mx-auto w-full max-w-[1000px] px-4 pb-20 pt-10 text-slate-800 md:px-8 dark:text-slate-200">
+        <p className="m-0 font-sans text-sm font-semibold">
+          <Link href={DATADESK_PATH} className="text-[#007F98] no-underline hover:underline dark:text-[#41B8D5]">
+            DataDesk
+          </Link>
+        </p>
+        <h1 className="m-0 mt-1 text-[2rem] font-extrabold leading-tight tracking-[-0.035em] text-[#071D43] md:text-5xl dark:text-white">
+          Schedule Analysis
+        </h1>
+
+        <section aria-labelledby="venue" className="mt-10">
+          <h2
+            id="venue"
+            className="m-0 text-2xl font-extrabold tracking-tight text-[#071D43] md:text-3xl dark:text-white"
+          >
+            Home vs. neutral vs. away
+          </h2>
+          <p className="mb-0 mt-3 max-w-[70ch] font-sans text-base leading-relaxed text-slate-600 dark:text-slate-300">
+            The chance that the {BASE_RANK}th-rated team beats each opponent, from the best team on the left to the
+            worst on the right. Against an equal team it wins 62% of the time at home, 50% on a neutral floor and 38%
+            away.
+          </p>
+
+          <div className={cardClass}>
+            <h3 className={seasonHeadingClass}>This season ({currentSeason})</h3>
+            {currentTeams.length >= BASE_RANK ? (
+              <>
+                <p className={noteClass}>
+                  Current composite ratings
+                  {current?.last_updated ? `, updated ${formatSnapshotDate(current.last_updated)}` : ""}
+                </p>
+                <VenueWinProbabilityChart teams={currentTeams} baseRank={BASE_RANK} season={currentSeason} />
+              </>
+            ) : (
+              <p className={noteClass}>This season&apos;s ratings couldn&apos;t be loaded. Try again in a few minutes.</p>
+            )}
+          </div>
+
+          <div className={cardClass}>
+            <h3 className={seasonHeadingClass}>Last season ({LAST_SEASON})</h3>
+            <p className={noteClass}>Final composite ratings</p>
+            <VenueWinProbabilityChart teams={lastSeasonTeams} baseRank={BASE_RANK} season={LAST_SEASON} />
+          </div>
+
+          <p className="mb-0 mt-5 max-w-[76ch] font-sans text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+            Composite ratings are based on KenPom, Bart Torvik and EvanMiya. Win probabilities use the same formula as
+            the rest of the site: the gap between the two teams&apos; ratings, plus the site of the game.
+          </p>
+        </section>
+      </div>
+      <Footer />
+    </>
+  );
+}
