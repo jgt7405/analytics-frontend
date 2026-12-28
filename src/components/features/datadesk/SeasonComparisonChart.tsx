@@ -107,7 +107,7 @@ export default function SeasonComparisonChart({
           {current.season}
         </li>
         <li className="flex items-center gap-2">
-          <span aria-hidden="true" className="w-5 border-t-[3px] border-dashed border-slate-500 dark:border-slate-400" />
+          <span aria-hidden="true" className="w-5 border-0 border-t-[3px] border-dashed border-slate-500 dark:border-slate-400" />
           {previous.season}
         </li>
       </ul>
@@ -261,7 +261,7 @@ export default function SeasonComparisonChart({
           Chance No. {baseRank} wins {where}, by opponent
         </caption>
         <thead className="text-slate-600 dark:text-slate-300">
-          <tr className="border-b border-slate-300 dark:border-slate-600">
+          <tr className="border-0 border-b border-solid border-slate-300 dark:border-slate-600">
             <th scope="col" className="py-2 pr-2 text-left">Opponent</th>
             <th scope="col" className="px-2 py-2 text-right">{previous.season}</th>
             <th scope="col" className="px-2 py-2 text-right">{current.season}</th>
@@ -270,7 +270,7 @@ export default function SeasonComparisonChart({
         </thead>
         <tbody>
           {[...KEY_RANKS.filter((rank) => rank < last), last].map((rank) => (
-            <tr key={rank} className="border-b border-slate-100 dark:border-slate-800">
+            <tr key={rank} className="border-0 border-b border-solid border-slate-100 dark:border-slate-800">
               <th scope="row" className="py-2 pr-2 text-left font-semibold">No. {rank}</th>
               {[
                 { teams: previous.teams, chance: before[rank - 1] },

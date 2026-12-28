@@ -149,7 +149,7 @@ export default function TwvTargetsChart({
           const average = lastSeason.reduce((sum, team) => sum + team.twv, 0) / lastSeason.length;
           const cutoff = line === "last_in";
           return (
-            <li key={line} className="border-t border-slate-200 py-5 first:border-t-0 dark:border-slate-700">
+            <li key={line} className="border-0 border-t border-solid border-slate-200 py-5 first:border-t-0 dark:border-slate-700">
               <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
                 <h3 className="m-0 text-xl font-extrabold tracking-tight text-[#071D43] md:text-2xl dark:text-white">
                   {label}
@@ -189,7 +189,7 @@ export default function TwvTargetsChart({
                     style={{ left: `${x(tick)}%` }}
                   />
                 ))}
-                <div className="relative h-16 border-b border-slate-400 md:h-20 dark:border-slate-500">
+                <div className="relative h-16 border-0 border-b border-solid border-slate-400 md:h-20 dark:border-slate-500">
                   <svg
                     viewBox="0 0 100 100"
                     preserveAspectRatio="none"

@@ -206,7 +206,7 @@ export default function RankLinesChart({
               </thead>
               <tbody>
                 {teams.map(([team], i) => (
-                  <tr key={team} className="border-t border-slate-100 dark:border-slate-800">
+                  <tr key={team} className="border-0 border-t border-solid border-slate-100 dark:border-slate-800">
                     <td className="px-2 py-1.5 text-right tabular-nums text-slate-500 dark:text-slate-400">{i + 1}</td>
                     <th scope="row" className="px-2 py-1.5 text-left font-medium">{team}</th>
                     {lines.map(({ key, values }) => (

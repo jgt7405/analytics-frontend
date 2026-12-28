@@ -9,7 +9,12 @@
 
 import { PREVIEW_DAYS } from "@/lib/game-preview-seo";
 import type { BowlWinProbability } from "@/lib/bowl-picks-probability";
-import type { BasketballCompositeRatingsResponse, StandingsApiResponse, TwvNeededResponse } from "@/types/basketball";
+import type {
+  BasketballCompositeRatingsResponse,
+  ConferenceTwvRangeResponse,
+  StandingsApiResponse,
+  TwvNeededResponse,
+} from "@/types/basketball";
 import type {
   CWVApiResponse,
   NCAATeamApiResponse,
@@ -240,6 +245,10 @@ export const getBasketballCompositeRatingsServer = () =>
 // --- TWV by seed line over the simulated scenarios --------------------------
 export const getBasketballTwvNeededServer = () =>
   fetchEndpoint<TwvNeededResponse>("basketball.twvNeeded");
+
+// --- TWV each conference's games allow --------------------------------------
+export const getBasketballConfTwvRangeServer = () =>
+  fetchEndpoint<ConferenceTwvRangeResponse>("basketball.confTwvRange");
 
 // --- TWV --------------------------------------------------------------------
 export const getBasketballTWVServer = (c: string, season?: string) =>

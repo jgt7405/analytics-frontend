@@ -731,6 +731,27 @@ export interface TwvNeededResponse {
   lines: TwvNeededLine[];
 }
 
+// TWV each conference's games allow (/basketball/conf_twv_range).
+export interface ConferenceTwvRange {
+  conference: string;
+  teams: number;
+  /** Conference games per team; the two differ only if schedules do. */
+  games_low: number;
+  games_high: number;
+  /** Lowest TWV of any team that loses every conference game. */
+  lose_all: number;
+  /** Teams that win half of them: lowest, median and highest. */
+  even_low: number;
+  even_median: number;
+  even_high: number;
+  /** Highest TWV of any team that wins them all. */
+  win_all: number;
+}
+
+export interface ConferenceTwvRangeResponse {
+  conferences: ConferenceTwvRange[];
+}
+
 export interface BasketballWhatIfAnalysisResponse {
   period: string;
   timezone: string;
