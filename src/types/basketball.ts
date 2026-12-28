@@ -713,7 +713,8 @@ export interface BasketballCompositeRatingsTimelineResponse {
   error?: string;
 }
 
-// TWV by NCAA seed line over the simulated scenarios (/basketball/twv_needed).
+// Lowest TWV on each NCAA seed line, one value per simulated scenario
+// (/basketball/twv_needed).
 export interface TwvNeededLine {
   line: string;
   low: number;
@@ -721,7 +722,7 @@ export interface TwvNeededLine {
   median: number;
   p95: number;
   high: number;
-  /** [start, share of the line's values in [start, start + bin_width)]. */
+  /** [start, share of scenarios in [start, start + bin_width)]. */
   bins: Array<[start: number, share: number]>;
 }
 

@@ -14,7 +14,9 @@ export interface TwvTarget {
   /** `line` in the backend's /basketball/twv_needed response. */
   line: "1" | "4" | "8" | "11" | "last_in";
   label: string;
+  /** Best TWV first: the last one is the lowest, the team the chart shows. */
   lastSeason: readonly TargetTeam[];
+  note?: string;
 }
 
 const team = (name: string, twv: number, logo = name.toLowerCase().replace(/ /g, "_")): TargetTeam => ({
@@ -50,6 +52,7 @@ export const TWV_TARGETS: readonly TwvTarget[] = [
       team("SMU", -0.16),
       team("South Florida", -0.78),
     ],
+    note: "South Florida got in by winning its conference, so it could be below the last at-large team.",
   },
   // The lowest TWV that got an at-large bid.
   { line: "last_in", label: "Last team in", lastSeason: [team("SMU", -0.16)] },

@@ -242,7 +242,7 @@ export const getFootballPlayoffRankingsServer = (
 export const getBasketballCompositeRatingsServer = () =>
   fetchEndpoint<BasketballCompositeRatingsResponse>("basketball.compositeRatings");
 
-// --- TWV by seed line over the simulated scenarios --------------------------
+// --- Lowest TWV on each seed line over the simulated scenarios --------------
 export const getBasketballTwvNeededServer = () =>
   fetchEndpoint<TwvNeededResponse>("basketball.twvNeeded");
 

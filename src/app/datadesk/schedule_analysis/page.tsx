@@ -166,8 +166,8 @@ export default async function ScheduleAnalysisPage() {
           </h2>
           <p className="mb-0 mt-3 max-w-[70ch] font-sans text-base leading-relaxed text-slate-600 dark:text-slate-300">
             TWV (True Win Value) is a team&apos;s wins minus the wins the 50th-rated team would expect against the same
-            schedule. Here is where teams on each seed line finish in this season&apos;s simulations, next to the teams
-            that really got those seeds last season.
+            schedule. Here is the lowest TWV that still got each seed: the range over this season&apos;s simulations, next
+            to the team that really did it last season.
           </p>
           <div className={cardClass}>
             {twvNeeded?.lines?.length ? (
