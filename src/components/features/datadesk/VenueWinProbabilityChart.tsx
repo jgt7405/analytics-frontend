@@ -1,32 +1,16 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
-import type { KeyboardEvent, PointerEvent } from "react";
+import { useId, useMemo, useState } from "react";
 import {
   venueProbabilities,
   type RatedTeam,
-  type VenueProbabilities,
 } from "@/content/datadesk/schedule-analysis/win-probability";
+import { MARGIN, VENUES, percent, useRankChart, type Venue } from "./rank-chart";
 
 // Chance that the team ranked `baseRank` beats each opponent, at home, on a
 // neutral floor and away. Opponents run from No. 1 (left) to last (right).
 
-// Checked for color-blind separation and contrast on white and slate-900.
-const VENUES: ReadonlyArray<{ key: keyof VenueProbabilities; label: string; color: string }> = [
-  { key: "home", label: "Home", color: "#0097B2" },
-  { key: "neutral", label: "Neutral", color: "#8B5CF6" },
-  { key: "away", label: "Away", color: "#EA580C" },
-];
-
-const MARGIN = { top: 26, right: 14, bottom: 46, left: 46 };
 const TOOLTIP_WIDTH = 190;
-
-/** Whole percents, without rounding a possible result to 0% or 100%. */
-function percent(p: number): string {
-  if (p > 0.99) return ">99%";
-  if (p < 0.01) return "<1%";
-  return `${Math.round(p * 100)}%`;
-}
 
 export default function VenueWinProbabilityChart({
   teams,
@@ -37,22 +21,8 @@ export default function VenueWinProbabilityChart({
   baseRank: number;
   season: string;
 }) {
-  const boxRef = useRef<HTMLDivElement>(null);
   const helpId = useId();
-  const [size, setSize] = useState({ width: 0, height: 0 });
-  const [active, setActive] = useState<number | null>(null);
   const [showTable, setShowTable] = useState(false);
-
-  useEffect(() => {
-    const box = boxRef.current;
-    if (!box) return;
-    const observer = new ResizeObserver(([entry]) => {
-      const { width, height } = entry.contentRect;
-      setSize({ width, height });
-    });
-    observer.observe(box);
-    return () => observer.disconnect();
-  }, []);
 
   const [baseTeam, baseRating] = teams[baseRank - 1];
   const rows = useMemo(
@@ -61,45 +31,14 @@ export default function VenueWinProbabilityChart({
   );
 
   const last = teams.length;
-  const plotWidth = Math.max(0, size.width - MARGIN.left - MARGIN.right);
+  const { boxRef, size, plotWidth, x, ticks, active, tooltipLeft, handlers } = useRankChart(last, baseRank);
   const plotHeight = Math.max(0, size.height - MARGIN.top - MARGIN.bottom);
-  const x = (rank: number) => MARGIN.left + ((rank - 1) / (last - 1)) * plotWidth;
   const y = (p: number) => MARGIN.top + (1 - p) * plotHeight;
-  const line = (key: keyof VenueProbabilities) =>
+  const line = (key: Venue) =>
     rows.map((row, i) => `${i ? "L" : "M"}${x(i + 1).toFixed(1)},${y(row[key]).toFixed(1)}`).join("");
-
-  // Every 50th rank (every 100th on phones), and the last team unless its
-  // label would run into the one before.
-  const step = plotWidth < 480 ? 100 : 50;
-  const ticks = [1];
-  for (let rank = step; rank < last - step / 2; rank += step) ticks.push(rank);
-  ticks.push(last);
-
-  const pick = (event: PointerEvent<SVGSVGElement>) => {
-    const offset = event.clientX - event.currentTarget.getBoundingClientRect().left - MARGIN.left;
-    const rank = Math.round((offset / plotWidth) * (last - 1)) + 1;
-    setActive(Math.min(last, Math.max(1, rank)));
-  };
-
-  const onKeyDown = (event: KeyboardEvent<SVGSVGElement>) => {
-    const from = active ?? baseRank;
-    const jump = event.shiftKey ? 10 : 1;
-    const next: Record<string, number> = {
-      ArrowLeft: from - jump,
-      ArrowRight: from + jump,
-      Home: 1,
-      End: last,
-    };
-    if (event.key === "Escape") setActive(null);
-    if (!(event.key in next)) return;
-    event.preventDefault();
-    setActive(Math.min(last, Math.max(1, next[event.key])));
-  };
 
   const activeRow = active === null ? null : rows[active - 1];
   const activeX = active === null ? 0 : x(active);
-  const tooltipLeft =
-    activeX + 14 + TOOLTIP_WIDTH > size.width ? Math.max(0, activeX - 14 - TOOLTIP_WIDTH) : activeX + 14;
 
   return (
     <div className="font-sans">
@@ -122,11 +61,7 @@ export default function VenueWinProbabilityChart({
             aria-label={`${season}: chance that No. ${baseRank} ${baseTeam} beats each team at home, on a neutral floor and away, by the opponent's composite rating rank`}
             aria-describedby={helpId}
             className="absolute inset-0 touch-pan-y rounded-md outline-none focus-visible:ring-2 focus-visible:ring-[#007F98]"
-            onPointerMove={pick}
-            onPointerDown={pick}
-            onPointerLeave={(event) => event.pointerType === "mouse" && setActive(null)}
-            onKeyDown={onKeyDown}
-            onBlur={() => setActive(null)}
+            {...handlers}
           >
             {[0, 0.25, 0.5, 0.75, 1].map((p) => (
               <g key={p}>
@@ -217,7 +152,7 @@ export default function VenueWinProbabilityChart({
           <div
             role="status"
             className="pointer-events-none absolute z-10 rounded-lg bg-white px-3 py-2 text-sm shadow-lg ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-600"
-            style={{ left: tooltipLeft, bottom: MARGIN.bottom + 8, width: TOOLTIP_WIDTH }}
+            style={{ left: tooltipLeft(TOOLTIP_WIDTH), bottom: MARGIN.bottom + 8, width: TOOLTIP_WIDTH }}
           >
             <p className="m-0 text-xs text-slate-500 dark:text-slate-400">Opponent: No. {active}</p>
             <p className="m-0 font-bold leading-snug text-[#071D43] dark:text-white">{teams[active - 1][0]}</p>

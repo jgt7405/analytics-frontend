@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import SeasonComparisonChart from "@/components/features/datadesk/SeasonComparisonChart";
 import VenueWinProbabilityChart from "@/components/features/datadesk/VenueWinProbabilityChart";
 import { formatSnapshotDate } from "@/components/features/datadesk/format";
 import Footer from "@/components/layout/Footer";
@@ -39,6 +40,8 @@ const lastSeasonTeams: RatedTeam[] = ratings2025.map(([team, rating]) => [
 
 const cardClass =
   "mt-6 rounded-2xl bg-white px-4 py-5 ring-1 ring-inset ring-slate-200 md:px-7 md:py-6 dark:bg-slate-900 dark:ring-slate-700";
+const sectionHeadingClass =
+  "m-0 text-2xl font-extrabold tracking-tight text-[#071D43] md:text-3xl dark:text-white";
 const seasonHeadingClass = "m-0 text-xl font-bold tracking-[-0.015em] text-[#071D43] md:text-2xl dark:text-white";
 const noteClass = "mb-4 mt-1 font-sans text-sm text-slate-600 dark:text-slate-300";
 
@@ -62,10 +65,7 @@ export default async function ScheduleAnalysisPage() {
         </h1>
 
         <section aria-labelledby="venue" className="mt-10">
-          <h2
-            id="venue"
-            className="m-0 text-2xl font-extrabold tracking-tight text-[#071D43] md:text-3xl dark:text-white"
-          >
+          <h2 id="venue" className={sectionHeadingClass}>
             Home vs. neutral vs. away
           </h2>
           <p className="mb-0 mt-3 max-w-[70ch] font-sans text-base leading-relaxed text-slate-600 dark:text-slate-300">
@@ -94,12 +94,35 @@ export default async function ScheduleAnalysisPage() {
             <p className={noteClass}>Final composite ratings</p>
             <VenueWinProbabilityChart teams={lastSeasonTeams} baseRank={BASE_RANK} season={LAST_SEASON} />
           </div>
-
-          <p className="mb-0 mt-5 max-w-[76ch] font-sans text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-            Composite ratings are based on KenPom, Bart Torvik and EvanMiya. Win probabilities use the same formula as
-            the rest of the site: the gap between the two teams&apos; ratings, plus the site of the game.
-          </p>
         </section>
+
+        {currentTeams.length >= BASE_RANK && (
+          <section aria-labelledby="year-to-year" className="mt-16">
+            <h2 id="year-to-year" className={sectionHeadingClass}>
+              How much does it change from year to year?
+            </h2>
+            <p className="mb-0 mt-3 max-w-[70ch] font-sans text-base leading-relaxed text-slate-600 dark:text-slate-300">
+              The same matchups in both seasons: No. {BASE_RANK} against No. 1, No. 10 and so on. Where the lines
+              overlap, a team at that rank was equally hard to beat in both.
+            </p>
+            <div className={cardClass}>
+              <SeasonComparisonChart
+                current={{ season: currentSeason, teams: currentTeams }}
+                previous={{ season: LAST_SEASON, teams: lastSeasonTeams }}
+                baseRank={BASE_RANK}
+              />
+            </div>
+            <p className="mb-0 mt-4 max-w-[70ch] font-sans text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              This season&apos;s ratings are still moving and last season&apos;s are final, so the gaps can grow
+              or shrink through March.
+            </p>
+          </section>
+        )}
+
+        <p className="mb-0 mt-10 max-w-[76ch] font-sans text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+          Composite ratings are based on KenPom, Bart Torvik and EvanMiya. Win probabilities use the same formula as
+          the rest of the site: the gap between the two teams&apos; ratings, plus the site of the game.
+        </p>
       </div>
       <Footer />
     </>
