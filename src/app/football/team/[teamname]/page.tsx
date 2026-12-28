@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { teamPageMetadata } from "@/app/metadata";
+import Footer from "@/components/layout/Footer";
 import PageLoading from "@/components/ui/PageLoading";
 import { teamPagePath } from "@/lib/display-names";
 import { getFootballTeamPageServer, listedTeamName } from "@/lib/server-api";
@@ -71,6 +72,7 @@ async function FootballTeam({ teamname, teamName }: { teamname: string; teamName
           <TeamSeasonSummary sport="football" info={data.team_info} schedule={data.schedule ?? []} />
         </Suspense>
       )}
+      <Footer />
     </>
   );
 }

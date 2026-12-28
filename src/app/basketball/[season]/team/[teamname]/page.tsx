@@ -2,6 +2,7 @@
 // pointed at the archive season. (Previously a 1,029-line drifted copy.)
 
 import BasketballTeamContent from "@/app/basketball/team/[teamname]/BasketballTeamContent";
+import Footer from "@/components/layout/Footer";
 import type { Metadata } from "next";
 import { teamPageMetadata } from "@/app/metadata";
 
@@ -21,9 +22,12 @@ export default async function ArchiveTeamPage({
 }) {
   const { teamname, season } = await params;
   return (
-    <BasketballTeamContent
-      params={{ teamname }}
-      season={season}
-    />
+    <>
+      <BasketballTeamContent
+        params={{ teamname }}
+        season={season}
+      />
+      <Footer />
+    </>
   );
 }

@@ -44,3 +44,34 @@ test("the footer links to the DataDesk page", async ({ page }) => {
   await page.locator("footer").getByRole("link", { name: "DataDesk" }).click();
   await expect(page).toHaveURL(/\/datadesk\/$/);
 });
+
+// Team pages don't use PageLayoutWrapper, which adds the footer on most pages.
+for (const path of [
+  "/basketball/team/Duke/",
+  "/football/team/Alabama/",
+  "/basketball/2025-26/team/Duke/",
+  "/football/2025-26/team/Alabama/",
+]) {
+  test(`${path} ends with the site footer`, async ({ page }) => {
+    await page.goto(path);
+    const footer = page.locator("footer");
+    await expect(footer).toHaveCount(1);
+    for (const name of ["Methodology", "Contact", "Social Media"]) {
+      await expect(footer.getByRole("button", { name })).toBeVisible();
+    }
+    await expect(footer.getByRole("link", { name: "DataDesk" })).toBeVisible();
+  });
+}
+
+test("the footer's pop-ups open and close", async ({ page }) => {
+  await page.goto("/football/team/Alabama/");
+  const footer = page.locator("footer");
+  for (const [name, text] of [["Methodology", "Simulate CFP 1,000 times"], ["Social Media", "@JThomAnalytics"]]) {
+    await footer.getByRole("button", { name }).click();
+    const heading = page.getByRole("heading", { level: 2, name, exact: true });
+    await expect(heading).toBeVisible();
+    await expect(page.getByText(text, { exact: true }).first()).toBeVisible();
+    await heading.locator("xpath=..").getByRole("button").click();
+    await expect(heading).toHaveCount(0);
+  }
+});
