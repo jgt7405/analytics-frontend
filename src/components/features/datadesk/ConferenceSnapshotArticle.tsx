@@ -133,6 +133,7 @@ export default function ConferenceSnapshotArticle({
   snapshot: ConferenceSnapshot;
 }) {
   const dateLabel = formatSnapshotDate(snapshot.date);
+  const dataDateLabel = formatSnapshotDate(snapshot.dataDate ?? snapshot.date);
   const sportLabel =
     snapshot.sport === "basketball" ? "Basketball" : "Football";
   const others = publishedSnapshots()
@@ -233,12 +234,14 @@ export default function ConferenceSnapshotArticle({
                   dateTime={snapshot.date}
                   className="font-semibold text-slate-700 dark:text-slate-200"
                 >
-                  As of {dateLabel}
+                  {snapshot.dataDate ? dateLabel : `As of ${dateLabel}`}
                 </time>
                 <span aria-hidden="true">·</span>
                 <span>JThom Analytics</span>
                 <span aria-hidden="true">·</span>
-                <span>Based on 1,000 simulated seasons</span>
+                <span>
+                  Based on 1,000 simulated seasons{snapshot.dataDate && ` as of ${dataDateLabel}`}
+                </span>
               </p>
             </div>
           </div>
@@ -441,7 +444,7 @@ export default function ConferenceSnapshotArticle({
             </div>
           )}
           <p className="pt-5 font-sans text-xs leading-relaxed text-slate-500 shadow-[inset_0_1px_0_rgb(226_232_240)] dark:text-slate-400">
-            This is a snapshot. Every number and chart above is as of {dateLabel}{" "}
+            This is a snapshot. Every number and chart above is as of {dataDateLabel}{" "}
             and won&apos;t change. Projections come from 1,000 simulated seasons
             using composite ratings based on KenPom, Bart Torvik and EvanMiya.
           </p>

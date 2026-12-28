@@ -38,6 +38,8 @@ node $T/check-page.mjs swac $DATADESK_DATE
 
 A new article is a draft and is added to `conference-snapshots/index.ts`. Publish it by setting `draft: false`. Regenerating an article overwrites edits made by hand to its file, but keeps its draft setting.
 
+To date an article later than its data, also set `DATADESK_DATA_DATE` to the projections' date. The article then says which day its numbers are from.
+
 If you change tiers, rerun step 3 with `wins finishTiers` after the config path to recapture just those two charts.
 
 ## The spec

@@ -5,6 +5,8 @@ REPO = pathlib.Path(__file__).resolve().parents[3]
 WORK = pathlib.Path(os.environ.get("DATADESK_WORK", REPO / ".datadesk"))
 DATE = os.environ.get("DATADESK_DATE", "")
 if len(DATE) != 10: raise SystemExit("Set DATADESK_DATE to the snapshot date, e.g. DATADESK_DATE=2026-12-27")
+DATA_DATE = os.environ.get("DATADESK_DATA_DATE") or DATE  # the projections' date, when the article is dated later
+if len(DATA_DATE) != 10 or DATA_DATE > DATE: raise SystemExit("DATADESK_DATA_DATE must be a date no later than DATADESK_DATE")
 YEAR = int(DATE[:4]) - (DATE[5:7] < "07")  # the season runs from this fall into the next year
 MONTHS = "January February March April May June July August September October November December".split()
 long = lambda d: f"{MONTHS[int(d[5:7]) - 1]} {int(d[8:])}"

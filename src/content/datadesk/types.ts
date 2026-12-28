@@ -59,6 +59,8 @@ export interface ConferenceSnapshot {
   conferenceSlug: string;
   /** Snapshot date, YYYY-MM-DD (also the URL segment). */
   date: string;
+  /** Date of the projections, when older than `date`: the page then says so. */
+  dataDate?: string;
   title: string;
   /** Subtitle under the headline. */
   dek: string;

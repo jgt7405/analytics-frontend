@@ -9,7 +9,7 @@ article is a draft; regenerating one keeps the draft setting it already has.
 """
 import sys,re,runpy,subprocess,json
 from lib import *
-R=REPO; LONG=long(DATE)
+R=REPO; LONG=long(DATA_DATE)  # DATE names the article; everything measured is as of DATA_DATE
 NAVY,TEAL,GRAY='#071D43','#007F98','#6B7280'
 NUM=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen']
 WORDS=lambda n: NUM[n] if n<len(NUM) else str(n)
@@ -23,10 +23,10 @@ firstgame=sp['starts']
 # ---- config
 figs=["wins","finishTiers","first","progression","schedule"]+(["cwv"] if cwv else [])+["twv","tourney","seed"]+(["ceiling"] if multi else [])+["lanes"]+(["bids"] if multi else [])+["nonconf","games"]
 if sys.argv[2]=='config':
-    o=[f"// Figures for State of {league}, {LONG}, {DATE[:4]} (see capture.mjs)."]
+    o=[f"// Figures for State of {league}, {long(DATE)}, {DATE[:4]} (see capture.mjs)."]
     if not cwv: o.append(f"// No CWV figure: {firstgame}.")
     if not multi: o.append("// No bid-trend or ceiling/floor figure: this is a one-bid league in nearly every simulation.")
-    o+=["export default {",f'  conference: "{n}",',f'  conferenceSlug: "{slug}",',f'  conferenceLogo: "{logo}.png",',f'  date: "{DATE}",',f'  dataDate: "{DATE}",',f'  figures: {json.dumps(figs)},',f'  contenders: {json.dumps(cont,ensure_ascii=False)},']
+    o+=["export default {",f'  conference: "{n}",',f'  conferenceSlug: "{slug}",',f'  conferenceLogo: "{logo}.png",',f'  date: "{DATE}",',f'  dataDate: "{DATA_DATE}",',f'  figures: {json.dumps(figs)},',f'  contenders: {json.dumps(cont,ensure_ascii=False)},']
     if multi: o+=[f'  bidConferences: ["{n}"],',"  // The other conferences' end logos and bid counts stay on the chart, grayed out.","  grayOtherBidConferences: true,"]
     if not multi or sp.get('allconf'): o+=["  // Outside the conference-data page's default top 12.","  allConferences: true,","  // Win-probability lanes: the 12 conferences closest in order of median.","  laneWindow: 12,"]
     o+=["  // Wins chart: each tier box sits the same distance above its highest whisker.","  stepTiers: true,","  // Two-word team names wrap inside their tier box.","  wrapNames: true,","  // Rankings-history tier names all start at one x, bracketed or not.","  alignFinishLabels: true,","  // Neighboring tiers' end points can nearly touch: keep their brackets apart.","  trimFinishBrackets: true,",f"  // In projected-win order; the counts add up to the {len(teams)} teams.","  tiers: ["]
@@ -167,9 +167,10 @@ desc=f"Where every {n} basketball team stands on {LONG}, {DATE[:4]}, {sp['when']
 why=[] if cwv else [f"No CWV section: {firstgame}."]
 if not multi: why.append("No bids-over-time or ceiling/floor section: it is a one-bid league in nearly every simulation.")
 import textwrap
-hdr='\n'.join('// '+l for l in textwrap.wrap(f"State of {league}, {LONG}, {DATE[:4]}. Numbers and images are from the {LONG} projections (1,000 simulated seasons); figures come from scripts/datadesk/capture.mjs with scripts/datadesk/{slug}-{DATE}.mjs. {' '.join(why)} If the data refreshes before publishing, recapture every figure and update every number here.",76))
+hdr='\n'.join('// '+l for l in textwrap.wrap(f"State of {league}, {long(DATE)}, {DATE[:4]}. Numbers and images are from the {LONG} projections (1,000 simulated seasons); figures come from scripts/datadesk/capture.mjs with scripts/datadesk/{slug}-{DATE}.mjs. {' '.join(why)} If the data refreshes before publishing, recapture every figure and update every number here.",76))
 lgs=', '.join(f'{k if re.fullmatch(r"[A-Za-z]+",k) else q(k)}: "{v}"' for k,v in LG.items())
 dest=R/f"src/content/datadesk/conference-snapshots/{slug}-{DATE}.tsx"
+datadate='' if DATA_DATE==DATE else f'\n  dataDate: "{DATA_DATE}",'
 draft='false' if dest.exists() and re.search(r'^  draft: false,',dest.read_text(),re.M) else 'true'
 out=f'''{hdr}
 
@@ -192,7 +193,7 @@ const {ident}: ConferenceSnapshot = {{
   sport: "basketball",
   conference: "{n}",
   conferenceSlug: "{slug}",
-  date: "{DATE}",
+  date: "{DATE}",{datadate}
   title: {q(sp['title'])},
   dek: {q(sp['dek'])},
   description:
