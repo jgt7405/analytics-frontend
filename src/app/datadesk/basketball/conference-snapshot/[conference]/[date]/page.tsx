@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 import ConferenceSnapshotArticle from "@/components/features/datadesk/ConferenceSnapshotArticle";
 import Footer from "@/components/layout/Footer";
 import JsonLd, { ORGANIZATION, SITE_URL } from "@/components/seo/JsonLd";
@@ -9,12 +9,13 @@ import {
   conferenceSnapshotPath,
   findConferenceSnapshot,
 } from "@/content/datadesk/conference-snapshots";
+import { datadeskFallbackPath } from "@/content/datadesk/redirects";
 import { formatSnapshotDate } from "@/components/features/datadesk/format";
 import type { ConferenceSnapshot } from "@/content/datadesk/types";
 
-// Snapshots are fixed once published: every page is built ahead of time and
-// any other conference or date is a 404.
-export const dynamicParams = false;
+// Snapshots are fixed once published: every page is built ahead of time. Any
+// other conference or date redirects (307) to that conference's newest
+// article, or to /datadesk/ when it has none.
 
 interface Params {
   conference: string;
@@ -99,7 +100,7 @@ export default async function BasketballConferenceSnapshotPage({
 }) {
   const { conference, date } = await params;
   const snapshot = findConferenceSnapshot("basketball", conference, date);
-  if (!snapshot) notFound();
+  if (!snapshot) redirect(datadeskFallbackPath("basketball", conference));
   return (
     <>
       {!snapshot.draft && <JsonLd data={structuredData(snapshot)} />}

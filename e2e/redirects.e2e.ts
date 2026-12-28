@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { DATADESK_PATH, conferenceSnapshotPath, latestConferenceSnapshot } from "../src/content/datadesk/conference-snapshots";
 import { HOME_SPORT, SPORT_IDS, archivedSeasons, currentSeason } from "../src/config/seasons";
 
 // URL policy (docs/decisions/url-policy.md): the current season has no season
@@ -60,15 +61,26 @@ for (const sport of SPORT_IDS) {
   });
 }
 
-for (const from of [
-  "/datadesk/basketball/",
-  "/datadesk/basketball/conference-snapshot/",
-  "/datadesk/basketball/conference-snapshot/acc/",
+// DataDesk addresses without an article: the conference's newest one, else the
+// DataDesk page (the first two are from the Dec 27 error report).
+const bigTen = conferenceSnapshotPath(latestConferenceSnapshot("basketball", "Big Ten")!);
+for (const [from, to] of [
+  ["/datadesk/basketball/conference-snapshot/big10/2026-12-26/", bigTen],
+  ["/datadesk/basketball/conference-snapshot/b1g/2026-12-26/", bigTen],
+  ["/datadesk/basketball/conference-snapshot/big-ten/2020-01-01/", bigTen],
+  ["/datadesk/basketball/conference-snapshot/big-ten/", bigTen],
+  ["/datadesk/basketball/conference-snapshot/nope/2026-12-26/", DATADESK_PATH],
+  ["/datadesk/football/conference-snapshot/big-ten/2026-12-26/", DATADESK_PATH],
+  ["/datadesk/basketball/conference-snapshot/", DATADESK_PATH],
+  ["/datadesk/basketball/", DATADESK_PATH],
 ]) {
-  test(`${from} is a temporary (307) redirect to the DataDesk page`, async ({ request }) => {
-    const response = await request.get(from, { maxRedirects: 0 });
-    expect(response.status()).toBe(307);
-    expect(new URL(response.headers()["location"], "http://localhost").pathname).toBe("/datadesk/");
+  test(`${from} is a temporary (307) redirect to ${to}`, async ({ request }) => {
+    // Twice: the second answer comes from the cached copy.
+    for (let i = 0; i < 2; i++) {
+      const response = await request.get(from, { maxRedirects: 0 });
+      expect(response.status()).toBe(307);
+      expect(new URL(response.headers()["location"], "http://localhost").pathname).toBe(to);
+    }
   });
 }
 
