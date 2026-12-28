@@ -713,6 +713,24 @@ export interface BasketballCompositeRatingsTimelineResponse {
   error?: string;
 }
 
+// TWV by NCAA seed line over the simulated scenarios (/basketball/twv_needed).
+export interface TwvNeededLine {
+  line: string;
+  low: number;
+  p5: number;
+  median: number;
+  p95: number;
+  high: number;
+  /** [start, share of the line's values in [start, start + bin_width)]. */
+  bins: Array<[start: number, share: number]>;
+}
+
+export interface TwvNeededResponse {
+  scenarios: number;
+  bin_width: number;
+  lines: TwvNeededLine[];
+}
+
 export interface BasketballWhatIfAnalysisResponse {
   period: string;
   timezone: string;

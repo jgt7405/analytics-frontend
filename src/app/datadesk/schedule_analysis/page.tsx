@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SeasonComparisonChart from "@/components/features/datadesk/SeasonComparisonChart";
+import TwvTargetsChart from "@/components/features/datadesk/TwvTargetsChart";
 import VenueGapChart from "@/components/features/datadesk/VenueGapChart";
 import VenueWinProbabilityChart from "@/components/features/datadesk/VenueWinProbabilityChart";
 import { formatSnapshotDate } from "@/components/features/datadesk/format";
@@ -10,7 +11,7 @@ import { DATADESK_PATH } from "@/content/datadesk/conference-snapshots";
 import ratings2025 from "@/content/datadesk/schedule-analysis/ratings-2025-26.json";
 import type { RatedTeam } from "@/content/datadesk/schedule-analysis/win-probability";
 import { teamLabel } from "@/lib/display-names";
-import { getBasketballCompositeRatingsServer } from "@/lib/server-api";
+import { getBasketballCompositeRatingsServer, getBasketballTwvNeededServer } from "@/lib/server-api";
 
 // A series of schedule analyses, one numbered section each. Not linked from
 // the site or listed in the sitemap yet, and noindex until it is.
@@ -47,7 +48,10 @@ const seasonHeadingClass = "m-0 text-xl font-bold tracking-[-0.015em] text-[#071
 const noteClass = "mb-4 mt-1 font-sans text-sm text-slate-600 dark:text-slate-300";
 
 export default async function ScheduleAnalysisPage() {
-  const current = await getBasketballCompositeRatingsServer();
+  const [current, twvNeeded] = await Promise.all([
+    getBasketballCompositeRatingsServer(),
+    getBasketballTwvNeededServer(),
+  ]);
   const currentTeams: RatedTeam[] = (current?.teams ?? []).flatMap((team) =>
     team.combo_rating === null ? [] : [[team.team_name, team.combo_rating] as const],
   );
@@ -141,6 +145,29 @@ export default async function ScheduleAnalysisPage() {
             <p className={noteClass}>Percentage points gained from the better location</p>
             <VenueGapChart teams={lastSeasonTeams} baseRank={BASE_RANK} season={LAST_SEASON} />
           </div>
+        </section>
+
+        <section aria-labelledby="twv-needed" className="mt-16">
+          <h2 id="twv-needed" className={sectionHeadingClass}>
+            What TWV does it take?
+          </h2>
+          <p className="mb-0 mt-3 max-w-[70ch] font-sans text-base leading-relaxed text-slate-600 dark:text-slate-300">
+            TWV (True Win Value) is a team&apos;s wins minus the wins the 50th-rated team would expect against the same
+            schedule. Here is where teams on each seed line finish in this season&apos;s simulations, next to the teams
+            that really got those seeds last season.
+          </p>
+          <div className={cardClass}>
+            {twvNeeded?.lines?.length ? (
+              <TwvTargetsChart data={twvNeeded} currentSeason={currentSeason} previousSeason={LAST_SEASON} />
+            ) : (
+              <p className={noteClass}>This season&apos;s simulations couldn&apos;t be loaded. Try again in a few minutes.</p>
+            )}
+          </div>
+          <p className="mb-0 mt-4 max-w-[70ch] font-sans text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            TWV counts games through the conference tournaments. This season&apos;s seeds come from our model, which
+            weighs TWV and rating; last season&apos;s are the selection committee&apos;s. The field grew from 68 teams to
+            76 this season.
+          </p>
         </section>
 
         <p className="mb-0 mt-10 max-w-[76ch] font-sans text-xs leading-relaxed text-slate-500 dark:text-slate-400">

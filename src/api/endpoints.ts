@@ -204,6 +204,7 @@ export const ENDPOINTS = [
   get("upcomingGames", "basketball", ["basketball/upcoming_games"], "/basketball/upcoming_games", "live", { query: ["season", "next_only", "conference", "days"] }),
   get("compositeRatings", "basketball", ["basketball/composite_ratings"], "/basketball/composite_ratings", "currentStandings"),
   get("compositeRatingsTimeline", "basketball", ["basketball/composite_ratings/timeline"], "/basketball/composite_ratings/timeline", "history", { query: ["teams"] }),
+  get("twvNeeded", "basketball", ["basketball/twv_needed"], "/basketball/twv_needed", "currentStandings"),
   get("seasonHighlights", "basketball", ["basketball/season_highlights"], "/basketball/season_highlights", "currentStandings"),
   get("statisticsAnalysis", "basketball", ["statistics/analysis"], "/statistics/analysis", "uncached", { query: ["days", "sport", "scope", "dimension", "value", "dimension2", "value2"] }),
   // The statistics page's second section; same filters as statisticsAnalysis.
