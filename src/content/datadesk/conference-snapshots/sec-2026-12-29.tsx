@@ -89,7 +89,7 @@ const sec20261229: ConferenceSnapshot = {
       figures: [
         fig(
           "01-wins-tiers.webp", 2170, 1142,
-          "Box-and-whisker chart of projected SEC conference wins, with teams boxed into five tiers: Grand Finale (Vanderbilt, Florida), Roman Candles (Texas, LSU, Ole Miss), Bottle Rockets (Alabama, Auburn, Tennessee, Arkansas, Texas A&M, Kentucky), Sparklers (Georgia, Missouri, Mississippi State) and Duds (Oklahoma, South Carolina). Projected wins run from 13.4 for Vanderbilt to 5.0 for South Carolina.",
+          "Box-and-whisker chart of projected SEC conference wins, with teams boxed into five tiers: Grand Finale (Vanderbilt, Florida), Crowd Pleasers (Texas, LSU, Ole Miss), Bottle Rockets (Alabama, Auburn, Tennessee, Arkansas, Texas A&M, Kentucky), Sparklers (Georgia, Missouri, Mississippi State) and Duds (Oklahoma, South Carolina). Projected wins run from 13.4 for Vanderbilt to 5.0 for South Carolina.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { wide: true },
@@ -125,8 +125,8 @@ const sec20261229: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "02-rankings-tiers.webp", 2347, 1234,
-          "Line chart of each SEC team's projected average finish from late October to December 28, with the same five tiers labeled at the right: Grand Finale (Vanderbilt, Florida), Roman Candles (Texas, LSU, Ole Miss), Bottle Rockets (Alabama, Auburn, Tennessee, Arkansas, Texas A&M, Kentucky), Sparklers (Georgia, Missouri, Mississippi State) and Duds (Oklahoma, South Carolina)",
+          "02-rankings-tiers.webp", 2353, 1234,
+          "Line chart of each SEC team's projected average finish from late October to December 28, with the same five tiers labeled at the right: Grand Finale (Vanderbilt, Florida), Crowd Pleasers (Texas, LSU, Ole Miss), Bottle Rockets (Alabama, Auburn, Tennessee, Arkansas, Texas A&M, Kentucky), Sparklers (Georgia, Missouri, Mississippi State) and Duds (Oklahoma, South Carolina)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },

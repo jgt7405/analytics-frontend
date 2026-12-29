@@ -22,7 +22,7 @@ export default {
   // In projected-win order; the counts add up to the 16 teams.
   tiers: [
     { label: "Grand Finale", count: 2, color: "#071D43" },
-    { label: "Roman Candles", count: 3, color: "#071D43" },
+    { label: "Crowd Pleasers", count: 3, color: "#071D43" },
     { label: "Bottle Rockets", count: 6, color: "#007F98" },
     { label: "Sparklers", count: 3, color: "#007F98" },
     { label: "Duds", count: 2, color: "#6B7280" },
