@@ -19,7 +19,7 @@ const matchup = matchupBuilder(
 const fig = figureBuilder(IMG);
 
 const sec20261229: ConferenceSnapshot = {
-  draft: true,
+  draft: false,
   sport: "basketball",
   conference: "SEC",
   conferenceSlug: "sec",
