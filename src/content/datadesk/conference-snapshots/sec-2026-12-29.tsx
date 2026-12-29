@@ -64,10 +64,9 @@ const sec20261229: ConferenceSnapshot = {
         <>
           <p>
             <strong>Vanderbilt</strong> is projected to win 13.4 of 18 league games
-            and <strong>Florida</strong> 12.9. <strong>LSU</strong> (12.5),{" "}
+            and <strong>Florida</strong> (12.9), <strong>LSU</strong> (12.5),{" "}
             <strong>Texas</strong> (12.2) and <strong>Ole Miss</strong> (11.9) are
-            close behind. All five have a wide range of outcomes: five or six wins
-            separate their good seasons from their bad ones.
+            close behind.
           </p>
           <p>
             Then there&apos;s a drop of almost three wins to{" "}
@@ -109,13 +108,14 @@ const sec20261229: ConferenceSnapshot = {
             season.
           </p>
           <p>
-            <strong>Vanderbilt</strong> passed them for good on Dec. 13. The{" "}
-            <strong>Commodores</strong> were at 3% on opening day, peaked at 50% on
-            Dec. 16 and are at 42% now.
+            That&apos;s because <strong>Vanderbilt</strong> is undefeated. The{" "}
+            <strong>Commodores</strong> were at 3% on opening day, passed{" "}
+            <strong>Florida</strong> on Dec. 13, peaked at 50% on Dec. 16 and are at
+            42% now.
           </p>
           <p>
             <strong>LSU</strong> (24%), <strong>Texas</strong> (18%) and{" "}
-            <strong>Ole Miss</strong> (17%) all have a real chance, too.{" "}
+            <strong>Ole Miss</strong> (17%) all have a real chance too.{" "}
             <strong>LSU</strong> and <strong>Ole Miss</strong> both opened below 1%.{" "}
             <strong>LSU</strong> jumped from 3% to 14% after beating Houston on Dec.
             13, and <strong>Texas</strong> from 11% to 23% after winning at
@@ -482,8 +482,8 @@ const sec20261229: ConferenceSnapshot = {
           </p>
           <p>
             <strong>Vanderbilt</strong> (5-0), <strong>Texas</strong> (4-0) and{" "}
-            <strong>LSU</strong> (4-0) are unbeaten against power teams, and{" "}
-            <strong>Texas A&amp;M</strong> is 5-1. <strong>Missouri</strong> (1-5),{" "}
+            <strong>LSU</strong> (4-0) are unbeaten against power teams.{" "}
+            <strong>Missouri</strong> (1-5),{" "}
             <strong>Auburn</strong> (1-4) and <strong>Arkansas</strong> (1-4) have
             one win each.
           </p>
