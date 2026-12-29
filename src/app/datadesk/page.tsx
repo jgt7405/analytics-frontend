@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BRAND } from "@/components/features/datadesk/brand";
 import { formatSnapshotDate } from "@/components/features/datadesk/format";
+import { shareOpenGraph, shareTwitter } from "@/app/metadata";
 import Footer from "@/components/layout/Footer";
 import JsonLd, { SITE_URL } from "@/components/seo/JsonLd";
 import {
@@ -28,8 +29,11 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: DATADESK_PATH },
-  openGraph: { type: "website", title: TITLE, description: DESCRIPTION, url: DATADESK_PATH, images: [{ url: image }] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [image] },
+  openGraph: {
+    ...shareOpenGraph({ title: TITLE, description: DESCRIPTION, url: DATADESK_PATH }),
+    images: [{ url: image }],
+  },
+  twitter: { ...shareTwitter({ title: TITLE, description: DESCRIPTION }), images: [image] },
 };
 
 const structuredData = {

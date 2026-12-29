@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import ConferenceSnapshotArticle from "@/components/features/datadesk/ConferenceSnapshotArticle";
+import { shareOpenGraph, shareTwitter } from "@/app/metadata";
 import Footer from "@/components/layout/Footer";
 import JsonLd, { ORGANIZATION, SITE_URL } from "@/components/seo/JsonLd";
 import {
@@ -10,7 +11,7 @@ import {
   findConferenceSnapshot,
 } from "@/content/datadesk/conference-snapshots";
 import { datadeskFallbackPath } from "@/content/datadesk/redirects";
-import { formatSnapshotDate } from "@/components/features/datadesk/format";
+import { snapshotLeadFigure, snapshotSearchDescription, snapshotSearchTitle, snapshotSubject } from "@/content/datadesk/seo";
 import type { ConferenceSnapshot } from "@/content/datadesk/types";
 
 // Snapshots are fixed once published: every page is built ahead of time. Any
@@ -40,33 +41,35 @@ export async function generateMetadata({
   const snapshot = findConferenceSnapshot("basketball", conference, date);
   if (!snapshot) return {};
   const path = conferenceSnapshotPath(snapshot);
-  const title = `${snapshot.title}: ${formatSnapshotDate(snapshot.date)}`;
-  const image = snapshot.sections[0]?.figures[0]?.src;
+  const description = snapshotSearchDescription(snapshot);
+  const figure = snapshotLeadFigure(snapshot);
+  // Shared links show the headline; search results show the search title.
+  const share = { title: snapshot.title, description };
   return {
-    title,
-    description: snapshot.description,
+    // No "| JThom Analytics": Google shows the site name on its own line, and
+    // the title fits without it.
+    title: { absolute: snapshotSearchTitle(snapshot) },
+    description,
     alternates: { canonical: path },
     ...(snapshot.draft ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
+      ...shareOpenGraph({ ...share, url: path }),
       type: "article",
-      title,
-      description: snapshot.description,
-      url: path,
       publishedTime: snapshot.date,
-      ...(image ? { images: [{ url: image }] } : {}),
+      ...(figure
+        ? { images: [{ url: figure.src, width: figure.width, height: figure.height, alt: figure.alt }] }
+        : {}),
     },
     twitter: {
-      card: "summary_large_image",
-      title,
-      description: snapshot.description,
-      ...(image ? { images: [image] } : {}),
+      ...shareTwitter(share),
+      ...(figure ? { images: [figure.src] } : {}),
     },
   };
 }
 
 function structuredData(snapshot: ConferenceSnapshot) {
   const url = `${SITE_URL}${conferenceSnapshotPath(snapshot)}`;
-  const image = snapshot.sections[0]?.figures[0]?.src;
+  const image = snapshotLeadFigure(snapshot)?.src;
   return [
     {
       "@context": "https://schema.org",
@@ -79,7 +82,8 @@ function structuredData(snapshot: ConferenceSnapshot) {
     },
     {
       "@context": "https://schema.org",
-      "@type": "AnalysisNewsArticle",
+      // The type Google documents; AnalysisNewsArticle is a subtype it doesn't list.
+      "@type": "NewsArticle",
       headline: snapshot.title,
       description: snapshot.description,
       url,
@@ -87,8 +91,8 @@ function structuredData(snapshot: ConferenceSnapshot) {
       datePublished: snapshot.date,
       ...(image ? { image: [`${SITE_URL}${image}`] } : {}),
       author: { ...ORGANIZATION, url: `${SITE_URL}/` },
-      publisher: ORGANIZATION,
-      about: { "@type": "Thing", name: `${snapshot.conference} men's basketball` },
+      publisher: { ...ORGANIZATION, url: `${SITE_URL}/`, logo: `${SITE_URL}/images/apple-touch-icon.png` },
+      about: { "@type": "Thing", name: snapshotSubject(snapshot) },
     },
   ];
 }

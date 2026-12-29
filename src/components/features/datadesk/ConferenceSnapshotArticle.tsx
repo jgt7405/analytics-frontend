@@ -13,9 +13,10 @@ import type {
 import {
   DATADESK_PATH,
   conferenceSnapshotPath,
-  publishedSnapshots,
+  relatedSnapshots,
   snapshotLinkLabel,
 } from "@/content/datadesk/conference-snapshots";
+import { snapshotSubject } from "@/content/datadesk/seo";
 import { conferenceLogoPath, teamPagePath } from "@/lib/display-names";
 import { conferencePagePath } from "@/lib/conference-pages";
 import { BRAND } from "./brand";
@@ -134,11 +135,7 @@ export default function ConferenceSnapshotArticle({
 }) {
   const dateLabel = formatSnapshotDate(snapshot.date);
   const dataDateLabel = formatSnapshotDate(snapshot.dataDate ?? snapshot.date);
-  const sportLabel =
-    snapshot.sport === "basketball" ? "Basketball" : "Football";
-  const others = publishedSnapshots()
-    .filter((other) => conferenceSnapshotPath(other) !== conferenceSnapshotPath(snapshot))
-    .slice(0, 6);
+  const others = relatedSnapshots(snapshot);
   const livePages: [string, string][] = [
     ["Wins", "wins"],
     ["Standings", "standings"],
@@ -203,8 +200,8 @@ export default function ConferenceSnapshotArticle({
                   DataDesk
                 </Link>{" "}
                 <span className="mx-1.5 text-slate-300">/</span>{" "}
-                {sportLabel} <span className="mx-1.5 text-slate-300">/</span>{" "}
-                Conference Snapshot
+                {snapshotSubject(snapshot)} <span className="mx-1.5 text-slate-300">/</span>{" "}
+                Snapshot
                 {snapshot.draft && (
                   <span className="ml-3 rounded-full bg-[#E1F5F8] px-2.5 py-1 tracking-[0.1em] text-[#071D43]">
                     Draft

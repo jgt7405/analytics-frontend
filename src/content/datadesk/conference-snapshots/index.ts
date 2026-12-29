@@ -99,6 +99,19 @@ export function listedSnapshots(): ConferenceSnapshot[] {
   return newestFirst[0] === power[0] ? [...power, ...others] : [...others, ...power];
 }
 
+const RELATED = 6;
+
+/**
+ * The published articles an article links to: the ones after it in the
+ * /datadesk/ list, wrapping around, so each article is linked from others
+ * (the newest six got every link before).
+ */
+export function relatedSnapshots(snapshot: ConferenceSnapshot): ConferenceSnapshot[] {
+  const listed = listedSnapshots();
+  const at = listed.indexOf(snapshot);
+  return [...listed.slice(at + 1), ...listed.slice(0, Math.max(at, 0))].slice(0, RELATED);
+}
+
 /** A conference's newest published snapshot (display name), if it has one. */
 export function latestConferenceSnapshot(
   sport: ConferenceSnapshot["sport"],

@@ -64,7 +64,8 @@ export interface ConferenceSnapshot {
   title: string;
   /** Subtitle under the headline. */
   dek: string;
-  /** Search and social description. */
+  /** What the article covers, in full (structured data). Search results and
+   *  shared links use the dek instead (./seo.ts). */
   description: string;
   /** Every team in the conference on that date: linked at the end. */
   teams: string[];
