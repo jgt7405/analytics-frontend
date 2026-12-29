@@ -58,6 +58,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const datadeskPages: MetadataRoute.Sitemap = snapshots.map((snapshot) => ({
     url: `${baseUrl}${conferenceSnapshotPath(snapshot)}`,
     lastModified: snapshot.date,
+    // The charts, for image search.
+    images: snapshot.sections.flatMap((s) => s.figures).map((figure) => `${baseUrl}${figure.src}`),
     changeFrequency: "yearly" as const,
     priority: 0.6,
   }));

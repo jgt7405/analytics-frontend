@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { CONFERENCE_SNAPSHOTS, conferenceSnapshotPath, publishedSnapshots } from "../src/content/datadesk/conference-snapshots";
+import { CONFERENCE_SNAPSHOTS, conferenceSnapshotPath, publishedSnapshots, relatedSnapshots } from "../src/content/datadesk/conference-snapshots";
 
 // DataDesk articles are reachable from the site, not only the sitemap, and
 // drafts are linked from nowhere.
@@ -20,10 +20,11 @@ for (const path of ["/datadesk/", "/basketball/home/", "/sitemap.xml"]) {
 
 test("an article links to its teams, the other articles and the DataDesk page", async ({ request }) => {
   const html = await (await request.get(conferenceSnapshotPath(newest))).text();
+  const [related] = relatedSnapshots(newest);
   expect(html).toContain(`href="/basketball/team/${encodeURIComponent(newest.teams[0])}/"`);
-  expect(html).toContain(`href="${conferenceSnapshotPath(older)}"`);
+  expect(html).toContain(`href="${conferenceSnapshotPath(related)}"`);
   expect(html).toContain('href="/datadesk/"');
-  expect(html).toContain('"@type":"AnalysisNewsArticle"');
+  expect(html).toContain('"@type":"NewsArticle"');
   expect(html).toContain(`"datePublished":"${newest.date}"`);
 });
 
