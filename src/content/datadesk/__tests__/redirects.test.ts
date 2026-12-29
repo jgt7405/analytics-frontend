@@ -1,5 +1,5 @@
-import { CONFERENCE_SNAPSHOTS, conferenceSnapshotPath, latestConferenceSnapshot } from "../conference-snapshots";
-import { datadeskFallbackPath } from "../redirects";
+import { CONFERENCE_SNAPSHOTS, conferenceHubPath, conferenceSnapshotPath, latestConferenceSnapshot } from "../conference-snapshots";
+import { datadeskFallbackPath, datadeskHubFallbackPath } from "../redirects";
 
 const latestPath = (conference: string) => {
   const latest = latestConferenceSnapshot("basketball", conference);
@@ -40,5 +40,19 @@ describe("datadeskFallbackPath", () => {
       expect(datadeskFallbackPath("basketball", typed)).toBe("/datadesk/");
     }
     expect(datadeskFallbackPath("football", "acc")).toBe("/datadesk/");
+  });
+});
+
+describe("datadeskHubFallbackPath", () => {
+  it("sends other spellings to the conference's permanent page", () => {
+    const bigTen = conferenceHubPath(latestConferenceSnapshot("basketball", "Big Ten")!);
+    expect(bigTen).toBe("/datadesk/basketball/big-ten/");
+    for (const typed of ["big10", "B1G"]) expect(datadeskHubFallbackPath("basketball", typed)).toBe(bigTen);
+  });
+
+  it("falls back to the DataDesk page, never to itself", () => {
+    for (const typed of ["nope", "conference-snapshot", "constructor"]) {
+      expect(datadeskHubFallbackPath("basketball", typed)).toBe("/datadesk/");
+    }
   });
 });

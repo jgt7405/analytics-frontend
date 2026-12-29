@@ -6,6 +6,7 @@
 import { CONFERENCE_DISPLAY_NAMES } from "@/config/display-names";
 import {
   DATADESK_PATH,
+  conferenceHubPath,
   conferenceSnapshotPath,
   publishedSnapshots,
 } from "./conference-snapshots";
@@ -72,9 +73,19 @@ function matchesConference(snapshot: ConferenceSnapshot, key: string): boolean {
   );
 }
 
+function latestMatch(sport: string, conference: string): ConferenceSnapshot | undefined {
+  const key = conferenceKey(decoded(conference));
+  return publishedSnapshots().find((s) => s.sport === sport && matchesConference(s, key));
+}
+
+/** The page to open for /datadesk/<sport>/<conference>/ typed another way (big10). */
+export function datadeskHubFallbackPath(sport: string, conference: string): string {
+  const latest = latestMatch(sport, conference);
+  return latest ? conferenceHubPath(latest) : DATADESK_PATH;
+}
+
 /** The page to open for /datadesk/<sport>/conference-snapshot/<conference>/... */
 export function datadeskFallbackPath(sport: string, conference: string): string {
-  const key = conferenceKey(decoded(conference));
-  const latest = publishedSnapshots().find((s) => s.sport === sport && matchesConference(s, key));
+  const latest = latestMatch(sport, conference);
   return latest ? conferenceSnapshotPath(latest) : DATADESK_PATH;
 }

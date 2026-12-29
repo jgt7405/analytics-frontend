@@ -7,6 +7,7 @@ import JsonLd, { ORGANIZATION, SITE_URL } from "@/components/seo/JsonLd";
 import {
   CONFERENCE_SNAPSHOTS,
   DATADESK_PATH,
+  conferenceHubPath,
   conferenceSnapshotPath,
   findConferenceSnapshot,
 } from "@/content/datadesk/conference-snapshots";
@@ -77,7 +78,8 @@ function structuredData(snapshot: ConferenceSnapshot) {
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
         { "@type": "ListItem", position: 2, name: "DataDesk", item: `${SITE_URL}${DATADESK_PATH}` },
-        { "@type": "ListItem", position: 3, name: snapshot.title, item: url },
+        { "@type": "ListItem", position: 3, name: snapshotSubject(snapshot), item: `${SITE_URL}${conferenceHubPath(snapshot)}` },
+        { "@type": "ListItem", position: 4, name: snapshot.title, item: url },
       ],
     },
     {

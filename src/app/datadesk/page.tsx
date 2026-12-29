@@ -4,11 +4,14 @@ import Link from "next/link";
 import { BRAND } from "@/components/features/datadesk/brand";
 import { formatSnapshotDate } from "@/components/features/datadesk/format";
 import { shareOpenGraph, shareTwitter } from "@/app/metadata";
+import { LinkGroup } from "@/components/features/datadesk/EndLinks";
 import Footer from "@/components/layout/Footer";
 import JsonLd, { SITE_URL } from "@/components/seo/JsonLd";
 import {
   DATADESK_PATH,
+  conferenceHubPath,
   conferenceSnapshotPath,
+  latestPerConference,
   listedSnapshots,
   publishedSnapshots,
 } from "@/content/datadesk/conference-snapshots";
@@ -101,6 +104,15 @@ export default function DataDeskPage() {
             </li>
           ))}
         </ul>
+        <div className="mt-10">
+          <LinkGroup
+            label="By conference"
+            links={latestPerConference("basketball")
+              .sort((a, b) => a.conference.localeCompare(b.conference, "en"))
+              .map((s) => ({ href: conferenceHubPath(s), label: s.conference }))}
+            prefetch={false}
+          />
+        </div>
       </div>
       {/* The site's bottom menu (Methodology, Contact, Social Media, DataDesk). */}
       <Footer />

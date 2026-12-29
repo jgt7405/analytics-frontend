@@ -7,6 +7,7 @@
 import Link from "next/link";
 import type { Sport } from "@/config/seasons";
 import {
+  conferenceHubPath,
   conferenceSnapshotPath,
   latestConferenceSnapshot,
   snapshotLinkLabel,
@@ -102,7 +103,10 @@ export default async function TeamSeasonSummary({
           { href: whatIfConferencePath(info.conference, sport), label: `${conferenceName} what-if scenarios` },
         ]
       : []),
-    ...(snapshot ? [{ href: conferenceSnapshotPath(snapshot), label: snapshotLinkLabel(snapshot) }] : []),
+    ...(snapshot ? [
+          { href: conferenceHubPath(snapshot), label: `${conferenceName} ${sport} analysis` },
+          { href: conferenceSnapshotPath(snapshot), label: snapshotLinkLabel(snapshot) },
+        ] : []),
     sport === "basketball"
       ? { href: sportPagePath(sport, "home"), label: "NCAA tournament projections" }
       : { href: sportPagePath(sport, "home"), label: "CFP projections" },

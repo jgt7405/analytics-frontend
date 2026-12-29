@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { DATADESK_PATH, conferenceSnapshotPath, latestConferenceSnapshot } from "../src/content/datadesk/conference-snapshots";
+import { DATADESK_PATH, conferenceHubPath, conferenceSnapshotPath, latestConferenceSnapshot } from "../src/content/datadesk/conference-snapshots";
 import { HOME_SPORT, SPORT_IDS, archivedSeasons, currentSeason } from "../src/config/seasons";
 
 // URL policy (docs/decisions/url-policy.md): the current season has no season
@@ -64,7 +64,11 @@ for (const sport of SPORT_IDS) {
 // DataDesk addresses without an article: the conference's newest one, else the
 // DataDesk page (the first two are from the Dec 27 error report).
 const bigTen = conferenceSnapshotPath(latestConferenceSnapshot("basketball", "Big Ten")!);
+const bigTenHub = conferenceHubPath(latestConferenceSnapshot("basketball", "Big Ten")!);
 for (const [from, to] of [
+  ["/datadesk/basketball/big10/", bigTenHub],
+  ["/datadesk/basketball/nope/", DATADESK_PATH],
+  ["/datadesk/football/big-ten/", DATADESK_PATH],
   ["/datadesk/basketball/conference-snapshot/big10/2026-12-26/", bigTen],
   ["/datadesk/basketball/conference-snapshot/b1g/2026-12-26/", bigTen],
   ["/datadesk/basketball/conference-snapshot/big-ten/2020-01-01/", bigTen],

@@ -8,6 +8,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import type { Sport } from "@/config/seasons";
 import {
+  conferenceHubPath,
   conferenceSnapshotPath,
   latestConferenceSnapshot,
   snapshotLinkLabel,
@@ -70,11 +71,18 @@ export default function ConferencePageLinks({
                 </Link>
               </li>
               {snapshot && (
-                <li>
-                  <Link href={conferenceSnapshotPath(snapshot)} className={LINK}>
-                    {snapshotLinkLabel(snapshot)}
-                  </Link>
-                </li>
+                <>
+                  <li>
+                    <Link href={conferenceHubPath(snapshot)} className={LINK}>
+                      {conferenceSearchName(sport, snapshot.conference)} {SPORT_NAME[sport]} analysis
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href={conferenceSnapshotPath(snapshot)} className={LINK}>
+                      {snapshotLinkLabel(snapshot)}
+                    </Link>
+                  </li>
+                </>
               )}
             </ul>
             <Suspense fallback={null}>
