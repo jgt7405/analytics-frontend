@@ -5,7 +5,7 @@ export default {
   conferenceSlug: "sec",
   conferenceLogo: "Southeastern.png",
   date: "2026-12-29",
-  dataDate: "2026-12-28",
+  dataDate: "2026-12-29",
   figures: ["wins", "finishTiers", "first", "progression", "schedule", "twv", "tourney", "seed", "ceiling", "lanes", "bids", "nonconf", "games"],
   contenders: ["Vanderbilt", "Florida", "Texas", "LSU", "Ole Miss"],
   bidConferences: ["SEC"],
