@@ -13,6 +13,8 @@ export default {
   grayOtherBidConferences: true,
   // Wins chart: each tier box sits the same distance above its highest whisker.
   stepTiers: true,
+  // "Send Help" is wider than its one-team box.
+  winsRightPad: 20,
   // Two-word team names wrap inside their tier box.
   wrapNames: true,
   // Rankings-history tier names all start at one x, bracketed or not.
@@ -26,7 +28,7 @@ export default {
     { label: "Dancing, Probably", count: 6, color: "#007F98" },
     { label: "Long Shots", count: 3, color: "#6B7280" },
     { label: "Bad", count: 1, color: "#6B7280" },
-    { label: "Pathetic", count: 1, color: "#6B7280" },
+    { label: "Send Help", count: 1, color: "#6B7280" },
   ],
   patches: [
     {

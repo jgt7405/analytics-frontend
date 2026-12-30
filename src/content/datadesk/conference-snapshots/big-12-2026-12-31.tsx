@@ -89,8 +89,8 @@ const big1220261231: ConferenceSnapshot = {
       ),
       figures: [
         fig(
-          "01-wins-tiers.webp", 2170, 1142,
-          "Box-and-whisker chart of projected Big 12 conference wins, with teams boxed into six tiers: The Big Three (Houston, Kansas, Arizona), Best of the Rest (West Virginia, Iowa State), Dancing, Probably (Texas Tech, BYU, Oklahoma State, Cincinnati, Baylor, TCU), Long Shots (Arizona State, UCF, Colorado), Bad (Kansas State) and Pathetic (Utah). Projected wins run from 14.3 for Houston to 1.5 for Utah.",
+          "01-wins-tiers.webp", 2183, 1142,
+          "Box-and-whisker chart of projected Big 12 conference wins, with teams boxed into six tiers: The Big Three (Houston, Kansas, Arizona), Best of the Rest (West Virginia, Iowa State), Dancing, Probably (Texas Tech, BYU, Oklahoma State, Cincinnati, Baylor, TCU), Long Shots (Arizona State, UCF, Colorado), Bad (Kansas State) and Send Help (Utah). Projected wins run from 14.3 for Houston to 1.5 for Utah.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { wide: true },
@@ -132,7 +132,7 @@ const big1220261231: ConferenceSnapshot = {
       figures: [
         fig(
           "02-rankings-tiers.webp", 2381, 1229,
-          "Line chart of each Big 12 team's projected average finish from late October to December 30, with the same six tiers labeled at the right: The Big Three (Houston, Kansas, Arizona), Best of the Rest (West Virginia, Iowa State), Dancing, Probably (Texas Tech, BYU, Oklahoma State, Cincinnati, Baylor, TCU), Long Shots (Arizona State, UCF, Colorado), Bad (Kansas State) and Pathetic (Utah)",
+          "Line chart of each Big 12 team's projected average finish from late October to December 30, with the same six tiers labeled at the right: The Big Three (Houston, Kansas, Arizona), Best of the Rest (West Virginia, Iowa State), Dancing, Probably (Texas Tech, BYU, Oklahoma State, Cincinnati, Baylor, TCU), Long Shots (Arizona State, UCF, Colorado), Bad (Kansas State) and Send Help (Utah)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },

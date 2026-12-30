@@ -228,11 +228,12 @@ async function winsTiers() {
   }, { tiers: config.tiers, stepTiers: config.stepTiers, outlineTeams: config.outlineTeams, wrapNames: config.wrapNames });
   // The card is page-wide; end it at the last team.
   const card = page.locator("section.box-whisker-container");
+  // winsRightPad: more room at the right, for a last tier whose label is wider than its box.
   await card.evaluate((el, plotRight) => {
-    el.style.width = `${plotRight - el.getBoundingClientRect().left + 8}px`;
+    el.style.width = `${plotRight - el.getBoundingClientRect().left}px`;
     el.style.border = "0";
     el.style.boxShadow = "none";
-  }, await plot.evaluate((el) => el.getBoundingClientRect().right - 16));
+  }, await plot.evaluate((el) => el.getBoundingClientRect().right - 16) + (config.winsRightPad ?? 8));
   await page.addStyleTag({ content: ".box-whisker-container, .box-whisker-container * { overflow: visible !important } .box-whisker-container [data-screenshot-hide] { visibility: hidden }" });
   await save(page, "01-wins-tiers", card, card);
   await page.close();
