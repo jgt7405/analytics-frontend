@@ -120,6 +120,26 @@ export function latestConferenceSnapshot(
   return publishedSnapshots().find((s) => s.sport === sport && s.conference === conference);
 }
 
+/** A conference's published snapshots by URL segment, newest first. */
+export function conferenceSnapshots(
+  sport: ConferenceSnapshot["sport"],
+  conferenceSlug: string,
+): ConferenceSnapshot[] {
+  return publishedSnapshots().filter((s) => s.sport === sport && s.conferenceSlug === conferenceSlug);
+}
+
+/** The newest published snapshot of each conference that has one. */
+export function latestPerConference(sport: ConferenceSnapshot["sport"]): ConferenceSnapshot[] {
+  return publishedSnapshots().filter(
+    (s) => s.sport === sport && latestConferenceSnapshot(sport, s.conference) === s,
+  );
+}
+
+/** A conference's permanent page: /datadesk/basketball/sec/. */
+export function conferenceHubPath(snapshot: Pick<ConferenceSnapshot, "sport" | "conferenceSlug">): string {
+  return `${DATADESK_PATH}${snapshot.sport}/${snapshot.conferenceSlug}/`;
+}
+
 /** Link text: "Big East DataDesk snapshot: December 18, 2026". */
 export function snapshotLinkLabel(snapshot: Pick<ConferenceSnapshot, "conference" | "date">): string {
   return `${snapshot.conference} DataDesk snapshot: ${formatSnapshotDate(snapshot.date)}`;

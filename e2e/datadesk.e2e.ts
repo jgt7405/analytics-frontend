@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { CONFERENCE_SNAPSHOTS, conferenceSnapshotPath, publishedSnapshots, relatedSnapshots } from "../src/content/datadesk/conference-snapshots";
+import { CONFERENCE_SNAPSHOTS, conferenceHubPath, conferenceSnapshotPath, publishedSnapshots, relatedSnapshots } from "../src/content/datadesk/conference-snapshots";
 
 // DataDesk articles are reachable from the site, not only the sitemap, and
 // drafts are linked from nowhere.
@@ -27,6 +27,25 @@ test("an article links to its teams, the other articles and the DataDesk page", 
   expect(html).toContain('"@type":"NewsArticle"');
   expect(html).toContain(`"datePublished":"${newest.date}"`);
 });
+
+test("a conference's permanent page sums up its newest article", async ({ page, request }) => {
+  const path = conferenceHubPath(newest);
+  const html = await (await request.get(path)).text();
+  expect(html).toContain(`<link rel="canonical" href="https://www.jthomanalytics.com${path}"/>`);
+  expect(html).toContain(`href="/basketball/team/${encodeURIComponent(newest.teams[0])}/"`);
+  for (const draft of drafts) expect(html).not.toContain(draft);
+
+  await page.goto(path);
+  await expect(page.locator("h1")).toHaveCount(1);
+  await page.getByRole("link", { name: newest.sections[1].heading }).click();
+  await expect(page).toHaveURL(new RegExp(`${conferenceSnapshotPath(newest)}#${newest.sections[1].id}$`));
+});
+
+for (const path of ["/datadesk/", conferenceSnapshotPath(newest), "/sitemap.xml", `/basketball/standings/?conf=${encodeURIComponent(newest.conference)}`]) {
+  test(`${path} links to the conference's permanent page`, async ({ request }) => {
+    expect(await (await request.get(path)).text()).toMatch(new RegExp(`${conferenceHubPath(newest)}["<]`));
+  });
+}
 
 test("the DataDesk page renders", async ({ page }) => {
   await page.goto("/datadesk/");
