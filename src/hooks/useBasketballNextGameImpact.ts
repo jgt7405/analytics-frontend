@@ -57,6 +57,12 @@ export function nextGameImpactRetryDelay(attempt: number): number {
   return (attempt === 0 ? 5_000 : 15_000) * (1 + Math.random() / 3);
 }
 
+/** While the backend is still working through the night's new results, a
+ *  preview is told "preparing" instead of waiting for a live calculation;
+ *  ask again this often until the numbers are there. React Query pauses it
+ *  while the tab is hidden. */
+export const PREPARING_RECHECK_MS = 60_000;
+
 /** How a team's seed odds move if it wins or loses its next game. A POST
  *  (it runs simulations), but a pure read, so it is queried and cached per
  *  team like one; the previous team's request is cancelled on change.
@@ -73,5 +79,6 @@ export const useBasketballNextGameImpact = (
     enabled: !!conference && !!teamId,
     retry: retryNextGameImpact,
     retryDelay: nextGameImpactRetryDelay,
+    refetchInterval: (query) => (query.state.data?.preparing ? PREPARING_RECHECK_MS : false),
     ...queryCachePolicy("scenario"),
   });

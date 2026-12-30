@@ -53,6 +53,14 @@ export function NextGameImpactInline({
       </div>
     );
   }
+  if (impactData.preparing) {
+    return (
+      <div className="py-4 text-center text-xs text-gray-500" role="status">
+        <p>This game&apos;s win/loss impact is being updated with the latest results.</p>
+        <p className="mt-1">It will appear here when it&apos;s ready.</p>
+      </div>
+    );
+  }
   if (impactData.error || !impactData.game) return null;
 
   const game = impactData.game;

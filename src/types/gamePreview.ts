@@ -141,6 +141,9 @@ export interface NextGameImpactData {
   with_loss: Record<number, NextGameMetrics>;
   calculation_time: number;
   error?: string;
+  /** The overnight rebuild hasn't reached this game yet: no numbers, and
+   *  `game` is null (backend app/api/preview_rebuild.py). */
+  preparing?: boolean;
 }
 
 export interface ConferenceStandingsTeam {

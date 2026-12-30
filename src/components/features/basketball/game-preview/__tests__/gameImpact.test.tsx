@@ -80,6 +80,23 @@ describe("game preview win/loss impact", () => {
     expect(screen.queryByRole("button", { name: "Try again" })).not.toBeInTheDocument();
   });
 
+  it("says the numbers are being updated, then fills them in by itself", async () => {
+    jest.useFakeTimers({ advanceTimers: true });
+    fetchMock.mockResolvedValueOnce(answer(200, { success: true, preparing: true, team_id: 7, game: null, error: "updating" }));
+    fetchMock.mockResolvedValue(answer(200, { success: true, team_id: 7, game: null }));
+    show(<Panel />);
+    expect(await screen.findByText(/being updated with the latest results/)).toBeInTheDocument();
+    expect(screen.queryByText("Calculating impact...")).not.toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    await act(() => jest.advanceTimersByTimeAsync(61_000));
+    await waitFor(() => expect(screen.queryByText(/being updated/)).not.toBeInTheDocument());
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+
+    await act(() => jest.advanceTimersByTimeAsync(180_000)); // and stops asking
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
   it("asks for this game by its date", async () => {
     fetchMock.mockResolvedValue(answer(200, { success: true, team_id: 7, game: null }));
     show(<Panel />);
