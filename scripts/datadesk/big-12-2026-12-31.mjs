@@ -24,8 +24,9 @@ export default {
     { label: "The Big Three", count: 3, color: "#071D43" },
     { label: "Best of the Rest", count: 2, color: "#007F98" },
     { label: "Dancing, Probably", count: 6, color: "#007F98" },
-    { label: "Bubble", count: 1, color: "#6B7280" },
-    { label: "Long Winter", count: 4, color: "#6B7280" },
+    { label: "Long Shots", count: 3, color: "#6B7280" },
+    { label: "Bad", count: 1, color: "#6B7280" },
+    { label: "Pathetic", count: 1, color: "#6B7280" },
   ],
   patches: [
     {

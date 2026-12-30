@@ -78,17 +78,19 @@ const big1220261231: ConferenceSnapshot = {
             shuffle that whole group.
           </p>
           <p>
-            After <strong>TCU</strong> there&apos;s a drop of more than two wins to{" "}
-            <strong>Arizona State</strong> (6.5). <strong>UCF</strong>,{" "}
-            <strong>Colorado</strong>, <strong>Kansas State</strong> and{" "}
-            <strong>Utah</strong> are looking at a long winter.
+            After <strong>TCU</strong> there&apos;s a drop of more than two wins to
+            the Long Shots: <strong>Arizona State</strong> (6.5),{" "}
+            <strong>UCF</strong> (5.8) and <strong>Colorado</strong> (5.2).{" "}
+            <strong>Kansas State</strong> (3.0) is bad. <strong>Utah</strong> (1.5)
+            is worse: it goes winless in the league in 17% of simulations, and wins
+            more than three games in only 4%.
           </p>
         </>
       ),
       figures: [
         fig(
           "01-wins-tiers.webp", 2170, 1142,
-          "Box-and-whisker chart of projected Big 12 conference wins, with teams boxed into five tiers: The Big Three (Houston, Kansas, Arizona), Best of the Rest (West Virginia, Iowa State), Dancing, Probably (Texas Tech, BYU, Oklahoma State, Cincinnati, Baylor, TCU), Bubble (Arizona State) and Long Winter (UCF, Colorado, Kansas State, Utah). Projected wins run from 14.3 for Houston to 1.5 for Utah.",
+          "Box-and-whisker chart of projected Big 12 conference wins, with teams boxed into six tiers: The Big Three (Houston, Kansas, Arizona), Best of the Rest (West Virginia, Iowa State), Dancing, Probably (Texas Tech, BYU, Oklahoma State, Cincinnati, Baylor, TCU), Long Shots (Arizona State, UCF, Colorado), Bad (Kansas State) and Pathetic (Utah). Projected wins run from 14.3 for Houston to 1.5 for Utah.",
           "Each box covers the middle half of 1,000 simulated seasons; the whiskers reach the 5th and 95th percentiles.",
           live("wins"),
           { wide: true },
@@ -130,7 +132,7 @@ const big1220261231: ConferenceSnapshot = {
       figures: [
         fig(
           "02-rankings-tiers.webp", 2381, 1229,
-          "Line chart of each Big 12 team's projected average finish from late October to December 30, with the same five tiers labeled at the right: The Big Three (Houston, Kansas, Arizona), Best of the Rest (West Virginia, Iowa State), Dancing, Probably (Texas Tech, BYU, Oklahoma State, Cincinnati, Baylor, TCU), Bubble (Arizona State) and Long Winter (UCF, Colorado, Kansas State, Utah)",
+          "Line chart of each Big 12 team's projected average finish from late October to December 30, with the same six tiers labeled at the right: The Big Three (Houston, Kansas, Arizona), Best of the Rest (West Virginia, Iowa State), Dancing, Probably (Texas Tech, BYU, Oklahoma State, Cincinnati, Baylor, TCU), Long Shots (Arizona State, UCF, Colorado), Bad (Kansas State) and Pathetic (Utah)",
           "Projected average finish over time.",
           live("standings"),
           { wide: true },
