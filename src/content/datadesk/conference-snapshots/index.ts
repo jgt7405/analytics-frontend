@@ -13,6 +13,7 @@ import american20261227 from "./american-2026-12-27";
 import asun20261227 from "./asun-2026-12-27";
 import atlantic1020261227 from "./atlantic-10-2026-12-27";
 import big1220261221 from "./big-12-2026-12-21";
+import big1220261231 from "./big-12-2026-12-31";
 import bigEast20261218 from "./big-east-2026-12-18";
 import bigSky20261227 from "./big-sky-2026-12-27";
 import bigSouth20261227 from "./big-south-2026-12-27";
@@ -73,6 +74,7 @@ export const CONFERENCE_SNAPSHOTS: readonly ConferenceSnapshot[] = [
   uac20261227,
   pac1220261227,
   sec20261229,
+  big1220261231,
 ];
 
 /** The page that lists every published article. */
