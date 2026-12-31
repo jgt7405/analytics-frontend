@@ -585,6 +585,7 @@ const big1220261231: ConferenceSnapshot = {
       ],
     },
   ],
+  watchHeading: "What to watch over the next month",
   watch: [
     {
       date: "Jan 2",
@@ -620,6 +621,27 @@ const big1220261231: ConferenceSnapshot = {
       ),
     },
     {
+      date: "Jan 9",
+      matchups: [matchup("Kansas", "BYU")],
+      text: (
+        <>
+          <strong>Kansas&apos;s</strong> toughest game of January, going by the
+          odds. <strong>BYU</strong> wins 36% of the time at home.
+        </>
+      ),
+    },
+    {
+      date: "Jan 30",
+      matchups: [matchup("Arizona", "West Virginia")],
+      text: (
+        <>
+          <strong>West Virginia&apos;s</strong> best chance to beat one of the big
+          three, and the only time it plays <strong>Arizona</strong> in the regular
+          season. The <strong>Mountaineers</strong> win 47% of the time at home.
+        </>
+      ),
+    },
+    {
       date: "Feb 1",
       matchups: [matchup("Kansas", "Houston")],
       text: (
@@ -630,24 +652,12 @@ const big1220261231: ConferenceSnapshot = {
       ),
     },
     {
-      date: "Feb 20",
-      matchups: [matchup("Kansas", "Arizona")],
+      date: "Feb 6",
+      matchups: [matchup("Houston", "Arizona")],
       text: (
         <>
-          <strong>Kansas&apos;s</strong> only regular-season game against{" "}
-          <strong>Arizona</strong> is another road trip. <strong>Arizona</strong>{" "}
-          wins 60% of the time.
-        </>
-      ),
-    },
-    {
-      date: "Mar 6",
-      matchups: [matchup("Arizona", "Houston")],
-      text: (
-        <>
-          The second meeting between these two is on the last day of the regular
-          season. If the race is still close, this could decide it.{" "}
-          <strong>Houston</strong> wins 69% of the time.
+          The first of two meetings between these two; the second is March 6 in
+          Houston. <strong>Arizona</strong> wins 54% of the time at home.
         </>
       ),
     },

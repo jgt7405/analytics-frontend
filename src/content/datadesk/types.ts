@@ -72,6 +72,8 @@ export interface ConferenceSnapshot {
   stats: SnapshotStat[];
   intro?: ReactNode;
   sections: SnapshotSection[];
+  /** Heading for the watch list; "What to watch" if left out. */
+  watchHeading?: string;
   /** "What to watch" list at the end. */
   watch: {
     date: string;

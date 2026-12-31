@@ -348,7 +348,7 @@ export default function ConferenceSnapshotArticle({
               id="watch"
               className="m-0 text-2xl font-extrabold tracking-tight text-[#071D43] md:text-3xl dark:text-white"
             >
-              What to watch
+              {snapshot.watchHeading ?? "What to watch"}
             </h2>
             <ul className="mb-0 mt-3 list-none space-y-0 p-0">
               {snapshot.watch.map((item) => (
