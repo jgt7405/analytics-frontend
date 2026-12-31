@@ -156,21 +156,19 @@ const big1220261231: ConferenceSnapshot = {
       body: (
         <>
           <p>
-            If you haven&apos;t checked in on <strong>West Virginia</strong> lately,
-            you should. The <strong>Mountaineers</strong> are 12-2. Their only
-            losses came on back-to-back days in November, by four to{" "}
-            <strong>Kansas</strong> and then to Florida, and they haven&apos;t lost
-            since. They&apos;re also 4-0 against the ACC, including a 34-point win
-            over Pittsburgh.
+            If you haven&apos;t tracked <strong>West Virginia</strong>, you should.
+            The <strong>Mountaineers</strong> are 12-2. Their only losses came on
+            back-to-back days in November, by four to <strong>Kansas</strong> and
+            then to Florida, and they haven&apos;t lost since. They&apos;re also 4-0
+            against the ACC, including a 34-point win over Pittsburgh. During that
+            time their projected finish in the Big 12 improved from 9th to 4th.
           </p>
           <p>
-            <strong>Oklahoma State</strong> is up three spots, from 11th to 8th.{" "}
-            <strong>Baylor</strong> has gone the other way, from 7th to 10th, but
-            its average finish is only about a spot and a half behind{" "}
-            <strong>Texas Tech</strong> in 7th, so there&apos;s plenty of time to
-            fix that. <strong>Texas Tech</strong> was 5th before a 68-48 loss to
-            Duke on December 21. Now it&apos;s in a virtual tie with{" "}
-            <strong>BYU</strong> for 6th.
+            There has not been a lot of other movement in projected finishes for the
+            conference. <strong>Oklahoma State</strong> is up three spots, from 11th
+            to 8th. <strong>Baylor</strong> has gone the other way, from 7th to
+            10th, but the middle group of teams is all close, so that&apos;s still
+            very fluid.
           </p>
         </>
       ),
