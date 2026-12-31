@@ -97,32 +97,38 @@ const big1220261231: ConferenceSnapshot = {
     {
       id: "rankings-history",
       kicker: "Projected finish over time",
-      heading: "Houston Is Still the Favorite, but a Loss to LSU Let Kansas and Arizona Back In",
+      heading: "Houston, Kansas and Arizona Have Been Projected as the Top 3 Teams for Virtually the Whole Season",
       body: (
         <>
           <p>
-            In mid-November this was <strong>Kansas&apos;s</strong> race. Then{" "}
+            <strong>Houston</strong>, <strong>Kansas</strong> and{" "}
+            <strong>Arizona</strong> have been jockeying for the top projected spot
+            in the Big 12 during non-conference play. In the first part of November,{" "}
+            <strong>Kansas</strong> had the highest first-place projection until{" "}
             <strong>Houston</strong> beat the <strong>Jayhawks</strong> 92-83 on a
-            neutral floor on November 19. That game didn&apos;t count in the league
+            neutral floor November 19. That game didn&apos;t count in the league
             standings, but it flipped the odds, and by December 5 the{" "}
-            <strong>Cougars</strong> were up to 78%.
+            <strong>Cougars</strong> peaked at 78% probability to at least tie for
+            first.
           </p>
           <p>
             They&apos;ve given a lot of that back. The biggest drop came after a
             76-63 loss to LSU on December 13, which took them from 68% to 53%
-            overnight, and they&apos;ve only climbed back to 56% since.{" "}
-            <strong>Kansas</strong> is at 35%, and <strong>Arizona</strong> has more
-            than doubled its chances since December 5, to 26%.
+            overnight. <strong>Kansas</strong> is at 35%, and{" "}
+            <strong>Arizona</strong> has more than doubled its chances since
+            December 5, to 26%.
           </p>
           <p>
-            It would be a surprise if anyone else won it:{" "}
-            <strong>West Virginia</strong> is next at 6%. One of the big three gets
-            the top seed in the Big 12 tournament in 90% of simulations, and
-            they&apos;ve been the top three in projected finish every day since
-            November 25. At the other end, <strong>Arizona State</strong>,{" "}
-            <strong>UCF</strong>, <strong>Colorado</strong>,{" "}
-            <strong>Kansas State</strong> and <strong>Utah</strong> have been the
-            bottom five every day since October 30.
+            Right now, no other team outside the top three has a high probability to
+            finish first. One of the big three gets the top seed in the Big 12
+            tournament in 90% of simulations. <strong>West Virginia</strong> is the
+            highest of the remaining teams at 6%.
+          </p>
+          <p>
+            At the other end, <strong>Arizona State</strong>, <strong>UCF</strong>,{" "}
+            <strong>Colorado</strong>, <strong>Kansas State</strong> and{" "}
+            <strong>Utah</strong> have been the bottom five every day since the
+            start of the season.
           </p>
         </>
       ),
