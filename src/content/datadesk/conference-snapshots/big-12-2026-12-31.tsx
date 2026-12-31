@@ -64,16 +64,14 @@ const big1220261231: ConferenceSnapshot = {
         <>
           <p>
             <strong>Houston</strong> (14.4 wins), <strong>Kansas</strong> (13.7) and{" "}
-            <strong>Arizona</strong> (13.1) are in a group of their own. Here&apos;s
-            how big the gap is: 14 wins would be a great season for{" "}
-            <strong>West Virginia</strong>, the next team down. For{" "}
-            <strong>Houston</strong>, it&apos;s a normal one.
+            <strong>Arizona</strong> (13.1) are in a group of their own in projected
+            conference wins as conference play begins.
           </p>
           <p>
             <strong>West Virginia</strong> (11.4) and <strong>Iowa State</strong>{" "}
             (11.1) are next. Then it gets crowded: the six teams from{" "}
             <strong>Texas Tech</strong> (10.2) to <strong>TCU</strong> (9.0) are
-            within a win and a half of each other, and one good or bad week could
+            within around a win of each other, and one good or bad week could
             shuffle that whole group.
           </p>
           <p>
