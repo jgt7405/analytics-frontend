@@ -97,19 +97,19 @@ const big1220261231: ConferenceSnapshot = {
     {
       id: "rankings-history",
       kicker: "Projected finish over time",
-      heading: "Houston, Kansas and Arizona Have Been Projected as the Top 3 Teams for Virtually the Whole Season",
+      heading: "Houston, Kansas and Arizona Have Been Projected as the Top 3 Teams for Most of the Season",
       body: (
         <>
           <p>
             <strong>Houston</strong>, <strong>Kansas</strong> and{" "}
             <strong>Arizona</strong> have been jockeying for the top projected spot
-            in the Big 12 during non-conference play. In the first part of November,{" "}
-            <strong>Kansas</strong> had the highest first-place projection until{" "}
-            <strong>Houston</strong> beat the <strong>Jayhawks</strong> 92-83 on a
-            neutral floor November 19. That game didn&apos;t count in the league
-            standings, but it flipped the odds, and by December 5 the{" "}
-            <strong>Cougars</strong> peaked at 78% probability to at least tie for
-            first.
+            in the Big 12 during non-conference play. For most of early November,{" "}
+            <strong>Kansas</strong> had the highest first-place projection.{" "}
+            <strong>Houston</strong> edged ahead on November 19, then beat the{" "}
+            <strong>Jayhawks</strong> 92-83 on a neutral floor that day. That game
+            didn&apos;t count in the league standings, but it widened the gap, and
+            by December 5 the <strong>Cougars</strong> peaked at 78% probability to
+            at least tie for first.
           </p>
           <p>
             They&apos;ve given a lot of that back. The biggest drop came after a
