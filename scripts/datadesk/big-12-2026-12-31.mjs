@@ -5,7 +5,7 @@ export default {
   conferenceSlug: "big-12",
   conferenceLogo: "Big_12.png",
   date: "2026-12-31",
-  dataDate: "2026-12-30",
+  dataDate: "2026-12-31",
   figures: ["wins", "finishTiers", "first", "progression", "schedule", "twv", "tourney", "seed", "ceiling", "lanes", "bids", "nonconf", "games"],
   contenders: ["Houston", "Kansas", "Arizona"],
   bidConferences: ["Big 12"],
